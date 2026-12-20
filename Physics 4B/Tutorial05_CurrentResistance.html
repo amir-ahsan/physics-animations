@@ -1027,9 +1027,11 @@
           pose:"write", solo:true,
           say:"Current is the rate at which charge crosses a section of a conductor: I equals d Q d t. To connect it to the microscopic world, suppose the wire has n mobile charges per cubic metre, each with charge q, all drifting at an average speed v d. In a short time d t, each carrier moves a distance v sub d, d t. So every carrier within that distance of the cross-section crosses it: that is a cylinder of volume A v sub d, d t, holding n A v sub d, d t carriers, each with charge q. So d Q equals n q A v sub d, d t, and the current is n q v d A. The current density, current per unit area, is J equals n q v d. Plug in copper's numbers and the drift speed comes out at a fraction of a millimetre per second.",
           board:[
-            {label:"Charge in the cylinder", tex:"dQ = q\\,n\\,(A\\,v_d\\,dt)"},
-            {tex:"I = \\frac{dQ}{dt} = nqv_dA,\\qquad J = \\frac IA = nqv_d", kind:"key"},
-            {label:"Copper, 1 A in 1 mm²", text:"v_d ≈ 0.07 mm/s: a snail's pace.", kind:"note"}
+            {"label": "Carriers in a cylinder of length v_d dt", "tex": "dN = n\\,(A\\,v_d\\,dt)"},
+            {"label": "Charge through the section", "tex": "dQ = q\\,dN = q\\,n\\,A\\,v_d\\,dt"},
+            {"tex": "I = \\frac{dQ}{dt} = nqv_dA", "kind": "key"},
+            {"label": "Per unit area", "tex": "J = \\frac IA = nqv_d", "kind": "key"},
+            {"label": "Copper, 1 A in 1 mm²", "text": "v_d ≈ 0.07 mm/s: a snail's pace.", "kind": "note"}
           ],
           action(c){
        dLine(c, [[0.2,1.6],[10.2,1.6]], {color:DIMC, w:2.5}); dLine(c, [[0.2,5.0],[10.2,5.0]], {color:DIMC, w:2.5});
@@ -1046,9 +1048,11 @@
           pose:"write", solo:true,
           say:"Why should current be proportional to voltage? Here is the classical drift model. An electron in a field E feels a force e E and accelerates at e E over m. But it keeps colliding with the vibrating ions of the lattice, which scatter it randomly and erase its directed velocity. If the mean time between collisions is tau, then on average the extra velocity gained is the acceleration times tau: v d equals e E tau over m. Substitute into J equals n e v d: J equals n e squared tau over m, times E. The current density is proportional to the field, which is Ohm's law in microscopic form. The bracket is the conductivity; its reciprocal, m over n e squared tau, is the resistivity rho.",
           board:[
-            {label:"Drift velocity", tex:"v_d = a\\tau = \\frac{eE}{m}\\,\\tau"},
-            {tex:"J = nev_d = \\frac{ne^2\\tau}{m}\\,E \\equiv \\frac{E}{\\rho}", kind:"key"},
-            {label:"Resistivity", tex:"\\rho = \\frac{m}{ne^2\\tau}\\quad(\\text{hotter} \\Rightarrow \\text{shorter } \\tau \\Rightarrow \\text{larger } \\rho)", kind:"answer"}
+            {"label": "Force on an electron", "tex": "F = eE \\Rightarrow a = \\frac{eE}{m}"},
+            {"label": "Mean time τ between collisions", "tex": "v_d = a\\tau = \\frac{eE}{m}\\,\\tau"},
+            {"label": "Current density", "tex": "J = nev_d = ne\\cdot\\frac{eE\\tau}{m} = \\frac{ne^2\\tau}{m}\\,E"},
+            {"label": "J ∝ E: Ohm's law", "tex": "J = \\frac{E}{\\rho}", "kind": "key"},
+            {"tex": "\\rho = \\frac{m}{ne^2\\tau}\\quad(\\text{hotter} \\Rightarrow \\text{shorter } \\tau \\Rightarrow \\text{larger } \\rho)", "kind": "answer"}
           ],
           action(c){
        const pts = [[0.4,3.0],[1.6,4.2],[2.4,2.4],[3.8,3.6],[4.6,2.0],[6.0,4.0],[7.0,2.8],[8.4,4.4],[9.6,3.0]];
@@ -1065,9 +1069,10 @@
           pose:"write", solo:true,
           say:"Now scale up to a whole wire of length L and uniform cross-section A. The field inside is uniform, so the voltage across the wire is V equals E L. The current is the current density times the area, I equals J A. Using J equals E over rho, the current is E A over rho. Divide V by I: E L over E A over rho, which is rho L over A. That ratio is the resistance R, and V equals I R is Ohm's law for the whole wire. Longer wires resist more, in proportion, as if resistors were in series; thicker wires resist less, as if many thin wires were in parallel. The material enters only through rho.",
           board:[
-            {label:"Whole wire", tex:"V = EL,\\qquad I = JA = \\frac{EA}{\\rho}"},
-            {tex:"R \\equiv \\frac VI = \\frac{\\rho L}{A}", kind:"key"},
-            {label:"Ohm's law", tex:"V = IR", kind:"answer"}
+            {"label": "Uniform wire, length L", "tex": "V = EL"},
+            {"tex": "I = JA = \\frac{E}{\\rho}A"},
+            {"label": "Ratio", "tex": "R \\equiv \\frac VI = \\frac{EL}{EA/\\rho}"},
+            {"tex": "R = \\frac{\\rho L}{A}", "kind": "key"}
           ],
           action(c){
        dPoly(c, [[1.0,2.2],[9.0,2.2],[9.0,4.4],[1.0,4.4]], {fill:'rgba(201,143,82,.4)', stroke:'#8a5a24'});
@@ -1084,9 +1089,10 @@
           pose:"write", solo:true,
           say:"What if the cross-section varies along the length, like a truncated cone? Slice it into thin discs of thickness d x. Each disc is a tiny uniform resistor with resistance rho d x over A of x, and the discs are in series, so their resistances add: R is the integral of rho d x over A of x. For a cone whose radius grows linearly from a to b over a length L, the radius is r of x equals a plus b minus a times x over L, and A is pi r squared. Change variables to r: d x equals L over b minus a d r. The integral of d r over r squared is minus one over r, giving one over a minus one over b, which is b minus a over a b. Everything cancels neatly: R equals rho L over pi a b.",
           board:[
-            {label:"Discs in series", tex:"R = \\int_0^L\\frac{\\rho\\,dx}{A(x)}"},
-            {label:"Cone: r = a + (b − a)x/L", tex:"R = \\frac{\\rho L}{\\pi(b - a)}\\int_a^b\\frac{dr}{r^2} = \\frac{\\rho L}{\\pi(b - a)}\\cdot\\frac{b - a}{ab}"},
-            {tex:"R_{\\rm cone} = \\frac{\\rho L}{\\pi ab}", kind:"key"}
+            {"label": "Thin disc dx in series", "tex": "dR = \\frac{\\rho\\,dx}{A(x)} \\Rightarrow R = \\int_0^L\\frac{\\rho\\,dx}{\\pi r(x)^2}"},
+            {"label": "Cone radius", "tex": "r = a + \\frac{b - a}{L}x \\Rightarrow dx = \\frac{L}{b-a}dr"},
+            {"tex": "R = \\frac{\\rho L}{\\pi(b - a)}\\int_a^b\\frac{dr}{r^2} = \\frac{\\rho L}{\\pi(b - a)}\\left[\\frac1a - \\frac1b\\right]"},
+            {"tex": "\\frac1a - \\frac1b = \\frac{b - a}{ab} \\Rightarrow R_{\\rm cone} = \\frac{\\rho L}{\\pi ab}", "kind": "key"}
           ],
           action(c){
        dPoly(c, [[1.0,2.6],[9.0,0.8],[9.0,5.8],[1.0,4.0]], {fill:'rgba(201,143,82,.35)', stroke:'#8a5a24'});
@@ -1103,9 +1109,11 @@
           pose:"write", solo:true,
           say:"When charge d Q passes through a resistor with voltage V across it, it falls in potential energy by d Q times V. In a resistor that energy does not become kinetic energy of the carriers, whose drift speed stays constant; it is handed over to the lattice in collisions and becomes thermal energy. The rate is d Q d t times V, which is I V. That holds for any device. For a resistor obeying Ohm's law, substitute V equals I R to get I squared R, or I equals V over R to get V squared over R. These two forms seem to disagree about whether bigger R means more heat. They do not: I squared R applies when the current is fixed, V squared over R when the voltage is.",
           board:[
-            {label:"Energy released", tex:"dU = V\\,dQ \\;\\Rightarrow\\; P = \\frac{dU}{dt} = IV", kind:"key"},
-            {label:"Ohmic resistor", tex:"P = I^2 R = \\frac{V^2}{R}"},
-            {label:"Not a contradiction", text:"I²R: fixed current (series). V²/R: fixed voltage (parallel).", kind:"warn"}
+            {"label": "Charge dQ drops through V", "tex": "dU = V\\,dQ"},
+            {"tex": "P = \\frac{dU}{dt} = V\\frac{dQ}{dt} = IV", "kind": "key"},
+            {"label": "Ohmic, V = IR", "tex": "P = I(IR) = I^2R"},
+            {"label": "Or I = V/R", "tex": "P = \\frac{V}{R}V = \\frac{V^2}{R}"},
+            {"label": "Not a contradiction", "text": "I²R: fixed current (series). V²/R: fixed voltage (parallel).", "kind": "warn"}
           ],
           action(c){
        dLine(c, [[0.6,5.6],[0.6,1.0],[9.4,1.0],[9.4,5.6],[6.6,5.6]], {color:CHALKC, w:2});
@@ -1169,7 +1177,9 @@ diff:"Basic",
           pose:"write",
           say:"Part a: charge is current times time — 2.5 amperes times 60 seconds — 150 coulombs. A minute of modest current moves a spectacular amount of charge. One hundred and fifty coulombs is a ferocious quantity of raw charge — enough, unseparated, to tear the room apart electrostatically — yet it slides through the wire in polite neutrality, positive lattice and negative traffic in exact balance.",
           board:[
-            {label:"The charge", tex:"\\Delta Q = I\\,\\Delta t = (2.5)(60) = 1.5\\times10^{2}\\ \\mathrm C", kind:"answer"}
+            {"label": "One minute", "tex": "\\Delta t = 60\\ \\mathrm s"},
+            {"tex": "\\Delta Q = I\\,\\Delta t = (2.5\\ \\mathrm A)(60\\ \\mathrm s)"},
+            {"tex": "\\Delta Q = 1.5\\times10^{2}\\ \\mathrm C", "kind": "answer"}
           ],
           action(c){
        textAt(c, 26,-12.5, 'tally: 2.5 C/s × 60 s = 150 C', {fs:12.5, italic:true, color:'#8A5A24'});
@@ -1181,7 +1191,9 @@ diff:"Basic",
           pose:"write",
           say:"Part b: divide the current by the charge per electron — 2.5 over 1.6 times ten to the minus 19 — 1.6 times ten to the NINETEENTH electrons every second. Sixteen quintillion, per second, through an ordinary wire. Numbers like sixteen quintillion per second are why electrical engineering works statistically: no one audits individual electrons, any more than a census counts heartbeats.",
           board:[
-            {label:"The count", tex:"\\frac{I}{e} = \\frac{2.5}{1.60\\times10^{-19}} = 1.6\\times10^{19}\\ \\text{electrons/s}", kind:"answer"}
+            {"label": "Per second", "tex": "\\frac{\\Delta N}{\\Delta t} = \\frac{I}{e}"},
+            {"tex": "= \\frac{2.5\\ \\mathrm{C/s}}{1.60\\times10^{-19}\\ \\mathrm C}"},
+            {"tex": "= 1.6\\times10^{19}\\ \\text{electrons/s}", "kind": "answer"}
           ]
         },
         { map:4, title:"The moral is the check",
@@ -1240,7 +1252,9 @@ diff:"Intermediate",
           pose:"point",
           say:"On we go to part b. Divide J by n e: 4.55 million, over 8.5 times ten to the 28 times the electron charge. The drift speed: 0.33 MILLIMETRES per second. Watch the stage — that is the actual pace. An electron needs nearly an HOUR to drift one metre. Your lamp lights instantly because the FIELD travels near light speed and sets the whole crowd shuffling at once — the marching order arrives instantly; the marchers barely move.",
           board:[
-            {label:"Drift speed", tex:"v_d = \\frac{J}{ne} = \\frac{4.55\\times10^{6}}{(8.5\\times10^{28})(1.60\\times10^{-19})} = 3.3\\times10^{-4}\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "From J = nev_d", "tex": "v_d = \\frac{J}{ne}"},
+            {"tex": "v_d = \\frac{4.55\\times10^{6}}{(8.5\\times10^{28})(1.60\\times10^{-19})} = \\frac{4.55\\times10^{6}}{1.36\\times10^{10}}"},
+            {"tex": "v_d = 3.3\\times10^{-4}\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){
        wireDrift(c, 0,50, 3, 7, 3.5, 4000);
@@ -1293,7 +1307,10 @@ diff:"Intermediate",
           pose:"write",
           say:"Let us take part a. Delta T is 2600 minus 20 — 2580 kelvin. Alpha times that: 11.6. Add the 1: a factor of 12.6. Times 1.1 ohms — 14 ohms hot. Watch the line climb across the whole graph. A factor of twelve between cold and glowing — the humble light bulb is a resistor with a fever, and its resistance rises with its temperature like any honest metal's.",
           board:[
-            {label:"Hot resistance", tex:"R = R_0\\big[1+\\alpha\\,\\Delta T\\big] = 1.1\\big[1 + (4.5\\times10^{-3})(2580)\\big] = 1.1(12.6) = 14\\ \\Omega", kind:"answer"}
+            {"label": "Temperature rise", "tex": "\\Delta T = 2600 - 20 = 2580\\ \\mathrm K"},
+            {"tex": "\\alpha\\,\\Delta T = (4.5\\times10^{-3})(2580) = 11.6"},
+            {"tex": "R = 1.1\\,(1 + 11.6) = 1.1\\,(12.6)"},
+            {"tex": "R = 14\\ \\Omega", "kind": "answer"}
           ],
           action(c){
        plotCurve(c, T=>[T, 1.1*(1+4.5e-3*(T-20))], 20, 2800, {color:GOLD, w:3.5, dur:1600});
@@ -1460,7 +1477,9 @@ diff:"Challenging",
           pose:"write",
           say:"Let us take part a. Current: P over V — 1500 over 120 — 12.5 amperes; call it 13 for the circuit breaker's benefit. Resistance: V squared over P — 9.6 ohms, hot. A kettle is just a resistor with ambitions. Note which formula we reached for: V squared over P, because voltage is what the wall guarantees. Choosing the power formula whose ingredients you actually possess is half of circuit fluency.",
           board:[
-            {label:"Both", tex:"I = \\frac{P}{V} = \\frac{1500}{120} = 12.5\\ \\mathrm A, \\qquad R = \\frac{V^2}{P} = \\frac{120^2}{1500} = 9.6\\ \\Omega", kind:"answer"}
+            {"tex": "I = \\frac{P}{V} = \\frac{1500\\ \\mathrm W}{120\\ \\mathrm V} = 12.5\\ \\mathrm A", "kind": "answer"},
+            {"tex": "R = \\frac{V}{I} = \\frac{120}{12.5} = 9.6\\ \\Omega", "kind": "answer"},
+            {"label": "Check", "tex": "\\frac{V^2}{P} = \\frac{14\\,400}{1500} = 9.6\\ \\Omega\\;\\checkmark"}
           ]
         },
         { map:2, title:"Part (b): the heating time",
@@ -1531,7 +1550,9 @@ diff:"Challenging",
           pose:"talk",
           say:"Current is the rate at which charge crosses a checkpoint: steady two amperes for sixty seconds delivers Q equals I t — one hundred twenty coulombs past the line. The ampere IS a coulomb per second; the formula is its definition rearranged.",
           board:[
-            {tex:"Q = It = (2.00)(60.0) = 120\\ \\mathrm C", kind:"answer"}
+            {"label": "One minute", "tex": "t = 60.0\\ \\mathrm s"},
+            {"tex": "Q = It = (2.00\\ \\mathrm A)(60.0\\ \\mathrm s)"},
+            {"tex": "Q = 120\\ \\mathrm C", "kind": "answer"}
           ]
         },
         { map:1, title:"Head count",
@@ -1540,7 +1561,8 @@ diff:"Challenging",
           pose:"write",
           say:"Divide by the elementary charge: seven and a half times ten to the TWENTY electrons in one minute, through one wire, for one unremarkable current. Electricity is a census of unimaginable turnout.",
           board:[
-            {tex:"N = \\frac{Q}{e} = \\frac{120}{1.602\\times10^{-19}} = 7.49\\times10^{20}", kind:"answer"}
+            {"tex": "N = \\frac{Q}{e} = \\frac{120\\ \\mathrm C}{1.602\\times10^{-19}\\ \\mathrm C}"},
+            {"tex": "N = 7.49\\times10^{20}\\ \\text{electrons}", "kind": "answer"}
           ]
         },
         { map:2, title:"Which way do they go?",
@@ -1578,7 +1600,8 @@ diff:"Challenging",
           pose:"talk",
           say:"Resistance is geometry times material: rho L over A. The geometry first — radius eight tenths of a millimetre, area pi r squared: two point zero one times ten to the minus six square metres. Metric discipline on the radius, or the factor of four exacts revenge.",
           board:[
-            {tex:"A = \\pi(0.800\\times10^{-3})^2 = 2.01\\times10^{-6}\\ \\mathrm{m^2}", kind:"key"}
+            {"label": "Radius in metres", "tex": "r = \\frac{1.60\\ \\mathrm{mm}}{2} = 0.800\\times10^{-3}\\ \\mathrm m"},
+            {"tex": "A = \\pi r^2 = \\pi(0.800\\times10^{-3})^2 = 2.01\\times10^{-6}\\ \\mathrm{m^2}", "kind": "key"}
           ]
         },
         { map:1, title:"The resistance",
@@ -1587,7 +1610,8 @@ diff:"Challenging",
           pose:"write",
           say:"R equals rho L over A: copper's tiny resistivity times fifty metres, over our area — zero point four two eight ohms. Half an ohm sounds harmless; the next line prices it.",
           board:[
-            {tex:"R = \\frac{\\rho L}{A} = \\frac{(1.72\\times10^{-8})(50.0)}{2.01\\times10^{-6}} = 0.428\\ \\Omega", kind:"answer"}
+            {"tex": "R = \\frac{\\rho L}{A} = \\frac{(1.72\\times10^{-8})(50.0)}{2.01\\times10^{-6}} = \\frac{8.60\\times10^{-7}}{2.01\\times10^{-6}}"},
+            {"tex": "R = 0.428\\ \\Omega", "kind": "answer"}
           ]
         },
         { map:2, title:"The drop at 10 A",
@@ -1596,7 +1620,8 @@ diff:"Challenging",
           pose:"write",
           say:"At ten amperes: V equals I R — four point two eight volts sacrificed along the run, and I squared R — forty three watts — quietly warming the wall cavity. On a one twenty volt circuit that is a three point six percent tax, paid in heat, collected continuously.",
           board:[
-            {tex:"V = IR = 4.28\\ \\mathrm V; \\qquad P = I^2R = 42.8\\ \\mathrm W", kind:"answer"}
+            {"tex": "V = IR = (10.0)(0.428) = 4.28\\ \\mathrm V", "kind": "answer"},
+            {"tex": "P = I^2R = (10.0)^2(0.428) = 42.8\\ \\mathrm W", "kind": "answer"}
           ]
         },
         { map:3, title:"Why electrical codes specify gauge",
@@ -1625,7 +1650,8 @@ diff:"Challenging",
           pose:"talk",
           say:"The bulb's label is a power rating at a voltage; the current follows from P equals I V: half an ampere. Labels are equations wearing consumer packaging.",
           board:[
-            {tex:"I = \\frac{P}{V} = \\frac{60.0}{120} = 0.500\\ \\mathrm A", kind:"answer"}
+            {"tex": "I = \\frac{P}{V} = \\frac{60.0\\ \\mathrm W}{120\\ \\mathrm V}"},
+            {"tex": "I = 0.500\\ \\mathrm A", "kind": "answer"}
           ]
         },
         { map:1, title:"Operating resistance",
@@ -1634,7 +1660,8 @@ diff:"Challenging",
           pose:"write",
           say:"Resistance while glowing: V over I — two hundred forty ohms; equivalently V squared over P, a form worth keeping loaded. Note the adjective WHILE GLOWING; it is about to matter.",
           board:[
-            {tex:"R = \\frac{V}{I} = \\frac{V^2}{P} = 240\\ \\Omega\\ \\text{(hot)}", kind:"answer"}
+            {"tex": "R = \\frac{V}{I} = \\frac{120}{0.500} = 240\\ \\Omega"},
+            {"label": "Check", "tex": "\\frac{V^2}{P} = \\frac{14\\,400}{60.0} = 240\\ \\Omega\\ \\text{(hot)}\\;\\checkmark", "kind": "answer"}
           ]
         },
         { map:2, title:"Five hours of light",
@@ -1643,7 +1670,9 @@ diff:"Challenging",
           pose:"write",
           say:"Energy: sixty watts for eighteen thousand seconds — one point zero eight million joules; in the utility's dialect, zero point three kilowatt hours, a few cents' worth. The kilowatt hour is nothing exotic: power times time, three point six megajoules in civilian clothing.",
           board:[
-            {tex:"E = Pt = (60.0)(1.80\\times10^{4}) = 1.08\\times10^{6}\\ \\mathrm J = 0.300\\ \\mathrm{kWh}", kind:"answer"}
+            {"label": "Time", "tex": "t = 5.00\\ \\mathrm h = 5.00(3600) = 1.80\\times10^{4}\\ \\mathrm s"},
+            {"tex": "E = Pt = (60.0)(1.80\\times10^{4}) = 1.08\\times10^{6}\\ \\mathrm J", "kind": "answer"},
+            {"label": "In kWh", "tex": "E = (0.0600\\ \\mathrm{kW})(5.00\\ \\mathrm h) = 0.300\\ \\mathrm{kWh}", "kind": "answer"}
           ]
         },
         { map:3, title:"The switch-on surge",
@@ -1672,7 +1701,9 @@ diff:"Challenging",
           pose:"talk",
           say:"Current density is current per unit cross-section — the microscopic bookkeeping behind the macroscopic ampere. Ten amperes through two and a half square millimetres: four MILLION amperes per square metre. Impressive-sounding, and entirely routine for household copper.",
           board:[
-            {tex:"J = \\frac{I}{A} = \\frac{10.0}{2.50\\times10^{-6}} = 4.00\\times10^{6}\\ \\mathrm{A/m^2}", kind:"answer"}
+            {"label": "Area", "tex": "A = 2.50\\ \\mathrm{mm^2} = 2.50\\times10^{-6}\\ \\mathrm{m^2}"},
+            {"tex": "J = \\frac{I}{A} = \\frac{10.0}{2.50\\times10^{-6}}"},
+            {"tex": "J = 4.00\\times10^{6}\\ \\mathrm{A/m^2}", "kind": "answer"}
           ]
         },
         { map:1, title:"Ohm's law, microscopic edition",
@@ -1681,7 +1712,9 @@ diff:"Challenging",
           pose:"write",
           say:"Ohm's law strips to its essentials at the microscopic level: E equals rho J — field drives density, resistivity is the exchange rate, geometry nowhere in sight. For our copper: zero point zero six nine volts per metre inside the wire.",
           board:[
-            {tex:"E = \\rho J = (1.72\\times10^{-8})(4.00\\times10^{6}) = 0.0688\\ \\mathrm{V/m}", kind:"answer"}
+            {"label": "Microscopic Ohm", "tex": "E = \\rho J"},
+            {"tex": "E = (1.72\\times10^{-8})(4.00\\times10^{6})"},
+            {"tex": "E = 0.0688\\ \\mathrm{V/m}", "kind": "answer"}
           ]
         },
         { map:2, title:"Seven centivolts per metre",
@@ -1732,7 +1765,9 @@ diff:"Challenging",
           pose:"write",
           say:"Sixty kelvin of warming: alpha delta T is zero point two three six, so R rises to twelve point four ohms. Nearly a quarter of itself — copper is a talkative thermometer.",
           board:[
-            {tex:"R = 10.0[1+(3.93\\times10^{-3})(60.0)] = 12.4\\ \\Omega", kind:"answer"}
+            {"tex": "\\Delta T = 80.0 - 20.0 = 60.0\\ \\mathrm K"},
+            {"tex": "R = 10.0[1+(3.93\\times10^{-3})(60.0)] = 10.0[1 + 0.236]"},
+            {"tex": "R = 12.4\\ \\Omega", "kind": "answer"}
           ]
         },
         { map:2, title:"(b) Inverse: read T",
@@ -1741,7 +1776,9 @@ diff:"Challenging",
           pose:"write",
           say:"Run it backwards: fifteen over ten, minus one — one half — equals alpha delta T. Delta T is one hundred twenty seven kelvin: the coil sits at one hundred forty seven Celsius. The ohmmeter has become a thermometer by algebraic inversion.",
           board:[
-            {tex:"\\Delta T = \\frac{0.500}{3.93\\times10^{-3}} = 127\\ \\mathrm K \\Rightarrow T = 147^{\\circ}\\mathrm C", kind:"answer"}
+            {"label": "Invert", "tex": "\\frac{R}{R_0} - 1 = \\alpha\\Delta T \\Rightarrow \\Delta T = \\frac{R/R_0 - 1}{\\alpha}"},
+            {"tex": "\\Delta T = \\frac{15.0/10.0 - 1}{3.93\\times10^{-3}} = \\frac{0.500}{3.93\\times10^{-3}} = 127\\ \\mathrm K"},
+            {"tex": "T = 20.0 + 127 = 147^{\\circ}\\mathrm C", "kind": "answer"}
           ]
         },
         { map:3, title:"From effect to instrument",
@@ -1785,7 +1822,9 @@ diff:"Challenging",
           pose:"write",
           say:"Now feed both changes to rho L over A: the numerator doubles, the denominator halves, and the two effects CONSPIRE rather than cancel — four times the resistance. A double stretch is a quadruple penalty.",
           board:[
-            {tex:"R' = \\rho\\frac{2L}{A/2} = 4\\,\\rho\\frac{L}{A} = 4R", kind:"answer"}
+            {"tex": "R' = \\rho\\frac{L'}{A'} = \\rho\\frac{2L}{A/2}"},
+            {"tex": "R' = 4\\,\\rho\\frac{L}{A}"},
+            {"tex": "R' = 4R", "kind": "answer"}
           ]
         },
         { map:2, title:"The general law",
@@ -1794,7 +1833,7 @@ diff:"Challenging",
           pose:"write",
           say:"Generalise: substitute A equals V over L and R becomes rho L SQUARED over V. At constant volume, resistance grows as the square of the length — every stretch is counted twice, once as added path and once as narrowed passage.",
           board:[
-            {tex:"R = \\frac{\\rho L^2}{V}\\ \\text{— quadratic in L at fixed volume}", kind:"key"}
+            {"label": "Eliminate A = V/L", "tex": "R = \\rho\\frac{L}{V/L} = \\frac{\\rho L^2}{V}", "kind": "key"}
           ]
         },
         { map:3, title:"The strain gauge",
@@ -1823,7 +1862,9 @@ diff:"Challenging",
           pose:"talk",
           say:"Track the month in the billing unit itself: one and a half kilowatts times two hundred forty hours — three hundred sixty kilowatt hours. In joules, one point three billion, which is why nobody bills in joules.",
           board:[
-            {tex:"E = (1.50\\ \\mathrm{kW})(8.00\\times30\\ \\mathrm h) = 360\\ \\mathrm{kWh}", kind:"answer"}
+            {"label": "Hours", "tex": "t = (8.00\\ \\mathrm{h/day})(30\\ \\mathrm{days}) = 240\\ \\mathrm h"},
+            {"tex": "E = Pt = (1.50\\ \\mathrm{kW})(240\\ \\mathrm h)"},
+            {"tex": "E = 360\\ \\mathrm{kWh}", "kind": "answer"}
           ]
         },
         { map:1, title:"The bill",
@@ -1832,7 +1873,8 @@ diff:"Challenging",
           pose:"write",
           say:"At fifteen cents each: fifty four dollars for one warm room, one month. Resistive heat is the least clever thing electricity can do — every joule bought at full retail — which is why heat pumps, moving three joules for the price of one, are eating this market.",
           board:[
-            {tex:"\\text{cost} = 360\\times\\$0.15 = \\$54", kind:"answer"}
+            {"tex": "\\text{cost} = (360\\ \\mathrm{kWh})(\\$0.15/\\mathrm{kWh})"},
+            {"tex": "\\text{cost} = \\$54", "kind": "answer"}
           ]
         },
         { map:2, title:"The current draw",
@@ -1841,7 +1883,8 @@ diff:"Challenging",
           pose:"write",
           say:"The outlet's view: twelve and a half amperes, continuously. On a fifteen ampere breaker that leaves two and a half of headroom — one desk lamp and a phone charger from the tripping point. The breaker is not being temperamental; it is doing arithmetic.",
           board:[
-            {tex:"I = \\frac{P}{V} = \\frac{1500}{120} = 12.5\\ \\mathrm A\\ \\ \\text{(15 A breaker: 2.5 A spare)}", kind:"answer"}
+            {"tex": "I = \\frac{P}{V} = \\frac{1500}{120}"},
+            {"tex": "I = 12.5\\ \\mathrm A\\ \\ \\text{(15 A breaker: 2.5 A spare)}", "kind": "answer"}
           ]
         },
         { map:3, title:"The 100% footnote",
@@ -1884,7 +1927,8 @@ diff:"Challenging",
           pose:"write",
           say:"Slice the tube into thin concentric shells. The whole current threads each shell in turn — one after another — so the shells stand in SERIES, resistances adding: each contributes rho d r over its area two pi r L. The near shells, with the least area, charge the highest tolls.",
           board:[
-            {tex:"dR = \\frac{\\rho\\,dr}{2\\pi rL}\\ \\text{— shells in series (same I through each)}", kind:"key"}
+            {"label": "Shell of radius r, thickness dr", "tex": "\\text{length along flow} = dr,\\quad \\text{area} = 2\\pi rL"},
+            {"tex": "dR = \\frac{\\rho\\,dr}{2\\pi rL}", "kind": "key"}
           ]
         },
         { map:2, title:"Integrate: a logarithm appears",
@@ -1893,7 +1937,9 @@ diff:"Challenging",
           pose:"write",
           say:"Sum the series: the integral of d r over r delivers its trademark logarithm. R equals rho over two pi L, times log of b over a — log five. Numbers: two point five six milliohms. Small, but the FORM is the prize.",
           board:[
-            {tex:"R = \\frac{\\rho}{2\\pi L}\\ln\\frac{b}{a} = \\frac{1.00\\times10^{-3}}{2\\pi(0.100)}\\ln5 = 2.56\\times10^{-3}\\ \\Omega", kind:"answer"}
+            {"tex": "R = \\frac{\\rho}{2\\pi L}\\int_a^b\\frac{dr}{r} = \\frac{\\rho}{2\\pi L}\\Big[\\ln r\\Big]_a^b = \\frac{\\rho}{2\\pi L}\\ln\\frac{b}{a}"},
+            {"tex": "R = \\frac{1.00\\times10^{-3}}{2\\pi(0.100)}\\ln\\frac{5.00}{1.00} = (1.59\\times10^{-3})(1.609)"},
+            {"tex": "R = 2.56\\times10^{-3}\\ \\Omega", "kind": "answer"}
           ]
         },
         { map:3, title:"Read the logarithm",
@@ -1935,7 +1981,10 @@ diff:"Challenging",
           pose:"write",
           say:"At three hundred ten kelvin: one over three ten minus one over two ninety eight is minus one point three ten to the minus four; times B, minus zero point four five five. R equals ten kilohms times e to that: six point three five kilohms. Twelve degrees of warmth, a THIRD of the resistance gone.",
           board:[
-            {tex:"R = 10.0\\,e^{3500(1/310-1/298)} = 10.0\\,e^{-0.455} = 6.35\\ \\mathrm{k\\Omega}", kind:"answer"}
+            {"label": "Exponent", "tex": "B\\left(\\frac{1}{310}-\\frac{1}{298}\\right) = 3500\\,(0.003226 - 0.003356) = 3500(-1.30\\times10^{-4})"},
+            {"tex": "= -0.455"},
+            {"tex": "R = 10.0\\,e^{-0.455} = 10.0\\,(0.635)"},
+            {"tex": "R = 6.35\\ \\mathrm{k\\Omega}", "kind": "answer"}
           ]
         },
         { map:2, title:"(b) The sensitivity",
@@ -1944,7 +1993,9 @@ diff:"Challenging",
           pose:"write",
           say:"Differentiate the law: the fractional sensitivity is minus B over T squared — minus three point nine percent per kelvin. Copper offered plus zero point three nine. The thermistor is TEN TIMES more talkative, and speaks with the opposite sign; a tenth of a degree moves its resistance a measurable half percent.",
           board:[
-            {tex:"\\frac{1}{R}\\frac{dR}{dT} = -\\frac{B}{T^2} = -\\frac{3500}{(298)^2} = -0.0394\\ \\mathrm{K^{-1}}\\ \\ (\\text{Cu: } +0.0039)", kind:"answer"}
+            {"label": "Differentiate ln R", "tex": "\\ln R = \\ln R_0 + \\frac{B}{T} - \\frac{B}{T_0} \\Rightarrow \\frac{1}{R}\\frac{dR}{dT} = -\\frac{B}{T^2}"},
+            {"tex": "= -\\frac{3500}{(298)^2} = -\\frac{3500}{88\\,800}"},
+            {"tex": "\\frac{1}{R}\\frac{dR}{dT} = -0.0394\\ \\mathrm{K^{-1}}\\ \\ (\\text{Cu: } +0.0039)", "kind": "answer"}
           ]
         },
         { map:3, title:"Sensitivity versus linearity",
@@ -1988,7 +2039,10 @@ diff:"Challenging",
           pose:"write",
           say:"Charge is the integral of current: I nought times t minus tau one minus e to the minus t over tau. At one second — two time constants — one point one four coulombs, against the two that a full-grown current would have delivered. Fifty seven percent: the ramp-up withheld the rest.",
           board:[
-            {tex:"Q = I_0\\left[t-\\tau(1-e^{-t/\\tau})\\right] = 2.00[1.00-0.500(1-e^{-2})] = 1.14\\ \\mathrm C", kind:"answer"}
+            {"tex": "Q = \\int_0^t I_0(1-e^{-t'/\\tau})\\,dt' = I_0\\left[t' + \\tau e^{-t'/\\tau}\\right]_0^t"},
+            {"tex": "Q = I_0\\left[t-\\tau(1-e^{-t/\\tau})\\right]"},
+            {"label": "t/τ = 2", "tex": "Q = 2.00[1.00-0.500(1-0.135)] = 2.00[1.00 - 0.432]"},
+            {"tex": "Q = 1.14\\ \\mathrm C", "kind": "answer"}
           ],
           action(c){
        shadePoly(c, [[0,0],[0.1,0.36],[0.2,0.66],[0.3,0.9],[0.4,1.1],[0.5,1.26],[0.6,1.4],[0.7,1.51],[0.8,1.6],[0.9,1.67],[1.0,1.73],[1.0,0]], {color:'rgba(232,172,86,.28)'});
@@ -2001,7 +2055,10 @@ diff:"Challenging",
           pose:"write",
           say:"Heat requires the SQUARE: expand one minus e, squared, into three integrable pieces — the steady term, a cross term with time constant tau, and a squared term with tau over two. Assemble: twenty joules' worth of coefficients times the bracket — seven point six two joules, where a mature current would have burned twenty.",
           board:[
-            {tex:"W = I_0^2R\\left[t-2\\tau(1-e^{-t/\\tau})+\\frac{\\tau}{2}(1-e^{-2t/\\tau})\\right] = 7.62\\ \\mathrm J", kind:"answer"}
+            {"label": "Expand the square", "tex": "I^2 = I_0^2\\left(1 - 2e^{-t/\\tau} + e^{-2t/\\tau}\\right)"},
+            {"tex": "W = R\\int_0^tI^2dt = I_0^2R\\left[t-2\\tau(1-e^{-t/\\tau})+\\frac{\\tau}{2}(1-e^{-2t/\\tau})\\right]"},
+            {"tex": "W = (4.00)(5.00)\\left[1.00 - 0.865 + 0.245\\right] = 20.0\\,(0.381)"},
+            {"tex": "W = 7.62\\ \\mathrm J", "kind": "answer"}
           ]
         },
         { map:3, title:"Why the heat lags the charge",
