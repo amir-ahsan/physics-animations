@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -620,7 +621,7 @@
       if(instant){ draw(1); if(done) done(); return; }
       const t0 = performance.now();
       function frame(t){
-        const u = Math.min(1,(t - t0)/dur);
+        const u = Math.max(0, Math.min(1,(t - t0)/dur));
         draw(1 - Math.pow(1 - u,3));
         if(u < 1) running.push(requestAnimationFrame(frame)); else if(done) done();
       }
@@ -844,6 +845,32 @@
       if(name){ if(h>0) textAt(c, x, -3.4, name, {fs:11, italic:true, anchor:'middle', color:color||GOLD}); else textAt(c, x, h-4, name, {fs:11, italic:true, anchor:'middle', color:color||GOLD}); }
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -992,6 +1019,152 @@
        arrow(c, -6.0,5.3, -2.2,5.3, {color:'#8A7D60', w:2, head:7});
        arrow(c, 0.0,5.3, 4.8,5.3, {color:'#8A7D60', w:2, head:7});
        label(c, -4.4,6.2, 'the relay: m = m₁ × m₂', {fs:12.5, color:'#8A5A24', italic:true});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving the mirror, refraction and lens equations",
+      problem:"Professor Ahsan derives the focal length f = R/2 of a spherical mirror, the mirror equation and magnification from similar triangles, the equation for refraction at one spherical surface, the lensmaker's equation by applying it twice, and the thin-lens equation.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["f = R/2","Mirror equation","Magnification","One surface","Lensmaker","Thin lens","Checks"],
+      steps:[
+        { map:0, title:"Focal length of a spherical mirror",
+          think:"A ray parallel to the axis hits a concave mirror at height h. The normal there passes through the centre C. Where does the reflected ray cross the axis?",
+          model:"For small h, at R/2: f = R/2.",
+          pose:"write", solo:true,
+          say:"A concave mirror is a piece of a sphere of radius R centred at C. Send in a ray parallel to the axis at height h. At the point where it hits, the normal to the mirror is the radius, pointing back toward C, at angle theta to the axis with sin theta equal to h over R. The law of reflection sends the ray out at angle theta on the other side of the normal, so the reflected ray makes angle two theta with the axis. The triangle formed by C, the hit point and the crossing point F is isosceles, with two angles theta, so F lies at R over two cos theta from C. For paraxial rays, close to the axis, cos theta is nearly one: every parallel ray crosses at the same point, R over two from the mirror. The focal length is f equals R over two.",
+          board:[
+            {label:"Isosceles triangle C–P–F", tex:"CF = \\frac{R}{2\\cos\\theta}"},
+            {label:"Paraxial: cos θ ≈ 1", tex:"f = \\frac R2", kind:"key"},
+            {label:"Spherical aberration", text:"Rays far from the axis focus slightly closer to the mirror.", kind:"warn"}
+          ],
+          action(c){
+       el('path',{d:`M ${c.M.X(9.2)} ${c.M.Y(6.6)} A ${c.M.S(7.0)} ${c.M.S(7.0)} 0 0 1 ${c.M.X(9.2)} ${c.M.Y(0.0)}`, fill:'none', stroke:CHALKC,'stroke-width':4}, c.svg);
+       dLine(c, [[-0.5,3.3],[10.4,3.3]], {color:DIMC, w:1.5});
+       const cx = 2.6, R = 7.0;
+       circleAt(c, cx,3.3, 0.13, {fill:CHALKC}); label(c, cx,2.6, 'C', {fs:13, color:CHALKC, anchor:'middle'});
+       circleAt(c, cx+R/2,3.3, 0.13, {fill:GOLD}); label(c, cx+R/2,2.6, 'F', {fs:13, color:GOLD, anchor:'middle'});
+       const h = 2.2, px = cx + Math.sqrt(R*R - h*h), py = 3.3 + h;
+       dLine(c, [[0.0,py],[px,py],[cx+R/2*1.05,3.3]], {color:GOLD, w:3});
+       dLine(c, [[cx,3.3],[px,py]], {color:BLUE, w:1.8, dash:'5,4'});
+       label(c, 4.2,5.1, 'normal', {fs:11, color:BLUE});
+     }
+        },
+        { map:1, title:"The mirror equation",
+          think:"Use the ray through C and the ray through F. Compare similar triangles on the object side and the image side.",
+          model:"1/s + 1/s′ = 1/f.",
+          pose:"write", solo:true,
+          say:"Place an object of height y at distance s in front of a concave mirror, and find its image at s prime. Use two easy rays. A ray from the top of the object parallel to the axis reflects through F. A ray through the focal point reflects parallel to the axis. Where they cross is the top of the image, height y prime, inverted. Now compare triangles. The second ray makes similar triangles on either side of F: y over s minus f equals the magnitude of y prime over f. The first ray, in the same way, gives y over f equals the magnitude of y prime over s prime minus f. Equate the two expressions for y prime over y: f over s minus f equals s prime minus f over f. Cross-multiply: f squared equals s minus f times s prime minus f, which simplifies to s s prime equals f times s plus s prime. Divide by s s prime f: one over s plus one over s prime equals one over f.",
+          board:[
+            {label:"Two pairs of similar triangles", tex:"\\frac{|y'|}{y} = \\frac{f}{s - f} = \\frac{s' - f}{f}"},
+            {label:"Cross-multiply", tex:"f^2 = (s - f)(s' - f) \\Rightarrow ss' = f(s + s')"},
+            {tex:"\\frac1s + \\frac1{s'} = \\frac1f", kind:"key"}
+          ],
+          action(c){
+       dLine(c, [[9.6,0.2],[9.6,6.4]], {color:CHALKC, w:4});
+       dLine(c, [[-0.5,3.3],[10.4,3.3]], {color:DIMC, w:1.5});
+       circleAt(c, 6.6,3.3, 0.12, {fill:GOLD}); label(c, 6.6,2.7, 'F', {fs:12, color:GOLD, anchor:'middle'});
+       arrow(c, 1.0,3.3, 1.0,5.3, {color:GREEN, w:3.5, label:'y', fs:13, side:-1});
+       dLine(c, [[1.0,5.3],[9.6,5.3],[4.6,1.966]], {color:GOLD, w:2.2});
+       dLine(c, [[1.0,5.3],[9.6,1.966],[4.6,1.966]], {color:BLUE, w:2.2});
+       arrow(c, 4.6,3.3, 4.6,2.0, {color:RED, w:3, label:"y′", fs:13});
+       label(c, 1.0,0.4, 's', {fs:13, color:CHALKC}); label(c, 4.6,0.4, "s′", {fs:13, color:CHALKC});
+     }
+        },
+        { map:2, title:"Magnification",
+          think:"The ray aimed at the mirror's vertex reflects symmetrically. Compare the two triangles it makes.",
+          model:"m = y′/y = −s′/s.",
+          pose:"write", solo:true,
+          say:"One more ray: from the top of the object to the vertex of the mirror, where the axis meets it. There the normal is the axis itself, so the ray reflects at the same angle below the axis. The object and image form two similar right triangles with the vertex: y over s equals the magnitude of y prime over s prime. So the lateral magnification, image height over object height, has magnitude s prime over s. With the sign convention that real images are inverted, m equals minus s prime over s. An object beyond C gives a smaller, inverted, real image; between F and the mirror, s prime is negative, the image is virtual, upright and enlarged. That is the shaving mirror. A convex mirror simply has a negative f.",
+          board:[
+            {label:"Vertex ray", tex:"\\frac ys = \\frac{|y'|}{s'}"},
+            {tex:"m = \\frac{y'}{y} = -\\frac{s'}{s}", kind:"key"},
+            {label:"Signs", text:"s′ > 0 real & inverted; s′ < 0 virtual & upright. Convex: f < 0.", kind:"note"}
+          ],
+          action(c){
+       dLine(c, [[9.6,0.2],[9.6,6.4]], {color:CHALKC, w:4});
+       dLine(c, [[-0.5,3.3],[10.4,3.3]], {color:DIMC, w:1.5});
+       arrow(c, 1.0,3.3, 1.0,5.3, {color:GREEN, w:3.5, label:'y', fs:13, side:-1});
+       arrow(c, 4.6,3.3, 4.6,1.966, {color:RED, w:3, label:"y′", fs:13});
+       dLine(c, [[1.0,5.3],[9.6,3.3],[4.6,1.966]], {color:PURPLE, w:2.5});
+       label(c, 7.8,4.8, 'equal angles at the vertex', {fs:11, color:PURPLE, anchor:'middle'});
+     }
+        },
+        { map:3, title:"Refraction at one spherical surface",
+          think:"A ray from O hits a convex surface of radius R. Apply small-angle Snell's law n₁θ₁ = n₂θ₂ and the exterior-angle theorem.",
+          model:"n₁/s + n₂/s′ = (n₂ − n₁)/R.",
+          pose:"write", solo:true,
+          say:"Now refraction. A glass surface curves outward toward the incoming light with radius R, centre C inside the glass. A ray leaves an object O at distance s, at small angle alpha to the axis, and hits the surface at height h. The normal there is the radius, at angle phi to the axis. Inside, the ray bends toward the image I at distance s prime, at angle beta. The exterior-angle theorem on the two triangles gives theta one equals alpha plus phi, and phi equals theta two plus beta. For small angles, Snell's law becomes n one theta one equals n two theta two. Substitute: n one alpha plus n two beta equals n two minus n one, times phi. Now alpha is h over s, beta is h over s prime, and phi is h over R. The h cancels: n one over s plus n two over s prime equals n two minus n one over R.",
+          board:[
+            {label:"Exterior angles", tex:"\\theta_1 = \\alpha + \\phi,\\qquad \\phi = \\theta_2 + \\beta"},
+            {label:"Small-angle Snell", tex:"n_1(\\alpha + \\phi) = n_2(\\phi - \\beta) \\Rightarrow n_1\\alpha + n_2\\beta = (n_2 - n_1)\\phi"},
+            {tex:"\\frac{n_1}{s} + \\frac{n_2}{s'} = \\frac{n_2 - n_1}{R}", kind:"key"}
+          ],
+          action(c){
+       el('path',{d:`M ${c.M.X(4.8)} ${c.M.Y(6.6)} A ${c.M.S(4.0)} ${c.M.S(4.0)} 0 0 0 ${c.M.X(4.8)} ${c.M.Y(0.0)}`, fill:'rgba(127,184,232,.25)', stroke:BLUE,'stroke-width':3}, c.svg);
+       dLine(c, [[-0.5,3.3],[10.4,3.3]], {color:DIMC, w:1.5});
+       circleAt(c, 0.4,3.3, 0.14, {fill:GOLD}); label(c, 0.4,2.6, 'O', {fs:13, color:GOLD, anchor:'middle'});
+       circleAt(c, 9.4,3.3, 0.14, {fill:RED}); label(c, 9.4,2.6, 'I', {fs:13, color:RED, anchor:'middle'});
+       circleAt(c, 7.3,3.3, 0.12, {fill:BLUE}); label(c, 7.3,2.6, 'C', {fs:13, color:BLUE, anchor:'middle'});
+       dLine(c, [[0.4,3.3],[3.6,5.6],[9.4,3.3]], {color:GOLD, w:2.8});
+       dLine(c, [[7.3,3.3],[3.6,5.6]], {color:BLUE, w:1.6, dash:'5,4'});
+       label(c, 2.0,6.6, 'n₁', {fs:14, color:CHALKC}); label(c, 6.0,6.0, 'n₂', {fs:14, color:BLUE});
+     }
+        },
+        { map:4, title:"The lensmaker's equation",
+          think:"A thin lens is two surfaces. The first surface's image is the second surface's object.",
+          model:"1/f = (n − 1)(1/R₁ − 1/R₂).",
+          pose:"write", solo:true,
+          say:"A thin lens of index n in air has two surfaces, with radii R one and R two. Apply the single-surface equation twice. At the first surface, from air into glass: one over s plus n over s one prime equals n minus one over R one. That intermediate image becomes the object for the second surface. For a thin lens, it sits at the same distance on the other side, so its object distance is minus s one prime. From glass into air: n over minus s one prime, plus one over s prime, equals one minus n over R two. Add the two equations. The n over s one prime terms cancel exactly, leaving one over s plus one over s prime equals n minus one, times one over R one minus one over R two. The right side depends only on the lens: it is one over f.",
+          board:[
+            {label:"Surface 1 (air → glass)", tex:"\\frac1s + \\frac{n}{s_1'} = \\frac{n - 1}{R_1}"},
+            {label:"Surface 2 (glass → air)", tex:"-\\frac{n}{s_1'} + \\frac1{s'} = \\frac{1 - n}{R_2}"},
+            {tex:"\\frac1f = (n - 1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)", kind:"key"}
+          ],
+          action(c){
+       el('path',{d:`M ${c.M.X(5)} ${c.M.Y(6.4)} A ${c.M.S(6)} ${c.M.S(6)} 0 0 1 ${c.M.X(5)} ${c.M.Y(0.2)} A ${c.M.S(6)} ${c.M.S(6)} 0 0 1 ${c.M.X(5)} ${c.M.Y(6.4)}`, fill:'rgba(127,184,232,.3)', stroke:BLUE,'stroke-width':2.5}, c.svg);
+       dLine(c, [[-0.5,3.3],[10.4,3.3]], {color:DIMC, w:1.5});
+       [4.6,5.4].forEach(y => dLine(c, [[-0.4,y],[5,y],[8.6,3.3]], {color:GOLD, w:2.2}));
+       [2.0,1.2].forEach(y => dLine(c, [[-0.4,y],[5,y],[8.6,3.3]], {color:GOLD, w:2.2}));
+       circleAt(c, 8.6,3.3, 0.14, {fill:RED}); label(c, 8.6,2.6, 'F', {fs:13, color:RED, anchor:'middle'});
+       label(c, 4.0,6.8, 'R₁', {fs:13, color:BLUE}); label(c, 6.0,6.8, 'R₂', {fs:13, color:BLUE});
+     }
+        },
+        { map:5, title:"The thin-lens equation",
+          think:"Combine the lensmaker's result with the object and image distances.",
+          model:"1/s + 1/s′ = 1/f, m = −s′/s.",
+          pose:"write", solo:true,
+          say:"We already have it: the sum of the two surface equations gave one over s plus one over s prime equals the lensmaker's expression, which is one over f. So the thin-lens equation has exactly the same form as the mirror equation. The magnification follows from the ray through the centre of a thin lens, which passes straight through undeviated, because near the centre the two faces are parallel like a thin window: similar triangles again give m equals minus s prime over s. For a converging lens, f is positive. An object far away, s large, images at the focal point. An object at two f images at two f, same size, inverted. An object inside f gives a virtual, upright, magnified image: a magnifying glass.",
+          board:[
+            {tex:"\\frac1s + \\frac1{s'} = \\frac1f,\\qquad m = -\\frac{s'}{s}", kind:"key"},
+            {label:"Central ray", text:"Faces nearly parallel at the centre ⇒ ray passes undeviated.", kind:"note"},
+            {label:"s = 2f", tex:"s' = 2f,\\ m = -1", kind:"answer"}
+          ],
+          action(c){
+       el('ellipse',{cx:c.M.X(5), cy:c.M.Y(3.3), rx:c.M.S(0.35), ry:c.M.S(3.0), fill:'rgba(127,184,232,.3)', stroke:BLUE,'stroke-width':2.5}, c.svg);
+       dLine(c, [[-0.5,3.3],[10.4,3.3]], {color:DIMC, w:1.5});
+       arrow(c, 1.0,3.3, 1.0,5.0, {color:GREEN, w:3.5, label:'object', fs:12, side:-1});
+       dLine(c, [[1.0,5.0],[5,5.0],[9.0,1.6]], {color:GOLD, w:2.2});
+       dLine(c, [[1.0,5.0],[9.0,1.6]], {color:PURPLE, w:2.2});
+       arrow(c, 9.0,3.3, 9.0,1.6, {color:RED, w:3, label:'image', fs:12});
+       circleAt(c, 7.0,3.3, 0.12, {fill:GOLD}); label(c, 7.0,3.9, 'F', {fs:12, color:GOLD, anchor:'middle'});
+     }
+        },
+        { map:6, title:"Checks",
+          think:"Check the mirror equation for s → ∞ and s = 2f; check the lensmaker for a flat window.",
+          model:"s → ∞ ⇒ s′ = f ✓; s = 2f ⇒ s′ = 2f, m = −1 ✓; R₁, R₂ → ∞ ⇒ 1/f = 0 ✓.",
+          pose:"think", solo:true,
+          say:"Checks. Parallel light from a distant object, s going to infinity, focuses at s prime equals f, consistent with the definition of the focal point. An object at the centre of curvature of a mirror, s equals two f, images back onto itself, inverted, same size. A flat sheet of glass has infinite radii, so one over f is zero: no focusing, correct. A lens made of the same material as its surroundings, n equals one, has no focusing either. The single-surface equation for a flat surface, R infinite, gives n one over s plus n two over s prime equals zero, so s prime equals minus n two over n one times s: exactly the apparent depth formula from the previous tutorial.",
+          board:[
+            {label:"Distant object", tex:"s\\to\\infty \\Rightarrow s' = f\\;\\checkmark"},
+            {label:"Flat window", tex:"R_1, R_2\\to\\infty \\Rightarrow \\frac1f = 0\\;\\checkmark"},
+            {label:"Flat surface = apparent depth", tex:"R\\to\\infty:\\ s' = -\\frac{n_2}{n_1}s\\;\\checkmark", kind:"answer"}
+          ],
+          action(c){
+       dFlow(c, ['mirror: f = R/2 (paraxial)','similar triangles: 1/s + 1/s′ = 1/f','vertex ray: m = −s′/s','one surface: n₁/s + n₂/s′ = (n₂−n₁)/R','two surfaces: lensmaker','thin lens: same form as mirror']);
      }
         },
       ]
@@ -2043,8 +2216,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2136,7 +2310,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2145,7 +2319,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

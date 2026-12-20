@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -620,7 +621,7 @@
       if(instant){ draw(1); if(done) done(); return; }
       const t0 = performance.now();
       function frame(t){
-        const u = Math.min(1,(t - t0)/dur);
+        const u = Math.max(0, Math.min(1,(t - t0)/dur));
         draw(1 - Math.pow(1 - u,3));
         if(u < 1) running.push(requestAnimationFrame(frame)); else if(done) done();
       }
@@ -828,6 +829,32 @@
        Each example: pathway chips + chapter steps.
        board lines: {label?, tex? | text?, kind?: key|answer|warn|note, move?}
        ============================================================ */
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -967,6 +994,134 @@
        });
        arrow(c, 6.9,0, 9.3,0, {color:GREEN, w:3.5, label:'F = 2IA/c', fs:13});
        label(c, 1.2,-3.0, 'reflection reverses the light’s momentum — double the push', {fs:12, color:'#8A5A24', italic:true});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving electromagnetic waves from Maxwell's equations",
+      problem:"Professor Ahsan derives Maxwell's displacement current from a charging capacitor, then applies Faraday's law and the Ampère–Maxwell law to a plane wave to derive E = cB and the speed of light c = 1/√(μ₀ε₀), the equality of electric and magnetic energy, the Poynting vector and intensity, and radiation pressure.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Displacement current","Faraday on a wave","Ampère–Maxwell","Speed of light","Energy","Pressure","Checks"],
+      steps:[
+        { map:0, title:"Maxwell's displacement current",
+          think:"A capacitor is charging. Ampère's loop around the wire gives μ₀I, but a surface through the gap encloses no current. What fixes this?",
+          model:"Add ε₀ dΦ_E/dt: in the gap it equals the conduction current I.",
+          pose:"talk", solo:true,
+          say:"Ampère's law has a flaw. Take a capacitor that is charging, and an Amperian loop around the wire. If the surface bounded by the loop is a flat disk pierced by the wire, the enclosed current is I. But stretch the surface into a bag that passes between the plates: no current crosses it, though the loop is the same. Maxwell's fix: between the plates, the electric field is growing. The flux of E through the gap is Q over epsilon nought, so epsilon nought d Phi E d t equals d Q d t, which is I. Add this displacement current to the right side of Ampère's law, and both surfaces give the same answer. A changing electric field makes a magnetic field, just as a changing magnetic field makes an electric one.",
+          board:[
+            {label:"In the gap", tex:"\\Phi_E = EA = \\frac{Q}{\\varepsilon_0} \\;\\Rightarrow\\; \\varepsilon_0\\frac{d\\Phi_E}{dt} = \\frac{dQ}{dt} = I"},
+            {tex:"\\oint\\vec B\\cdot d\\vec l = \\mu_0\\left(I + \\varepsilon_0\\frac{d\\Phi_E}{dt}\\right)", kind:"key"},
+            {label:"Symmetry", text:"Changing B makes E (Faraday); changing E makes B (Maxwell).", kind:"note"}
+          ],
+          action(c){
+       dLine(c, [[-0.4,3.3],[3.6,3.3]], {color:CHALKC, w:3}); dLine(c, [[6.4,3.3],[10.4,3.3]], {color:CHALKC, w:3});
+       dLine(c, [[3.6,1.2],[3.6,5.4]], {color:RED, w:5}); dLine(c, [[6.4,1.2],[6.4,5.4]], {color:BLUE, w:5});
+       [2.0,3.3,4.6].forEach(y => arrow(c, 3.9,y, 6.1,y, {color:GOLD, w:2}));
+       el('ellipse',{cx:c.M.X(1.6), cy:c.M.Y(3.3), rx:c.M.S(0.4), ry:c.M.S(1.4), fill:'none', stroke:GREEN,'stroke-width':2.5}, c.svg);
+       arrow(c, -0.2,2.6, 1.0,2.6, {color:GREEN, w:2.5, label:'I', fs:13, side:-1});
+       label(c, 5.0,6.6, 'growing E: displacement current', {fs:12, color:GOLD, anchor:'middle'});
+     }
+        },
+        { map:1, title:"Faraday's law on a plane wave",
+          think:"Take a thin rectangle in the x-y plane, height a, width dx. E is along y, B along z. Apply ∮E·dl = −dΦ_B/dt.",
+          model:"∂E/∂x = −∂B/∂t; for a travelling wave this gives E = vB.",
+          pose:"write", solo:true,
+          say:"Now look for a wave in empty space, moving along x, with E along y and B along z, both depending on x and t. Apply Faraday's law to a thin rectangle in the x y plane, of height a and width d x. Going round it, only the vertical sides contribute: E at x plus d x times a, minus E at x times a, which is a d x times the partial derivative of E with respect to x. The magnetic flux through the rectangle is B a d x. Faraday says the circulation of E equals minus the rate of change of that flux. Cancel a d x: the partial of E with respect to x equals minus the partial of B with respect to t. For a wave moving at speed v, E and B are functions of x minus v t, and this relation forces E equals v B.",
+          board:[
+            {label:"Circulation of E", tex:"\\oint\\vec E\\cdot d\\vec l = a\\,dx\\,\\frac{\\partial E_y}{\\partial x}"},
+            {tex:"\\frac{\\partial E_y}{\\partial x} = -\\frac{\\partial B_z}{\\partial t}", kind:"key"},
+            {label:"Travelling wave f(x − vt)", tex:"E_y' = vB_z' \\;\\Rightarrow\\; E = vB", kind:"answer"}
+          ],
+          action(c){
+       el('line',{x1:c.M.X(-0.5),y1:c.M.Y(3.3),x2:c.M.X(10.6),y2:c.M.Y(3.3),stroke:DIMC,'stroke-width':2},c.svg);
+       plotCurve(c, x => 3.3 + 2.6*Math.sin(x*0.8), 0, 10, {color:GOLD, w:3, N:100});
+       dPoly(c, [[4.0,3.3],[4.8,3.3],[4.8,6.3],[4.0,6.3]], {stroke:GREEN, w:2.5});
+       label(c, 4.4,6.9, 'a × dx', {fs:12, color:GREEN, anchor:'middle'});
+       label(c, 0.4,6.4, 'E_y(x)', {fs:13, color:GOLD});
+       label(c, 8.6,0.4, 'x →', {fs:13, color:CHALKC});
+     }
+        },
+        { map:2, title:"The Ampère–Maxwell law on the same wave",
+          think:"Now a thin rectangle in the x-z plane. No conduction current. Apply ∮B·dl = μ₀ε₀ dΦ_E/dt.",
+          model:"−∂B/∂x = μ₀ε₀ ∂E/∂t ⇒ B = μ₀ε₀vE.",
+          pose:"write", solo:true,
+          say:"Apply the Ampère-Maxwell law to a thin rectangle in the x z plane, again of width d x, through which the electric field passes. There is no conduction current in empty space, only the displacement current. The circulation of B around the rectangle gives minus a d x times the partial of B with respect to x; the sign comes from the direction we must go round. The electric flux is E a d x. So minus the partial of B with respect to x equals mu nought epsilon nought times the partial of E with respect to t. For the travelling wave, the derivatives turn into B prime equals mu nought epsilon nought v E prime, which forces B equals mu nought epsilon nought v E. Two laws, two relations between E and B. Now combine them.",
+          board:[
+            {label:"Circulation of B", tex:"\\oint\\vec B\\cdot d\\vec l = -a\\,dx\\,\\frac{\\partial B_z}{\\partial x}"},
+            {tex:"-\\frac{\\partial B_z}{\\partial x} = \\mu_0\\varepsilon_0\\frac{\\partial E_y}{\\partial t}", kind:"key"},
+            {label:"Travelling wave", tex:"B = \\mu_0\\varepsilon_0\\,v\\,E", kind:"answer"}
+          ],
+          action(c){
+       dFlow(c, ['rectangle in x–z plane','no conduction current','∮B·dl = μ₀ε₀ dΦ_E/dt','−∂B/∂x = μ₀ε₀ ∂E/∂t','wave: B = μ₀ε₀vE']);
+     }
+        },
+        { map:3, title:"The speed of light falls out",
+          think:"You have E = vB and B = μ₀ε₀vE. Multiply them.",
+          model:"v² = 1/(μ₀ε₀) ⇒ v = c ≈ 3.00 × 10⁸ m/s.",
+          pose:"excited", solo:true,
+          say:"Now the moment that astonished Maxwell. From Faraday: E equals v B. From Ampère-Maxwell: B equals mu nought epsilon nought v E. Substitute the first into the second: B equals mu nought epsilon nought v squared B. Cancel B: v squared equals one over mu nought epsilon nought. Put in the numbers: mu nought is four pi times ten to the minus seven, epsilon nought is eight point eight five times ten to the minus twelve. The speed comes out at two point nine nine eight times ten to the eight metres per second: the measured speed of light. Two constants from tabletop experiments on magnets and capacitors predict the speed of light. Maxwell concluded that light is an electromagnetic wave. And then E equals c B.",
+          board:[
+            {label:"Combine", tex:"B = \\mu_0\\varepsilon_0 v(vB) \\;\\Rightarrow\\; v^2 = \\frac{1}{\\mu_0\\varepsilon_0}"},
+            {tex:"c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}} = 2.998\\times10^8\\ \\mathrm{m/s}", kind:"key"},
+            {label:"Fields in step", tex:"E = cB", kind:"answer"}
+          ],
+          action(c){
+       el('line',{x1:c.M.X(-0.5),y1:c.M.Y(3.3),x2:c.M.X(10.6),y2:c.M.Y(3.3),stroke:DIMC,'stroke-width':2},c.svg);
+       plotCurve(c, x => 3.3 + 2.6*Math.sin(x*0.8), 0, 10, {color:GOLD, w:3, N:100});
+       plotCurve(c, x => [x - 0.6*1.4*Math.sin(x*0.8), 3.3 - 1.4*Math.sin(x*0.8)*0.5], 0, 10, {color:BLUE, w:2.5, N:100});
+       label(c, 0.6,6.4, 'E', {fs:14, color:GOLD}); label(c, 2.2,1.6, 'B', {fs:14, color:BLUE});
+       arrow(c, 7.6,6.6, 10.2,6.6, {color:GREEN, w:3, label:'c', fs:14});
+     }
+        },
+        { map:4, title:"Energy: equal shares and the Poynting vector",
+          think:"Compare ½ε₀E² with B²/2μ₀ using E = cB. Then ask how fast energy flows.",
+          model:"Equal; S = EB/μ₀; intensity I = ½cε₀E_max².",
+          pose:"write", solo:true,
+          say:"The wave carries energy in both fields. Compare the densities. Magnetic: B squared over two mu nought. Replace B with E over c, and c squared with one over mu nought epsilon nought: B squared over two mu nought becomes one half epsilon nought E squared, exactly the electric density. The fields share the energy equally, so the total is epsilon nought E squared. This energy moves at c, so the power crossing a unit area is u times c: epsilon nought c E squared, which can be rewritten as E B over mu nought. That is the Poynting vector, pointing along the direction of travel. Averaged over a cycle, the cos squared contributes its familiar one half: the intensity is one half c epsilon nought E max squared.",
+          board:[
+            {label:"Equal shares", tex:"\\frac{B^2}{2\\mu_0} = \\frac{E^2}{2\\mu_0 c^2} = \\tfrac12\\varepsilon_0E^2 \\;\\Rightarrow\\; u = \\varepsilon_0E^2"},
+            {label:"Energy flux", tex:"S = uc = \\varepsilon_0cE^2 = \\frac{EB}{\\mu_0},\\qquad \\vec S = \\frac{1}{\\mu_0}\\vec E\\times\\vec B", kind:"key"},
+            {label:"Intensity", tex:"I = \\langle S\\rangle = \\tfrac12 c\\varepsilon_0 E_{\\max}^2", kind:"answer"}
+          ],
+          action(c){
+       dPoly(c, [[3.0,1.0],[6.0,1.0],[6.0,5.6],[3.0,5.6]], {fill:'rgba(232,172,86,.2)', stroke:GOLD});
+       arrow(c, 3.0,3.3, 9.6,3.3, {color:GREEN, w:3.5, label:'S', fs:14});
+       arrow(c, 1.0,3.3, 1.0,6.0, {color:GOLD, w:3, label:'E', fs:13});
+       arrow(c, 1.0,3.3, 2.4,2.2, {color:BLUE, w:3, label:'B', fs:13, side:-1});
+       label(c, 4.5,0.3, 'energy in a box of length c·dt', {fs:12, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:5, title:"Radiation pressure",
+          think:"A wave carries momentum U/c. If an absorber takes in power IA, what force does it feel?",
+          model:"F = IA/c ⇒ p_rad = I/c (absorbed), 2I/c (reflected).",
+          pose:"write", solo:true,
+          say:"Electromagnetic waves also carry momentum, with momentum equal to energy divided by c, a result that follows from the magnetic force on charges set moving by the wave's electric field. Suppose a surface of area A absorbs the wave completely. In time d t it absorbs energy I A d t and therefore momentum I A d t over c. Force is the rate of change of momentum: F equals I A over c, so the pressure is I over c. A perfect mirror reverses the momentum instead of absorbing it, so the change is doubled: two I over c. Sunlight at Earth, about fourteen hundred watts per square metre, presses with only five micropascals, yet over a large, light sail it is enough to steer a spacecraft.",
+          board:[
+            {label:"Momentum of light", tex:"p = \\frac Uc"},
+            {tex:"p_{\\rm rad} = \\frac{F}{A} = \\frac Ic\\ \\ (\\text{absorbed}),\\qquad \\frac{2I}{c}\\ \\ (\\text{reflected})", kind:"key"},
+            {label:"Sunlight at Earth", text:"I ≈ 1.4 kW/m² ⇒ p ≈ 4.7 μPa.", kind:"note"}
+          ],
+          action(c){
+       dLine(c, [[8.0,0.4],[8.0,6.4]], {color:DIMC, w:6});
+       [1.4,2.6,3.8,5.0].forEach(y => arrow(c, 0.6,y, 7.6,y, {color:GOLD, w:2.2}));
+       arrow(c, 8.4,3.3, 10.2,3.3, {color:RED, w:3.5, label:'F = IA/c', fs:12});
+     }
+        },
+        { map:6, title:"Checks",
+          think:"Check the units of 1/√(μ₀ε₀) and of E/B.",
+          model:"m/s ✓ for both.",
+          pose:"think", solo:true,
+          say:"Checks. Units of mu nought epsilon nought: tesla metres per amp times coulombs squared per newton metre squared. A tesla is a newton per amp metre, and a coulomb is an amp second, so this collapses to seconds squared per metre squared. One over its square root is metres per second. A speed. E over B: volts per metre over tesla. A volt per metre is a newton per coulomb; a tesla is a newton second per coulomb metre. The ratio is metres per second. The equality of the energies is required for the momentum argument to be consistent. And with the displacement current removed, the second relation disappears and no wave exists: Maxwell's correction is what makes light possible.",
+          board:[
+            {label:"Units", tex:"[\\mu_0\\varepsilon_0] = \\mathrm{s^2/m^2} \\Rightarrow [1/\\sqrt{\\mu_0\\varepsilon_0}] = \\mathrm{m/s}\\;\\checkmark"},
+            {label:"E/B", tex:"\\left[\\frac EB\\right] = \\frac{\\mathrm{N/C}}{\\mathrm{N\\,s/(C\\,m)}} = \\mathrm{m/s}\\;\\checkmark"},
+            {label:"Chapter in one line", text:"Faraday + Ampère–Maxwell in vacuum ⇒ waves at c = 1/√(μ₀ε₀).", kind:"key"}
+          ],
+          action(c){
+       dFlow(c, ['displacement current ε₀ dΦ_E/dt','Faraday: E = vB','Ampère–Maxwell: B = μ₀ε₀vE','c = 1/√(μ₀ε₀)','u_E = u_B; S = EB/μ₀','pressure: I/c']);
      }
         },
       ]
@@ -1983,8 +2138,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2076,7 +2232,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2085,7 +2241,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

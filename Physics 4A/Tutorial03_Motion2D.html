@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -620,7 +621,7 @@
       if(instant){ draw(1); if(done) done(); return; }
       const t0 = performance.now();
       function frame(t){
-        const u = Math.min(1,(t - t0)/dur);
+        const u = Math.max(0, Math.min(1,(t - t0)/dur));
         draw(1 - Math.pow(1 - u,3));
         if(u < 1) running.push(requestAnimationFrame(frame)); else if(done) done();
       }
@@ -844,6 +845,32 @@
       return g;
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -960,6 +987,144 @@
          label(c, 3.2, y, (i+1)+'. '+s, {fs:15, color:'#7A5A28'});
          if(i<5) arrow(c, 2.5, y-0.35, 2.5, y-1.0, {color:GOLD, w:2, head:7});
        });
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving projectile and circular-motion results",
+      problem:"Professor Ahsan derives the projectile equations from independent x and y motions, the parabolic trajectory, the range formula and its 45° maximum, the centripetal acceleration v²/r by differentiating a circle, and the relative-velocity rule.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Independence","Trajectory","Range","Max height","Centripetal","Relative v","Checks"],
+      steps:[
+        { map:0, title:"Two independent one-dimensional motions",
+          think:"Gravity points straight down. What is the horizontal acceleration of a projectile?",
+          model:"aₓ = 0, a_y = −g. Apply the 1-D equations to each axis separately.",
+          pose:"talk", solo:true,
+          say:"Projectile motion is two one-dimensional problems that happen to share a clock. Ignoring air, the only force is gravity, straight down. So the horizontal acceleration is zero and the vertical acceleration is minus g. Launch at speed v nought and angle theta: the initial components, from the right triangle, are v nought cos theta and v nought sin theta. Now apply the constant-acceleration equations to each axis on its own. Horizontally, with zero acceleration, x is v nought cos theta times t. Vertically, y is v nought sin theta times t minus one half g t squared. The same t appears in both; that is the only link between them.",
+          board:[
+            {label:"Accelerations", tex:"a_x = 0,\\qquad a_y = -g"},
+            {label:"Launch components", tex:"v_{0x} = v_0\\cos\\theta,\\qquad v_{0y} = v_0\\sin\\theta"},
+            {tex:"x = (v_0\\cos\\theta)\\,t,\\qquad y = (v_0\\sin\\theta)\\,t - \\tfrac12 g t^2", kind:"key"}
+          ],
+          action(c){
+       dAxes(c, 'x', 'y');
+       plotCurve(c, x => 1.2*x - 0.13*x*x, 0, 9.2, {color:BLUE, w:3});
+       arrow(c, 0,0, 2.2,2.64, {color:GOLD, w:3.5, label:'v₀', fs:15, side:-1});
+       arrow(c, 0,0, 2.2,0, {color:GOLD, w:2, dash:'5,4'});
+       label(c, 1.1,-0.55, 'v₀ cos θ', {fs:12, color:GOLD, anchor:'middle'});
+       arc(c, 0,0, 1.0, 0, 50, {color:'#888', label:'θ'});
+       arrow(c, 6.0,2.4, 6.0,1.0, {color:RED, w:3, label:'g', fs:13});
+       label(c, 6.5,6.6, 'same clock, two motions', {fs:13, color:CHALKC, italic:true, anchor:'middle'});
+     }
+        },
+        { map:1, title:"The trajectory is a parabola",
+          think:"Solve x(t) for t and substitute into y(t). What kind of function of x do you get?",
+          model:"y = x tan θ − g x² / (2v₀² cos²θ): a downward parabola.",
+          pose:"write", solo:true,
+          say:"To find the shape of the path, eliminate time. From the horizontal equation, t equals x over v nought cos theta. Substitute into the vertical equation. The first term becomes v nought sin theta times x over v nought cos theta, which is x tan theta. The second becomes one half g times x squared over v nought squared cos squared theta. So y equals x tan theta minus g x squared over two v nought squared cos squared theta. That is y equals b x minus c x squared, a parabola opening downward. Galileo's great result follows from nothing more than independent motions and one substitution.",
+          board:[
+            {label:"Time from x", tex:"t = \\frac{x}{v_0\\cos\\theta}"},
+            {tex:"y = x\\tan\\theta - \\frac{g\\,x^2}{2v_0^2\\cos^2\\theta}", kind:"key"},
+            {label:"Shape", text:"y = bx − cx²: a downward parabola.", kind:"note"}
+          ],
+          action(c){
+       dAxes(c, 'x', 'y');
+       plotCurve(c, x => 0.6*x, 0, 9.5, {color:DIMC, w:2, dash:'6,5'});
+       plotCurve(c, x => 1.2*x - 0.13*x*x, 0, 9.2, {color:BLUE, w:3.5});
+       label(c, 8.0,6.4, 'x tan θ', {fs:13, color:DIMC, italic:true});
+       label(c, 6.6,4.5, 'gravity pulls the line down by ∝ x²', {fs:11, color:BLUE, italic:true, anchor:'middle'});
+     }
+        },
+        { map:2, title:"Range, and why 45° wins",
+          think:"On level ground, y returns to 0. Which identity turns 2 sin θ cos θ into one function?",
+          model:"R = v₀² sin 2θ / g, maximal when 2θ = 90°.",
+          pose:"point", solo:true,
+          say:"On level ground the projectile lands when y returns to zero. Factor the vertical equation: t times, v nought sin theta minus one half g t, equals zero. The non-trivial root is t equals two v nought sin theta over g. Multiply by the horizontal speed to get the range: two v nought squared sin theta cos theta over g. The double-angle identity says two sin theta cos theta is sin two theta. So R equals v nought squared sin two theta over g. Sine is at most one, reached when two theta is ninety degrees: the maximum range is at forty-five degrees. And because sin two theta is symmetric about forty-five, complementary angles like thirty and sixty land at the same spot.",
+          board:[
+            {label:"Flight time", tex:"T = \\frac{2v_0\\sin\\theta}{g}"},
+            {label:"Range", tex:"R = v_0\\cos\\theta\\cdot T = \\frac{2v_0^2\\sin\\theta\\cos\\theta}{g} = \\frac{v_0^2\\sin 2\\theta}{g}", kind:"key"},
+            {label:"Maximum", tex:"\\sin 2\\theta = 1 \\;\\Rightarrow\\; \\theta = 45^\\circ,\\; R_{\\max} = \\frac{v_0^2}{g}", kind:"answer"}
+          ],
+          action(c){
+       dAxes(c, 'x', 'y');
+       const tr = (th, col, w) => { const t = Math.tan(th), k = 0.0981/(Math.cos(th)**2); plotCurve(c, x => t*x - k*x*x, 0, t/k, {color:col, w}); };
+       tr(Math.PI/6, GREEN, 2.5); tr(Math.PI/3, GREEN, 2.5); tr(Math.PI/4, GOLD, 3.5);
+       label(c, 5.1,3.0, '45°', {fs:13, color:GOLD});
+       label(c, 2.0,6.4, '30° and 60° land together', {fs:12, color:GREEN, italic:true});
+     }
+        },
+        { map:3, title:"Maximum height",
+          think:"At the peak, which velocity component is zero?",
+          model:"v_y = 0 ⇒ H = v₀² sin²θ / (2g).",
+          pose:"write", solo:true,
+          say:"At the peak, the vertical velocity is zero, though the horizontal velocity carries on undisturbed. Use the time-free equation on the vertical motion alone: zero equals v nought sin theta squared minus two g H. So the maximum height is v nought squared sin squared theta over two g. It is exactly the free-fall result, using only the vertical component of the launch velocity, as independence promised. The peak is reached at half the flight time, v nought sin theta over g, and horizontally at half the range. A check: at ninety degrees, straight up, the height becomes v nought squared over two g, the one-dimensional answer.",
+          board:[
+            {label:"Peak: v_y = 0", tex:"0 = (v_0\\sin\\theta)^2 - 2gH"},
+            {tex:"H = \\frac{v_0^2\\sin^2\\theta}{2g}", kind:"key"},
+            {label:"Check θ = 90°", tex:"H = \\frac{v_0^2}{2g}\\;\\checkmark", kind:"answer"}
+          ],
+          action(c){
+       dAxes(c, 'x', 'y');
+       plotCurve(c, x => 1.2*x - 0.13*x*x, 0, 9.2, {color:BLUE, w:3});
+       dashLine(c, 4.6,0, 4.6,2.77, {});
+       label(c, 4.9,1.4, 'H', {fs:15, color:CHALKC, italic:true});
+       arrow(c, 4.6,2.77, 6.4,2.77, {color:GOLD, w:3, label:'vₓ only', fs:12});
+       label(c, 4.6,-0.55, 'R/2', {fs:12, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:4, title:"Centripetal acceleration by differentiation",
+          think:"Write r(t) = R(cos ωt, sin ωt). What do you get when you differentiate twice?",
+          model:"a = −ω² r: magnitude ω²R = v²/R, pointing to the centre.",
+          pose:"write", solo:true,
+          say:"Now uniform circular motion. Put the particle on a circle of radius R, going round at a steady angular rate omega. Its position is R cos omega t, R sin omega t. Differentiate once: the velocity is R omega times minus sin omega t, cos omega t. Its magnitude is R omega, so the speed is v equals omega R, and it is perpendicular to the radius, tangent to the circle. Differentiate again: the acceleration is minus R omega squared times cos omega t, sin omega t. That is minus omega squared times the position vector itself. So the acceleration points to the centre, with magnitude omega squared R. Replace omega with v over R, and it becomes v squared over R. Constant speed, yet accelerating, because the direction keeps turning.",
+          board:[
+            {label:"Position", tex:"\\vec r = R(\\cos\\omega t,\\, \\sin\\omega t)"},
+            {label:"Velocity", tex:"\\vec v = R\\omega(-\\sin\\omega t,\\, \\cos\\omega t),\\quad v = \\omega R"},
+            {label:"Acceleration", tex:"\\vec a = -\\omega^2\\vec r \\;\\Rightarrow\\; a_c = \\omega^2 R = \\frac{v^2}{R}", kind:"key"}
+          ],
+          action(c){
+       circleAt(c, 4.5, 3.3, 3.0, {dash:'6,5'});
+       const th = 0.7, px = 4.5 + 3*Math.cos(th), py = 3.3 + 3*Math.sin(th);
+       arrow(c, 4.5,3.3, px,py, {color:DIMC, w:2, label:'r', fs:13, at:'mid'});
+       circleAt(c, px, py, 0.18, {fill:'#c98f52', stroke:'#8a5a24'});
+       arrow(c, px,py, px - 2.2*Math.sin(th), py + 2.2*Math.cos(th), {color:GREEN, w:3, label:'v', fs:14});
+       arrow(c, px,py, px - 1.8*Math.cos(th), py - 1.8*Math.sin(th), {color:RED, w:3, label:'a = v²/R', fs:12, side:-1});
+     }
+        },
+        { map:5, title:"Relative velocity",
+          think:"Positions add: r_PA = r_PB + r_BA. What happens when you differentiate?",
+          model:"Velocities add the same way: v_PA = v_PB + v_BA.",
+          pose:"point", solo:true,
+          say:"Last, relative velocity. Let P be a passenger, B a boat, and A the shore. The position of P relative to A is the position of P relative to B, plus the position of B relative to A: vectors add head to tail. Differentiate both sides with respect to time. Derivatives of sums are sums of derivatives, so the velocity of P relative to A equals the velocity of P relative to B plus the velocity of B relative to A. Notice the subscript pattern: inner letters match and cancel, like a chain. And because the position of A relative to B is minus that of B relative to A, the same holds for velocities. This is the Galilean rule; Physics 4C will show where it breaks, at speeds near light.",
+          board:[
+            {label:"Positions add", tex:"\\vec r_{P/A} = \\vec r_{P/B} + \\vec r_{B/A}"},
+            {label:"Differentiate", tex:"\\vec v_{P/A} = \\vec v_{P/B} + \\vec v_{B/A}", kind:"key"},
+            {label:"Reversal", tex:"\\vec v_{A/B} = -\\,\\vec v_{B/A}"}
+          ],
+          action(c){
+       circleAt(c, 1.0,1.0, 0.2, {fill:DIMC, stroke:DIMC}); label(c, 0.5,0.4, 'A', {fs:14, color:CHALKC});
+       circleAt(c, 6.5,2.0, 0.2, {fill:BLUE, stroke:BLUE}); label(c, 6.9,1.5, 'B', {fs:14, color:BLUE});
+       circleAt(c, 5.0,6.0, 0.2, {fill:GOLD, stroke:GOLD}); label(c, 5.3,6.6, 'P', {fs:14, color:GOLD});
+       arrow(c, 1.0,1.0, 6.3,1.95, {color:BLUE, w:3, label:'r_B/A', fs:12, at:'mid', side:-1});
+       arrow(c, 6.5,2.2, 5.1,5.8, {color:GREEN, w:3, label:'r_P/B', fs:12, at:'mid', side:-1});
+       arrow(c, 1.0,1.2, 4.8,5.9, {color:GOLD, w:3, label:'r_P/A', fs:12, at:'mid'});
+     }
+        },
+        { map:6, title:"Checks: limits and units",
+          think:"Test R = v₀² sin 2θ / g at θ = 0 and θ = 90°. Test a = v²/R for units.",
+          model:"Both angles give R = 0 ✓; (m/s)²/m = m/s² ✓.",
+          pose:"think", solo:true,
+          say:"Three checks. Fire horizontally along the ground, theta zero: sin zero is zero, the range is zero, since it lands immediately. Fire straight up, theta ninety: sin one-eighty is zero, it lands where it started. Both right. Units of the range: metres squared per second squared, over metres per second squared, gives metres. Units of the centripetal acceleration: v squared over R is metres squared per second squared, over metres: metres per second squared, an acceleration. And a physical check on direction: a car rounding a bend feels pushed outward, because its body tries to go straight while the seat accelerates it inward, toward the centre, exactly as the second derivative said.",
+          board:[
+            {label:"Range limits", tex:"\\theta = 0^\\circ,\\,90^\\circ \\;\\Rightarrow\\; \\sin 2\\theta = 0 \\Rightarrow R = 0\\;\\checkmark"},
+            {label:"Units", tex:"\\frac{v_0^2}{g}:\\ \\mathrm{m}\\;\\checkmark\\qquad \\frac{v^2}{R}:\\ \\mathrm{m/s^2}\\;\\checkmark"},
+            {label:"Chapter in one line", text:"Independent axes + calculus on r(t) give every 2-D result.", kind:"key"}
+          ],
+          action(c){
+       dFlow(c, ['independent x and y motions','eliminate t: parabola','y = 0: range, 45° maximum','v_y = 0: maximum height','differentiate a circle: v²/R','differentiate positions: relative v']);
      }
         },
       ]
@@ -2097,8 +2262,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2190,7 +2356,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2199,7 +2365,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

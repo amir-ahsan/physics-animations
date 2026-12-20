@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -620,7 +621,7 @@
       if(instant){ draw(1); if(done) done(); return; }
       const t0 = performance.now();
       function frame(t){
-        const u = Math.min(1,(t - t0)/dur);
+        const u = Math.max(0, Math.min(1,(t - t0)/dur));
         draw(1 - Math.pow(1 - u,3));
         if(u < 1) running.push(requestAnimationFrame(frame)); else if(done) done();
       }
@@ -850,6 +851,32 @@
       el('polygon',{points:P, fill:(opt.color || 'rgba(216,228,212,.18)'), stroke:'none'}, c.svg);
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -989,6 +1016,126 @@
        }
        label(c, 2.2,0.1, 'induced E: closed loops,', {fs:12.5, color:'#8A5A24', italic:true});
        label(c, 2.2,-0.45, 'no start, no end, no V', {fs:12.5, color:'#8A5A24', italic:true});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving electromagnetic induction",
+      problem:"Professor Ahsan derives the motional EMF BLv from the magnetic force on charges, shows it matches Faraday's law, derives the energy balance of a sliding rod (why Lenz's law must hold), the EMF of a rotating-coil generator, and the induced electric field inside a solenoid.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Motional EMF","Faraday","Energy & Lenz","Generator","Induced E","Checks"],
+      steps:[
+        { map:0, title:"Motional EMF from the Lorentz force",
+          think:"A rod of length L moves at v through B. What force acts on each charge in the rod, and what work per charge does it do along the rod?",
+          model:"Force qvB along the rod ⇒ EMF = work per charge = vBL.",
+          pose:"write", solo:true,
+          say:"Slide a conducting rod of length L at speed v along two rails, through a uniform magnetic field B perpendicular to the plane. Every charge in the rod moves with it, at velocity v, so it feels a magnetic force q v cross B, which points along the rod. That force pushes charges along the rod, and around the circuit if the rails are connected. The EMF is the work done per unit charge by this push, over the length of the rod: the force per charge, v B, times L. So the motional EMF is B L v. No new law was needed; this is the Lorentz force we already knew, acting on charges carried along by the rod.",
+          board:[
+            {label:"Force per unit charge", tex:"\\frac{\\vec F}{q} = \\vec v\\times\\vec B,\\qquad |\\vec v\\times\\vec B| = vB"},
+            {tex:"\\mathcal E = \\int(\\vec v\\times\\vec B)\\cdot d\\vec l = vBL", kind:"key"}
+          ],
+          action(c){
+       for(let x=0.6;x<10;x+=1.6) for(let y=0.6;y<7;y+=1.6) label(c, x,y, '×', {fs:12, color:DIMC, anchor:'middle'});
+       dLine(c, [[9.8,5.6],[0.8,5.6],[0.8,1.0],[9.8,1.0]], {color:CHALKC, w:2.5});
+       dLine(c, [[6.0,0.6],[6.0,6.0]], {color:'#c98f52', w:6});
+       arrow(c, 6.2,3.3, 8.6,3.3, {color:GREEN, w:3, label:'v', fs:13});
+       arrow(c, 5.4,2.0, 5.4,4.6, {color:GOLD, w:3, label:'qvB', fs:12, side:-1});
+       label(c, 6.6,6.6, 'L', {fs:13, color:CHALKC, italic:true});
+     }
+        },
+        { map:1, title:"The same answer from Faraday's law",
+          think:"The circuit's area grows at Lv per second. What is dΦ/dt?",
+          model:"dΦ/dt = B·dA/dt = BLv: Faraday agrees.",
+          pose:"point", solo:true,
+          say:"Now look at the same situation through Faraday's law, which says the EMF around a circuit equals minus the rate of change of magnetic flux through it. The flux is B times the enclosed area. As the rod moves, the area grows: in time d t the rod sweeps out a strip of width v d t and length L, so d A d t equals L v. The rate of change of flux is B L v, exactly the motional EMF we derived from the Lorentz force. Two very different-looking arguments give the same answer. Faraday's law is more general, though: it also covers a stationary loop in a changing field, where no charge is moving and the Lorentz force cannot be the explanation.",
+          board:[
+            {label:"Flux", tex:"\\Phi_B = BA = BLx"},
+            {label:"Faraday", tex:"|\\mathcal E| = \\frac{d\\Phi_B}{dt} = BL\\frac{dx}{dt} = BLv\\;\\checkmark", kind:"key"},
+            {label:"General law", tex:"\\mathcal E = -\\frac{d\\Phi_B}{dt}", kind:"key"}
+          ],
+          action(c){
+       for(let x=0.6;x<10;x+=1.6) for(let y=0.6;y<7;y+=1.6) label(c, x,y, '×', {fs:12, color:DIMC, anchor:'middle'});
+       dLine(c, [[9.8,5.6],[0.8,5.6],[0.8,1.0],[9.8,1.0]], {color:CHALKC, w:2.5});
+       dPoly(c, [[0.8,1.0],[5.4,1.0],[5.4,5.6],[0.8,5.6]], {fill:'rgba(127,184,232,.25)'});
+       dPoly(c, [[5.4,1.0],[6.6,1.0],[6.6,5.6],[5.4,5.6]], {fill:'rgba(232,172,86,.45)'});
+       dLine(c, [[6.6,0.6],[6.6,6.0]], {color:'#c98f52', w:6});
+       label(c, 6.0,6.4, 'v dt', {fs:12, color:GOLD, anchor:'middle'});
+       label(c, 3.1,3.3, 'A = Lx', {fs:14, color:BLUE, anchor:'middle'});
+     }
+        },
+        { map:2, title:"Energy balance, and why Lenz's law must hold",
+          think:"The induced current I = BLv/R flows in the rod. What force does B exert on it, and what power must you supply?",
+          model:"F = B²L²v/R opposing v; P = Fv = (BLv)²/R = I²R.",
+          pose:"write", solo:true,
+          say:"Close the circuit with a resistance R. The current is the EMF over R: B L v over R. Now the rod is a current-carrying wire in a magnetic field, so it feels a force I L B, which works out to B squared L squared v over R. Which way? It opposes the motion. To keep the rod moving at constant speed, you must push with that same force, delivering power F v, which is B squared L squared v squared over R. And the power dissipated in the resistor is the EMF squared over R, which is identical. Energy is perfectly conserved. Now imagine the induced current flowed the other way: the force would assist the motion, the rod would speed up, the current would grow, without limit, from nothing. Lenz's law, that induced currents oppose their cause, is energy conservation in disguise.",
+          board:[
+            {label:"Current and force", tex:"I = \\frac{BLv}{R},\\qquad F = ILB = \\frac{B^2L^2v}{R}\\ (\\text{opposes } v)"},
+            {label:"Power balance", tex:"P_{\\rm you} = Fv = \\frac{(BLv)^2}{R} = \\frac{\\mathcal E^2}{R} = I^2R\\;\\checkmark", kind:"key"},
+            {label:"Lenz", text:"Any other sign would create energy from nothing.", kind:"warn"}
+          ],
+          action(c){
+       for(let x=0.6;x<10;x+=1.6) for(let y=0.6;y<7;y+=1.6) label(c, x,y, '×', {fs:12, color:DIMC, anchor:'middle'});
+       dLine(c, [[9.8,5.6],[0.8,5.6],[0.8,1.0],[9.8,1.0]], {color:CHALKC, w:2.5});
+       dLine(c, [[6.0,0.6],[6.0,6.0]], {color:'#c98f52', w:6});
+       arrow(c, 6.2,4.4, 8.6,4.4, {color:GREEN, w:3, label:'v', fs:13});
+       arrow(c, 5.8,2.2, 3.4,2.2, {color:RED, w:3, label:'ILB (drag)', fs:12, side:-1});
+       label(c, 0.4,3.3, 'R', {fs:14, color:GOLD});
+     }
+        },
+        { map:3, title:"The AC generator",
+          think:"A coil of N turns and area A rotates at ω in B. Write Φ(t) and differentiate.",
+          model:"Φ = NBA cos ωt ⇒ ℰ = NBAω sin ωt.",
+          pose:"write", solo:true,
+          say:"A generator spins a coil of N turns, each of area A, at angular speed omega in a uniform field B. The angle between the coil's normal and the field is omega t, so the flux through each turn is B A cos omega t, and through the whole coil N times that. Faraday's law: the EMF is minus d by d t of N B A cos omega t, which is N B A omega sin omega t. A sinusoidal voltage, with peak value N B A omega. Doubling the spin rate doubles both the frequency and the amplitude. The EMF is largest when the coil's plane is parallel to the field: the flux is momentarily zero there, but it is changing fastest. Every power station in the world runs on this derivation.",
+          board:[
+            {label:"Flux", tex:"\\Phi_B = NBA\\cos\\omega t"},
+            {tex:"\\mathcal E = -\\frac{d\\Phi_B}{dt} = NBA\\omega\\sin\\omega t", kind:"key"},
+            {label:"Peak", tex:"\\mathcal E_{\\max} = NBA\\omega\\ \\ (\\text{when } \\Phi = 0)", kind:"answer"}
+          ],
+          action(c){
+       el('line',{x1:c.M.X(-0.5),y1:c.M.Y(3.3),x2:c.M.X(10.6),y2:c.M.Y(3.3),stroke:DIMC,'stroke-width':2},c.svg);
+       plotCurve(c, t => 3.3 + 2.4*Math.cos(t*0.9), 0, 10, {color:BLUE, w:2.5, dash:'6,4', N:100});
+       plotCurve(c, t => 3.3 + 2.4*Math.sin(t*0.9), 0, 10, {color:GOLD, w:3.5, N:100});
+       label(c, 0.2,6.2, 'Φ', {fs:14, color:BLUE});
+       label(c, 2.0,6.2, 'ℰ', {fs:14, color:GOLD});
+       label(c, 6.0,0.2, 'ℰ peaks where Φ crosses zero', {fs:12, color:CHALKC, italic:true, anchor:'middle'});
+     }
+        },
+        { map:4, title:"The induced electric field",
+          think:"Inside a solenoid whose field changes, nothing moves. What pushes charges around a loop of radius r?",
+          model:"An induced E: E(2πr) = πr² dB/dt ⇒ E = (r/2) dB/dt.",
+          pose:"write", solo:true,
+          say:"Now a case with no motion at all. A long solenoid's field B changes with time. A stationary conducting ring of radius r inside it gets an EMF, by Faraday's law. But the charges in the ring are at rest, so the magnetic force on them is zero. Something else must push them: a changing magnetic field creates an electric field. By symmetry it circles the axis, with constant size on the ring. The EMF is the work per charge around the loop, E times two pi r. The flux is pi r squared B. Faraday says E times two pi r equals pi r squared d B d t. So E equals r over two times d B d t. This field is not conservative: its line integral around a closed loop is not zero, which is why it can drive current around a ring.",
+          board:[
+            {label:"Faraday in field form", tex:"\\oint\\vec E\\cdot d\\vec l = -\\frac{d\\Phi_B}{dt}"},
+            {label:"Inside, radius r", tex:"E\\,(2\\pi r) = \\pi r^2\\frac{dB}{dt}"},
+            {tex:"E = \\frac r2\\,\\frac{dB}{dt}", kind:"key"},
+            {label:"Not conservative", text:"∮E·dl ≠ 0: no potential V for this field.", kind:"warn"}
+          ],
+          action(c){
+       circleAt(c, 4.5,3.3, 3.0, {fill:'rgba(127,184,232,.12)', stroke:BLUE});
+       for(let x=2.1;x<7;x+=1.2) for(let y=0.9;y<6;y+=1.2) if((x-4.5)**2+(y-3.3)**2 < 7.5) label(c, x,y, '×', {fs:11, color:DIMC, anchor:'middle'});
+       circleAt(c, 4.5,3.3, 1.8, {stroke:GOLD, w:2.5});
+       arrow(c, 6.3,3.3, 6.3,4.6, {color:GOLD, w:3, label:'E', fs:13, side:-1});
+       arrow(c, 2.7,3.3, 2.7,2.0, {color:GOLD, w:3});
+       label(c, 9.0,6.4, 'B increasing', {fs:12, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:5, title:"Checks",
+          think:"Check units of BLv, and test the generator EMF at ω = 0.",
+          model:"T·m·m/s = V ✓; ω = 0 ⇒ no EMF ✓.",
+          pose:"think", solo:true,
+          say:"Checks. Units of B L v: tesla times metres times metres per second. A tesla is a newton per amp metre, so this is newton metres per amp second, which is joules per coulomb: volts. Good. A coil that does not spin, omega zero, produces no EMF: correct, since the flux is constant. The sliding rod's drag force grows with speed, like viscous drag, which is how eddy-current brakes on trains and roller coasters work. And the induced electric field inside the solenoid grows with r, just as the field of a rotating fluid grows with distance from the axis. Every result in this chapter came from the Lorentz force plus one new idea: a changing magnetic field creates an electric field.",
+          board:[
+            {label:"Units", tex:"[BLv] = \\frac{\\mathrm N}{\\mathrm{A\\,m}}\\cdot\\mathrm m\\cdot\\frac{\\mathrm m}{\\mathrm s} = \\frac{\\mathrm J}{\\mathrm C} = \\mathrm V\\;\\checkmark"},
+            {label:"Limits", tex:"\\omega = 0 \\Rightarrow \\mathcal E = 0\\;\\checkmark\\qquad v = 0 \\Rightarrow F_{\\rm drag} = 0\\;\\checkmark"},
+            {label:"Chapter in one line", text:"Lorentz force + changing B makes E ⇒ ℰ = −dΦ/dt.", kind:"key"}
+          ],
+          action(c){
+       dFlow(c, ['Lorentz on moving charges: BLv','Faraday: ℰ = −dΦ/dt agrees','power balance ⇒ Lenz','generator: NBAω sin ωt','changing B ⇒ induced E = (r/2)dB/dt','checks: units and limits']);
      }
         },
       ]
@@ -1939,8 +2086,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2032,7 +2180,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2041,7 +2189,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

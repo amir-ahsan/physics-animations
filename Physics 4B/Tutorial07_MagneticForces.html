@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -620,7 +621,7 @@
       if(instant){ draw(1); if(done) done(); return; }
       const t0 = performance.now();
       function frame(t){
-        const u = Math.min(1,(t - t0)/dur);
+        const u = Math.max(0, Math.min(1,(t - t0)/dur));
         draw(1 - Math.pow(1 - u,3));
         if(u < 1) running.push(requestAnimationFrame(frame)); else if(done) done();
       }
@@ -862,6 +863,32 @@
       }
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -1005,6 +1032,146 @@
        label(c, 5.7,2.8, 'B in', {fs:11.5, color:'#5A88A8', italic:true});
        arrow(c, 0.9,4.2, 0.9,2.4, {color:PURPLE, w:2.5, label:'V_H', fs:13, side:-1});
        label(c, 1.5,6.3, 'carriers shoved to one edge — the edge’s sign names them', {fs:12, color:'#8A5A24', italic:true});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving the effects of magnetic forces",
+      problem:"Professor Ahsan derives why magnetic forces do no work, the radius and cyclotron frequency of a circular orbit, the velocity selector, the force on a current-carrying wire, the torque on a current loop, and the Hall voltage.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["No work","Circular orbit","Selector","Force on wire","Torque on loop","Hall effect","Checks"],
+      steps:[
+        { map:0, title:"The magnetic force does no work",
+          think:"F = qv × B. What is F · v?",
+          model:"Zero: F ⊥ v, so speed and kinetic energy never change.",
+          pose:"talk", solo:true,
+          say:"The magnetic force on a moving charge is q v cross B. A cross product is always perpendicular to both of its factors, so the force is perpendicular to the velocity. The power it delivers is F dot v, which is therefore zero. A magnetic field alone can never speed up or slow down a charged particle; it can only bend its path. The kinetic energy is constant. This one line of vector algebra has big consequences: magnetic fields can steer beams in accelerators but cannot accelerate them, and the speed of a particle circling in a uniform field is fixed by how it entered.",
+          board:[
+            {label:"Lorentz force (magnetic part)", tex:"\\vec F = q\\,\\vec v\\times\\vec B"},
+            {label:"Power", tex:"P = \\vec F\\cdot\\vec v = q(\\vec v\\times\\vec B)\\cdot\\vec v = 0", kind:"key"},
+            {label:"Consequence", text:"B bends paths but never changes speed.", kind:"note"}
+          ],
+          action(c){
+       for(let x=0.6;x<10;x+=1.6) for(let y=0.6;y<7;y+=1.6) label(c, x,y, '×', {fs:13, color:DIMC, anchor:'middle'});
+       circleAt(c, 4.5,3.3, 0.22, {fill:RED, stroke:RED});
+       arrow(c, 4.5,3.3, 7.6,3.3, {color:GREEN, w:3, label:'v', fs:14});
+       arrow(c, 4.5,3.3, 4.5,6.0, {color:GOLD, w:3.5, label:'F = qv × B', fs:13});
+       label(c, 8.8,6.8, 'B into page', {fs:12, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:1, title:"Circular orbits and the cyclotron frequency",
+          think:"The magnetic force supplies the centripetal force. Set qvB = mv²/r.",
+          model:"r = mv/(qB); ω = qB/m, independent of speed.",
+          pose:"write", solo:true,
+          say:"A charge moving perpendicular to a uniform field feels a force of constant size q v B, always at right angles to its motion. A force of constant size, always perpendicular to the velocity, produces uniform circular motion. Set q v B equal to m v squared over r. Solve for the radius: r equals m v over q B. Faster or heavier particles swing wider circles; stronger fields curl them tighter. Now the angular frequency: omega equals v over r, which is q B over m. The speed has cancelled. Every particle of the same charge and mass circles at the same rate, regardless of its energy. That is the principle of the cyclotron, and measuring r for a known v is how a mass spectrometer weighs ions.",
+          board:[
+            {label:"Centripetal", tex:"qvB = \\frac{mv^2}{r}"},
+            {tex:"r = \\frac{mv}{qB},\\qquad \\omega = \\frac vr = \\frac{qB}{m}", kind:"key"},
+            {label:"Cyclotron", text:"ω doesn't depend on speed: a fixed-frequency drive keeps pace.", kind:"note"}
+          ],
+          action(c){
+       for(let x=0.6;x<10;x+=1.6) for(let y=0.6;y<7;y+=1.6) label(c, x,y, '×', {fs:13, color:DIMC, anchor:'middle'});
+       circleAt(c, 4.5,3.3, 2.6, {stroke:GOLD, w:3});
+       circleAt(c, 7.1,3.3, 0.2, {fill:RED, stroke:RED});
+       arrow(c, 7.1,3.3, 7.1,5.6, {color:GREEN, w:3, label:'v', fs:13});
+       arrow(c, 7.1,3.3, 5.4,3.3, {color:GOLD, w:3, label:'F', fs:13, side:-1});
+       arrow(c, 4.5,3.3, 4.5-1.84,3.3+1.84, {color:DIMC, w:2, label:'r', fs:13, at:'mid'});
+     }
+        },
+        { map:2, title:"The velocity selector",
+          think:"Crossed E and B push a charge in opposite directions. When do they cancel?",
+          model:"qE = qvB ⇒ v = E/B, for any charge or mass.",
+          pose:"write", solo:true,
+          say:"Arrange an electric field and a magnetic field at right angles, both perpendicular to a beam of charged particles. The electric force q E pushes one way, say up. For a positive charge moving to the right with B into the page, the magnetic force q v B pushes down. The net force is zero only when q E equals q v B, which means v equals E over B. Particles at exactly that speed fly straight through a slit; faster ones are bent by the stronger magnetic force, slower ones by the electric force. The charge cancels, so the selector works for any particle. Combine it with the radius formula and you have a mass spectrometer.",
+          board:[
+            {label:"Balance", tex:"qE = qvB"},
+            {tex:"v = \\frac EB", kind:"key"},
+            {label:"Then a spectrometer", tex:"\\frac mq = \\frac{rB'}{v} = \\frac{rBB'}{E}", kind:"answer"}
+          ],
+          action(c){
+       dLine(c, [[1.0,6.0],[9.0,6.0]], {color:RED, w:4}); dLine(c, [[1.0,0.6],[9.0,0.6]], {color:BLUE, w:4});
+       for(let x=1.8;x<9;x+=1.6) for(let y=1.4;y<6;y+=1.4) label(c, x,y, '×', {fs:12, color:DIMC, anchor:'middle'});
+       dLine(c, [[-0.4,3.3],[10.4,3.3]], {color:GREEN, w:3});
+       plotCurve(c, x => 3.3 + 0.05*(x-3)*(x-3), 3, 10, {color:GOLD, w:2, dash:'5,4'});
+       plotCurve(c, x => 3.3 - 0.05*(x-3)*(x-3), 3, 10, {color:PURPLE, w:2, dash:'5,4'});
+       label(c, 9.6,5.2, 'slower', {fs:11, color:GOLD, anchor:'middle'});
+       label(c, 9.6,1.4, 'faster', {fs:11, color:PURPLE, anchor:'middle'});
+       label(c, 5.0,6.8, 'v = E/B goes straight', {fs:12, color:GREEN, anchor:'middle'});
+     }
+        },
+        { map:3, title:"Force on a current-carrying wire",
+          think:"A length L of wire holds nAL carriers, each feeling qv_d × B. Add them up.",
+          model:"F = (nAL)(qv_dB) = ILB ⇒ F = IL × B.",
+          pose:"write", solo:true,
+          say:"A wire carrying current sits in a magnetic field. The force on it is the sum of the forces on its moving charge carriers. A length L contains n A L carriers, each with charge q drifting at v d, each feeling q v d cross B. Multiply: the total force is n A L q v d cross B. But we showed last tutorial that n q v d A is the current I. So the force is I L cross B, where L is a vector along the wire pointing in the direction of the current. For a straight wire at right angles to B, the magnitude is I L B. For a curved wire, add up I d l cross B along it; in a uniform field, the force on any wire depends only on the straight line joining its ends.",
+          board:[
+            {label:"Add up carriers", tex:"\\vec F = (nAL)\\,q\\,\\vec v_d\\times\\vec B"},
+            {tex:"\\vec F = I\\vec L\\times\\vec B,\\qquad d\\vec F = I\\,d\\vec l\\times\\vec B", kind:"key"},
+            {label:"Uniform B", text:"Curved wire = straight wire between its ends.", kind:"note"}
+          ],
+          action(c){
+       for(let x=0.6;x<10;x+=1.6) for(let y=0.6;y<7;y+=1.6) label(c, x,y, '×', {fs:13, color:DIMC, anchor:'middle'});
+       dLine(c, [[0.4,2.6],[9.6,2.6]], {color:'#c98f52', w:7});
+       arrow(c, 2.0,1.6, 5.0,1.6, {color:GREEN, w:3, label:'I', fs:14, side:-1});
+       arrow(c, 5.0,2.8, 5.0,5.6, {color:GOLD, w:3.5, label:'F = ILB', fs:13});
+     }
+        },
+        { map:4, title:"Torque on a current loop",
+          think:"A rectangular loop a × b in a uniform B. The forces on opposite sides cancel; do their torques?",
+          model:"τ = IabB sin φ = μB sin φ, with μ = IA: τ = μ × B.",
+          pose:"write", solo:true,
+          say:"A rectangular loop, sides a and b, carries current I in a uniform field B. The net force on any closed loop in a uniform field is zero: opposite sides carry opposite currents. But the forces on the two sides of length a, each of size I a B, act along different lines and form a couple. Their lever arm is b sin phi, where phi is the angle between B and the normal to the loop. The torque is I a B times b sin phi, which is I times the area, times B sin phi. Define the magnetic dipole moment mu as I times A, pointing along the normal by the right-hand rule. Then the torque is mu cross B, which tries to align mu with the field. This is the motor principle, and it is how a compass needle aligns.",
+          board:[
+            {label:"Couple on the a-sides", tex:"\\tau = (IaB)(b\\sin\\phi) = I(ab)B\\sin\\phi"},
+            {tex:"\\vec\\tau = \\vec\\mu\\times\\vec B,\\qquad \\vec\\mu = I\\vec A", kind:"key"},
+            {label:"Potential energy", tex:"U = -\\vec\\mu\\cdot\\vec B", kind:"answer"}
+          ],
+          action(c){
+       [1.2,2.4,3.6,4.8,6.0].forEach(y => arrow(c, 0.2,y, 10.2,y, {color:DIMC, w:1.4, head:7}));
+       label(c, 10.2,6.8, 'B', {fs:13, color:DIMC});
+       const th = 0.6;
+       dLine(c, [[5-2.2*Math.cos(th),3.3-2.2*Math.sin(th)],[5+2.2*Math.cos(th),3.3+2.2*Math.sin(th)]], {color:'#c98f52', w:6});
+       arrow(c, 5+2.2*Math.cos(th),3.3+2.2*Math.sin(th), 5+2.2*Math.cos(th),3.3+2.2*Math.sin(th)+1.8, {color:GOLD, w:3, label:'F', fs:13});
+       arrow(c, 5-2.2*Math.cos(th),3.3-2.2*Math.sin(th), 5-2.2*Math.cos(th),3.3-2.2*Math.sin(th)-1.8, {color:GOLD, w:3, label:'F', fs:13});
+       arrow(c, 5,3.3, 5-1.8*Math.sin(th),3.3+1.8*Math.cos(th), {color:GREEN, w:3, label:'μ', fs:14});
+       label(c, 5.0,0.0, 'edge-on view of the loop', {fs:12, color:CHALKC, italic:true, anchor:'middle'});
+     }
+        },
+        { map:5, title:"The Hall effect",
+          think:"Carriers drift sideways until a transverse field balances qv_dB. Find the voltage across the strip.",
+          model:"E_H = v_dB ⇒ V_H = IB/(nqt).",
+          pose:"write", solo:true,
+          say:"Pass a current along a flat strip of width w and thickness t, with a magnetic field perpendicular to the strip. The drifting carriers are pushed sideways by q v d B and pile up on one edge. That charge creates a transverse electric field, which grows until its force q E H balances the magnetic force. In the steady state, E H equals v d B. The Hall voltage across the width is E H times w: v d B w. Replace v d using I equals n q v d A, with A equals w t: v d is I over n q w t. The width cancels, and V H equals I B over n q t. The sign of V H reveals the sign of the carriers, and its size measures their density n. A Hall probe in your phone measures B this way.",
+          board:[
+            {label:"Steady state", tex:"qE_H = qv_dB \\;\\Rightarrow\\; V_H = E_Hw = v_dBw"},
+            {label:"Drift speed", tex:"v_d = \\frac{I}{nqwt}"},
+            {tex:"V_H = \\frac{IB}{nqt}", kind:"key"}
+          ],
+          action(c){
+       dPoly(c, [[0.6,1.6],[9.4,1.6],[9.4,5.0],[0.6,5.0]], {fill:'rgba(201,143,82,.3)', stroke:'#8a5a24'});
+       for(let x=1.4;x<9;x+=1.6) label(c, x,3.2, '×', {fs:12, color:DIMC, anchor:'middle'});
+       arrow(c, 1.0,0.8, 4.0,0.8, {color:GREEN, w:3, label:'I', fs:13, side:-1});
+       [1.6,3.2,4.8,6.4,8.0].forEach(x => label(c, x,4.5, '+', {fs:13, color:RED, anchor:'middle'}));
+       [1.6,3.2,4.8,6.4,8.0].forEach(x => label(c, x,1.9, '−', {fs:13, color:BLUE, anchor:'middle'}));
+       arrow(c, 9.9,4.8, 9.9,1.8, {color:GOLD, w:3, label:'E_H', fs:12});
+       label(c, 5.0,6.4, 'V_H across the width', {fs:12, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:6, title:"Checks",
+          think:"Check r = mv/qB in units, and the loop torque at φ = 0 and 90°.",
+          model:"kg·(m/s)/(C·T) = m ✓; τ = 0 aligned, maximal at 90° ✓.",
+          pose:"think", solo:true,
+          say:"Checks. The tesla is a newton per amp metre, so q B has units of coulombs times newtons per amp metre, which is newton seconds per metre. Then m v over q B is kilogram metres per second divided by newton seconds per metre, which simplifies to metres. A radius. The loop's torque vanishes when mu is aligned with B, the stable position, and is largest at ninety degrees. A loop with mu anti-aligned has zero torque too, but it is unstable, the top of U equals minus mu dot B. The Hall voltage grows as the carrier density falls, which is why Hall sensors use semiconductors, not copper. And the wire force, F equals I L B, is just many copies of q v B.",
+          board:[
+            {label:"Units", tex:"\\left[\\frac{mv}{qB}\\right] = \\frac{\\mathrm{kg\\,m/s}}{\\mathrm{C}\\cdot\\mathrm{N/(A\\,m)}} = \\mathrm{m}\\;\\checkmark"},
+            {label:"Loop limits", tex:"\\phi = 0:\\ \\tau = 0\\ (\\text{stable});\\qquad \\phi = 90^\\circ:\\ \\tau_{\\max} = \\mu B\\;\\checkmark"},
+            {label:"Hall", text:"Small n ⇒ large V_H: semiconductors make better sensors.", kind:"note"}
+          ],
+          action(c){
+       dFlow(c, ['F ⊥ v ⇒ no work','orbit: r = mv/qB, ω = qB/m','selector: v = E/B','wire: F = IL × B','loop: τ = μ × B','Hall: V_H = IB/(nqt)']);
      }
         },
       ]
@@ -1956,8 +2123,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2049,7 +2217,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2058,7 +2226,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

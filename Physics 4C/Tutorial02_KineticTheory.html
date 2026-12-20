@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -620,7 +621,7 @@
       if(instant){ draw(1); if(done) done(); return; }
       const t0 = performance.now();
       function frame(t){
-        const u = Math.min(1,(t - t0)/dur);
+        const u = Math.max(0, Math.min(1,(t - t0)/dur));
         draw(1 - Math.pow(1 - u,3));
         if(u < 1) running.push(requestAnimationFrame(frame)); else if(done) done();
       }
@@ -838,6 +839,32 @@
       return r;
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -983,6 +1010,138 @@
        label(c, 330,0.82, 'v_p', {fs:12.5, color:GREEN, italic:true});
        label(c, 560,0.97, 'v̄', {fs:12.5, color:'#8A5A24', italic:true});
        label(c, 620,0.85, 'v_rms', {fs:12.5, color:RED, italic:true});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving the kinetic theory of gases",
+      problem:"Professor Ahsan derives the pressure of an ideal gas from molecules bouncing off a wall, the link ⟨K⟩ = (3/2)kT by comparing with pV = NkT, the rms speed, the molar heat capacities from equipartition, and the mean free path.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Momentum per hit","Pressure","Temperature","v_rms","Heat capacities","Mean free path","Checks"],
+      steps:[
+        { map:0, title:"One molecule hitting a wall",
+          think:"A molecule with x-velocity vₓ bounces elastically off a wall. What momentum does it deliver, and how often?",
+          model:"Δp = 2mvₓ per hit, once every 2L/vₓ: average force mvₓ²/L.",
+          pose:"write", solo:true,
+          say:"Picture a gas of N identical molecules of mass m in a cube of side L. Follow one molecule. When it hits the right wall elastically, its x velocity reverses, from v x to minus v x, so the wall receives momentum two m v x. Before it can hit that wall again, it must cross to the left wall and back, a distance two L, which takes two L over v x. So the average force it exerts on the wall is the momentum per hit divided by the time between hits: two m v x divided by two L over v x, which is m v x squared over L. Fast molecules hit harder and more often; that is why the speed appears squared.",
+          board:[
+            {label:"Momentum per hit", tex:"\\Delta p_x = 2mv_x"},
+            {label:"Time between hits", tex:"\\Delta t = \\frac{2L}{v_x}"},
+            {tex:"\\bar F_1 = \\frac{2mv_x}{2L/v_x} = \\frac{mv_x^2}{L}", kind:"key"}
+          ],
+          action(c){
+       dPoly(c, [[1.0,0.6],[8.0,0.6],[8.0,6.4],[1.0,6.4]], {stroke:DIMC, w:3});
+       circleAt(c, 7.3,3.4, 0.25, {fill:GOLD, stroke:GOLD});
+       arrow(c, 5.4,3.4, 7.0,3.4, {color:GREEN, w:3, label:'vₓ', fs:13, side:-1});
+       arrow(c, 7.0,4.4, 5.4,4.4, {color:BLUE, w:3, label:'−vₓ', fs:13});
+       arrow(c, 8.2,3.4, 9.8,3.4, {color:RED, w:3, label:'2mvₓ', fs:12});
+       arrow(c, 1.0,0.0, 8.0,0.0, {color:DIMC, w:2, label:'L', fs:13, at:'mid', side:-1});
+     }
+        },
+        { map:1, title:"Pressure from all the molecules",
+          think:"Add the forces of N molecules and divide by the wall area L². How is ⟨vₓ²⟩ related to ⟨v²⟩?",
+          model:"p = Nm⟨vₓ²⟩/V = (1/3)(N/V)m⟨v²⟩.",
+          pose:"write", solo:true,
+          say:"Now add up the average forces of all N molecules: the sum of m v x squared over L, which is N m times the average of v x squared, over L. Divide by the wall's area L squared to get the pressure: N m times the average of v x squared, over L cubed, and L cubed is the volume V. One more step. Each molecule's speed squared is v x squared plus v y squared plus v z squared, and in a gas with no preferred direction the three averages are equal. So the average of v x squared is one third of the average of v squared. Therefore p equals one third, times N over V, times m times the average of v squared. Pressure, a large-scale quantity, has been expressed entirely through molecular motion.",
+          board:[
+            {label:"Sum over molecules", tex:"p = \\frac{\\sum F}{L^2} = \\frac{Nm\\langle v_x^2\\rangle}{L^3}"},
+            {label:"No preferred direction", tex:"\\langle v_x^2\\rangle = \\langle v_y^2\\rangle = \\langle v_z^2\\rangle = \\tfrac13\\langle v^2\\rangle"},
+            {tex:"pV = \\tfrac13 Nm\\langle v^2\\rangle = \\tfrac23 N\\langle K\\rangle", kind:"key"}
+          ],
+          action(c){
+       dPoly(c, [[1.0,0.6],[9.0,0.6],[9.0,6.4],[1.0,6.4]], {stroke:DIMC, w:3});
+       [[2,2,1,0.6],[3.4,5,0.8,-0.8],[5,1.6,-0.9,0.5],[6.6,4.4,0.7,0.9],[8,2.6,-1,-0.4],[4.4,3.4,0.2,1],[2.4,4.2,1,-0.3],[7.4,5.4,-0.6,-0.7]].forEach(([x,y,dx,dy]) => { circleAt(c, x,y, 0.18, {fill:GOLD, stroke:GOLD}); arrow(c, x,y, x+dx,y+dy, {color:GREEN, w:1.8, head:7}); });
+       label(c, 5.0,7.0, 'random directions: ⟨vₓ²⟩ = ⅓⟨v²⟩', {fs:12, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:2, title:"What temperature means",
+          think:"Compare pV = (2/3)N⟨K⟩ with the experimental ideal-gas law pV = NkT.",
+          model:"⟨K⟩ = (3/2)kT: temperature measures average translational KE.",
+          pose:"excited", solo:true,
+          say:"Now compare our result with the ideal-gas law, found by experiment: p V equals N k T, where k is Boltzmann's constant. Our molecular model says p V equals two thirds N times the average kinetic energy. Both describe the same gas, so they must be equal: two thirds of the average kinetic energy equals k T. So the average translational kinetic energy of a molecule is three halves k T. This is a profound result: temperature is a measure of the average kinetic energy of molecular motion. It does not depend on the gas: at the same temperature, a helium atom and a heavy xenon atom carry the same average kinetic energy. And absolute zero is where that motion, classically, would cease.",
+          board:[
+            {label:"Two descriptions", tex:"\\tfrac23 N\\langle K\\rangle = pV = NkT"},
+            {tex:"\\langle K\\rangle = \\tfrac12 m\\langle v^2\\rangle = \\tfrac32 kT", kind:"key"},
+            {label:"Meaning", text:"T measures average translational KE, the same for every gas.", kind:"note"}
+          ],
+          action(c){
+       dAxes(c, 'T', '⟨K⟩');
+       plotCurve(c, T => 0.6*T, 0, 10, {color:GOLD, w:3.5});
+       label(c, 7.0,3.4, '⟨K⟩ = (3/2)kT', {fs:14, color:GOLD});
+       label(c, 3.0,6.6, 'same line for He, N₂, Xe…', {fs:12, color:CHALKC, italic:true});
+     }
+        },
+        { map:3, title:"The rms speed",
+          think:"Solve ½m⟨v²⟩ = (3/2)kT for √⟨v²⟩.",
+          model:"v_rms = √(3kT/m) = √(3RT/M).",
+          pose:"write", solo:true,
+          say:"Solve for the typical speed. One half m times the average of v squared equals three halves k T, so the average of v squared is three k T over m, and its square root, the root mean square speed, is the square root of three k T over m. Multiplying top and bottom by Avogadro's number turns this into the square root of three R T over M, where M is the molar mass in kilograms per mole. For nitrogen at room temperature, M is zero point zero two eight, and v r m s comes out near five hundred metres per second, faster than sound, which makes sense, because sound is carried by these very molecules. Lighter molecules move faster: hydrogen at the same temperature, nearly four times faster.",
+          board:[
+            {label:"Solve", tex:"\\langle v^2\\rangle = \\frac{3kT}{m}"},
+            {tex:"v_{\\rm rms} = \\sqrt{\\frac{3kT}{m}} = \\sqrt{\\frac{3RT}{M}}", kind:"key"},
+            {label:"N₂ at 300 K", text:"≈ 517 m/s. H₂ is √14 ≈ 3.7 times faster.", kind:"note"}
+          ],
+          action(c){
+       dAxes(c, 'v', 'f(v)');
+       const mb = (v, a) => 7.5*Math.pow(a,1.5)*v*v*Math.exp(-a*v*v);
+       plotCurve(c, v => mb(v, 0.25), 0, 10, {color:BLUE, w:3, N:100});
+       plotCurve(c, v => mb(v, 0.06), 0, 10, {color:RED, w:3, N:100});
+       label(c, 2.4,5.4, 'heavy or cold', {fs:12, color:BLUE}); label(c, 6.4,2.8, 'light or hot', {fs:12, color:RED});
+     }
+        },
+        { map:4, title:"Heat capacities from equipartition",
+          think:"A monatomic gas stores energy only as (3/2)kT per atom. What is C_V? What changes for a diatomic gas?",
+          model:"Monatomic C_V = (3/2)R; diatomic (5/2)R; and C_p = C_V + R.",
+          pose:"write", solo:true,
+          say:"For a monatomic gas like helium, the internal energy is just the translational kinetic energy: three halves k T per atom, so three halves n R T for n moles. Heating at constant volume, all the heat goes into U, so the molar heat capacity C V is d U d T per mole: three halves R. This is an example of equipartition: each independent quadratic term in the energy, here one half m v x squared and its y and z partners, carries one half k T on average. A diatomic molecule can also rotate about two axes, adding two more terms: five halves R. And at constant pressure the gas also does work p d V, which is n R d T, so C p is C V plus R. All three predictions match experiment for common gases at room temperature.",
+          board:[
+            {label:"Monatomic", tex:"U = \\tfrac32 nRT \\;\\Rightarrow\\; C_V = \\tfrac32 R", kind:"key"},
+            {label:"Equipartition", text:"½kT per quadratic energy term. Diatomic: 3 translations + 2 rotations ⇒ C_V = (5/2)R.", kind:"note"},
+            {label:"Constant pressure", tex:"C_p = C_V + R,\\qquad \\gamma = \\frac{C_p}{C_V} = \\tfrac53\\ \\text{or}\\ \\tfrac75", kind:"answer"}
+          ],
+          action(c){
+       circleAt(c, 2.0,3.4, 0.5, {fill:GOLD, stroke:GOLD});
+       [[1,0],[0,1],[-0.7,-0.7]].forEach(([dx,dy]) => arrow(c, 2.0,3.4, 2.0+1.6*dx,3.4+1.6*dy, {color:GREEN, w:2.2, head:7}));
+       label(c, 2.0,1.2, 'He: 3 terms', {fs:12, color:CHALKC, anchor:'middle'});
+       circleAt(c, 6.4,3.4, 0.45, {fill:BLUE, stroke:BLUE}); circleAt(c, 8.0,3.4, 0.45, {fill:BLUE, stroke:BLUE});
+       dLine(c, [[6.4,3.4],[8.0,3.4]], {color:BLUE, w:4});
+       arc(c, 7.2,3.4, 1.6, 60, 120, {color:GOLD}); arc(c, 7.2,3.4, 1.6, 240, 300, {color:GOLD});
+       label(c, 7.2,1.2, 'N₂: 3 + 2 rotations', {fs:12, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:5, title:"The mean free path",
+          think:"A molecule of radius r sweeps a cylinder of cross-section π(2r)². How far does it go before that cylinder contains one other molecule?",
+          model:"λ = 1/(4√2 πr²N/V).",
+          pose:"write", solo:true,
+          say:"Molecules are not points; they collide with each other. A molecule of radius r hits any other whose centre comes within two r of its own centre. So as it moves a distance d, it sweeps out a cylinder of cross-section pi times two r squared, four pi r squared, and volume four pi r squared d. The number of molecules whose centres lie in that cylinder is that volume times the number density N over V. The average distance between collisions, the mean free path lambda, is the d for which this number is one: lambda equals one over four pi r squared N over V. A more careful treatment, allowing the other molecules to move too, adds a factor of root two in the denominator. For air at room conditions, lambda is about a tenth of a micrometre.",
+          board:[
+            {label:"Swept volume", tex:"V_{\\rm swept} = \\pi(2r)^2\\,d"},
+            {label:"One collision", tex:"4\\pi r^2\\lambda\\,\\frac NV = 1"},
+            {tex:"\\lambda = \\frac{1}{4\\sqrt2\\,\\pi r^2 (N/V)}", kind:"key"}
+          ],
+          action(c){
+       dPoly(c, [[1.0,2.4],[9.0,2.4],[9.0,4.4],[1.0,4.4]], {fill:'rgba(232,172,86,.18)', stroke:GOLD, dash:'6,4'});
+       circleAt(c, 1.6,3.4, 0.5, {fill:GOLD, stroke:GOLD});
+       arrow(c, 2.2,3.4, 4.0,3.4, {color:GREEN, w:3});
+       [[5.6,3.0],[3.4,5.6],[7.0,1.2],[8.4,3.9],[5.0,6.0]].forEach(([x,y]) => circleAt(c, x,y, 0.5, {stroke:BLUE, w:2}));
+       label(c, 5.0,0.4, 'radius 2r cylinder', {fs:12, color:GOLD, anchor:'middle'});
+     }
+        },
+        { map:6, title:"Checks",
+          think:"Do the units of √(3kT/m) come out as m/s? Does C_p − C_V = R match the data?",
+          model:"√(J/kg) = m/s ✓; measured C_p − C_V ≈ 8.3 J/(mol·K) ✓.",
+          pose:"think", solo:true,
+          say:"Checks. Units: k T is in joules, divided by kilograms, is metres squared per second squared, and the square root is metres per second. For helium, the predicted C V of three halves R, twelve point five joules per mole kelvin, matches measurement almost exactly. For nitrogen, the predicted twenty point eight also matches at room temperature. The difference C p minus C V is measured at eight point three for every ideal-ish gas, equal to R. Where the theory fails is instructive: at very low temperatures, the rotations of hydrogen freeze out, and C V drops to three halves R. Classical equipartition cannot explain that; quantum mechanics, in Tutorial 13, does.",
+          board:[
+            {label:"Units", tex:"\\sqrt{\\frac{kT}{m}} = \\sqrt{\\frac{\\mathrm J}{\\mathrm{kg}}} = \\mathrm{m/s}\\;\\checkmark"},
+            {label:"Data", text:"He: C_V = 12.5 J/mol·K = (3/2)R ✓. C_p − C_V = 8.3 J/mol·K = R ✓.", kind:"answer"},
+            {label:"Where it fails", text:"Cold H₂: rotations freeze out — a quantum effect.", kind:"warn"}
+          ],
+          action(c){
+       dFlow(c, ['one hit: 2mvₓ every 2L/vₓ','pV = ⅓Nm⟨v²⟩','compare pV = NkT: ⟨K⟩ = (3/2)kT','v_rms = √(3kT/m)','equipartition: C_V = (3/2)R, (5/2)R','mean free path: 1/(4√2πr²N/V)']);
      }
         },
       ]
@@ -1930,8 +2089,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2023,7 +2183,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2032,7 +2192,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

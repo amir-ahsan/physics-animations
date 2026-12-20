@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -620,7 +621,7 @@
       if(instant){ draw(1); if(done) done(); return; }
       const t0 = performance.now();
       function frame(t){
-        const u = Math.min(1,(t - t0)/dur);
+        const u = Math.max(0, Math.min(1,(t - t0)/dur));
         draw(1 - Math.pow(1 - u,3));
         if(u < 1) running.push(requestAnimationFrame(frame)); else if(done) done();
       }
@@ -867,6 +868,32 @@
       el('polygon',{points:P, fill:(opt.color || 'rgba(216,228,212,.18)'), stroke:'none'}, c.svg);
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -1001,6 +1028,149 @@
        }
        label(c, 2.9,6.7, 'molecules stretch: − ends face the + plate', {fs:12.5, color:'#8A5A24', italic:true});
        label(c, 3.3,-0.1, 'their field partly cancels E → C grows by κ', {fs:12.5, color:'#8A5A24', italic:true});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving capacitance, combinations and stored energy",
+      problem:"Professor Ahsan derives the capacitance of parallel-plate, cylindrical and spherical capacitors from Gauss's law, the series and parallel combination rules, the stored energy ½CV² by integrating the charging work, the energy density ½ε₀E², and the effect of a dielectric.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Plates","Cylinder & sphere","Combinations","Energy","Energy density","Dielectric","Checks"],
+      steps:[
+        { map:0, title:"Parallel-plate capacitance",
+          think:"Find E from Q, then V from E, then C = Q/V.",
+          model:"E = Q/(ε₀A), V = Qd/(ε₀A) ⇒ C = ε₀A/d.",
+          pose:"write", solo:true,
+          say:"Capacitance is defined as the charge on either conductor divided by the potential difference between them: C equals Q over V. To find it, always follow the same recipe: assume a charge Q, find the field, integrate to get V, and divide. For two large plates of area A, separation d, charges plus and minus Q: the surface charge density is Q over A, and the field between them, from the pillbox argument, is sigma over epsilon nought, which is Q over epsilon nought A. The field is uniform, so V equals E d, which is Q d over epsilon nought A. Divide: C equals epsilon nought A over d. The charge cancelled, as it always does: capacitance depends only on geometry.",
+          board:[
+            {label:"Recipe", text:"Assume Q → find E (Gauss) → V = −∫E·dl → C = Q/V.", kind:"note"},
+            {label:"Field and voltage", tex:"E = \\frac{\\sigma}{\\varepsilon_0} = \\frac{Q}{\\varepsilon_0 A},\\qquad V = Ed = \\frac{Qd}{\\varepsilon_0 A}"},
+            {tex:"C = \\frac{Q}{V} = \\frac{\\varepsilon_0 A}{d}", kind:"key"}
+          ],
+          action(c){
+       dLine(c, [[2.6,0.6],[2.6,6.4]], {color:RED, w:5});
+       dLine(c, [[7.4,0.6],[7.4,6.4]], {color:BLUE, w:5});
+       label(c, 2.6,6.9, '+Q', {fs:14, color:RED, anchor:'middle'}); label(c, 7.4,6.9, '−Q', {fs:14, color:BLUE, anchor:'middle'});
+       [1.4,2.8,4.2,5.6].forEach(y => arrow(c, 2.9,y, 7.1,y, {color:GOLD, w:2}));
+       arrow(c, 2.6,0.0, 7.4,0.0, {color:DIMC, w:2, label:'d', fs:13, at:'mid', side:-1});
+       label(c, 1.0,3.6, 'area A', {fs:12, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:1, title:"Cylindrical and spherical capacitors",
+          think:"Between coaxial cylinders E = λ/(2πε₀r); between concentric spheres E = kQ/r². Integrate from a to b.",
+          model:"C_cyl = 2πε₀L/ln(b/a); C_sph = 4πε₀ab/(b − a).",
+          pose:"write", solo:true,
+          say:"Same recipe, curved geometry. Coaxial cylinders, inner radius a, outer radius b, length L, charge Q, so lambda equals Q over L. Gauss gives E equals lambda over two pi epsilon nought r between them. Integrate from a to b: V equals lambda over two pi epsilon nought times the natural log of b over a. Divide: C equals two pi epsilon nought L over the log of b over a. Concentric spheres: E equals k Q over r squared between them. Integrate from a to b: V equals k Q times one over a minus one over b, which is k Q times b minus a over a b. So C equals four pi epsilon nought a b over b minus a. Let b go to infinity and an isolated sphere has C equals four pi epsilon nought a.",
+          board:[
+            {label:"Cylinders", tex:"V = \\int_a^b\\frac{\\lambda\\,dr}{2\\pi\\varepsilon_0 r} = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\frac ba \\;\\Rightarrow\\; C = \\frac{2\\pi\\varepsilon_0 L}{\\ln(b/a)}", kind:"key"},
+            {label:"Spheres", tex:"V = kQ\\left(\\frac1a - \\frac1b\\right) \\;\\Rightarrow\\; C = \\frac{4\\pi\\varepsilon_0\\,ab}{b - a}", kind:"key"},
+            {label:"Isolated sphere", tex:"b\\to\\infty:\\ C = 4\\pi\\varepsilon_0 a", kind:"answer"}
+          ],
+          action(c){
+       circleAt(c, 2.6,3.3, 0.9, {stroke:RED, w:3});
+       circleAt(c, 2.6,3.3, 2.2, {stroke:BLUE, w:3});
+       for(let i=0;i<8;i++){ const a = i*Math.PI/4; arrow(c, 2.6+1.0*Math.cos(a), 3.3+1.0*Math.sin(a), 2.6+2.05*Math.cos(a), 3.3+2.05*Math.sin(a), {color:GOLD, w:1.8, head:7}); }
+       label(c, 2.6,6.0, 'a, b', {fs:13, color:CHALKC, anchor:'middle'});
+       label(c, 7.6,6.6, 'cylinder: ln(b/a)', {fs:12, color:GREEN, anchor:'middle'});
+       label(c, 7.6,5.6, 'sphere: 1/a − 1/b', {fs:12, color:GREEN, anchor:'middle'});
+     }
+        },
+        { map:2, title:"Series and parallel combinations",
+          think:"In parallel, which quantity is shared? In series, which is?",
+          model:"Parallel: same V ⇒ C = ΣCᵢ. Series: same Q ⇒ 1/C = Σ1/Cᵢ.",
+          pose:"write", solo:true,
+          say:"Capacitors in parallel are connected across the same two points, so they share the same voltage V. Their charges add: Q equals C one V plus C two V. Divide by V: the equivalent capacitance is C one plus C two. Effectively, the plate areas add. In series, the capacitors sit one after another. Charge flowing onto the first plate induces equal and opposite charge on each plate down the chain, so every capacitor carries the same Q. Their voltages add: V equals Q over C one plus Q over C two. Divide by Q: one over C equals one over C one plus one over C two. Effectively the gaps add, so the combination is smaller than either. Note these are the reverse of the rules for resistors.",
+          board:[
+            {label:"Parallel: same V", tex:"Q = C_1V + C_2V \\Rightarrow C_{\\rm eq} = C_1 + C_2", kind:"key"},
+            {label:"Series: same Q", tex:"V = \\frac{Q}{C_1} + \\frac{Q}{C_2} \\Rightarrow \\frac{1}{C_{\\rm eq}} = \\frac{1}{C_1} + \\frac{1}{C_2}", kind:"key"},
+            {label:"Intuition", text:"Parallel adds area; series adds gap.", kind:"note"}
+          ],
+          action(c){
+       const cap = (x,y) => { dLine(c, [[x-0.15,y-0.6],[x-0.15,y+0.6]], {color:CHALKC, w:3}); dLine(c, [[x+0.15,y-0.6],[x+0.15,y+0.6]], {color:CHALKC, w:3}); };
+       dLine(c, [[0.4,5.4],[1.6,5.4],[1.6,6.4],[3.1,6.4]], {}); dLine(c, [[1.6,5.4],[1.6,4.4],[3.1,4.4]], {});
+       dLine(c, [[3.4,6.4],[4.9,6.4],[4.9,4.4],[3.4,4.4]], {}); dLine(c, [[4.9,5.4],[6.0,5.4]], {});
+       cap(3.25,6.4); cap(3.25,4.4);
+       label(c, 3.25,7.2, 'parallel: same V', {fs:12, color:GOLD, anchor:'middle'});
+       dLine(c, [[0.4,1.6],[2.85,1.6]], {}); dLine(c, [[3.15,1.6],[5.85,1.6]], {}); dLine(c, [[6.15,1.6],[8.6,1.6]], {});
+       cap(3.0,1.6); cap(6.0,1.6);
+       label(c, 4.5,2.8, 'series: same Q', {fs:12, color:GOLD, anchor:'middle'});
+     }
+        },
+        { map:3, title:"Energy stored: integrate the charging work",
+          think:"Moving dq across a voltage v = q/C costs v dq. Integrate from 0 to Q.",
+          model:"U = Q²/2C = ½CV² = ½QV.",
+          pose:"write", solo:true,
+          say:"How much energy does it take to charge a capacitor? Build up the charge gradually. At some intermediate stage the plates hold charge q and the voltage is q over C. Moving the next small charge d q from the negative plate to the positive one costs work v d q, which is q over C d q. Integrate from zero to the final charge Q: the work is Q squared over two C. That work is stored as potential energy in the capacitor. Using Q equals C V, it can also be written one half C V squared or one half Q V. Why the one half, when moving all the charge across V would cost Q V? Because the early charge crossed a much smaller voltage; the average voltage during charging is V over two.",
+          board:[
+            {label:"Work for one dq", tex:"dW = v\\,dq = \\frac{q}{C}\\,dq"},
+            {tex:"U = \\int_0^Q\\frac{q}{C}\\,dq = \\frac{Q^2}{2C} = \\tfrac12 CV^2 = \\tfrac12 QV", kind:"key"},
+            {label:"Why ½", text:"The voltage grew from 0 to V: the average is V/2.", kind:"note"}
+          ],
+          action(c){
+       dAxes(c, 'q', 'v');
+       dShadeUnder(c, q => 0.6*q, 0, 9, 'rgba(232,172,86,.3)');
+       plotCurve(c, q => 0.6*q, 0, 9.6, {color:GOLD, w:3.5});
+       dPoly(c, [[5.0,0],[5.0,3.0],[5.4,3.24],[5.4,0]], {fill:'rgba(127,184,232,.6)'});
+       label(c, 5.2,-0.55, 'dq', {fs:12, color:BLUE, anchor:'middle'});
+       label(c, 9.0,-0.55, 'Q', {fs:13, color:CHALKC, anchor:'middle'});
+       label(c, 6.6,1.4, 'area = ½QV', {fs:13, color:CHALKC});
+       label(c, 9.9,5.8, 'v = q/C', {fs:12, color:GOLD});
+     }
+        },
+        { map:4, title:"Where the energy lives: ½ε₀E²",
+          think:"Write ½CV² for parallel plates in terms of E and the volume Ad.",
+          model:"U = ½ε₀E²·(Ad) ⇒ u = ½ε₀E².",
+          pose:"write", solo:true,
+          say:"Where is the energy actually stored? Take the parallel-plate capacitor. Substitute C equals epsilon nought A over d and V equals E d into one half C V squared. We get one half epsilon nought A over d times E squared d squared, which is one half epsilon nought E squared, times A d. But A d is exactly the volume between the plates, where the field lives. So the energy per unit volume is one half epsilon nought E squared. We derived it for one geometry, but it turns out to be completely general: wherever there is an electric field, even in empty space, there is energy, one half epsilon nought E squared per cubic metre. That idea becomes essential when we reach electromagnetic waves, which carry energy through vacuum.",
+          board:[
+            {label:"Substitute", tex:"U = \\tfrac12\\frac{\\varepsilon_0 A}{d}(Ed)^2 = \\tfrac12\\varepsilon_0E^2\\,(Ad)"},
+            {tex:"u_E = \\frac{U}{\\text{volume}} = \\tfrac12\\varepsilon_0 E^2", kind:"key"},
+            {label:"General", text:"The field itself stores energy, even in vacuum.", kind:"note"}
+          ],
+          action(c){
+       dLine(c, [[2.6,0.6],[2.6,6.4]], {color:RED, w:5});
+       dLine(c, [[7.4,0.6],[7.4,6.4]], {color:BLUE, w:5});
+       dPoly(c, [[2.7,0.6],[7.3,0.6],[7.3,6.4],[2.7,6.4]], {fill:'rgba(232,172,86,.2)'});
+       [1.4,2.8,4.2,5.6].forEach(y => arrow(c, 2.9,y, 7.1,y, {color:GOLD, w:2}));
+       label(c, 5.0,3.5, 'u = ½ε₀E²', {fs:15, color:CHALKC, anchor:'middle'});
+       label(c, 5.0,-0.3, 'volume Ad', {fs:12, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:5, title:"Dielectrics: C = κC₀",
+          think:"A dielectric's induced surface charge partially cancels the free charge's field. What happens to V for fixed Q?",
+          model:"E = E₀/κ ⇒ V = V₀/κ ⇒ C = κC₀.",
+          pose:"point", solo:true,
+          say:"Slide an insulating slab, a dielectric, between the plates while keeping the charge Q fixed. The field polarises the molecules: their negative ends shift toward the positive plate. That leaves a layer of induced negative charge facing the positive plate and positive charge facing the negative one. These induced charges produce a field opposing the original, so the net field is reduced by a factor kappa, the dielectric constant. The voltage, E d, is reduced by the same factor, so C, which is Q over V, increases by kappa: C equals kappa epsilon nought A over d. In practice, we just replace epsilon nought with epsilon equals kappa epsilon nought. Water has kappa near eighty; that is why it dissolves salts so well.",
+          board:[
+            {label:"Induced charge weakens E", tex:"E = \\frac{E_0}{\\kappa},\\quad V = \\frac{V_0}{\\kappa}\\quad(Q \\text{ fixed})"},
+            {tex:"C = \\kappa C_0 = \\frac{\\kappa\\varepsilon_0 A}{d}", kind:"key"},
+            {label:"Rule", text:"Inside the material, replace ε₀ by ε = κε₀.", kind:"note"}
+          ],
+          action(c){
+       dLine(c, [[1.6,0.6],[1.6,6.4]], {color:RED, w:5});
+       dLine(c, [[8.4,0.6],[8.4,6.4]], {color:BLUE, w:5});
+       dPoly(c, [[3.0,0.6],[7.0,0.6],[7.0,6.4],[3.0,6.4]], {fill:'rgba(195,154,224,.25)', stroke:PURPLE});
+       [1.2,2.6,4.0,5.4].forEach(y => { label(c, 3.25,y, '−', {fs:14, color:BLUE, anchor:'middle'}); label(c, 6.75,y, '+', {fs:14, color:RED, anchor:'middle'}); });
+       [1.9,4.7].forEach(y => arrow(c, 1.9,y, 2.9,y, {color:GOLD, w:2.5}));
+       [1.9,4.7].forEach(y => arrow(c, 3.6,y, 6.4,y, {color:GOLD, w:1.2}));
+       label(c, 5.0,7.0, 'weaker field inside the dielectric', {fs:12, color:CHALKC, italic:true, anchor:'middle'});
+     }
+        },
+        { map:6, title:"Checks",
+          think:"Does the spherical formula reduce to parallel plates when the gap is small?",
+          model:"b − a = d ≪ a ⇒ C ≈ 4πε₀a²/d = ε₀A/d ✓.",
+          pose:"think", solo:true,
+          say:"Checks. Take the spherical capacitor with a very thin gap, b minus a equals d, much smaller than a. Then a b is about a squared, and C becomes four pi epsilon nought a squared over d. But four pi a squared is the area of the sphere, so C equals epsilon nought A over d: the parallel-plate result. The cylinder does the same, using the fact that the log of one plus d over a is about d over a. Units: epsilon nought A over d is coulombs squared per newton metre squared, times metres: coulombs squared per joule, which is coulombs per volt, the farad. And the energy density, one half epsilon nought E squared, has units of joules per cubic metre. Every limit agrees.",
+          board:[
+            {label:"Thin spherical gap", tex:"C = \\frac{4\\pi\\varepsilon_0 ab}{b - a} \\approx \\frac{\\varepsilon_0(4\\pi a^2)}{d} = \\frac{\\varepsilon_0 A}{d}\\;\\checkmark"},
+            {label:"Thin cylindrical gap", tex:"\\ln\\left(1 + \\tfrac da\\right) \\approx \\tfrac da \\Rightarrow C \\approx \\frac{\\varepsilon_0(2\\pi aL)}{d}\\;\\checkmark"},
+            {label:"Units", tex:"[\\varepsilon_0 A/d] = \\mathrm{C^2/J} = \\mathrm{C/V} = \\mathrm{F}\\;\\checkmark", kind:"answer"}
+          ],
+          action(c){
+       dFlow(c, ['C = Q/V: assume Q, find E, integrate','plates: ε₀A/d','cylinder, sphere: logs and 1/r','parallel adds C; series adds 1/C','U = ½CV² = ½ε₀E² × volume','dielectric: C = κC₀']);
      }
         },
       ]
@@ -1991,8 +2161,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2084,7 +2255,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2093,7 +2264,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

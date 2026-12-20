@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -620,7 +621,7 @@
       if(instant){ draw(1); if(done) done(); return; }
       const t0 = performance.now();
       function frame(t){
-        const u = Math.min(1,(t - t0)/dur);
+        const u = Math.max(0, Math.min(1,(t - t0)/dur));
         draw(1 - Math.pow(1 - u,3));
         if(u < 1) running.push(requestAnimationFrame(frame)); else if(done) done();
       }
@@ -841,6 +842,32 @@
       return g;
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -978,6 +1005,128 @@
        arrow(c, 5.3,4.6, 5.3,6.9, {color:GREEN, w:3, dash:'6,4'});
        label(c, 6.15,4.3, 'survivors add', {fs:12, color:GREEN, italic:true});
        label(c, 0.3,-0.5, 'chop → symmetry → integrate', {fs:10, color:'#8A5A24', italic:true});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving electric fields from Coulomb's law",
+      problem:"Professor Ahsan derives the electric field of a point charge, the far field of a dipole, the on-axis field of a ring by integration, the field of an infinite line of charge, and the field of a large charged sheet, all from Coulomb's law and superposition.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Point charge","Dipole","Ring","Line","Sheet","Checks"],
+      steps:[
+        { map:0, title:"From Coulomb's law to the field",
+          think:"Divide the force on a small test charge q₀ by q₀. What is left?",
+          model:"E = kq/r² r̂, a property of the source alone.",
+          pose:"write", solo:true,
+          say:"Coulomb's law: two point charges q and q nought, a distance r apart, push or pull along the line joining them with a force k q q nought over r squared, where k is one over four pi epsilon nought. Now define the electric field at a point as the force on a small positive test charge placed there, divided by that test charge. Dividing removes q nought entirely: E equals k q over r squared, directed radially outward from a positive charge. The field is a property of the source and the location, ready and waiting whether or not a test charge is present. For many charges, forces add as vectors, so fields add as vectors too. That principle of superposition drives every derivation that follows.",
+          board:[
+            {label:"Coulomb", tex:"\\vec F = \\frac{1}{4\\pi\\varepsilon_0}\\frac{qq_0}{r^2}\\,\\hat r"},
+            {label:"Divide by q₀", tex:"\\vec E = \\frac{\\vec F}{q_0} = \\frac{kq}{r^2}\\,\\hat r", kind:"key"},
+            {label:"Superposition", tex:"\\vec E = \\sum_i \\frac{kq_i}{r_i^2}\\hat r_i \\;\\to\\; \\int\\frac{k\\,dq}{r^2}\\hat r", kind:"answer"}
+          ],
+          action(c){
+       circleAt(c, 4.5,3.3, 0.35, {fill:RED, stroke:RED});
+       label(c, 4.5,3.05, '+', {fs:14, color:'#fff', anchor:'middle'});
+       for(let i=0;i<8;i++){ const a = i*Math.PI/4; arrow(c, 4.5+0.6*Math.cos(a), 3.3+0.6*Math.sin(a), 4.5+(i%2?2.0:2.8)*Math.cos(a), 3.3+(i%2?2.0:2.8)*Math.sin(a), {color:GOLD, w:2.5}); }
+       label(c, 4.5,6.9, 'E = kq/r², pointing away', {fs:13, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:1, title:"The field of a dipole, far away",
+          think:"On the axis at distance x from the centre, add the two fields. Expand for x ≫ d.",
+          model:"E ≈ 2kp/x³ with p = qd: dipoles fade as 1/r³.",
+          pose:"write", solo:true,
+          say:"A dipole is a charge plus q and a charge minus q separated by a distance d. On the axis, a distance x from the centre on the side of the positive charge, the positive charge is closer, at x minus d over two, and the negative charge is farther, at x plus d over two. The fields point in opposite directions, so subtract: k q times one over x minus d over two squared, minus one over x plus d over two squared. Combine over a common denominator: the numerator becomes two x d. So E equals two k q d x over x squared minus d squared over four, all squared. Far away, x much larger than d, the denominator is x to the fourth, and E becomes two k p over x cubed, with p equals q d the dipole moment.",
+          board:[
+            {label:"Superpose on the axis", tex:"E = kq\\left[\\frac{1}{(x - d/2)^2} - \\frac{1}{(x + d/2)^2}\\right] = \\frac{2kq\\,d\\,x}{(x^2 - d^2/4)^2}"},
+            {label:"Far away, x ≫ d", tex:"E \\approx \\frac{2kp}{x^3},\\qquad p = qd", kind:"key"},
+            {label:"Why 1/r³", text:"The two fields nearly cancel; only their difference survives.", kind:"note"}
+          ],
+          action(c){
+       circleAt(c, 2.0,3.3, 0.3, {fill:RED, stroke:RED}); label(c, 2.0,4.1, '+q', {fs:13, color:RED, anchor:'middle'});
+       circleAt(c, 0.6,3.3, 0.3, {fill:BLUE, stroke:BLUE}); label(c, 0.6,4.1, '−q', {fs:13, color:BLUE, anchor:'middle'});
+       dashLine(c, -0.5,3.3, 10.5,3.3, {});
+       circleAt(c, 8.0,3.3, 0.12, {fill:CHALKC});
+       arrow(c, 8.0,3.3, 10.2,3.3, {color:RED, w:3, label:'from +q', fs:12});
+       arrow(c, 8.0,2.6, 6.4,2.6, {color:BLUE, w:3, label:'from −q', fs:12, side:-1});
+       arrow(c, 1.3,1.8, 8.0,1.8, {color:DIMC, w:2, label:'x', fs:13, at:'mid', side:-1});
+       label(c, 5.0,6.6, 'a near-cancellation: E ∝ 1/x³', {fs:13, color:CHALKC, italic:true, anchor:'middle'});
+     }
+        },
+        { map:2, title:"A ring of charge, on its axis",
+          think:"By symmetry, which components of the ring's field survive on the axis?",
+          model:"Only the axial ones: E = kQx/(x² + a²)^(3/2).",
+          pose:"write", solo:true,
+          say:"Take a thin ring of radius a carrying total charge Q, and find the field at a point on its axis, distance x from the centre. Every small piece of charge d q is the same distance from that point, the square root of x squared plus a squared. Its field has a component along the axis and a component perpendicular to it. Pieces on opposite sides of the ring cancel each other's perpendicular components, so only the axial parts survive. The axial part is d E times cos alpha, and cos alpha is x over the distance. So the axial field from each piece is k d q x over x squared plus a squared, to the three halves. Every piece contributes the same factor, so integrating d q just gives Q. The result: k Q x over x squared plus a squared to the three halves.",
+          board:[
+            {label:"One piece", tex:"dE_x = \\frac{k\\,dq}{x^2 + a^2}\\cos\\alpha = \\frac{k\\,dq\\;x}{(x^2 + a^2)^{3/2}}"},
+            {label:"Perpendicular parts cancel in pairs", tex:"E_\\perp = 0"},
+            {tex:"E_x = \\frac{kQx}{(x^2 + a^2)^{3/2}}", kind:"key"}
+          ],
+          action(c){
+       el('ellipse',{cx:c.M.X(1.6), cy:c.M.Y(3.3), rx:c.M.S(0.8), ry:c.M.S(2.6), fill:'none', stroke:RED,'stroke-width':3}, c.svg);
+       dashLine(c, 1.6,3.3, 10.4,3.3, {});
+       circleAt(c, 7.6,3.3, 0.12, {fill:CHALKC});
+       dLine(c, [[1.6,5.9],[7.6,3.3]], {color:DIMC, w:1.5});
+       dLine(c, [[1.6,0.7],[7.6,3.3]], {color:DIMC, w:1.5});
+       arrow(c, 7.6,3.3, 9.4,2.52, {color:GOLD, w:2.5, label:'dE', fs:12, side:-1});
+       arrow(c, 7.6,3.3, 9.4,4.08, {color:GOLD, w:2.5, label:'dE′', fs:12});
+       arrow(c, 7.6,3.3, 10.4,3.3, {color:GREEN, w:3, label:'sum', fs:12});
+       label(c, 1.6,6.6, 'ring: charge Q, radius a', {fs:12, color:RED, anchor:'middle'});
+     }
+        },
+        { map:3, title:"An infinite line of charge",
+          think:"For a long line with charge λ per metre, integrate along the line using an angle variable.",
+          model:"E = 2kλ/r = λ/(2πε₀r): falls as 1/r.",
+          pose:"write", solo:true,
+          say:"Now a very long straight line with charge lambda per metre. Find the field at distance r from it. A piece of length d y at height y carries charge lambda d y and is a distance root r squared plus y squared away. By symmetry, components along the line cancel between pieces above and below, leaving only the radial part, a factor of r over the distance. So E is the integral of k lambda r d y over r squared plus y squared to the three halves, from minus infinity to infinity. Substitute y equals r tan theta: the integral becomes k lambda over r times the integral of cos theta from minus pi over two to pi over two, which is two. So E equals two k lambda over r, or lambda over two pi epsilon nought r. Next tutorial, Gauss's law will give this in one line.",
+          board:[
+            {label:"Radial part only", tex:"E = \\int_{-\\infty}^{\\infty}\\frac{k\\lambda\\,r\\,dy}{(r^2 + y^2)^{3/2}}"},
+            {label:"y = r tan θ", tex:"E = \\frac{k\\lambda}{r}\\int_{-\\pi/2}^{\\pi/2}\\cos\\theta\\,d\\theta = \\frac{2k\\lambda}{r}"},
+            {tex:"E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}", kind:"key"}
+          ],
+          action(c){
+       dLine(c, [[1.5,-0.6],[1.5,7.4]], {color:RED, w:4});
+       circleAt(c, 7.5,3.3, 0.12, {fill:CHALKC});
+       dPoly(c, [[1.3,5.0],[1.7,5.0],[1.7,5.6],[1.3,5.6]], {fill:GOLD});
+       label(c, 0.6,5.3, 'λdy', {fs:12, color:GOLD, anchor:'middle'});
+       dLine(c, [[1.5,5.3],[7.5,3.3]], {color:DIMC, w:1.5, dash:'5,4'});
+       arrow(c, 1.5,3.3, 7.4,3.3, {color:DIMC, w:2, label:'r', fs:13, at:'mid', side:-1});
+       arrow(c, 7.5,3.3, 10.2,3.3, {color:GREEN, w:3, label:'E', fs:14});
+       label(c, 5.0,6.8, 'components along the line cancel', {fs:12, color:CHALKC, italic:true, anchor:'middle'});
+     }
+        },
+        { map:4, title:"A large sheet of charge",
+          think:"Build the sheet from rings. Integrate the ring result over radius a from 0 to ∞.",
+          model:"E = σ/(2ε₀), independent of distance.",
+          pose:"write", solo:true,
+          say:"A large flat sheet with charge sigma per square metre. Build it from concentric rings. A ring of radius a and width d a has area two pi a d a and charge sigma two pi a d a. Our ring result gives its axial field: k times that charge times x, over x squared plus a squared to the three halves. Integrate over a from zero to infinity. With u equals x squared plus a squared, the integral of a d a over u to the three halves is one over x. The x's cancel, and E equals k sigma two pi, which is sigma over two epsilon nought. Astonishing: the field does not weaken with distance at all. Closer, the nearby charge pulls more steeply sideways and cancels more; farther, more of the sheet contributes. The two effects balance exactly.",
+          board:[
+            {label:"Sum of rings", tex:"E = \\int_0^{\\infty}\\frac{k\\,(\\sigma\\,2\\pi a\\,da)\\,x}{(x^2 + a^2)^{3/2}} = 2\\pi k\\sigma x\\cdot\\frac1x"},
+            {tex:"E = \\frac{\\sigma}{2\\varepsilon_0}\\quad(\\text{independent of } x)", kind:"key"},
+            {label:"Two opposite sheets", tex:"E_{\\rm between} = \\frac{\\sigma}{\\varepsilon_0},\\quad E_{\\rm outside} = 0", kind:"answer"}
+          ],
+          action(c){
+       dPoly(c, [[1.0,0.2],[2.6,1.8],[2.6,7.2],[1.0,5.6]], {fill:'rgba(232,106,90,.25)', stroke:RED});
+       [1.6,3.0,4.4,5.8].forEach(y => arrow(c, 2.2,y, 5.2,y, {color:GOLD, w:2.5}));
+       [1.6,3.0,4.4,5.8].forEach(y => arrow(c, 5.8,y, 8.8,y, {color:GOLD, w:2.5}));
+       label(c, 7.3,6.7, 'same length: E = σ/2ε₀', {fs:13, color:GOLD, anchor:'middle'});
+     }
+        },
+        { map:5, title:"Checks: far away, everything looks like a point",
+          think:"Take the ring result with x ≫ a. Take it at x = 0. Do they make sense?",
+          model:"x ≫ a ⇒ kQ/x² ✓; x = 0 ⇒ E = 0 ✓.",
+          pose:"think", solo:true,
+          say:"Check the ring formula in two limits. Far away, x much larger than a, the denominator becomes x cubed, and E becomes k Q over x squared: the field of a point charge Q, as any distant charge distribution must look. At the centre, x equals zero, the field vanishes: pieces on opposite sides cancel completely. Units of the line result: k lambda over r is newton metre squared per coulomb squared, times coulombs per metre, over metres: newtons per coulomb. Good. The sheet field is constant, and for two oppositely charged sheets the fields add between them and cancel outside: exactly the uniform field of a parallel-plate capacitor, which we will use in Tutorial 4.",
+          board:[
+            {label:"Ring, x ≫ a", tex:"E \\to \\frac{kQ}{x^2}\\;\\checkmark"},
+            {label:"Ring, x = 0", tex:"E = 0\\;\\checkmark"},
+            {label:"Units", tex:"\\left[\\frac{k\\lambda}{r}\\right] = \\frac{\\mathrm{N\\,m^2/C^2}\\cdot\\mathrm{C/m}}{\\mathrm{m}} = \\mathrm{N/C}\\;\\checkmark", kind:"answer"}
+          ],
+          action(c){
+       dFlow(c, ['Coulomb ÷ q₀: E = kq/r²','dipole: 2kp/x³','ring: kQx/(x² + a²)^(3/2)','line: λ/(2πε₀r)','sheet: σ/(2ε₀)','checks: far field = point charge']);
      }
         },
       ]
@@ -2028,8 +2177,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2121,7 +2271,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2130,7 +2280,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

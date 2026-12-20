@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -620,7 +621,7 @@
       if(instant){ draw(1); if(done) done(); return; }
       const t0 = performance.now();
       function frame(t){
-        const u = Math.min(1,(t - t0)/dur);
+        const u = Math.max(0, Math.min(1,(t - t0)/dur));
         draw(1 - Math.pow(1 - u,3));
         if(u < 1) running.push(requestAnimationFrame(frame)); else if(done) done();
       }
@@ -849,6 +850,32 @@
       return r;
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -980,6 +1007,120 @@
        for(const r of [0.8,1.4,2.0]) el('circle',{cx:M.X(2.9),cy:M.Y(-2.0),r:Math.abs(M.X(r)-M.X(0)),fill:'none',stroke:'#8A7D60','stroke-width':1.6,'stroke-dasharray':'5,5'},c.svg);
        el('circle',{cx:M.X(2.9),cy:M.Y(-2.0),r:5,fill:RED},c.svg);
        arrow(c, 3.6,-2.0, 5.2,-2.0, {color:GOLD, w:2.5}); textAt(c, 2.4,0.35, 'E ⟂ equipotentials', {fs:10, italic:true, color:GOLD});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving electric potential and its uses",
+      problem:"Professor Ahsan derives the potential difference as a line integral of E, the potential of a point charge, the potential on the axis of a ring, the field as E = −dV/dx (recovering the ring's field), the potential between parallel plates, and the electron-volt.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Definition","Point charge","Ring","E = −∇V","Plates","Checks"],
+      steps:[
+        { map:0, title:"Potential from the work of the field",
+          think:"The electric force on q₀ is conservative. Define U, then divide by q₀.",
+          model:"ΔV = ΔU/q₀ = −∫E·dl.",
+          pose:"write", solo:true,
+          say:"The electrostatic force is conservative, because Coulomb's force has the same radial, one over r squared form as gravity, whose work we proved path independent. So a test charge q nought has a potential energy U, with delta U equals minus the work done by the field: minus the integral of q nought E dot d l. Divide by q nought to get a property of the field alone, the potential V, energy per unit charge, measured in volts, joules per coulomb. So the potential difference from a to b is minus the integral of E dot d l from a to b. Moving along the field, V decreases; positive charges roll downhill in V, like masses in gravitational potential.",
+          board:[
+            {label:"Potential energy", tex:"\\Delta U = -\\int_a^b q_0\\vec E\\cdot d\\vec l"},
+            {label:"Per unit charge", tex:"V_b - V_a = \\frac{\\Delta U}{q_0} = -\\int_a^b\\vec E\\cdot d\\vec l", kind:"key"},
+            {label:"Units", text:"1 V = 1 J/C;  E can be written in V/m.", kind:"note"}
+          ],
+          action(c){
+       [1.4,2.8,4.2,5.6].forEach(y => arrow(c, 0.4,y, 9.8,y, {color:GOLD, w:1.6, head:8}));
+       label(c, 9.9,6.4, 'E', {fs:14, color:GOLD});
+       circleAt(c, 2.0,0.4, 0.18, {fill:GREEN, stroke:GREEN}); label(c, 2.0,-0.4, 'a: high V', {fs:12, color:GREEN, anchor:'middle'});
+       circleAt(c, 8.0,0.4, 0.18, {fill:RED, stroke:RED}); label(c, 8.0,-0.4, 'b: low V', {fs:12, color:RED, anchor:'middle'});
+       label(c, 5.0,6.8, 'V falls along the field', {fs:13, color:CHALKC, italic:true, anchor:'middle'});
+     }
+        },
+        { map:1, title:"Potential of a point charge",
+          think:"Integrate −kq/r² dr from infinity to r.",
+          model:"V = kq/r, with V(∞) = 0.",
+          pose:"write", solo:true,
+          say:"For a point charge q, the field is radial, k q over r squared. Bring the test point in from infinity, where we set V to zero, to a distance r. Along a radial path, E dot d l is E d r. So V of r equals minus the integral from infinity to r of k q over r prime squared, d r prime. The antiderivative of one over r squared is minus one over r, and the integral gives k q over r. So V equals k q over r: positive near a positive charge, negative near a negative one, and a scalar, which is its great convenience. For many charges, just add the numbers, no components: V is the sum of k q i over r i. The potential energy of two charges is then q nought times that: k q q nought over r.",
+          board:[
+            {label:"From infinity", tex:"V(r) = -\\int_{\\infty}^{r}\\frac{kq}{r'^2}\\,dr' = \\frac{kq}{r}", kind:"key"},
+            {label:"Superposition (scalars!)", tex:"V = \\sum_i\\frac{kq_i}{r_i}"},
+            {label:"Two charges", tex:"U = \\frac{kqq_0}{r}"}
+          ],
+          action(c){
+       dAxes(c, 'r', 'V');
+       plotCurve(c, r => 6.0/r, 0.9, 10.2, {color:RED, w:3.5});
+       label(c, 4.0,2.2, 'V = kq/r  (q > 0)', {fs:13, color:RED});
+       label(c, 8.5,1.2, 'V → 0', {fs:12, color:CHALKC});
+     }
+        },
+        { map:2, title:"Potential on the axis of a ring",
+          think:"Every piece of the ring is the same distance from the axial point. How hard is the integral?",
+          model:"Trivial: V = kQ/√(x² + a²).",
+          pose:"write", solo:true,
+          say:"Here is where the scalar potential shines. For the field of a ring we had to worry about components cancelling. For the potential, there are no components. Every piece of charge d q on a ring of radius a is the same distance, root x squared plus a squared, from a point on the axis. So each contributes k d q over that distance, and the integral of d q is just Q. V equals k Q over the square root of x squared plus a squared. No symmetry arguments, no cosines. The same idea gives the potential of a uniformly charged disk by adding rings: the integral of k sigma two pi a d a over root x squared plus a squared, which evaluates neatly to two pi k sigma times root x squared plus R squared minus x.",
+          board:[
+            {label:"Same distance for every dq", tex:"V = \\int\\frac{k\\,dq}{\\sqrt{x^2 + a^2}} = \\frac{kQ}{\\sqrt{x^2 + a^2}}", kind:"key"},
+            {label:"Disk from rings", tex:"V_{\\rm disk} = 2\\pi k\\sigma\\left(\\sqrt{x^2 + R^2} - x\\right)", kind:"answer"}
+          ],
+          action(c){
+       el('ellipse',{cx:c.M.X(1.6), cy:c.M.Y(3.3), rx:c.M.S(0.8), ry:c.M.S(2.6), fill:'none', stroke:RED,'stroke-width':3}, c.svg);
+       dashLine(c, 1.6,3.3, 10.4,3.3, {});
+       circleAt(c, 7.6,3.3, 0.15, {fill:GOLD, stroke:GOLD});
+       dLine(c, [[1.6,5.9],[7.6,3.3]], {color:DIMC, w:1.5});
+       dLine(c, [[1.9,1.0],[7.6,3.3]], {color:DIMC, w:1.5});
+       label(c, 5.0,5.4, '√(x² + a²) for every piece', {fs:12, color:CHALKC, italic:true, anchor:'middle'});
+       arrow(c, 1.6,2.4, 7.6,2.4, {color:DIMC, w:1.6, label:'x', fs:13, at:'mid', side:-1});
+     }
+        },
+        { map:3, title:"Field from potential: E = −dV/dx",
+          think:"For a small step dx, dV = −Eₓ dx. Differentiate the ring's V.",
+          model:"Eₓ = −dV/dx = kQx/(x² + a²)^(3/2): the ring field, recovered.",
+          pose:"write", solo:true,
+          say:"We can get the field back from the potential. For a small step d x, the change in potential is minus E x d x, straight from the definition. So E x equals minus d V d x, and in three dimensions, E is minus the gradient of V. The field points in the direction V decreases fastest, perpendicular to equipotential surfaces. Test it on the ring. V is k Q times x squared plus a squared to the minus one half. Differentiate: minus one half times two x times x squared plus a squared to the minus three halves. With the minus sign in front, E x equals k Q x over x squared plus a squared to the three halves. Exactly the result we laboured over last tutorial, now in two lines of calculus.",
+          board:[
+            {label:"Small step", tex:"dV = -E_x\\,dx \\;\\Rightarrow\\; E_x = -\\frac{dV}{dx},\\qquad \\vec E = -\\nabla V", kind:"key"},
+            {label:"Ring", tex:"E_x = -\\frac{d}{dx}\\frac{kQ}{(x^2 + a^2)^{1/2}} = \\frac{kQx}{(x^2 + a^2)^{3/2}}\\;\\checkmark", kind:"answer"}
+          ],
+          action(c){
+       dAxes(c, 'x', '');
+       plotCurve(c, x => 6.0/Math.sqrt(1 + x*x*0.25), 0, 10, {color:BLUE, w:3});
+       plotCurve(c, x => 5.2*x*0.5/Math.pow(1 + x*x*0.25, 1.5)*1.3, 0, 10, {color:GOLD, w:3});
+       label(c, 6.0,3.2, 'V(x)', {fs:14, color:BLUE});
+       label(c, 4.8,1.1, 'Eₓ = −dV/dx', {fs:13, color:GOLD});
+     }
+        },
+        { map:4, title:"Parallel plates: V = Ed",
+          think:"Between large plates the field is uniform. Integrate it across the gap.",
+          model:"ΔV = Ed ⇒ E = V/d.",
+          pose:"write", solo:true,
+          say:"Between two large, oppositely charged parallel plates, we derived a uniform field of magnitude sigma over epsilon nought, pointing from the positive plate to the negative one. Integrate it across a gap of width d. With E constant and parallel to the path, the integral is just E times d. So the positive plate is higher in potential by V equals E d. Turned around, E equals V over d, which is why fields are so often quoted in volts per metre. A twelve-volt battery across plates one millimetre apart creates twelve thousand volts per metre. The equipotentials are flat planes parallel to the plates, everywhere perpendicular to the field, as the gradient rule demands.",
+          board:[
+            {label:"Uniform field", tex:"V_+ - V_- = -\\int_{-}^{+}\\vec E\\cdot d\\vec l = Ed"},
+            {tex:"V = Ed \\;\\Longleftrightarrow\\; E = \\frac{V}{d}", kind:"key"},
+            {label:"Equipotentials", text:"Planes parallel to the plates, ⊥ to E.", kind:"note"}
+          ],
+          action(c){
+       dLine(c, [[1.6,0.4],[1.6,6.8]], {color:RED, w:5});
+       dLine(c, [[8.4,0.4],[8.4,6.8]], {color:BLUE, w:5});
+       label(c, 1.6,7.2, '+', {fs:16, color:RED, anchor:'middle'}); label(c, 8.4,7.2, '−', {fs:16, color:BLUE, anchor:'middle'});
+       [1.4,3.0,4.6,6.0].forEach(y => arrow(c, 1.9,y, 8.1,y, {color:GOLD, w:2}));
+       [3.3,5.0,6.7].forEach(x => dashLine(c, x,0.4, x,6.8, {color:GREEN}));
+       arrow(c, 1.6,-0.2, 8.4,-0.2, {color:DIMC, w:2, label:'d', fs:13, at:'mid', side:-1});
+     }
+        },
+        { map:5, title:"Checks and the electron-volt",
+          think:"What kinetic energy does an electron gain falling through 1 V?",
+          model:"ΔK = eΔV = 1.6 × 10⁻¹⁹ J = 1 eV.",
+          pose:"think", solo:true,
+          say:"Checks. Far from the ring, V tends to k Q over x, the point-charge potential. Units of k q over r: newton metre squared per coulomb squared, times coulombs, over metres: newton metres per coulomb, joules per coulomb, volts. Good. And energy conservation gives a handy unit. A charge q moving through a potential difference delta V loses potential energy q delta V, which becomes kinetic energy. For an electron through one volt, that is one point six times ten to the minus nineteen joules, which we call one electron-volt. It is the natural unit for atoms: chemical bonds are a few eV, visible photons about two eV, and the Large Hadron Collider reaches trillions of them.",
+          board:[
+            {label:"Far field", tex:"x \\gg a:\\ V \\to \\frac{kQ}{x}\\;\\checkmark"},
+            {label:"Units", tex:"\\left[\\frac{kq}{r}\\right] = \\frac{\\mathrm{N\\,m^2/C^2}\\cdot\\mathrm{C}}{\\mathrm{m}} = \\mathrm{J/C} = \\mathrm{V}\\;\\checkmark"},
+            {label:"Electron-volt", tex:"\\Delta K = e\\,\\Delta V \\Rightarrow 1\\ \\mathrm{eV} = 1.602\\times10^{-19}\\ \\mathrm{J}", kind:"answer"}
+          ],
+          action(c){
+       dFlow(c, ['ΔV = −∫E·dl','point charge: V = kq/r','ring: kQ/√(x² + a²)','E = −dV/dx recovers the ring field','plates: V = Ed','eV: energy from one volt']);
      }
         },
       ]
@@ -1980,8 +2121,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2073,7 +2215,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2082,7 +2224,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

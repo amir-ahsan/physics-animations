@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -620,7 +621,7 @@
       if(instant){ draw(1); if(done) done(); return; }
       const t0 = performance.now();
       function frame(t){
-        const u = Math.min(1,(t - t0)/dur);
+        const u = Math.max(0, Math.min(1,(t - t0)/dur));
         draw(1 - Math.pow(1 - u,3));
         if(u < 1) running.push(requestAnimationFrame(frame)); else if(done) done();
       }
@@ -828,6 +829,32 @@
        Each example: pathway chips + chapter steps.
        board lines: {label?, tex? | text?, kind?: key|answer|warn|note, move?}
        ============================================================ */
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -945,6 +972,135 @@
        el('ellipse',{cx:c.M.X(5.5), cy:c.M.Y(1.8), rx:4.6*c.M.s, ry:3.4*c.M.s, fill:'none',
          stroke:'#B5793B','stroke-width':2,'stroke-dasharray':'8,6'},c.svg);
        label(c, 1.3,7.55, 'one body · only forces ON it · axes along a', {fs:13, color:'#8A5A24', italic:true});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving the standard results of Newton's laws",
+      problem:"Professor Ahsan derives the classic Newton's-law results: the momentum form F = dp/dt, the incline components mg sin θ and mg cos θ from geometry, apparent weight in an accelerating elevator, and the Atwood machine's acceleration and tension, with limit checks.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Momentum form","Third law","Incline","Elevator","Atwood","Checks"],
+      steps:[
+        { map:0, title:"The second law as a rate of change of momentum",
+          think:"Momentum is p = mv. If m is constant, what is dp/dt?",
+          model:"dp/dt = m dv/dt = ma, so ΣF = dp/dt contains ΣF = ma.",
+          pose:"talk", solo:true,
+          say:"Newton himself wrote the second law in terms of momentum, p equals m v, the quantity of motion. The net force equals the rate of change of momentum, d p d t. For a body of fixed mass, the product rule gives d p d t equals m d v d t, which is m a. So the familiar sigma F equals m a is a special case. The momentum form is more general: it remains true when mass changes, as for a rocket or a conveyor belt, and it survives into relativity, while F equals m a does not. Remember too that sigma F is a vector sum: three component equations, one for each axis.",
+          board:[
+            {label:"Momentum form", tex:"\\sum\\vec F = \\frac{d\\vec p}{dt},\\qquad \\vec p = m\\vec v", kind:"key"},
+            {label:"Constant mass", tex:"\\frac{d\\vec p}{dt} = m\\frac{d\\vec v}{dt} = m\\vec a"},
+            {label:"Three equations", tex:"\\sum F_x = ma_x,\\;\\; \\sum F_y = ma_y,\\;\\; \\sum F_z = ma_z"}
+          ],
+          action(c){
+       boxAt(c, 3.0,2.0, 2.0,1.6, {});
+       arrow(c, 4.0,2.8, 7.0,2.8, {color:GOLD, w:3.5, label:'ΣF', fs:15});
+       arrow(c, 2.0,5.0, 6.0,5.0, {color:GREEN, w:3, label:'dp/dt', fs:14});
+       label(c, 5.0,6.6, 'force = rate of change of momentum', {fs:13, color:CHALKC, italic:true, anchor:'middle'});
+       ground(c, 0, 10, 2.0);
+     }
+        },
+        { map:1, title:"Why the third law conserves momentum",
+          think:"Two bodies push on each other with F_AB = −F_BA. What happens to p_A + p_B?",
+          model:"d(p_A + p_B)/dt = F_AB + F_BA = 0: total momentum is constant.",
+          pose:"point", solo:true,
+          say:"The third law says that when A pushes on B, B pushes back on A with an equal and opposite force, on a different body. Combine that with the momentum form of the second law. The rate of change of A's momentum is the force from B on A. The rate of change of B's momentum is the force from A on B. Add them. The forces cancel exactly, so the total momentum of the pair does not change. That is the conservation of momentum you will meet in Tutorial 8, derived in two lines. It also explains why you cannot lift yourself by your bootstraps: internal forces always come in cancelling pairs.",
+          board:[
+            {label:"Third law", tex:"\\vec F_{A\\,\\text{on}\\,B} = -\\,\\vec F_{B\\,\\text{on}\\,A}"},
+            {label:"Add the two second laws", tex:"\\frac{d}{dt}(\\vec p_A + \\vec p_B) = \\vec F_{B\\,\\text{on}\\,A} + \\vec F_{A\\,\\text{on}\\,B} = 0", kind:"key"},
+            {label:"Consequence", text:"Internal forces cannot change total momentum.", kind:"note"}
+          ],
+          action(c){
+       boxAt(c, 2.5,2.0, 2.2,1.8, {fill:'rgba(127,184,232,.55)', stroke:'#2E6DA4'});
+       boxAt(c, 7.0,2.0, 2.2,1.8, {});
+       arrow(c, 5.9,2.9, 3.8,2.9, {color:BLUE, w:3.5, label:'F on A', fs:13, side:-1});
+       arrow(c, 5.6,2.9, 7.8,2.9, {color:GOLD, w:3.5, label:'F on B', fs:13});
+       label(c, 2.5,4.6, 'A', {fs:16, color:BLUE, anchor:'middle'});
+       label(c, 7.0,4.6, 'B', {fs:16, color:GOLD, anchor:'middle'});
+       ground(c, 0, 10, 2.0);
+       label(c, 5.0,6.4, 'equal, opposite, on different bodies', {fs:13, color:CHALKC, italic:true, anchor:'middle'});
+     }
+        },
+        { map:2, title:"Incline components from geometry",
+          think:"The weight is vertical; the normal is perpendicular to the slope. Why is the angle between them equal to θ?",
+          model:"Two angles with mutually perpendicular sides are equal ⇒ mg sin θ along, mg cos θ into the slope.",
+          pose:"write", solo:true,
+          say:"On an incline of angle theta, we always split the weight into mg sin theta down the slope and mg cos theta into it. Why sine and cosine, and not the other way round? The weight is vertical, perpendicular to the horizontal ground. The normal direction is perpendicular to the slope. When two lines are each turned by the same angle, the angle between them is unchanged: the slope is turned theta from the ground, so the normal is turned theta from the vertical. The weight therefore makes angle theta with the normal axis. Its component along that axis is the adjacent side, mg cos theta, and along the slope it is the opposite side, mg sin theta. Check the limits: theta zero gives no pull along the slope, theta ninety gives free fall.",
+          board:[
+            {label:"Angle between weight and normal axis", tex:"\\angle(m\\vec g,\\;-\\hat n) = \\theta"},
+            {tex:"W_{\\parallel} = mg\\sin\\theta,\\qquad W_{\\perp} = mg\\cos\\theta", kind:"key"},
+            {label:"Frictionless incline", tex:"\\sum F_{\\parallel} = mg\\sin\\theta = ma \\;\\Rightarrow\\; a = g\\sin\\theta", kind:"answer"},
+            {label:"Limits", text:"θ = 0 ⇒ a = 0;  θ = 90° ⇒ a = g.", kind:"note"}
+          ],
+          action(c){
+       const th = 30*Math.PI/180;
+       dLine(c, [[0,0],[9.5,0],[9.5,9.5*Math.tan(th)],[0,0]], {color:DIMC, w:2.5});
+       const bx = 5.0, by = 5.0*Math.tan(th) + 0.1;
+       arrow(c, bx,by, bx,by-2.6, {color:RED, w:3.5, label:'mg', fs:14});
+       arrow(c, bx,by, bx-2.6*Math.sin(th)*Math.cos(th), by-2.6*Math.sin(th)*Math.sin(th), {color:GOLD, w:2.5, dash:'5,4', label:'mg sinθ', fs:12, side:1});
+       arrow(c, bx,by, bx+2.6*Math.cos(th)*Math.sin(th), by-2.6*Math.cos(th)*Math.cos(th), {color:GREEN, w:2.5, dash:'5,4', label:'mg cosθ', fs:12, side:-1});
+       arc(c, 0,0, 1.6, 0, 30, {color:'#888', label:'θ'});
+       arc(c, bx,by, 1.2, -90, -60, {color:'#888', label:'θ'});
+     }
+        },
+        { map:3, title:"Apparent weight in an elevator",
+          think:"A scale reads the normal force N. Write ΣF = ma with up positive.",
+          model:"N − mg = ma ⇒ N = m(g + a).",
+          pose:"write", solo:true,
+          say:"Stand on a bathroom scale in an elevator. The scale reads the normal force, not your weight. Take up as positive. Two forces act on you: the normal force N up, and gravity m g down. The second law says N minus m g equals m a, where a is the elevator's acceleration. So N equals m times g plus a. Accelerating upward, the reading exceeds your weight and you feel heavy. Accelerating downward, a is negative and you feel light. Moving at constant velocity, a is zero and the scale reads m g, whichever way you move. And if the cable snaps, a equals minus g, the scale reads zero: that is what astronauts call weightlessness.",
+          board:[
+            {label:"Second law, up positive", tex:"N - mg = ma"},
+            {tex:"N = m\\,(g + a)", kind:"key"},
+            {label:"Cases", text:"a > 0: heavy · a = 0: normal (any constant v) · a = −g: weightless.", kind:"note"}
+          ],
+          action(c){
+       dPoly(c, [[2,0],[8,0],[8,7],[2,7]], {stroke:DIMC, w:2.5});
+       boxAt(c, 5,0.0, 2.4,0.35, {fill:'rgba(127,184,232,.6)', stroke:'#2E6DA4'});
+       circleAt(c, 5,3.6, 0.55, {fill:'#c98f52', stroke:'#8a5a24'});
+       dLine(c, [[5,3.05],[5,0.4]], {color:'#c98f52', w:6});
+       arrow(c, 5.8,0.4, 5.8,3.0, {color:GREEN, w:3, label:'N', fs:14, side:-1});
+       arrow(c, 4.2,3.6, 4.2,1.4, {color:RED, w:3, label:'mg', fs:14});
+       arrow(c, 9.0,2.5, 9.0,5.0, {color:GOLD, w:3, label:'a', fs:14});
+     }
+        },
+        { map:4, title:"The Atwood machine",
+          think:"Both masses share one rope and one acceleration magnitude. Write a second law for each.",
+          model:"Add the equations: T cancels; a = (m₂ − m₁)g/(m₁ + m₂).",
+          pose:"write", solo:true,
+          say:"The Atwood machine: two masses over a light, frictionless pulley, m two heavier than m one. One rope means one tension T and one acceleration magnitude a, with m two going down and m one going up. Choose the positive direction for each mass to match its motion. For m one: T minus m one g equals m one a. For m two: m two g minus T equals m two a. Add the two equations: the tension cancels, leaving m two minus m one, times g, equals m one plus m two, times a. So a equals m two minus m one over the total, times g. Substitute back into the first equation to find the tension: T equals two m one m two g over m one plus m two.",
+          board:[
+            {label:"m₁ (up)", tex:"T - m_1 g = m_1 a"},
+            {label:"m₂ (down)", tex:"m_2 g - T = m_2 a"},
+            {label:"Add: T cancels", tex:"a = \\frac{m_2 - m_1}{m_1 + m_2}\\,g", kind:"key"},
+            {label:"Back-substitute", tex:"T = m_1(g + a) = \\frac{2m_1 m_2}{m_1 + m_2}\\,g", kind:"answer"}
+          ],
+          action(c){
+       circleAt(c, 5,6.3, 0.9, {stroke:CHALKC});
+       dLine(c, [[4.1,6.3],[4.1,3.6]], {color:CHALKC, w:2});
+       dLine(c, [[5.9,6.3],[5.9,2.2]], {color:CHALKC, w:2});
+       boxAt(c, 4.1,2.6, 1.2,1.0, {fill:'rgba(127,184,232,.6)', stroke:'#2E6DA4'});
+       boxAt(c, 5.9,0.8, 1.5,1.4, {});
+       label(c, 2.4,3.0, 'm₁', {fs:14, color:BLUE});
+       label(c, 7.0,1.4, 'm₂', {fs:14, color:GOLD});
+       arrow(c, 2.9,3.2, 2.9,4.8, {color:GREEN, w:2.5, label:'a', fs:13, side:-1});
+       arrow(c, 8.2,2.6, 8.2,1.0, {color:GREEN, w:2.5, label:'a', fs:13});
+     }
+        },
+        { map:5, title:"Checks: limits of the Atwood results",
+          think:"What should happen if m₁ = m₂? If m₁ → 0?",
+          model:"Equal masses ⇒ a = 0, T = mg. m₁ → 0 ⇒ a = g, T = 0.",
+          pose:"think", solo:true,
+          say:"Now interrogate the formulas. Equal masses: the numerator is zero, so the acceleration is zero, and the tension is two m squared g over two m, just m g: each mass simply hangs. Correct. Let m one shrink to nothing: the acceleration tends to g, free fall for m two, and the tension tends to zero, since nothing resists. Correct. Units: a ratio of masses times g is an acceleration, and the tension is mass times acceleration, a force. And a subtle check: the tension always lies between m one g and m two g, heavy enough to lift m one, too weak to hold m two. A formula that passes every limit you can think of has earned your trust.",
+          board:[
+            {label:"m₁ = m₂", tex:"a = 0,\\quad T = mg\\;\\checkmark"},
+            {label:"m₁ → 0", tex:"a \\to g,\\quad T \\to 0\\;\\checkmark"},
+            {label:"Bracket", tex:"m_1 g < T < m_2 g\\;\\checkmark", kind:"answer"},
+            {label:"Chapter in one line", text:"Free-body diagram → ΣF = ma on each body → solve → test limits.", kind:"key"}
+          ],
+          action(c){
+       dFlow(c, ['ΣF = dp/dt (momentum form)','third law ⇒ momentum conserved','incline: angle geometry','elevator: N = m(g + a)','Atwood: add equations, T cancels','checks: limits and brackets']);
      }
         },
       ]
@@ -2019,8 +2175,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2112,7 +2269,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2121,7 +2278,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

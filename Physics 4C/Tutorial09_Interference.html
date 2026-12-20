@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -620,7 +621,7 @@
       if(instant){ draw(1); if(done) done(); return; }
       const t0 = performance.now();
       function frame(t){
-        const u = Math.min(1,(t - t0)/dur);
+        const u = Math.max(0, Math.min(1,(t - t0)/dur));
         draw(1 - Math.pow(1 - u,3));
         if(u < 1) running.push(requestAnimationFrame(frame)); else if(done) done();
       }
@@ -838,6 +839,32 @@
       }
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -977,6 +1004,128 @@
        arrow(c, 5.0,1.95, 5.0,0.3, {color:PURPLE, w:2.2, label:'fringes counted here', fs:11, side:-1});
        label(c, 6.2,4.3, 'two errands, reunited:', {fs:11.5, color:'#8A5A24', italic:true});
        label(c, 6.2,3.75, 'one fringe per λ of change', {fs:11.5, color:'#8A5A24', italic:true});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving the patterns of interference",
+      problem:"Professor Ahsan derives the path difference d sin θ for two slits, the positions and spacing of the bright fringes, the two-slit intensity I₀cos²(πd sin θ/λ) by adding phasors, the conditions for thin-film interference including the half-wave phase shift, and the Michelson fringe count.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Path difference","Fringe positions","Intensity","Thin films","Michelson","Checks"],
+      steps:[
+        { map:0, title:"Path difference from two slits",
+          think:"For a distant screen, the two rays to a point at angle θ are nearly parallel. How much farther does the lower one travel?",
+          model:"Δ = d sin θ; bright when d sin θ = mλ, dark when (m + ½)λ.",
+          pose:"write", solo:true,
+          say:"Two narrow slits a distance d apart are lit by the same wave, so they act as two in-phase sources. Consider a point on a distant screen in the direction theta. The two rays heading there are practically parallel. Drop a perpendicular from the upper slit onto the lower ray: the extra distance travelled by the lower ray is the short side of a right triangle with hypotenuse d and angle theta, so the path difference is d sin theta. If that difference is a whole number of wavelengths, crests meet crests and the light is bright: d sin theta equals m lambda. If it is a half-integer number, crests meet troughs and cancel: d sin theta equals m plus a half, lambda.",
+          board:[
+            {label:"Parallel rays", tex:"\\Delta = d\\sin\\theta"},
+            {label:"Bright (constructive)", tex:"d\\sin\\theta = m\\lambda", kind:"key"},
+            {label:"Dark (destructive)", tex:"d\\sin\\theta = \\left(m + \\tfrac12\\right)\\lambda", kind:"key"}
+          ],
+          action(c){
+       dLine(c, [[1.0,0.0],[1.0,2.4]], {color:CHALKC, w:4}); dLine(c, [[1.0,2.8],[1.0,3.8]], {color:CHALKC, w:4}); dLine(c, [[1.0,4.2],[1.0,6.8]], {color:CHALKC, w:4});
+       const th = 0.45;
+       dLine(c, [[1.0,4.0],[1.0+8*Math.cos(th),4.0+8*Math.sin(th)]], {color:GOLD, w:2.5});
+       dLine(c, [[1.0,2.6],[1.0+8*Math.cos(th),2.6+8*Math.sin(th)]], {color:GOLD, w:2.5});
+       const fx = 1.0 + 1.4*Math.sin(th)*Math.cos(th), fy = 2.6 + 1.4*Math.sin(th)*Math.sin(th);
+       dLine(c, [[1.0,4.0],[fx,fy]], {color:BLUE, w:2, dash:'4,3'});
+       dLine(c, [[1.0,2.6],[fx,fy]], {color:RED, w:4});
+       label(c, 1.9,1.2, 'd sin θ', {fs:13, color:RED});
+       label(c, 0.3,3.3, 'd', {fs:13, color:CHALKC});
+     }
+        },
+        { map:1, title:"Fringe positions on the screen",
+          think:"With the screen at distance L and small θ, relate y to θ.",
+          model:"y_m = mλL/d; spacing Δy = λL/d.",
+          pose:"write", solo:true,
+          say:"Put the screen a distance L away, much larger than d. A point at height y above the centre lies at angle theta with tan theta equal to y over L. Bright fringes are close to the centre for visible light, so theta is small, and tan theta, sin theta and theta are all nearly equal. Then the bright-fringe condition d sin theta equals m lambda becomes d y over L equals m lambda, so y m equals m lambda L over d. The fringes are equally spaced by lambda L over d. This is how Thomas Young measured the wavelength of light in eighteen oh three: with d a fraction of a millimetre and L a metre or so, the tiny wavelength is magnified into fringes millimetres apart.",
+          board:[
+            {label:"Small angles", tex:"\\sin\\theta \\approx \\tan\\theta = \\frac yL"},
+            {tex:"y_m = \\frac{m\\lambda L}{d},\\qquad \\Delta y = \\frac{\\lambda L}{d}", kind:"key"},
+            {label:"Young's measurement", tex:"\\lambda = \\frac{d\\,\\Delta y}{L}", kind:"answer"}
+          ],
+          action(c){
+       dLine(c, [[9.4,0.0],[9.4,6.8]], {color:CHALKC, w:3});
+       for(let m=-3;m<=3;m++) dPoly(c, [[9.0,3.3+m*0.95-0.18],[9.4,3.3+m*0.95-0.18],[9.4,3.3+m*0.95+0.18],[9.0,3.3+m*0.95+0.18]], {fill:GOLD});
+       circleAt(c, 0.6,3.6, 0.1, {fill:CHALKC}); circleAt(c, 0.6,3.0, 0.1, {fill:CHALKC});
+       dLine(c, [[0.6,3.3],[9.4,3.3]], {color:DIMC, w:1.4, dash:'5,4'});
+       dLine(c, [[0.6,3.3],[9.4,5.2]], {color:DIMC, w:1.4, dash:'5,4'});
+       arrow(c, 0.6,0.4, 9.4,0.4, {color:DIMC, w:1.8, label:'L', fs:13, at:'mid', side:-1});
+       label(c, 10.2,4.25, 'Δy', {fs:12, color:GOLD});
+     }
+        },
+        { map:2, title:"The two-slit intensity by phasors",
+          think:"Two waves of amplitude E₀ differ in phase by φ = 2πd sin θ/λ. Add them as rotating arrows.",
+          model:"E_P = 2E₀|cos(φ/2)| ⇒ I = I₀cos²(πd sin θ/λ).",
+          pose:"write", solo:true,
+          say:"How bright is the screen between the maxima? Each slit sends a wave of amplitude E nought. A path difference d sin theta means a phase difference phi equals two pi d sin theta over lambda. Represent each wave as an arrow of length E nought, the second rotated by phi. Add them tip to tail. The two arrows and their sum form an isosceles triangle, and the sum's length is two E nought cos of phi over two. Intensity goes as amplitude squared, so I equals four E nought squared cos squared phi over two, which we write I nought cos squared of pi d sin theta over lambda, with I nought the peak intensity. The maxima reach four times one slit's intensity; the minima fall exactly to zero. Energy is not created, only redistributed: the average is twice one slit, as it should be.",
+          board:[
+            {label:"Phase difference", tex:"\\phi = \\frac{2\\pi}{\\lambda}\\,d\\sin\\theta"},
+            {label:"Add phasors", tex:"E_P = 2E_0\\left|\\cos\\frac\\phi2\\right|"},
+            {tex:"I = I_0\\cos^2\\left(\\frac{\\pi d\\sin\\theta}{\\lambda}\\right)", kind:"key"}
+          ],
+          action(c){
+       arrow(c, 0.8,1.0, 4.8,1.0, {color:GOLD, w:3, label:'E₀', fs:13, side:-1});
+       arrow(c, 4.8,1.0, 4.8+4*Math.cos(0.9),1.0+4*Math.sin(0.9), {color:BLUE, w:3, label:'E₀', fs:13, side:-1});
+       arrow(c, 0.8,1.0, 4.8+4*Math.cos(0.9),1.0+4*Math.sin(0.9), {color:GREEN, w:3.5, label:'2E₀cos(φ/2)', fs:12, at:'mid'});
+       arc(c, 4.8,1.0, 1.0, 0, 51.6, {color:'#888', label:'φ'});
+     }
+        },
+        { map:3, title:"Thin-film interference",
+          think:"Reflection off a higher-index medium adds a half-wave shift. Count the shifts for a soap film in air, then add the path 2t inside.",
+          model:"One shift: bright when 2t = (m + ½)λ/n; dark when 2t = mλ/n.",
+          pose:"write", solo:true,
+          say:"A soap film of thickness t and index n sits in air. Light reflects from both its top and bottom surfaces, and the two reflected waves interfere. Two effects set their phase difference. First, a wave reflecting off a medium with higher index is flipped, a half-wavelength shift, like a string pulse reflecting from a fixed end; reflecting off a lower index, it is not. Here, the top reflection, air to soap, flips; the bottom one, soap to air, does not. Second, the lower wave travels an extra two t, at nearly normal incidence, inside the film where the wavelength is lambda over n. With one flip, bright needs two t equal to m plus a half, times lambda over n, and dark needs two t equals m lambda over n. Very thin films, t near zero, are dark: soap films go black just before they pop.",
+          board:[
+            {label:"Half-wave shift", text:"Reflection off higher n flips the wave; off lower n doesn't.", kind:"warn"},
+            {label:"Extra path in the film", tex:"2t\\ \\text{ with wavelength } \\lambda_n = \\frac{\\lambda}{n}"},
+            {tex:"\\text{One flip: bright } 2nt = \\left(m + \\tfrac12\\right)\\lambda,\\quad \\text{dark } 2nt = m\\lambda", kind:"key"}
+          ],
+          action(c){
+       dPoly(c, [[-0.5,2.0],[10.6,2.0],[10.6,3.6],[-0.5,3.6]], {fill:'rgba(195,154,224,.3)', stroke:PURPLE});
+       dLine(c, [[1.0,6.6],[3.0,3.6],[5.0,6.6]], {color:GOLD, w:2.5});
+       dLine(c, [[3.0,3.6],[4.0,2.0],[5.0,3.6],[7.0,6.6]], {color:GREEN, w:2.5});
+       label(c, 2.6,4.4, 'flip', {fs:12, color:RED}); label(c, 4.4,1.4, 'no flip', {fs:12, color:CHALKC});
+       label(c, 9.2,2.8, 'n, thickness t', {fs:12, color:PURPLE, anchor:'middle'});
+       label(c, 9.0,6.2, 'air', {fs:12, color:CHALKC});
+     }
+        },
+        { map:4, title:"The Michelson interferometer",
+          think:"Moving one mirror by d changes the round-trip path by 2d. How many fringes pass?",
+          model:"N = 2d/λ.",
+          pose:"write", solo:true,
+          say:"A Michelson interferometer splits a beam in two with a half-silvered mirror, sends each half to a mirror and back, and recombines them. The brightness at the detector depends on the difference in path lengths of the two arms. Move one mirror a distance d: its beam's round trip changes by two d. Every change of one wavelength in path shifts the pattern by one fringe. So the number of fringes that pass is N equals two d over lambda. Counting fringes measures distances to a fraction of a wavelength. Michelson and Morley used it to search for the ether, and found nothing, which paved the way to relativity. Gravitational-wave detectors today are Michelson interferometers with four-kilometre arms.",
+          board:[
+            {label:"Round trip", tex:"\\Delta(\\text{path}) = 2d"},
+            {tex:"N = \\frac{2d}{\\lambda}", kind:"key"},
+            {label:"Uses", text:"Michelson–Morley (no ether); LIGO (gravitational waves).", kind:"note"}
+          ],
+          action(c){
+       dLine(c, [[3.4,2.6],[5.0,4.2]], {color:CHALKC, w:3});
+       dLine(c, [[-0.4,3.4],[4.2,3.4],[9.2,3.4]], {color:GOLD, w:2.2});
+       dLine(c, [[4.2,3.4],[4.2,7.0]], {color:GOLD, w:2.2});
+       dLine(c, [[9.2,2.4],[9.2,4.4]], {color:CHALKC, w:5}); dLine(c, [[3.2,7.0],[5.2,7.0]], {color:CHALKC, w:5});
+       dLine(c, [[4.2,3.4],[4.2,0.0]], {color:GREEN, w:2.2});
+       label(c, 4.2,-0.5, 'detector', {fs:12, color:GREEN, anchor:'middle'});
+       arrow(c, 9.6,4.8, 10.4,4.8, {color:RED, w:2.5, label:'d', fs:12});
+     }
+        },
+        { map:5, title:"Checks",
+          think:"Check the fringe spacing when d grows, and the intensity average over a fringe.",
+          model:"Larger d ⇒ closer fringes ✓; ⟨cos²⟩ = ½ ⇒ average = 2 × one slit ✓.",
+          pose:"think", solo:true,
+          say:"Checks. Wider slit separation squeezes the fringes together, inversely with d, and longer wavelengths spread them out: red fringes are wider than blue, which is why white light gives coloured fringes with a white centre, where every colour has m equals zero. The intensity formula averaged over a fringe is one half I nought, which is twice one slit's intensity, so energy is conserved. Units of lambda L over d: metres times metres over metres, metres. The thin-film condition for a film between two higher-index layers has two flips, which cancel, so the rule reverses. Always count the flips before using a formula. And everything here rested on one fact: waves add.",
+          board:[
+            {label:"Energy", tex:"\\langle I\\rangle = \\tfrac12 I_0 = 2I_1\\;\\checkmark"},
+            {label:"Colour", text:"Δy ∝ λ: red fringes wider; centre white.", kind:"note"},
+            {label:"Thin films", text:"Two flips cancel: swap the bright and dark rules.", kind:"warn"}
+          ],
+          action(c){
+       dFlow(c, ['path difference: d sin θ','fringes: y_m = mλL/d','phasors: I = I₀ cos²(πd sinθ/λ)','thin film: count flips, add 2nt','Michelson: N = 2d/λ','checks: energy, colour, flips']);
      }
         },
       ]
@@ -1986,8 +2135,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2079,7 +2229,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2088,7 +2238,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

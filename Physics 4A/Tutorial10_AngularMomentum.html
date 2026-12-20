@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -620,7 +621,7 @@
       if(instant){ draw(1); if(done) done(); return; }
       const t0 = performance.now();
       function frame(t){
-        const u = Math.min(1,(t - t0)/dur);
+        const u = Math.max(0, Math.min(1,(t - t0)/dur));
         draw(1 - Math.pow(1 - u,3));
         if(u < 1) running.push(requestAnimationFrame(frame)); else if(done) done();
       }
@@ -837,6 +838,32 @@
       return g;
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -971,6 +998,131 @@
        el('ellipse',{cx:M.X(5), cy:M.Y(5.3), rx:2.3*M.s, ry:0.6*M.s, fill:'none', stroke:'#888','stroke-dasharray':'6,5','stroke-width':2},c.svg);
        arrow(c, 3.4,5.9, 2.7,5.25, {color:GOLD, w:2.5, label:'Ω = τ/L', fs:13, side:-1});
        label(c, 0.15,-0.35, 'torque redirects L — the axis sweeps a cone', {fs:10, color:'#8A5A24', italic:true});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving angular momentum and rolling results",
+      problem:"Professor Ahsan derives dL/dt = τ for a particle, L = Iω for a rigid body, angular-momentum conservation and the skater's energy gain, the energy of a rolling object, and the acceleration of a body rolling down an incline.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["dL/dt = τ","L = Iω","Conservation","Rolling K","Incline race","Checks"],
+      steps:[
+        { map:0, title:"Torque changes angular momentum",
+          think:"Differentiate L = r × p with the product rule. What is v × p?",
+          model:"v × mv = 0, so dL/dt = r × F = τ.",
+          pose:"write", solo:true,
+          say:"Define the angular momentum of a particle about an origin as L equals r cross p. Differentiate with the product rule, keeping the order of the cross products. The first term is d r d t cross p, which is v cross m v. A vector crossed with a parallel vector is zero, so that term vanishes. The second term is r cross d p d t, and d p d t is the net force. So d L d t equals r cross F, which is the torque. This is the rotational form of Newton's second law, derived from the translational one. It holds for any origin, provided the torque and the angular momentum are measured about the same point.",
+          board:[
+            {label:"Definition", tex:"\\vec L = \\vec r\\times\\vec p"},
+            {label:"Product rule", tex:"\\frac{d\\vec L}{dt} = \\underbrace{\\vec v\\times m\\vec v}_{0} + \\vec r\\times\\frac{d\\vec p}{dt}"},
+            {tex:"\\frac{d\\vec L}{dt} = \\vec r\\times\\vec F = \\vec\\tau", kind:"key"}
+          ],
+          action(c){
+       circleAt(c, 1.0,1.0, 0.12, {fill:CHALKC}); label(c, 0.4,0.4, 'O', {fs:13, color:CHALKC});
+       arrow(c, 1.0,1.0, 6.0,3.6, {color:DIMC, w:2.5, label:'r', fs:14, at:'mid', side:-1});
+       circleAt(c, 6.0,3.6, 0.2, {fill:GOLD, stroke:GOLD});
+       arrow(c, 6.0,3.6, 7.2,6.4, {color:GREEN, w:3, label:'p', fs:14});
+       arrow(c, 6.0,3.6, 9.0,3.0, {color:RED, w:3, label:'F', fs:14});
+       label(c, 4.8,6.8, 'L = r × p,  τ = r × F', {fs:13, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:1, title:"L = Iω for a rigid body",
+          think:"For rotation about a fixed axis, each particle has L = mᵢrᵢvᵢ with vᵢ = rᵢω. Sum.",
+          model:"L_z = Σmᵢrᵢ²ω = Iω.",
+          pose:"write", solo:true,
+          say:"Now a rigid body spinning about a fixed axis. Each particle moves in a circle of radius r i, with velocity perpendicular to its radius, so the size of its angular momentum about the axis is m i r i v i. The speed is r i omega, so each contributes m i r i squared omega. Sum them: the component of angular momentum along the axis is the sum of m i r i squared, times omega. The bracket is the moment of inertia again. So L equals I omega, and combining with the previous step, the net external torque equals I d omega d t, which is I alpha: the same rotational law we derived before, now as a special case of the more general d L d t equals tau.",
+          board:[
+            {label:"One particle", tex:"L_i = m_i r_i v_i = m_i r_i^2\\omega"},
+            {tex:"L_z = \\Big(\\sum m_i r_i^2\\Big)\\omega = I\\omega", kind:"key"},
+            {label:"Recovers", tex:"\\tau_z = \\frac{dL_z}{dt} = I\\alpha\\quad(I \\text{ fixed})"}
+          ],
+          action(c){
+       dashLine(c, 4.5,0, 4.5,7.0, {});
+       circleAt(c, 4.5,3.3, 2.6, {stroke:DIMC});
+       circleAt(c, 7.1,3.3, 0.2, {fill:GOLD, stroke:GOLD});
+       arrow(c, 4.5,3.3, 7.0,3.3, {color:DIMC, w:2, label:'rᵢ', fs:13, at:'mid', side:-1});
+       arrow(c, 7.1,3.3, 7.1,5.6, {color:GREEN, w:3, label:'vᵢ = rᵢω', fs:12});
+       arrow(c, 4.5,6.0, 4.5,7.4, {color:GOLD, w:3.5, label:'L', fs:14});
+     }
+        },
+        { map:2, title:"Conservation and the spinning skater",
+          think:"With no external torque, L is constant. If I halves, what happens to ω and to K?",
+          model:"I₁ω₁ = I₂ω₂; K₂/K₁ = I₁/I₂ > 1: the arms do work.",
+          pose:"point", solo:true,
+          say:"If the net external torque is zero, d L d t is zero and angular momentum is conserved. A spinning skater pulls in her arms, reducing her moment of inertia from I one to I two. Then I one omega one equals I two omega two, so the spin rate rises by the factor I one over I two. What about kinetic energy? Write it as L squared over two I. L is fixed, so the energy goes up by the same factor, I one over I two. That energy is not free: her muscles did positive work pulling her arms inward against what feels like an outward tug. Angular momentum is conserved; kinetic energy is not.",
+          board:[
+            {label:"No external torque", tex:"I_1\\omega_1 = I_2\\omega_2", kind:"key"},
+            {label:"Energy in terms of L", tex:"K = \\tfrac12 I\\omega^2 = \\frac{L^2}{2I} \\;\\Rightarrow\\; \\frac{K_2}{K_1} = \\frac{I_1}{I_2}"},
+            {label:"Who pays?", text:"The skater's muscles do work pulling the arms in.", kind:"note"}
+          ],
+          action(c){
+       circleAt(c, 2.6,3.4, 0.5, {fill:'#c98f52', stroke:'#8a5a24'});
+       dLine(c, [[0.3,3.4],[4.9,3.4]], {color:'#c98f52', w:6});
+       arc(c, 2.6,3.4, 2.6, 20, 160, {color:GREEN});
+       label(c, 2.6,6.4, 'I₁, ω₁', {fs:14, color:GREEN, anchor:'middle'});
+       circleAt(c, 7.6,3.4, 0.5, {fill:'#c98f52', stroke:'#8a5a24'});
+       dLine(c, [[6.8,3.4],[8.4,3.4]], {color:'#c98f52', w:6});
+       arc(c, 7.6,3.4, 1.4, 0, 340, {color:GOLD});
+       label(c, 7.6,6.4, 'I₂ < I₁, ω₂ > ω₁', {fs:14, color:GOLD, anchor:'middle'});
+     }
+        },
+        { map:3, title:"Kinetic energy of a rolling body",
+          think:"Rolling = translation of the cm + rotation about the cm. What links v_cm and ω without slipping?",
+          model:"v_cm = Rω; K = ½Mv² + ½I_cmω² = ½(M + I_cm/R²)v².",
+          pose:"write", solo:true,
+          say:"A rolling wheel is doing two things at once: its centre moves forward at v c m, and it spins about the centre at omega. If it does not slip, the contact point is momentarily at rest, which links the two: v c m equals R omega. One can show that the total kinetic energy splits neatly into the kinetic energy of the centre of mass plus the rotational energy about the centre of mass: one half M v squared plus one half I c m omega squared. Replace omega with v over R. The kinetic energy becomes one half, times M plus I c m over R squared, times v squared. The rolling body behaves as if it had an extra effective mass, I over R squared, from its spin.",
+          board:[
+            {label:"No slipping", tex:"v_{\\rm cm} = R\\omega"},
+            {label:"Split the energy", tex:"K = \\tfrac12 Mv_{\\rm cm}^2 + \\tfrac12 I_{\\rm cm}\\omega^2"},
+            {tex:"K = \\tfrac12\\left(M + \\frac{I_{\\rm cm}}{R^2}\\right)v_{\\rm cm}^2", kind:"key"}
+          ],
+          action(c){
+       ground(c, 0, 10.5, 0.4);
+       circleAt(c, 4.5,2.6, 2.2, {stroke:CHALKC, w:2.5});
+       circleAt(c, 4.5,2.6, 0.12, {fill:CHALKC});
+       arrow(c, 4.5,2.6, 6.8,2.6, {color:GREEN, w:3, label:'v', fs:13});
+       arrow(c, 4.5,4.8, 8.8,4.8, {color:GREEN, w:3, label:'2v', fs:13});
+       circleAt(c, 4.5,0.4, 0.15, {fill:RED, stroke:RED});
+       label(c, 4.5,-0.4, 'contact point: at rest', {fs:12, color:RED, anchor:'middle'});
+     }
+        },
+        { map:4, title:"Rolling down an incline",
+          think:"Use energy: Mgh = ½(M + I/R²)v². Which shapes win the race?",
+          model:"a = g sin θ / (1 + I/MR²); smaller I/MR² wins.",
+          pose:"write", solo:true,
+          say:"Release a round object from rest at height h on an incline and let it roll without slipping. Static friction at the contact point does no work, since that point does not move, so mechanical energy is conserved. M g h equals one half, times M plus I over R squared, times v squared. Write I equals c M R squared, where c is a pure number set by the shape: one for a hoop, one half for a solid disk, two fifths for a solid sphere. The mass cancels, and v squared equals two g h over one plus c. Since v squared equals two a times the distance along the slope, the acceleration is g sin theta over one plus c. Solid spheres beat disks, and disks beat hoops, whatever their size or mass.",
+          board:[
+            {label:"Energy", tex:"Mgh = \\tfrac12 M(1 + c)v^2,\\qquad I = cMR^2"},
+            {tex:"v = \\sqrt{\\frac{2gh}{1 + c}},\\qquad a = \\frac{g\\sin\\theta}{1 + c}", kind:"key"},
+            {label:"The race", text:"Sphere (c = 2/5) > disk (1/2) > hoop (1). Size and mass don't matter.", kind:"answer"}
+          ],
+          action(c){
+       const th = 25*Math.PI/180;
+       dLine(c, [[0,0],[9.8,0],[0,9.8*Math.tan(th)],[0,0]], {color:DIMC, w:2.5});
+       const pos = (s) => [s*Math.cos(th), 9.8*Math.tan(th) - s*Math.sin(th)];
+       [[7.4,0.45,BLUE,'sphere'],[6.4,0.45,GOLD,'disk'],[5.0,0.45,RED,'hoop']].forEach(([s,r,col,nm]) => {
+         const [x,y] = pos(s); const nx = Math.sin(th), ny = Math.cos(th);
+         circleAt(c, x + r*nx, y + r*ny, r, {stroke:col, w:3});
+         label(c, x + r*nx + 0.3, y + r*ny + 0.9, nm, {fs:12, color:col});
+       });
+       arc(c, 9.8,0, 1.5, 155, 180, {color:'#888', label:'θ'});
+     }
+        },
+        { map:5, title:"Checks: limits",
+          think:"What does a = g sin θ/(1 + c) give for c = 0? What does the skater formula give if I is unchanged?",
+          model:"c = 0 ⇒ frictionless block result ✓; I₁ = I₂ ⇒ no change ✓.",
+          pose:"think", solo:true,
+          say:"Checks. Put c to zero, a body with all its mass at the axis, and the rolling acceleration becomes g sin theta, the frictionless sliding block: no energy goes into spin. A hoop, c equals one, rolls with exactly half that acceleration, because half its kinetic energy is rotational. In the skater formula, if I does not change, omega and K stay the same. Units: L equals I omega is kilogram metres squared per second, and torque times time has the same units, as d L d t equals tau demands. Finally, the contact point of a rolling wheel is at rest and the top moves at twice v c m; a photograph of a moving bicycle wheel shows sharp spokes at the bottom and a blur at the top.",
+          board:[
+            {label:"Point-mass limit", tex:"c = 0 \\Rightarrow a = g\\sin\\theta\\;\\checkmark"},
+            {label:"Hoop", tex:"c = 1 \\Rightarrow a = \\tfrac12 g\\sin\\theta,\\; K_{\\rm rot} = K_{\\rm trans}\\;\\checkmark"},
+            {label:"Units", tex:"[I\\omega] = [\\tau\\,t] = \\mathrm{kg\\,m^2/s}\\;\\checkmark", kind:"answer"}
+          ],
+          action(c){
+       dFlow(c, ['L = r × p ⇒ dL/dt = τ','rigid body: L = Iω','τ = 0 ⇒ I₁ω₁ = I₂ω₂','rolling: K = ½(M + I/R²)v²','incline: a = g sinθ/(1 + c)','checks: limits and units']);
      }
         },
       ]
@@ -1955,8 +2107,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2048,7 +2201,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2057,7 +2210,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

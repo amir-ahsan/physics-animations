@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -620,7 +621,7 @@
       if(instant){ draw(1); if(done) done(); return; }
       const t0 = performance.now();
       function frame(t){
-        const u = Math.min(1,(t - t0)/dur);
+        const u = Math.max(0, Math.min(1,(t - t0)/dur));
         draw(1 - Math.pow(1 - u,3));
         if(u < 1) running.push(requestAnimationFrame(frame)); else if(done) done();
       }
@@ -973,6 +974,207 @@
          const y = 6.9 - i*1.4;
          label(c, 3.2, y, (i+1)+'. '+sq, {fs:15, color:'#7A5A28'});
          if(i<5) arrow(c, 2.5, y-0.35, 2.5, y-1.0, {color:GOLD, w:2, head:7});
+       });
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving the work–energy theorem, step by step",
+      problem:"Professor Ahsan derives every result of this chapter from Newton’s second law: the work–energy theorem for constant forces, varying forces and curved paths; the work of a spring and of gravity; and power.",
+      goal:"Goal → every formula earned",
+      sim:{label:"work-energy theorem: area under F(x)", url:"../Simulations/sim4A_10_interactive.html"},
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Constant F","Any F(x)","Curved path","Spring","Gravity","Power","Checks","Assumptions"],
+      steps:[
+        { map:0, title:"Constant force: Newton meets kinematics",
+          think:"With constant force the acceleration is constant. Which kinematics equation links speed and displacement without time?",
+          model:"v₂² = v₁² + 2aₓs. Multiply by ½m and the theorem falls out.",
+          pose:"write", solo:true,
+          say:"We begin where all of mechanics begins: Newton's second law. Let one constant net force push a particle along the x axis. Constant force means constant acceleration, F over m. Now recall the one kinematics equation with no time in it: v two squared equals v one squared plus two times the acceleration times the displacement s. Multiply every term by one half m. On the left, one half m v two squared minus one half m v one squared. On the right, m times the acceleration times s, which is just F times s, the work. So the total work equals the change in the quantity one half m v squared. That quantity earns a name: kinetic energy. Nothing was assumed beyond Newton.",
+          board:[
+            {label:"Newton II, constant net force", tex:"F_x = m a_x \\;\\Rightarrow\\; a_x = \\text{const}"},
+            {label:"Kinematics without t", tex:"v_2^2 = v_1^2 + 2a_x s", move:"× ½m"},
+            {tex:"\\tfrac12 m v_2^2 - \\tfrac12 m v_1^2 = (m a_x)\\,s = F_x s"},
+            {label:"Result", tex:"W_{\\rm tot} = K_2 - K_1,\\qquad K \\equiv \\tfrac12 m v^2", kind:"key"}
+          ],
+          action(c){
+       ground(c, -0.5, 10.5, 1.2);
+       boxAt(c, 1.6,1.2, 1.6,1.4, {fill:'rgba(201,143,82,.45)'});
+       boxAt(c, 7.6,1.2, 1.6,1.4, {});
+       arrow(c, 0.9,3.4, 2.5,3.4, {color:GREEN, w:3, label:'v₁', fs:14});
+       arrow(c, 6.9,3.4, 9.9,3.4, {color:GREEN, w:3, label:'v₂', fs:14});
+       arrow(c, 8.4,1.9, 9.9,1.9, {color:GOLD, w:3.5, label:'F', fs:15, side:-1});
+       arrow(c, 1.6,0.3, 7.6,0.3, {color:DIMC, dash:'6,5', w:2, label:'s', fs:14, side:-1});
+       label(c, 3.4,6.7, 'snapshot 1 → snapshot 2', {fs:13, color:'#8A5A24', italic:true});
+     }
+        },
+        { map:1, title:"Any force F(x): the chain-rule trick",
+          think:"If F varies with x, the acceleration is not constant. How do we rewrite dv/dt so that x becomes the variable?",
+          model:"aₓ = dv/dt = (dv/dx)(dx/dt) = v dv/dx.",
+          pose:"write", solo:true,
+          say:"Now let the force vary with position, so the constant acceleration formula is dead. The rescue is the chain rule. The acceleration is d v d t, which equals d v d x times d x d t. But d x d t is the velocity itself, so the acceleration equals v times d v d x. Put that inside the work integral. The integral of F d x becomes the integral of m v d v d x, d x. The d x's cancel, leaving the integral of m v d v, taken from v one to v two. That integral is one half m v two squared minus one half m v one squared. The same theorem, now true for ANY force that depends on position. The area under the force curve is the change in kinetic energy.",
+          board:[
+            {label:"Chain rule", tex:"a_x = \\frac{dv_x}{dt} = \\frac{dv_x}{dx}\\frac{dx}{dt} = v_x\\frac{dv_x}{dx}"},
+            {label:"Into the work integral", tex:"W_{\\rm tot} = \\int_{x_1}^{x_2} F_x\\,dx = \\int_{x_1}^{x_2} m v_x\\frac{dv_x}{dx}\\,dx"},
+            {tex:"= \\int_{v_1}^{v_2} m v_x\\,dv_x = \\tfrac12 m v_2^2 - \\tfrac12 m v_1^2"},
+            {label:"Same theorem, any F(x)", tex:"W_{\\rm tot} = \\Delta K", kind:"key"}
+          ],
+          action(c){
+       const {M} = c;
+       const f = x => 1.2 + 4.2*Math.sin(x*0.33) + 0.12*x;
+       axes2D(c, {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2}, {xlab:'x', ylab:'Fₓ(x)'});
+       shadeUnder(c, f, 1.5, 8.5, {color:'rgba(232,172,86,.22)'});
+       plotCurve(c, f, 0.2, 10.0, {color:GOLD, w:3.5});
+       shadePoly(c, [[5.0,0],[5.0,f(5.0)],[5.4,f(5.4)],[5.4,0]], {color:'rgba(127,184,232,.55)'});
+       label(c, 5.2,-0.55, 'dx', {fs:12, color:BLUE, anchor:'middle', italic:true});
+       label(c, 1.5,-0.55, 'x₁', {fs:13, color:'#8A5A24', anchor:'middle', italic:true});
+       label(c, 8.5,-0.55, 'x₂', {fs:13, color:'#8A5A24', anchor:'middle', italic:true});
+       label(c, 5.0,6.9, 'each strip: Fₓ dx = d(½mv²)', {fs:12, color:'#8A5A24', anchor:'middle', italic:true});
+     }
+        },
+        { map:2, title:"Curved paths: only the tangential force pays",
+          think:"Along a curve, F and v point in different directions. Which part of F can change the SPEED?",
+          model:"F·dl = m(dv/dt)·v dt = d(½m v·v). Only F∥ does work.",
+          pose:"point", solo:true,
+          say:"The real world curves, so go to three dimensions. A tiny piece of work is F dot d l, and the displacement d l is the velocity times d t. With Newton, F is m d v d t, so the tiny work is m times d v d t dot v, times d t. Now a lovely identity: the time derivative of v dot v is two v dot d v d t. So our tiny work is exactly d, of one half m v squared. Add the pieces along the path, and the total work is again K two minus K one. Notice what the dot product did. Split the force into a part along the path and a part perpendicular to it. The perpendicular part bends the path but does no work and never changes the speed. Only the tangential part pays.",
+          board:[
+            {label:"A tiny piece of work", tex:"dW = \\vec F\\cdot d\\vec l = \\vec F\\cdot\\vec v\\,dt = m\\frac{d\\vec v}{dt}\\cdot\\vec v\\,dt"},
+            {label:"Identity", tex:"\\frac{d}{dt}(\\vec v\\cdot\\vec v) = 2\\,\\vec v\\cdot\\frac{d\\vec v}{dt} \\;\\Rightarrow\\; dW = d\\!\\left(\\tfrac12 m v^2\\right)"},
+            {tex:"W_{\\rm tot} = \\int_1^2 \\vec F\\cdot d\\vec l = K_2 - K_1", kind:"key"},
+            {label:"Only F∥ does work", text:"F⊥ bends the path; F∥ changes the speed.", kind:"warn"}
+          ],
+          action(c){
+       const path = t => [0.4 + 9.2*t, 1.0 + 5.2*Math.sin(Math.PI*t*0.9)];
+       plotCurve(c, path, 0, 1, {color:DIMC, w:2.5, dash:'7,5'});
+       const t0 = 0.3, p = path(t0), d = 0.001, q = path(t0 + d);
+       const ux = (q[0]-p[0]), uy = (q[1]-p[1]), L = Math.hypot(ux,uy), tx = ux/L, ty = uy/L;
+       circleAt(c, p[0], p[1], 0.22, {fill:'#c98f52', stroke:'#8a5a24'});
+       arrow(c, p[0],p[1], p[0]+3.2*tx, p[1]+3.2*ty, {color:GREEN, w:3, label:'v', fs:14, side:-1});
+       const Fx = 3.2, Fy = 0.4;
+       arrow(c, p[0],p[1], p[0]+Fx, p[1]+Fy, {color:GOLD, w:3.5, label:'F', fs:15, side:-1});
+       const par = Fx*tx + Fy*ty;
+       arrow(c, p[0],p[1], p[0]+par*tx, p[1]+par*ty, {color:GOLD, dash:'5,4', w:2, label:'F∥', fs:12, at:'mid', side:-1});
+       const px = Fx - par*tx, py = Fy - par*ty;
+       arrow(c, p[0],p[1], p[0]+px, p[1]+py, {color:PURPLE, dash:'5,4', w:2, label:'F⊥', fs:12, side:1});
+       label(c, 6.6,0.6, 'F⊥ · v = 0: no work', {fs:13, color:PURPLE, italic:true});
+       label(c, 6.6,7.0, 'F∥ changes the speed', {fs:13, color:GOLD, italic:true});
+     }
+        },
+        { map:3, title:"Work of a spring, derived",
+          think:"The spring force is −kx. What is ∫(−kx)dx from x₁ to x₂, and what shape is the area?",
+          model:"W_spring = −½k(x₂² − x₁²). The area is a triangle, or a trapezoid.",
+          pose:"write", solo:true,
+          say:"Now apply the integral to the most famous varying force: Hooke's spring, F equals minus k x, where x is measured from the relaxed length. The work by the spring is the integral of minus k x, d x, from x one to x two. The antiderivative of x is one half x squared, so the work is minus one half k, times x two squared minus x one squared. Check it with geometry: starting from x one equals zero, the area under the line k x is a triangle, one half base times height, one half x times k x. The integral and the triangle agree. Stretching makes x two bigger than x one, so the spring's work is negative: it pulled backward the whole way. Your hand, pulling slowly, does the exact opposite.",
+          board:[
+            {label:"Hooke", tex:"F_{\\rm spring} = -kx \\quad (x \\text{ from equilibrium})"},
+            {label:"Integrate", tex:"W_{\\rm spring} = \\int_{x_1}^{x_2}(-kx)\\,dx = -\\tfrac12 k\\left(x_2^2 - x_1^2\\right)", kind:"key"},
+            {label:"Geometry check (x₁ = 0)", tex:"\\text{triangle} = \\tfrac12\\,(x)(kx) = \\tfrac12 kx^2 \\;\\checkmark"},
+            {label:"Your hand, slowly", tex:"W_{\\rm you} = -W_{\\rm spring} = +\\tfrac12 k\\left(x_2^2 - x_1^2\\right)", kind:"answer"}
+          ],
+          action(c){
+       axes2D(c, {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2}, {xlab:'x', ylab:'kx (your force)'});
+       const k = 0.7;
+       shadeUnder(c, x => k*x, 3.0, 8.5, {color:'rgba(232,172,86,.28)'});
+       plotCurve(c, x => k*x, 0, 9.6, {color:GOLD, w:3.5});
+       dashLine(c, 3.0,0, 3.0,k*3.0, {}); dashLine(c, 8.5,0, 8.5,k*8.5, {});
+       label(c, 3.0,-0.5, 'x₁', {fs:13, color:'#8A5A24', anchor:'middle', italic:true});
+       label(c, 8.5,-0.5, 'x₂', {fs:13, color:'#8A5A24', anchor:'middle', italic:true});
+       label(c, 6.0,1.3, '½k(x₂² − x₁²)', {fs:14, color:CHALKC, anchor:'middle'});
+       label(c, 3.4,7.0, 'trapezoid = big △ − small △', {fs:11, color:DIMC, italic:true});
+     }
+        },
+        { map:4, title:"Work of gravity: the path does not matter",
+          think:"Gravity is −mg ĵ. Which part of d l survives the dot product?",
+          model:"Only dy: W_grav = −mg(y₂ − y₁), whatever the route.",
+          pose:"point", solo:true,
+          say:"Next, gravity near the Earth's surface: a constant force, m g, straight down. Write the small displacement in components, d x i hat plus d y j hat. The dot product kills the horizontal part, so the tiny work is minus m g d y. Integrate from y one to y two: the work done by gravity is minus m g times y two minus y one. Look at what vanished: the path. Take the straight ramp, or the long wiggly road, or a staircase of horizontal and vertical pieces; the horizontal pieces contribute nothing, and the vertical pieces always add up to the same height change. That path independence is exactly what will let us define gravitational potential energy in the next tutorial.",
+          board:[
+            {label:"Components", tex:"\\vec F = -mg\\,\\hat\\jmath,\\qquad d\\vec l = dx\\,\\hat\\imath + dy\\,\\hat\\jmath"},
+            {tex:"dW = \\vec F\\cdot d\\vec l = -mg\\,dy"},
+            {label:"Integrate", tex:"W_{\\rm grav} = \\int_{y_1}^{y_2}(-mg)\\,dy = -mg\\,(y_2 - y_1)", kind:"key"},
+            {label:"Path independence", text:"Only the height change matters. This is the door to potential energy.", kind:"note"}
+          ],
+          action(c){
+       ground(c, -0.5, 10.5, 0.4);
+       const A = [1.0, 1.0], B = [8.8, 5.8];
+       circleAt(c, A[0], A[1], 0.18, {fill:GREEN, stroke:GREEN});
+       circleAt(c, B[0], B[1], 0.18, {fill:RED, stroke:RED});
+       label(c, 0.6,1.6, '1', {fs:14, color:GREEN});
+       label(c, 9.1,6.4, '2', {fs:14, color:RED});
+       plotCurve(c, t => [A[0] + (B[0]-A[0])*t, A[1] + (B[1]-A[1])*t], 0, 1, {color:GOLD, w:3, N:10});
+       plotCurve(c, t => [A[0] + (B[0]-A[0])*t, A[1] + (B[1]-A[1])*t + 1.6*Math.sin(2*Math.PI*t)], 0, 1, {color:BLUE, w:2.5, dash:'6,4'});
+       const stairs = [A, [3.0,1.0],[3.0,2.6],[5.6,2.6],[5.6,4.2],[7.4,4.2],[7.4,5.8], B];
+       el('polyline',{points:stairs.map(p => c.M.X(p[0])+','+c.M.Y(p[1])).join(' '), fill:'none', stroke:PURPLE,'stroke-width':2.2}, c.svg);
+       arrow(c, 9.8,3.6, 9.8,1.8, {color:RED, w:3, label:'mg', fs:14});
+       label(c, 0.2,6.9, 'three routes, one answer: −mg(y₂ − y₁)', {fs:13, color:'#8A5A24', italic:true});
+     }
+        },
+        { map:5, title:"Power: differentiate the work",
+          think:"dW = F·dl. Divide both sides by dt. What appears?",
+          model:"P = F·v, and for the NET force, P_net = dK/dt.",
+          pose:"write", solo:true,
+          say:"Power is the rate of working, d W d t. Since d W is F dot d l, divide by d t: d l over d t is the velocity, so the power is F dot v. Apply this to the net force and combine with the last derivation: the net power equals the rate of change of kinetic energy, d K d t. Here is a useful consequence. Suppose an engine delivers constant power P to a car starting from rest, ignoring losses. Then the kinetic energy grows linearly: one half m v squared equals P t. So the speed grows like the square root of time: v equals the square root of two P t over m. Doubling the speed takes four times as long, which is why the last few kilometres per hour are always the hardest.",
+          board:[
+            {label:"Definition", tex:"P = \\frac{dW}{dt} = \\vec F\\cdot\\frac{d\\vec l}{dt} = \\vec F\\cdot\\vec v", kind:"key"},
+            {label:"Net force", tex:"P_{\\rm net} = \\frac{dK}{dt}"},
+            {label:"Constant P from rest", tex:"\\tfrac12 m v^2 = Pt \\;\\Rightarrow\\; v(t) = \\sqrt{\\frac{2Pt}{m}}", kind:"answer"}
+          ],
+          action(c){
+       axes2D(c, {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2}, {xlab:'t', ylab:'v'});
+       plotCurve(c, t => 2.0*Math.sqrt(t), 0, 10, {color:GREEN, w:3.5, N:80});
+       dashLine(c, 2.25,0, 2.25,3.0, {}); dashLine(c, 9.0,0, 9.0,6.0, {});
+       dashLine(c, 0,3.0, 2.25,3.0, {}); dashLine(c, 0,6.0, 9.0,6.0, {});
+       label(c, 2.25,-0.5, 't', {fs:13, color:'#8A5A24', anchor:'middle', italic:true});
+       label(c, 9.0,-0.5, '4t', {fs:13, color:'#8A5A24', anchor:'middle', italic:true});
+       label(c, -0.4,3.0, 'v', {fs:13, color:'#8A5A24', anchor:'middle', italic:true});
+       label(c, -0.4,6.0, '2v', {fs:13, color:'#8A5A24', anchor:'middle', italic:true});
+       label(c, 5.0,7.1, 'v ∝ √t: twice the speed, four times the wait', {fs:11, color:GREEN, italic:true, anchor:'middle'});
+     }
+        },
+        { map:6, title:"Checks: units, circles and stopping distances",
+          think:"Can the results survive three tests: units, uniform circular motion, and a skidding car?",
+          model:"N·m = kg·m²/s² = J; F ⊥ v ⇒ constant speed; d = v₁²/(2μₖg).",
+          pose:"think", solo:true,
+          say:"A derivation is only trusted once it survives checks. First, units: a newton metre is a kilogram metre squared per second squared, exactly the units of one half m v squared. Second, uniform circular motion: the net force points to the centre, always perpendicular to the velocity, so F dot v is zero, no work is done, and the speed stays constant, just as we found with Newton. Third, a real use: a car skids to a stop on a level road. Only kinetic friction does work, minus mu k m g times the distance d. The final kinetic energy is zero. So minus mu k m g d equals minus one half m v one squared, and the mass cancels: d equals v one squared over two mu k g. Double the speed, and the stopping distance quadruples. Every driver should know that derivation.",
+          board:[
+            {label:"Units", tex:"[Fs] = \\mathrm{kg\\,\\tfrac{m}{s^2}\\cdot m} = \\mathrm{kg\\,\\tfrac{m^2}{s^2}} = [\\tfrac12 mv^2] = \\mathrm{J}\\;\\checkmark"},
+            {label:"Uniform circular motion", tex:"\\vec F_{\\rm net}\\perp\\vec v \\;\\Rightarrow\\; P_{\\rm net}=0 \\;\\Rightarrow\\; v=\\text{const}\\;\\checkmark"},
+            {label:"Skidding stop", tex:"-\\mu_k m g\\,d = 0 - \\tfrac12 m v_1^2 \\;\\Rightarrow\\; d = \\frac{v_1^2}{2\\mu_k g}", kind:"answer"},
+            {label:"Scaling", text:"Double the speed ⇒ four times the stopping distance.", kind:"warn"}
+          ],
+          action(c){
+       circleAt(c, 2.4, 4.4, 1.8, {dash:'6,5'});
+       circleAt(c, 2.4+1.8, 4.4, 0.18, {fill:'#c98f52', stroke:'#8a5a24'});
+       arrow(c, 4.2,4.4, 4.2,6.2, {color:GREEN, w:3, label:'v', fs:13});
+       arrow(c, 4.2,4.4, 2.9,4.4, {color:GOLD, w:3, label:'F', fs:13, side:-1});
+       label(c, 2.4,1.9, 'F ⊥ v ⇒ W = 0', {fs:12, color:PURPLE, anchor:'middle', italic:true});
+       ground(c, 5.6, 10.6, 3.0);
+       boxAt(c, 6.4,3.0, 1.2,0.9, {fill:'rgba(201,143,82,.45)'});
+       arrow(c, 5.8,4.4, 7.4,4.4, {color:GREEN, w:3, label:'v₁', fs:13});
+       boxAt(c, 9.8,3.0, 1.2,0.9, {});
+       label(c, 9.8,4.4, 'v = 0', {fs:12, color:GREEN, anchor:'middle'});
+       arrow(c, 6.4,2.3, 9.8,2.3, {color:DIMC, dash:'6,5', w:2, label:'d', fs:13, side:-1});
+       label(c, 8.1,0.4, 'd = v₁² / (2μₖg)', {fs:13, color:'#8A5A24', anchor:'middle'});
+     }
+        },
+        { map:7, title:"What the proof assumed",
+          think:"Every step used F = ma on ONE velocity. When might an object not have just one velocity?",
+          model:"The theorem is proved for a particle (or a rigid body in pure translation).",
+          pose:"talk", solo:true,
+          say:"Finally, read the fine print of our own proof. Every line used F equals m a with a single velocity v. That is a particle, or a rigid body sliding without rotating or deforming. For a spinning wheel, a compressed spring, or a person jumping, different parts move differently, and internal forces can do work. Then the simple statement needs care: we will meet rotational kinetic energy in Tutorial 9 and internal energy in thermodynamics. Within its assumptions, though, the theorem is exact, and every formula in this chapter was derived from Newton's second law with nothing borrowed. Now, to the examples.",
+          board:[
+            {label:"Assumed", text:"One velocity for the whole object: a particle, or pure translation.", kind:"warn"},
+            {label:"Beyond it", text:"Rotation → rotational KE (Tutorial 9). Deformation, internal forces → internal energy.", kind:"note"},
+            {label:"Chapter in one line", tex:"F = ma \\;\\Rightarrow\\; \\int\\vec F\\cdot d\\vec l = \\Delta\\!\\left(\\tfrac12 mv^2\\right),\\quad P = \\vec F\\cdot\\vec v", kind:"key"}
+          ],
+          action(c){
+       const flow = ['Newton II: F = ma','constant F → kinematics','any F(x) → chain rule','curved path → F·dl','spring, gravity → integrate','power → d/dt'];
+       flow.forEach((s,i) => {
+         const y = 6.9 - i*1.35;
+         label(c, 3.0, y, s, {fs:14, color:GOLD});
+         if(i < flow.length - 1) arrow(c, 2.4, y-0.3, 2.4, y-0.95, {color:GOLD, w:2, head:7});
        });
      }
         },
@@ -2037,8 +2239,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2130,7 +2333,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2139,7 +2342,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

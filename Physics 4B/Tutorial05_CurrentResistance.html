@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -620,7 +621,7 @@
       if(instant){ draw(1); if(done) done(); return; }
       const t0 = performance.now();
       function frame(t){
-        const u = Math.min(1,(t - t0)/dur);
+        const u = Math.max(0, Math.min(1,(t - t0)/dur));
         draw(1 - Math.pow(1 - u,3));
         if(u < 1) running.push(requestAnimationFrame(frame)); else if(done) done();
       }
@@ -850,6 +851,32 @@
       el('polygon',{points:P, fill:(opt.color || 'rgba(216,228,212,.18)'), stroke:'none'}, c.svg);
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -982,6 +1009,126 @@
          el('polyline',{points:pts.join(' '),fill:'none',stroke:RED,'stroke-width':2},c.svg); }
        label(c, 3.2,6.6, 'P = IV = I²R = V²/R, spent as heat', {fs:13, color:'#8A5A24', italic:true});
        label(c, 2.5,1.6, 'pick the form whose variables are actually fixed', {fs:12, color:'#7A5A28', italic:true});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving current, Ohm's law and resistance",
+      problem:"Professor Ahsan derives the current I = nqv_dA by counting charges, the microscopic origin of Ohm's law from collisions, the resistance R = ρL/A, the resistance of a resistor with varying cross-section, and the power P = IV.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Counting charges","Drift model","R = ρL/A","Varying area","Power","Checks"],
+      steps:[
+        { map:0, title:"Current from drifting charges",
+          think:"In time dt, which charges cross a section of the wire?",
+          model:"Those within v_d dt: dQ = nqAv_d dt ⇒ I = nqv_dA.",
+          pose:"write", solo:true,
+          say:"Current is the rate at which charge crosses a section of a conductor: I equals d Q d t. To connect it to the microscopic world, suppose the wire has n mobile charges per cubic metre, each with charge q, all drifting at an average speed v d. In a short time d t, each carrier moves a distance v sub d, d t. So every carrier within that distance of the cross-section crosses it: that is a cylinder of volume A v sub d, d t, holding n A v sub d, d t carriers, each with charge q. So d Q equals n q A v sub d, d t, and the current is n q v d A. The current density, current per unit area, is J equals n q v d. Plug in copper's numbers and the drift speed comes out at a fraction of a millimetre per second.",
+          board:[
+            {label:"Charge in the cylinder", tex:"dQ = q\\,n\\,(A\\,v_d\\,dt)"},
+            {tex:"I = \\frac{dQ}{dt} = nqv_dA,\\qquad J = \\frac IA = nqv_d", kind:"key"},
+            {label:"Copper, 1 A in 1 mm²", text:"v_d ≈ 0.07 mm/s: a snail's pace.", kind:"note"}
+          ],
+          action(c){
+       dLine(c, [[0.2,1.6],[10.2,1.6]], {color:DIMC, w:2.5}); dLine(c, [[0.2,5.0],[10.2,5.0]], {color:DIMC, w:2.5});
+       dPoly(c, [[4.0,1.6],[6.6,1.6],[6.6,5.0],[4.0,5.0]], {fill:'rgba(232,172,86,.25)'});
+       [[1.0,2.4],[2.2,4.2],[3.0,3.0],[4.6,2.2],[5.2,4.0],[5.8,3.0],[7.4,2.6],[8.4,4.3],[9.4,2.2]].forEach(([x,y]) => { circleAt(c, x,y, 0.16, {fill:GOLD, stroke:GOLD}); arrow(c, x+0.2,y, x+0.9,y, {color:GREEN, w:1.6, head:6}); });
+       dashLine(c, 6.6,1.0, 6.6,5.6, {color:BLUE});
+       label(c, 6.6,6.0, 'section A', {fs:12, color:BLUE, anchor:'middle'});
+       arrow(c, 4.0,0.8, 6.6,0.8, {color:DIMC, w:2, label:'v_d dt', fs:12, at:'mid', side:-1});
+     }
+        },
+        { map:1, title:"Why Ohm's law: the drift model",
+          think:"An electron accelerates at eE/m between collisions, mean time τ apart. What is its average drift velocity?",
+          model:"v_d = eEτ/m ⇒ J = (ne²τ/m)E = E/ρ.",
+          pose:"write", solo:true,
+          say:"Why should current be proportional to voltage? Here is the classical drift model. An electron in a field E feels a force e E and accelerates at e E over m. But it keeps colliding with the vibrating ions of the lattice, which scatter it randomly and erase its directed velocity. If the mean time between collisions is tau, then on average the extra velocity gained is the acceleration times tau: v d equals e E tau over m. Substitute into J equals n e v d: J equals n e squared tau over m, times E. The current density is proportional to the field, which is Ohm's law in microscopic form. The bracket is the conductivity; its reciprocal, m over n e squared tau, is the resistivity rho.",
+          board:[
+            {label:"Drift velocity", tex:"v_d = a\\tau = \\frac{eE}{m}\\,\\tau"},
+            {tex:"J = nev_d = \\frac{ne^2\\tau}{m}\\,E \\equiv \\frac{E}{\\rho}", kind:"key"},
+            {label:"Resistivity", tex:"\\rho = \\frac{m}{ne^2\\tau}\\quad(\\text{hotter} \\Rightarrow \\text{shorter } \\tau \\Rightarrow \\text{larger } \\rho)", kind:"answer"}
+          ],
+          action(c){
+       const pts = [[0.4,3.0],[1.6,4.2],[2.4,2.4],[3.8,3.6],[4.6,2.0],[6.0,4.0],[7.0,2.8],[8.4,4.4],[9.6,3.0]];
+       dLine(c, pts, {color:GOLD, w:2});
+       pts.forEach(([x,y]) => circleAt(c, x,y, 0.12, {fill:GOLD, stroke:GOLD}));
+       [[1.2,5.6],[3.2,1.2],[5.2,5.6],[7.4,1.2],[9.0,5.6],[2.2,6.0],[6.6,0.8]].forEach(([x,y]) => circleAt(c, x,y, 0.3, {stroke:DIMC}));
+       arrow(c, 9.6,6.6, 6.6,6.6, {color:BLUE, w:3, label:'E', fs:14});
+       arrow(c, 1.0,0.0, 9.0,0.0, {color:GREEN, w:2.5, label:'net drift', fs:12, side:-1});
+     }
+        },
+        { map:2, title:"From resistivity to resistance",
+          think:"For a uniform wire, V = EL and I = JA. Combine with J = E/ρ.",
+          model:"V = ρLI/A ⇒ R = ρL/A.",
+          pose:"write", solo:true,
+          say:"Now scale up to a whole wire of length L and uniform cross-section A. The field inside is uniform, so the voltage across the wire is V equals E L. The current is the current density times the area, I equals J A. Using J equals E over rho, the current is E A over rho. Divide V by I: E L over E A over rho, which is rho L over A. That ratio is the resistance R, and V equals I R is Ohm's law for the whole wire. Longer wires resist more, in proportion, as if resistors were in series; thicker wires resist less, as if many thin wires were in parallel. The material enters only through rho.",
+          board:[
+            {label:"Whole wire", tex:"V = EL,\\qquad I = JA = \\frac{EA}{\\rho}"},
+            {tex:"R \\equiv \\frac VI = \\frac{\\rho L}{A}", kind:"key"},
+            {label:"Ohm's law", tex:"V = IR", kind:"answer"}
+          ],
+          action(c){
+       dPoly(c, [[1.0,2.2],[9.0,2.2],[9.0,4.4],[1.0,4.4]], {fill:'rgba(201,143,82,.4)', stroke:'#8a5a24'});
+       el('ellipse',{cx:c.M.X(1.0), cy:c.M.Y(3.3), rx:c.M.S(0.35), ry:c.M.S(1.1), fill:'rgba(127,184,232,.5)', stroke:BLUE}, c.svg);
+       label(c, 1.0,5.2, 'A', {fs:14, color:BLUE, anchor:'middle'});
+       arrow(c, 1.0,1.3, 9.0,1.3, {color:DIMC, w:2, label:'L', fs:13, at:'mid', side:-1});
+       arrow(c, 3.0,3.3, 7.0,3.3, {color:GOLD, w:3, label:'E, J', fs:13});
+       label(c, 5.0,6.6, 'R = ρL/A', {fs:15, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:3, title:"A resistor whose area changes",
+          think:"Slice the resistor into thin discs of thickness dx. They are in series. Add their resistances.",
+          model:"R = ∫ρ dx / A(x). For a cone: R = ρL/(πab).",
+          pose:"write", solo:true,
+          say:"What if the cross-section varies along the length, like a truncated cone? Slice it into thin discs of thickness d x. Each disc is a tiny uniform resistor with resistance rho d x over A of x, and the discs are in series, so their resistances add: R is the integral of rho d x over A of x. For a cone whose radius grows linearly from a to b over a length L, the radius is r of x equals a plus b minus a times x over L, and A is pi r squared. Change variables to r: d x equals L over b minus a d r. The integral of d r over r squared is minus one over r, giving one over a minus one over b, which is b minus a over a b. Everything cancels neatly: R equals rho L over pi a b.",
+          board:[
+            {label:"Discs in series", tex:"R = \\int_0^L\\frac{\\rho\\,dx}{A(x)}"},
+            {label:"Cone: r = a + (b − a)x/L", tex:"R = \\frac{\\rho L}{\\pi(b - a)}\\int_a^b\\frac{dr}{r^2} = \\frac{\\rho L}{\\pi(b - a)}\\cdot\\frac{b - a}{ab}"},
+            {tex:"R_{\\rm cone} = \\frac{\\rho L}{\\pi ab}", kind:"key"}
+          ],
+          action(c){
+       dPoly(c, [[1.0,2.6],[9.0,0.8],[9.0,5.8],[1.0,4.0]], {fill:'rgba(201,143,82,.35)', stroke:'#8a5a24'});
+       dPoly(c, [[5.0,1.7],[5.5,1.59],[5.5,5.01],[5.0,4.9]], {fill:'rgba(127,184,232,.6)'});
+       label(c, 5.25,0.8, 'dx', {fs:12, color:BLUE, anchor:'middle'});
+       label(c, 0.4,3.3, 'a', {fs:14, color:CHALKC, italic:true});
+       label(c, 9.5,3.3, 'b', {fs:14, color:CHALKC, italic:true});
+       label(c, 5.0,6.8, 'thin discs in series', {fs:12, color:CHALKC, italic:true, anchor:'middle'});
+     }
+        },
+        { map:4, title:"Power: energy per charge times charge per second",
+          think:"Charge dQ falls through voltage V. How much energy is released, per second?",
+          model:"P = IV = I²R = V²/R.",
+          pose:"write", solo:true,
+          say:"When charge d Q passes through a resistor with voltage V across it, it falls in potential energy by d Q times V. In a resistor that energy does not become kinetic energy of the carriers, whose drift speed stays constant; it is handed over to the lattice in collisions and becomes thermal energy. The rate is d Q d t times V, which is I V. That holds for any device. For a resistor obeying Ohm's law, substitute V equals I R to get I squared R, or I equals V over R to get V squared over R. These two forms seem to disagree about whether bigger R means more heat. They do not: I squared R applies when the current is fixed, V squared over R when the voltage is.",
+          board:[
+            {label:"Energy released", tex:"dU = V\\,dQ \\;\\Rightarrow\\; P = \\frac{dU}{dt} = IV", kind:"key"},
+            {label:"Ohmic resistor", tex:"P = I^2 R = \\frac{V^2}{R}"},
+            {label:"Not a contradiction", text:"I²R: fixed current (series). V²/R: fixed voltage (parallel).", kind:"warn"}
+          ],
+          action(c){
+       dLine(c, [[0.6,5.6],[0.6,1.0],[9.4,1.0],[9.4,5.6],[6.6,5.6]], {color:CHALKC, w:2});
+       dLine(c, [[0.6,5.6],[3.4,5.6]], {color:CHALKC, w:2});
+       const z = [[3.4,5.6]]; for(let i=1;i<=8;i++) z.push([3.4 + i*0.4, 5.6 + (i%2 ? 0.4 : -0.4)]); z.push([6.6,5.6]);
+       dLine(c, z, {color:GOLD, w:2.5});
+       dLine(c, [[0.2,3.6],[1.0,3.6]], {color:CHALKC, w:3}); dLine(c, [[0.35,3.0],[0.85,3.0]], {color:CHALKC, w:3});
+       label(c, 5.0,6.8, 'P = IV  → heat', {fs:13, color:GOLD, anchor:'middle'});
+       arrow(c, 3.0,1.0, 6.0,1.0, {color:GREEN, w:2.5, label:'I', fs:13, side:-1});
+     }
+        },
+        { map:5, title:"Checks",
+          think:"Check R = ρL/πab when a = b. Check units of P = I²R.",
+          model:"a = b ⇒ ρL/(πa²) = ρL/A ✓; A²·Ω = W ✓.",
+          pose:"think", solo:true,
+          say:"Checks. Put a equal to b in the cone formula: rho L over pi a squared, which is rho L over A for a cylinder. Correct. Units of resistivity from the drift model: kilograms over electrons per cubic metre times coulombs squared times seconds, which works out to ohm metres. Units of power: amps squared times ohms is amps times volts, which is coulombs per second times joules per coulomb: joules per second, watts. And a physical check on the drift model: heating a metal makes the lattice vibrate harder, shortening tau, so rho rises, which matches measurement. Semiconductors go the other way, because heating raises n, the number of carriers, faster than it shortens tau.",
+          board:[
+            {label:"Cone → cylinder", tex:"a = b:\\ R = \\frac{\\rho L}{\\pi a^2} = \\frac{\\rho L}{A}\\;\\checkmark"},
+            {label:"Units", tex:"[I^2R] = \\mathrm{A^2\\,\\Omega} = \\mathrm{A\\,V} = \\mathrm{W}\\;\\checkmark"},
+            {label:"Temperature", text:"Metals: τ falls ⇒ ρ rises. Semiconductors: n rises ⇒ ρ falls.", kind:"note"}
+          ],
+          action(c){
+       dFlow(c, ['count carriers: I = nqv_dA','drift: v_d = eEτ/m ⇒ J = E/ρ','wire: R = ρL/A','varying A: R = ∫ρdx/A(x)','power: P = IV = I²R = V²/R','checks: limits and units']);
      }
         },
       ]
@@ -1907,8 +2054,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2000,7 +2148,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2009,7 +2157,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

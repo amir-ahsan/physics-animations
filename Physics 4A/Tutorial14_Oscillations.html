@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -620,7 +621,7 @@
       if(instant){ draw(1); if(done) done(); return; }
       const t0 = performance.now();
       function frame(t){
-        const u = Math.min(1,(t - t0)/dur);
+        const u = Math.max(0, Math.min(1,(t - t0)/dur));
         draw(1 - Math.pow(1 - u,3));
         if(u < 1) running.push(requestAnimationFrame(frame)); else if(done) done();
       }
@@ -842,6 +843,32 @@
       return g;
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -992,6 +1019,157 @@
        label(c, 8.4,-1.5, 'ω₀', {fs:12, color:'#7A5A28', italic:true, anchor:'middle'});
        label(c, 8.0,-1.75, 'light damping', {fs:11, color:RED, italic:true, anchor:'end'});
        label(c, 9.3,-2.9, 'heavy', {fs:11, color:BLUE, italic:true});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving simple harmonic motion and its relatives",
+      problem:"Professor Ahsan derives the SHM equation from Hooke's law, verifies its cosine solution and ω = √(k/m), derives the energy relation and v(x), the small-angle simple and physical pendulums, and the damped oscillator.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Equation","Solution","Energy","Pendulum","Physical pendulum","Damping","Checks"],
+      steps:[
+        { map:0, title:"The equation of simple harmonic motion",
+          think:"Put F = −kx into Newton's second law. What differential equation results?",
+          model:"d²x/dt² = −(k/m)x = −ω²x.",
+          pose:"write", solo:true,
+          say:"A mass on a spring, on a frictionless surface. Hooke's law gives the force minus k x, a restoring force proportional to the displacement. Newton's second law says m times the acceleration equals that force. Write the acceleration as the second derivative of x: m d squared x d t squared equals minus k x. Divide by m. The second derivative of x is minus k over m times x itself. Give the positive constant k over m a name: omega squared. So d squared x d t squared equals minus omega squared x. Any system whose acceleration is proportional to minus its displacement obeys this same equation, and so oscillates in exactly the same way.",
+          board:[
+            {label:"Newton + Hooke", tex:"m\\frac{d^2x}{dt^2} = -kx"},
+            {tex:"\\frac{d^2x}{dt^2} = -\\omega^2 x,\\qquad \\omega^2 \\equiv \\frac{k}{m}", kind:"key"},
+            {label:"Universal", text:"Acceleration ∝ −displacement ⇒ SHM, whatever the system.", kind:"note"}
+          ],
+          action(c){
+       dLine(c, [[0.4,0.6],[0.4,4.0]], {color:DIMC, w:4});
+       ground(c, 0.4, 10.4, 0.6);
+       const pts = [[0.4,2.0]]; for(let i=1;i<=12;i++) pts.push([0.4 + i*0.38, 2.0 + (i%2 ? 0.5 : -0.5)]); pts.push([5.4,2.0]);
+       dLine(c, pts, {color:CHALKC, w:2});
+       boxAt(c, 6.2,0.6, 1.6,1.4, {});
+       arrow(c, 5.4,2.6, 3.8,2.6, {color:RED, w:3, label:'F = −kx', fs:13, side:-1});
+       dashLine(c, 4.6,0.6, 4.6,5.0, {});
+       label(c, 4.6,5.4, 'x = 0', {fs:12, color:CHALKC, anchor:'middle'});
+       arrow(c, 4.6,4.4, 6.2,4.4, {color:GOLD, w:2.5, label:'x', fs:13});
+     }
+        },
+        { map:1, title:"The cosine solution",
+          think:"Differentiate x = A cos(ωt + φ) twice. Do you get −ω²x?",
+          model:"Yes: ẍ = −ω²A cos(ωt + φ) = −ω²x. Period T = 2π√(m/k).",
+          pose:"write", solo:true,
+          say:"Guess a solution: x equals A cos of omega t plus phi. Differentiate once: the velocity is minus A omega sin of omega t plus phi. Differentiate again: the acceleration is minus A omega squared cos of omega t plus phi, which is minus omega squared times x. The equation is satisfied for any amplitude A and any phase phi, the two constants set by how the motion starts. The motion repeats when omega t advances by two pi, so the period is two pi over omega, which is two pi times the square root of m over k. A stiffer spring is faster; a heavier mass is slower. And remarkably, the period does not depend on the amplitude at all.",
+          board:[
+            {label:"Trial solution", tex:"x = A\\cos(\\omega t + \\phi)"},
+            {label:"Differentiate twice", tex:"\\dot x = -A\\omega\\sin(\\omega t + \\phi),\\quad \\ddot x = -\\omega^2 A\\cos(\\omega t + \\phi) = -\\omega^2 x\\;\\checkmark"},
+            {tex:"\\omega = \\sqrt{\\frac{k}{m}},\\qquad T = 2\\pi\\sqrt{\\frac{m}{k}}", kind:"key"}
+          ],
+          action(c){
+       el('line',{x1:c.M.X(-0.5),y1:c.M.Y(3.3),x2:c.M.X(10.6),y2:c.M.Y(3.3),stroke:DIMC,'stroke-width':2},c.svg);
+       el('line',{x1:c.M.X(0),y1:c.M.Y(0),x2:c.M.X(0),y2:c.M.Y(7),stroke:DIMC,'stroke-width':2},c.svg);
+       plotCurve(c, t => 3.3 + 2.6*Math.cos(t*1.2), 0, 10, {color:GOLD, w:3.5, N:100});
+       plotCurve(c, t => 3.3 - 1.6*Math.sin(t*1.2), 0, 10, {color:GREEN, w:2, dash:'5,4', N:100});
+       label(c, 0.4,6.4, 'x(t)', {fs:13, color:GOLD});
+       label(c, 2.4,1.2, 'v(t)', {fs:13, color:GREEN});
+       dLine(c, [[0,6.3],[5.24,6.3]], {color:CHALKC, w:1.5});
+       label(c, 2.6,6.9, 'T', {fs:13, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:2, title:"Energy and speed as a function of position",
+          think:"Compute ½mv² + ½kx² for the solution. Does t survive?",
+          model:"E = ½kA² constant; v = ±ω√(A² − x²).",
+          pose:"write", solo:true,
+          say:"Now compute the total mechanical energy for the solution. The kinetic energy is one half m A squared omega squared sin squared. Since m omega squared is k, that is one half k A squared sin squared. The potential energy is one half k x squared, one half k A squared cos squared. Add them: sin squared plus cos squared is one, so the total is one half k A squared, constant in time, as energy conservation demands. Turn that around to find the speed at any position: one half m v squared plus one half k x squared equals one half k A squared. Solve: v equals plus or minus omega times the square root of A squared minus x squared. Fastest at the centre, momentarily still at the ends.",
+          board:[
+            {label:"Add K and U", tex:"\\tfrac12 kA^2\\sin^2(\\omega t + \\phi) + \\tfrac12 kA^2\\cos^2(\\omega t + \\phi)"},
+            {tex:"E = \\tfrac12 kA^2", kind:"key"},
+            {label:"Speed at position x", tex:"v = \\pm\\,\\omega\\sqrt{A^2 - x^2},\\qquad v_{\\max} = \\omega A", kind:"answer"}
+          ],
+          action(c){
+       dAxes(c, 'x', 'energy');
+       plotCurve(c, x => 0.25*(x-5)*(x-5), 1.5, 8.5, {color:BLUE, w:3.5});
+       dLine(c, [[1.0,3.06],[9.0,3.06]], {color:GOLD, w:2.5});
+       label(c, 9.4,3.4, 'E', {fs:14, color:GOLD});
+       arrow(c, 5,0.05, 5,3.0, {color:GREEN, w:2.5, label:'K max', fs:12});
+       label(c, 1.5,-0.55, '−A', {fs:12, color:CHALKC, anchor:'middle'});
+       label(c, 8.5,-0.55, '+A', {fs:12, color:CHALKC, anchor:'middle'});
+       label(c, 7.0,5.6, 'U = ½kx²', {fs:13, color:BLUE});
+     }
+        },
+        { map:3, title:"The simple pendulum (small angles)",
+          think:"The restoring force along the arc is −mg sin θ. What approximation makes it Hooke-like?",
+          model:"sin θ ≈ θ ⇒ ω = √(g/L).",
+          pose:"write", solo:true,
+          say:"A simple pendulum: a point mass m on a light string of length L. Measure the position along the arc, s equals L theta. The tension is along the string and does no tangential work; the tangential component of gravity is minus m g sin theta, always pulling back toward the bottom. Newton along the arc: m L theta double-dot equals minus m g sin theta. That is not quite simple harmonic, because of the sine. But for small angles, in radians, sin theta is approximately theta, within one percent up to about fourteen degrees. Then theta double-dot equals minus g over L times theta: SHM with omega equals the square root of g over L. The period, two pi root L over g, is independent of the mass.",
+          board:[
+            {label:"Along the arc", tex:"mL\\ddot\\theta = -mg\\sin\\theta"},
+            {label:"Small angles", tex:"\\sin\\theta \\approx \\theta \\;\\Rightarrow\\; \\ddot\\theta = -\\frac{g}{L}\\theta"},
+            {tex:"\\omega = \\sqrt{\\frac{g}{L}},\\qquad T = 2\\pi\\sqrt{\\frac{L}{g}}", kind:"key"}
+          ],
+          action(c){
+       dLine(c, [[2.5,7.0],[7.5,7.0]], {color:DIMC, w:3});
+       const th = 0.45, L = 5.6, px = 5 + L*Math.sin(th), py = 7.0 - L*Math.cos(th);
+       dashLine(c, 5,7.0, 5,1.2, {});
+       dLine(c, [[5,7.0],[px,py]], {color:CHALKC, w:2});
+       circleAt(c, px,py, 0.3, {fill:'#c98f52', stroke:'#8a5a24'});
+       arrow(c, px,py, px,py-2.0, {color:RED, w:3, label:'mg', fs:13});
+       arrow(c, px,py, px-1.8*Math.cos(th), py-1.8*Math.sin(th), {color:GOLD, w:3, label:'mg sinθ', fs:12, side:-1});
+       arc(c, 5,7.0, 1.4, -90, -64, {color:'#888', label:'θ'});
+       label(c, 5.9,4.8, 'L', {fs:14, color:CHALKC, italic:true});
+     }
+        },
+        { map:4, title:"The physical pendulum",
+          think:"A rigid body pivots at distance d from its cm. Use τ = Iα with gravity acting at the cm.",
+          model:"Iθ̈ = −mgd sin θ ⇒ ω = √(mgd/I).",
+          pose:"write", solo:true,
+          say:"Real pendulums are extended bodies: a swinging leg, a ruler on a nail. Let a rigid body of mass m pivot about an axis a distance d from its centre of mass, with moment of inertia I about that pivot. Gravity acts at the centre of mass, so its torque about the pivot is minus m g d sin theta. The rotational second law: I theta double-dot equals minus m g d sin theta. For small angles, sin theta approaches theta, so this is SHM with omega squared equals m g d over I. For a point mass, I is m d squared, and omega squared becomes g over d, the simple pendulum. For a uniform rod pivoted at its end, I is one third m L squared and d is L over two: omega is the square root of three g over two L.",
+          board:[
+            {label:"Rotational second law", tex:"I\\ddot\\theta = -mgd\\sin\\theta \\approx -mgd\\,\\theta"},
+            {tex:"\\omega = \\sqrt{\\frac{mgd}{I}},\\qquad T = 2\\pi\\sqrt{\\frac{I}{mgd}}", kind:"key"},
+            {label:"Rod from one end", tex:"I = \\tfrac13 mL^2,\\ d = \\tfrac L2 \\Rightarrow \\omega = \\sqrt{\\frac{3g}{2L}}", kind:"answer"}
+          ],
+          action(c){
+       const th = 0.35, cx = 5, cy = 6.6;
+       const ux = Math.sin(th), uy = -Math.cos(th);
+       dPoly(c, [[cx-0.3*uy, cy+0.3*ux],[cx+0.3*uy, cy-0.3*ux],[cx+6*ux+0.3*uy, cy+6*uy-0.3*ux],[cx+6*ux-0.3*uy, cy+6*uy+0.3*ux]], {fill:'rgba(201,143,82,.55)', stroke:'#8a5a24'});
+       circleAt(c, cx,cy, 0.15, {fill:CHALKC});
+       circleAt(c, cx+3*ux, cy+3*uy, 0.15, {fill:GOLD, stroke:GOLD});
+       label(c, cx+3*ux+0.4, cy+3*uy, 'cm', {fs:12, color:GOLD});
+       arrow(c, cx+3*ux, cy+3*uy, cx+3*ux, cy+3*uy-2.0, {color:RED, w:3, label:'mg', fs:13});
+       dashLine(c, cx,cy, cx,0.4, {});
+       label(c, cx-1.2, cy-1.6, 'd', {fs:14, color:CHALKC, italic:true});
+     }
+        },
+        { map:5, title:"Damped oscillations",
+          think:"Add a drag force −bv. Try x = Ae^(−γt)cos(ω′t). What are γ and ω′?",
+          model:"γ = b/2m, ω′ = √(k/m − b²/4m²).",
+          pose:"write", solo:true,
+          say:"Real oscillators lose energy. Add a drag force proportional to velocity, minus b v. Newton gives m x double-dot plus b x dot plus k x equals zero. Try a decaying cosine: A e to the minus gamma t, times cos omega prime t. Differentiating twice and substituting, the sine terms vanish only if gamma equals b over two m, and the cosine terms vanish only if omega prime squared equals k over m minus b squared over four m squared. So the amplitude decays exponentially, and the oscillation is slightly slower than undamped. If b grows until omega prime reaches zero, at b equals two root k m, the system no longer oscillates at all; it returns to zero as fast as possible. Car shock absorbers are tuned near this critical damping.",
+          board:[
+            {label:"Equation", tex:"m\\ddot x + b\\dot x + kx = 0"},
+            {tex:"x = Ae^{-(b/2m)t}\\cos(\\omega' t + \\phi),\\qquad \\omega' = \\sqrt{\\frac{k}{m} - \\frac{b^2}{4m^2}}", kind:"key"},
+            {label:"Critical damping", tex:"\\omega' = 0 \\;\\Rightarrow\\; b = 2\\sqrt{km}", kind:"answer"}
+          ],
+          action(c){
+       el('line',{x1:c.M.X(-0.5),y1:c.M.Y(3.3),x2:c.M.X(10.6),y2:c.M.Y(3.3),stroke:DIMC,'stroke-width':2},c.svg);
+       el('line',{x1:c.M.X(0),y1:c.M.Y(0),x2:c.M.X(0),y2:c.M.Y(7),stroke:DIMC,'stroke-width':2},c.svg);
+       plotCurve(c, t => 3.3 + 3.0*Math.exp(-0.22*t), 0, 10, {color:DIMC, w:1.6, dash:'5,4'});
+       plotCurve(c, t => 3.3 - 3.0*Math.exp(-0.22*t), 0, 10, {color:DIMC, w:1.6, dash:'5,4'});
+       plotCurve(c, t => 3.3 + 3.0*Math.exp(-0.22*t)*Math.cos(2.4*t), 0, 10, {color:GOLD, w:3, N:160});
+       label(c, 6.4,6.4, 'envelope e^(−bt/2m)', {fs:12, color:DIMC});
+     }
+        },
+        { map:6, title:"Checks",
+          think:"Check T = 2π√(m/k) in units; check ω′ when b = 0.",
+          model:"√(kg/(N/m)) = s ✓; b = 0 ⇒ ω′ = ω ✓.",
+          pose:"think", solo:true,
+          say:"Checks. Units of the square root of m over k: kilograms divided by newtons per metre, which is kilograms divided by kilograms per second squared, so seconds squared, and the root is seconds. A period. The pendulum's square root of L over g is also seconds. Put b to zero in the damped solution: gamma vanishes, the exponential becomes one, and omega prime becomes omega: the undamped result. The physical pendulum with all its mass at distance d gives the simple pendulum. And energy: for a lightly damped oscillator, E is proportional to the amplitude squared, so it decays like e to the minus b t over m, twice as fast as the amplitude. Every limit checks.",
+          board:[
+            {label:"Units", tex:"\\sqrt{\\frac{m}{k}} = \\sqrt{\\frac{\\mathrm{kg}}{\\mathrm{kg/s^2}}} = \\mathrm{s}\\;\\checkmark"},
+            {label:"Limits", tex:"b \\to 0:\\ \\omega' \\to \\omega\\;\\checkmark\\qquad I \\to md^2:\\ \\omega \\to \\sqrt{g/d}\\;\\checkmark"},
+            {label:"Chapter in one line", text:"Restoring force ∝ −displacement ⇒ ẍ = −ω²x ⇒ cosine motion.", kind:"key"}
+          ],
+          action(c){
+       dFlow(c, ['Hooke + Newton: ẍ = −ω²x','solution: A cos(ωt + φ)','energy: ½kA², v = ±ω√(A² − x²)','pendulum: sinθ ≈ θ, ω = √(g/L)','physical: ω = √(mgd/I)','damping: e^(−bt/2m), ω′']);
      }
         },
       ]
@@ -1926,8 +2104,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2019,7 +2198,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2028,7 +2207,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -620,7 +621,7 @@
       if(instant){ draw(1); if(done) done(); return; }
       const t0 = performance.now();
       function frame(t){
-        const u = Math.min(1,(t - t0)/dur);
+        const u = Math.max(0, Math.min(1,(t - t0)/dur));
         draw(1 - Math.pow(1 - u,3));
         if(u < 1) running.push(requestAnimationFrame(frame)); else if(done) done();
       }
@@ -839,6 +840,32 @@
       el('polygon',{points:P, fill:(opt.color || 'rgba(216,228,212,.18)'), stroke:'none'}, c.svg);
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -966,6 +993,150 @@
        label(c, 6.7,4.35, 'stuck at the walls,', {fs:11, color:'#1D4568', italic:true});
        label(c, 6.7,3.6, 'fastest in the middle', {fs:11, color:'#1D4568', italic:true});
        label(c, 1.4,0.5, 'viscosity: internal friction — and Q ∝ r⁴ (Poiseuille)', {fs:12.5, color:'#8A5A24', italic:true});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving the laws of fluid statics and flow",
+      problem:"Professor Ahsan derives the hydrostatic law p = p₀ + ρgh from a slab of fluid in equilibrium, Archimedes' principle by the replacement argument, the continuity equation from conservation of mass, Bernoulli's equation from the work–energy theorem, and Torricelli's law.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Hydrostatics","Pascal","Archimedes","Continuity","Bernoulli","Torricelli","Checks"],
+      steps:[
+        { map:0, title:"Pressure increases with depth",
+          think:"A thin horizontal slab of fluid is at rest. Balance the vertical forces on it.",
+          model:"dp/dy = −ρg ⇒ p = p₀ + ρgh at depth h.",
+          pose:"write", solo:true,
+          say:"Take a thin horizontal slab of fluid, area A, thickness d y, at height y. It is at rest, so the vertical forces balance. The fluid below pushes up with p times A. The fluid above pushes down with p plus d p, times A. And the slab's weight is its density times its volume times g: rho A d y g. Balance: p A minus p plus d p, times A, minus rho g A d y equals zero. The area cancels, leaving d p d y equals minus rho g: pressure falls as you go up. For a liquid of constant density, integrate down from the surface, where the pressure is p nought, to depth h: p equals p nought plus rho g h. The shape of the container never entered.",
+          board:[
+            {label:"Forces on the slab", tex:"pA - (p + dp)A - \\rho g A\\,dy = 0"},
+            {label:"Divide by A dy", tex:"\\frac{dp}{dy} = -\\rho g"},
+            {tex:"p = p_0 + \\rho g h", kind:"key"}
+          ],
+          action(c){
+       dPoly(c, [[0.5,0.3],[9.5,0.3],[9.5,6.4],[0.5,6.4]], {fill:'rgba(127,184,232,.22)', stroke:BLUE});
+       dPoly(c, [[3.0,2.8],[7.0,2.8],[7.0,3.6],[3.0,3.6]], {fill:'rgba(232,172,86,.45)', stroke:GOLD});
+       arrow(c, 5.0,1.4, 5.0,2.7, {color:GREEN, w:3, label:'pA', fs:13, side:-1});
+       arrow(c, 5.0,5.0, 5.0,3.7, {color:RED, w:3, label:'(p + dp)A', fs:12, side:-1});
+       arrow(c, 7.6,3.2, 7.6,1.9, {color:PURPLE, w:2.5, label:'ρgA dy', fs:12});
+       label(c, 2.5,6.9, 'surface: p₀', {fs:12, color:CHALKC});
+     }
+        },
+        { map:1, title:"Pascal's principle and the hydraulic lift",
+          think:"If p₀ increases by Δp, what happens to p at every depth?",
+          model:"Every point rises by the same Δp ⇒ F₂/A₂ = F₁/A₁.",
+          pose:"point", solo:true,
+          say:"Look again at p equals p nought plus rho g h. The depth term is fixed by the fluid and the geometry. So if you raise the surface pressure by some amount delta p, say by pushing on a piston, the pressure at every point in the fluid rises by exactly that same delta p. That is Pascal's principle, derived rather than postulated. A hydraulic lift exploits it: two pistons of areas A one and A two at the same height share the same pressure change. So F one over A one equals F two over A two, and the output force is multiplied by A two over A one. Energy is not created: the small piston must move a distance A two over A one times larger.",
+          board:[
+            {label:"Raise p₀ by Δp", tex:"p(h) = (p_0 + \\Delta p) + \\rho g h \\;\\Rightarrow\\; \\text{every } p \\text{ rises by } \\Delta p"},
+            {tex:"\\frac{F_1}{A_1} = \\frac{F_2}{A_2} \\;\\Rightarrow\\; F_2 = \\frac{A_2}{A_1}F_1", kind:"key"},
+            {label:"No free lunch", tex:"A_1 d_1 = A_2 d_2 \\Rightarrow F_1 d_1 = F_2 d_2"}
+          ],
+          action(c){
+       dLine(c, [[0.5,5.5],[0.5,0.4],[9.5,0.4],[9.5,4.5]], {color:BLUE, w:2.5});
+       dLine(c, [[1.8,5.5],[1.8,1.6],[5.0,1.6],[5.0,4.5]], {color:BLUE, w:2.5});
+       dPoly(c, [[0.5,0.4],[9.5,0.4],[9.5,3.6],[5.0,3.6],[5.0,1.6],[1.8,1.6],[1.8,3.6],[0.5,3.6]], {fill:'rgba(127,184,232,.25)'});
+       dPoly(c, [[0.5,3.6],[1.8,3.6],[1.8,3.9],[0.5,3.9]], {fill:DIMC});
+       dPoly(c, [[5.0,3.6],[9.5,3.6],[9.5,3.9],[5.0,3.9]], {fill:DIMC});
+       arrow(c, 1.15,5.8, 1.15,4.0, {color:RED, w:3, label:'F₁', fs:13});
+       arrow(c, 7.25,4.0, 7.25,6.6, {color:GREEN, w:3.5, label:'F₂', fs:14});
+     }
+        },
+        { map:2, title:"Archimedes' principle by replacement",
+          think:"Replace the submerged object with fluid of the same shape. That fluid floats in equilibrium. What does that say about the surrounding pressure forces?",
+          model:"Net pressure force = weight of displaced fluid: B = ρ_fluid V g.",
+          pose:"point", solo:true,
+          say:"Here is Archimedes' argument, one of the most elegant in physics. Submerge an object of volume V. The surrounding fluid pushes on its surface, and the net push is the buoyant force B. Now imagine removing the object and filling the same space with fluid. The surrounding fluid cannot tell the difference: the pressure on the surface is exactly the same, so the net pressure force is still B. But that blob of fluid simply sits there in equilibrium, so B must exactly balance its weight, rho fluid V g. Therefore B equals the weight of the displaced fluid, for any shape. For a floating object, B equals its own weight, so the submerged fraction equals the ratio of the densities.",
+          board:[
+            {label:"Replacement argument", text:"Same surface, same pressures ⇒ same net force B on the fluid blob.", kind:"note"},
+            {tex:"B = \\rho_{\\rm fluid}\\,V_{\\rm sub}\\,g", kind:"key"},
+            {label:"Floating", tex:"\\rho_{\\rm obj} V g = \\rho_{\\rm fluid} V_{\\rm sub} g \\;\\Rightarrow\\; \\frac{V_{\\rm sub}}{V} = \\frac{\\rho_{\\rm obj}}{\\rho_{\\rm fluid}}", kind:"answer"}
+          ],
+          action(c){
+       dPoly(c, [[0.2,0.3],[10.2,0.3],[10.2,6.4],[0.2,6.4]], {fill:'rgba(127,184,232,.22)', stroke:BLUE});
+       dPoly(c, [[1.4,2.2],[3.8,2.0],[4.2,4.0],[2.0,4.6]], {fill:'rgba(201,143,82,.7)', stroke:'#8a5a24'});
+       dPoly(c, [[6.4,2.2],[8.8,2.0],[9.2,4.0],[7.0,4.6]], {fill:'rgba(127,184,232,.45)', stroke:BLUE, dash:'5,4'});
+       arrow(c, 2.8,3.3, 2.8,5.6, {color:GREEN, w:3, label:'B', fs:14});
+       arrow(c, 7.8,3.3, 7.8,5.6, {color:GREEN, w:3, label:'B', fs:14});
+       arrow(c, 7.8,3.1, 7.8,1.0, {color:RED, w:3, label:'ρVg', fs:12});
+       label(c, 7.8,6.9, 'fluid blob: B = its weight', {fs:12, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:3, title:"Continuity: what goes in comes out",
+          think:"In time dt, how much mass crosses area A moving at speed v?",
+          model:"dm = ρAv dt ⇒ ρ₁A₁v₁ = ρ₂A₂v₂; incompressible: A₁v₁ = A₂v₂.",
+          pose:"write", solo:true,
+          say:"Now moving fluids. In steady flow through a pipe, in a short time d t the fluid crossing a cross-section of area A moves a distance v d t, so it fills a volume A v d t and carries a mass rho A v d t. In steady flow, mass cannot pile up between two sections, so the mass flowing in per second equals the mass flowing out: rho one A one v one equals rho two A two v two. For a liquid, the density barely changes, so A one v one equals A two v two. The volume flow rate is constant. Narrow the pipe and the fluid speeds up, which is why you put your thumb over the end of a garden hose.",
+          board:[
+            {label:"Mass through a section", tex:"dm = \\rho A v\\,dt"},
+            {label:"Steady flow", tex:"\\rho_1A_1v_1 = \\rho_2A_2v_2"},
+            {tex:"A_1v_1 = A_2v_2\\quad(\\text{incompressible})", kind:"key"}
+          ],
+          action(c){
+       dLine(c, [[0.2,5.6],[4.0,5.6],[6.0,4.4],[10.2,4.4]], {color:BLUE, w:2.5});
+       dLine(c, [[0.2,1.0],[4.0,1.0],[6.0,2.2],[10.2,2.2]], {color:BLUE, w:2.5});
+       dPoly(c, [[1.4,1.0],[2.4,1.0],[2.4,5.6],[1.4,5.6]], {fill:'rgba(232,172,86,.35)'});
+       dPoly(c, [[7.4,2.2],[9.4,2.2],[9.4,4.4],[7.4,4.4]], {fill:'rgba(232,172,86,.35)'});
+       arrow(c, 0.6,3.3, 2.0,3.3, {color:GREEN, w:3, label:'v₁', fs:13});
+       arrow(c, 6.6,3.3, 9.4,3.3, {color:GREEN, w:3, label:'v₂', fs:13});
+       label(c, 1.9,6.3, 'A₁v₁dt', {fs:12, color:GOLD, anchor:'middle'});
+       label(c, 8.4,5.1, 'A₂v₂dt', {fs:12, color:GOLD, anchor:'middle'});
+     }
+        },
+        { map:4, title:"Bernoulli from the work–energy theorem",
+          think:"A parcel of fluid of volume dV moves through the pipe. Which forces do work on it?",
+          model:"(p₁ − p₂)dV − ρg dV(y₂ − y₁) = ½ρ dV(v₂² − v₁²).",
+          pose:"write", solo:true,
+          say:"Follow a small parcel of fluid, volume d V, as it moves from section one to section two. Apply the work-energy theorem, assuming no viscosity. The fluid behind it pushes it forward with pressure p one, doing work p one d V. The fluid ahead resists with p two, doing work minus p two d V. Gravity does work minus rho d V g times y two minus y one. The change in kinetic energy is one half rho d V times v two squared minus v one squared. Set the total work equal to delta K and divide by d V. Rearranging, p plus one half rho v squared plus rho g y is the same at both points. That is Bernoulli's equation: energy conservation per unit volume. Where fluid speeds up, its pressure drops.",
+          board:[
+            {label:"Work on the parcel", tex:"(p_1 - p_2)\\,dV - \\rho\\,dV\\,g(y_2 - y_1) = \\tfrac12\\rho\\,dV\\,(v_2^2 - v_1^2)"},
+            {tex:"p + \\tfrac12\\rho v^2 + \\rho g y = \\text{const along a streamline}", kind:"key"},
+            {label:"Assumptions", text:"Steady, incompressible, no viscosity.", kind:"warn"}
+          ],
+          action(c){
+       dLine(c, [[0.2,1.6],[3.6,1.6],[6.4,4.0],[10.2,4.0]], {color:BLUE, w:2.5});
+       dLine(c, [[0.2,3.6],[3.6,3.6],[6.4,5.2],[10.2,5.2]], {color:BLUE, w:2.5});
+       dPoly(c, [[1.2,1.6],[2.2,1.6],[2.2,3.6],[1.2,3.6]], {fill:'rgba(232,172,86,.45)'});
+       dPoly(c, [[7.6,4.0],[9.4,4.0],[9.4,5.2],[7.6,5.2]], {fill:'rgba(232,172,86,.45)'});
+       arrow(c, 0.0,2.6, 1.1,2.6, {color:GREEN, w:3, label:'p₁A₁', fs:12, side:-1});
+       arrow(c, 10.4,4.6, 9.5,4.6, {color:RED, w:3, label:'p₂A₂', fs:12, side:-1});
+       label(c, 1.7,0.9, 'y₁, v₁', {fs:12, color:CHALKC, anchor:'middle'});
+       label(c, 8.5,6.0, 'y₂, v₂', {fs:12, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:5, title:"Torricelli's law",
+          think:"Apply Bernoulli between the open surface of a tank and a small hole at depth h.",
+          model:"Both at p_atm, surface nearly still ⇒ v = √(2gh).",
+          pose:"point", solo:true,
+          say:"A wide open tank has a small hole a depth h below the surface. Apply Bernoulli's equation between a point on the surface and a point in the emerging jet. Both are open to the atmosphere, so the pressures are equal and cancel. The surface is wide, so by continuity it descends very slowly; set its speed to zero. What remains is rho g h equals one half rho v squared. So the jet's speed is the square root of two g h, exactly the speed of a stone dropped from the surface to the hole. Torricelli found this in sixteen forty-three; Bernoulli's equation shows why it is no coincidence: in both cases, gravitational energy becomes kinetic energy.",
+          board:[
+            {label:"Bernoulli, surface → jet", tex:"p_{\\rm atm} + 0 + \\rho g h = p_{\\rm atm} + \\tfrac12\\rho v^2 + 0"},
+            {tex:"v = \\sqrt{2gh}", kind:"key"},
+            {label:"Same as free fall", text:"The jet leaves as fast as a stone dropped through h.", kind:"note"}
+          ],
+          action(c){
+       dLine(c, [[0.6,6.6],[0.6,0.4],[5.6,0.4],[5.6,6.6]], {color:BLUE, w:2.5});
+       dPoly(c, [[0.6,0.4],[5.6,0.4],[5.6,5.6],[0.6,5.6]], {fill:'rgba(127,184,232,.25)'});
+       plotCurve(c, t => [5.6 + 4.2*t, 1.4 - 1.2*t*t], 0, 1, {color:BLUE, w:3});
+       dashLine(c, 4.8,5.6, 4.8,1.4, {});
+       label(c, 4.2,3.5, 'h', {fs:15, color:CHALKC, italic:true});
+       arrow(c, 5.7,1.6, 7.6,1.6, {color:GREEN, w:3, label:'√(2gh)', fs:13, side:1});
+     }
+        },
+        { map:6, title:"Checks",
+          think:"Check Bernoulli with v = 0 everywhere. What equation must it reduce to?",
+          model:"p + ρgy = const ⇒ p = p₀ + ρgh ✓.",
+          pose:"think", solo:true,
+          say:"Checks. Set all velocities to zero in Bernoulli's equation: p plus rho g y is constant, which is exactly the hydrostatic law from the first step. The two derivations agree. Units: one half rho v squared is kilograms per cubic metre times metres squared per second squared, which is newtons per square metre, a pressure. Good. Archimedes' result for a body denser than the fluid says the submerged fraction would exceed one, which means it sinks, correctly. And the hydraulic lift conserves energy: the work in, F one d one, equals the work out, F two d two. No derivation in this chapter created or destroyed energy; fluids obey the same rules as blocks and springs.",
+          board:[
+            {label:"Static limit", tex:"v = 0:\\ p + \\rho g y = \\text{const} \\Rightarrow p = p_0 + \\rho g h\\;\\checkmark"},
+            {label:"Units", tex:"[\\tfrac12\\rho v^2] = \\frac{\\mathrm{kg}}{\\mathrm{m^3}}\\frac{\\mathrm{m^2}}{\\mathrm{s^2}} = \\frac{\\mathrm{N}}{\\mathrm{m^2}} = \\mathrm{Pa}\\;\\checkmark"},
+            {label:"Chapter in one line", text:"Newton on a slab, mass conservation, and work–energy on a parcel.", kind:"key"}
+          ],
+          action(c){
+       dFlow(c, ['slab equilibrium: p = p₀ + ρgh','Pascal: Δp everywhere','Archimedes: B = ρVg','continuity: A₁v₁ = A₂v₂','Bernoulli: work–energy on a parcel','Torricelli: v = √(2gh)']);
      }
         },
       ]
@@ -1922,8 +2093,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2015,7 +2187,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2024,7 +2196,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];
