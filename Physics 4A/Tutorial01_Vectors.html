@@ -190,9 +190,9 @@
     .equation-stack.wrap-ok .katex .base{white-space:normal;width:auto}
     .equation-line.show{opacity:1;transform:none}
     .equation-line small{
-      display:block;margin-bottom:1px;
+      display:inline-block;margin:0 .8em 0 0;vertical-align:middle;max-width:10.5em;line-height:1.15;
       color:#91aa9b;font-family:Inter,ui-sans-serif,system-ui,sans-serif;
-      font-size:.56em;font-weight:850;letter-spacing:.13em;text-transform:uppercase;
+      font-size:.6em;font-weight:850;letter-spacing:.04em;text-transform:none;
     }
     .equation-line.key{border-color:var(--amber);background:linear-gradient(90deg,rgba(232,172,86,.13),transparent 85%);color:#fff8df}
     .equation-line.answer{border:1px solid rgba(142,210,155,.55);border-radius:5px;background:rgba(142,210,155,.1);color:#dcffe4}
@@ -988,10 +988,12 @@
           pose:"write", solo:true,
           say:"Every vector formula this term rests on one right triangle. Draw a vector of length A at angle theta from the positive x axis, and drop a perpendicular to the axis. The vector is the hypotenuse. The side along x is the adjacent side, so by the definition of cosine, A x equals A cos theta. The side along y is the opposite side, so A y equals A sin theta. Going backwards, Pythagoras gives the length, the square root of A x squared plus A y squared, and the tangent gives the angle. One caution that the derivation exposes: the inverse tangent only knows the ratio, so it cannot tell the first quadrant from the third. Always look at the signs of the components.",
           board:[
-            {label:"Definitions of cos and sin", tex:"\\cos\\theta = \\frac{A_x}{A},\\quad \\sin\\theta = \\frac{A_y}{A}"},
-            {tex:"\\Rightarrow\\; A_x = A\\cos\\theta,\\qquad A_y = A\\sin\\theta", kind:"key"},
-            {label:"Back again", tex:"A = \\sqrt{A_x^2 + A_y^2},\\qquad \\tan\\theta = \\frac{A_y}{A_x}"},
-            {label:"Quadrant trap", text:"tan⁻¹ sees only the ratio: check the signs of Aₓ and A_y.", kind:"warn"}
+            {"label": "Right triangle", "tex": "\\text{hypotenuse } A,\\ \\text{adjacent } A_x,\\ \\text{opposite } A_y"},
+            {"label": "Definitions", "tex": "\\cos\\theta = \\frac{\\text{adjacent}}{\\text{hypotenuse}} = \\frac{A_x}{A},\\qquad \\sin\\theta = \\frac{\\text{opposite}}{\\text{hypotenuse}} = \\frac{A_y}{A}"},
+            {"label": "Multiply by A", "tex": "A_x = A\\cos\\theta,\\qquad A_y = A\\sin\\theta", "kind": "key"},
+            {"label": "Back again: Pythagoras", "tex": "A^2 = A_x^2 + A_y^2 \\;\\Rightarrow\\; A = \\sqrt{A_x^2 + A_y^2}"},
+            {"label": "Divide the components", "tex": "\\frac{A_y}{A_x} = \\frac{A\\sin\\theta}{A\\cos\\theta} = \\tan\\theta"},
+            {"label": "Quadrant trap", "text": "tan⁻¹ sees only the ratio: check the signs of Aₓ and A_y.", "kind": "warn"}
           ],
           action(c){
        dAxes(c, 'x', 'y');
@@ -1009,9 +1011,10 @@
           pose:"point", solo:true,
           say:"In three dimensions, apply Pythagoras twice. Put the tail of the vector at a corner of a box with sides A x, A y and A z. First walk along the floor: the diagonal of the floor rectangle, call it d, satisfies d squared equals A x squared plus A y squared. Now the vector itself rises vertically above that diagonal, so the diagonal, the height A z, and the vector form a second right triangle. Pythagoras again: A squared equals d squared plus A z squared. Substitute, and the magnitude is the square root of the sum of all three squared components. The same pattern holds in any number of dimensions.",
           board:[
-            {label:"Floor diagonal", tex:"d^2 = A_x^2 + A_y^2"},
-            {label:"Rise above the diagonal", tex:"A^2 = d^2 + A_z^2"},
-            {tex:"A = \\sqrt{A_x^2 + A_y^2 + A_z^2}", kind:"key"}
+            {"label": "Floor diagonal (right angle on the floor)", "tex": "d^2 = A_x^2 + A_y^2"},
+            {"label": "Vertical rise ⊥ floor diagonal", "tex": "A^2 = d^2 + A_z^2"},
+            {"label": "Substitute d²", "tex": "A^2 = (A_x^2 + A_y^2) + A_z^2"},
+            {"label": "Square root", "tex": "A = \\sqrt{A_x^2 + A_y^2 + A_z^2}", "kind": "key"}
           ],
           action(c){
        const P = (x,y,z) => { const q = proj(x,y,z); return [1.25*q[0] + 3.2, 1.25*q[1] + 2.2]; };
@@ -1033,9 +1036,11 @@
           pose:"write", solo:true,
           say:"Why does A B cos phi equal A x B x plus A y B y plus A z B z? Draw A and B from the same tail. The third side of that triangle is A minus B. Compute its length squared in two ways. Geometry first: the law of cosines says it equals A squared plus B squared minus two A B cos phi. Components second: it is the sum of A x minus B x, squared, over all three axes. Expand: A squared plus B squared minus two times the sum of A x B x and so on. Set the two expressions equal. The A squared and B squared cancel, and the factor minus two cancels, leaving exactly A B cos phi equals the sum of the products of components. The two definitions of the dot product are one and the same.",
           board:[
-            {label:"Geometry", tex:"|\\vec A - \\vec B|^2 = A^2 + B^2 - 2AB\\cos\\phi"},
-            {label:"Components", tex:"|\\vec A - \\vec B|^2 = \\textstyle\\sum_i (A_i - B_i)^2 = A^2 + B^2 - 2\\sum_i A_iB_i"},
-            {label:"Compare", tex:"\\vec A\\cdot\\vec B \\equiv AB\\cos\\phi = A_xB_x + A_yB_y + A_zB_z", kind:"key"}
+            {"label": "Law of cosines", "tex": "|\\vec A - \\vec B|^2 = A^2 + B^2 - 2AB\\cos\\phi"},
+            {"label": "Same length in components", "tex": "|\\vec A - \\vec B|^2 = \\textstyle\\sum_i (A_i - B_i)^2"},
+            {"label": "Expand each square", "tex": "= \\textstyle\\sum_i A_i^2 + \\sum_i B_i^2 - 2\\sum_i A_iB_i = A^2 + B^2 - 2\\sum_i A_iB_i"},
+            {"label": "Equate; A², B² cancel", "tex": "-2AB\\cos\\phi = -2\\textstyle\\sum_i A_iB_i"},
+            {"label": "Divide by −2", "tex": "\\vec A\\cdot\\vec B \\equiv AB\\cos\\phi = A_xB_x + A_yB_y + A_zB_z", "kind": "key"}
           ],
           action(c){
        arrow(c, 1,0.8, 9,2.2, {color:GOLD, w:3.5, label:'A', fs:16, at:'mid', side:-1});
@@ -1051,9 +1056,10 @@
           pose:"point", solo:true,
           say:"The dot product earns its keep in two derived formulas. First, the projection: the shadow that B casts along the direction of A is B cos phi. Divide the dot product by A and you get exactly that shadow, a signed length that is negative when the angle is obtuse. Second, the angle itself: divide the dot product by both magnitudes and you get cos phi, so you can find the angle between two vectors given only their components, no protractor required. And the special case every physicist uses daily: if the dot product is zero and neither vector is zero, then cos phi is zero and the vectors are perpendicular.",
           board:[
-            {label:"Scalar projection of B on A", tex:"B_{\\parallel} = B\\cos\\phi = \\frac{\\vec A\\cdot\\vec B}{A}"},
-            {label:"Angle from components", tex:"\\cos\\phi = \\frac{\\vec A\\cdot\\vec B}{AB}", kind:"key"},
-            {label:"Perpendicular test", tex:"\\vec A\\cdot\\vec B = 0 \\;\\Rightarrow\\; \\phi = 90^\\circ", kind:"answer"}
+            {"label": "Projection of B on A", "tex": "B_{\\parallel} = B\\cos\\phi"},
+            {"label": "Multiply and divide by A", "tex": "B_{\\parallel} = \\frac{AB\\cos\\phi}{A} = \\frac{\\vec A\\cdot\\vec B}{A}"},
+            {"label": "Solve the dot product for φ", "tex": "\\vec A\\cdot\\vec B = AB\\cos\\phi \\;\\Rightarrow\\; \\cos\\phi = \\frac{\\vec A\\cdot\\vec B}{AB}", "kind": "key"},
+            {"label": "Perpendicular test", "tex": "\\vec A\\cdot\\vec B = 0 \\;\\Rightarrow\\; \\cos\\phi = 0 \\;\\Rightarrow\\; \\phi = 90^\\circ", "kind": "answer"}
           ],
           action(c){
        arrow(c, 0.5,1.0, 10,1.0, {color:GOLD, w:3.5, label:'A', fs:16, side:-1});
@@ -1070,9 +1076,12 @@
           pose:"write", solo:true,
           say:"The cross product's magnitude is A B sin phi, the area of the parallelogram the two vectors span, and its direction is given by the right-hand rule. To get components, expand A cross B term by term using the distributive law. Nine products of unit vectors appear. The three with a unit vector crossed into itself vanish, since the angle is zero. The other six follow the cyclic table: i cross j is k, j cross k is i, k cross i is j, and reversing the order flips the sign. Collect the k terms: A x B y minus A y B x. The i and j terms follow by cycling x to y to z. That is the determinant you may have memorised; now you know where it comes from.",
           board:[
-            {label:"Unit-vector table", tex:"\\hat\\imath\\times\\hat\\jmath = \\hat k,\\;\\; \\hat\\jmath\\times\\hat k = \\hat\\imath,\\;\\; \\hat k\\times\\hat\\imath = \\hat\\jmath,\\;\\; \\hat\\imath\\times\\hat\\imath = 0"},
-            {label:"Expand and collect", tex:"\\vec A\\times\\vec B = (A_yB_z - A_zB_y)\\,\\hat\\imath + (A_zB_x - A_xB_z)\\,\\hat\\jmath + (A_xB_y - A_yB_x)\\,\\hat k", kind:"key"},
-            {label:"Magnitude", tex:"|\\vec A\\times\\vec B| = AB\\sin\\phi = \\text{parallelogram area}"}
+            {"label": "Unit-vector table", "tex": "\\hat\\imath\\times\\hat\\jmath = \\hat k,\\;\\; \\hat\\jmath\\times\\hat k = \\hat\\imath,\\;\\; \\hat k\\times\\hat\\imath = \\hat\\jmath,\\;\\; \\hat\\imath\\times\\hat\\imath = 0"},
+            {"label": "Reversed order flips sign", "tex": "\\hat\\jmath\\times\\hat\\imath = -\\hat k,\\;\\; \\hat k\\times\\hat\\jmath = -\\hat\\imath,\\;\\; \\hat\\imath\\times\\hat k = -\\hat\\jmath"},
+            {"label": "Distribute (9 terms)", "tex": "\\vec A\\times\\vec B = \\textstyle\\sum_{i,j} A_iB_j\\,(\\hat e_i\\times\\hat e_j)"},
+            {"label": "3 terms vanish (î×î …); 6 survive", "tex": "= A_xB_y\\hat k - A_xB_z\\hat\\jmath - A_yB_x\\hat k + A_yB_z\\hat\\imath + A_zB_x\\hat\\jmath - A_zB_y\\hat\\imath"},
+            {"label": "Collect by unit vector", "tex": "\\vec A\\times\\vec B = (A_yB_z - A_zB_y)\\,\\hat\\imath + (A_zB_x - A_xB_z)\\,\\hat\\jmath + (A_xB_y - A_yB_x)\\,\\hat k", "kind": "key"},
+            {"label": "Magnitude", "tex": "|\\vec A\\times\\vec B| = AB\\sin\\phi = \\text{parallelogram area}"}
           ],
           action(c){
        dPoly(c, [[1,1],[6.5,1.8],[9,5],[3.5,4.2]], {fill:'rgba(232,172,86,.18)'});
@@ -1089,9 +1098,11 @@
           pose:"think", solo:true,
           say:"Now test the derived formula. The cross product is supposed to be perpendicular to both vectors. Dot it with A: A x times the i component, plus A y times the j component, plus A z times the k component. Multiply out and all six terms cancel in pairs, giving zero, exactly as geometry demands. Swap A and B in the formula and every component changes sign, confirming that B cross A is minus A cross B. Finally, if A and B are parallel, B is a multiple of A, every bracket becomes zero, and so does sine of zero. Three checks, three passes. The formulas are not magic; they are geometry written in components.",
           board:[
-            {label:"Perpendicular to A", tex:"\\vec A\\cdot(\\vec A\\times\\vec B) = A_x(A_yB_z - A_zB_y) + \\dots = 0\\;\\checkmark"},
-            {label:"Order matters", tex:"\\vec B\\times\\vec A = -\\,\\vec A\\times\\vec B\\;\\checkmark"},
-            {label:"Parallel vectors", tex:"\\vec B = \\lambda\\vec A \\Rightarrow \\vec A\\times\\vec B = 0 = AB\\sin 0\\;\\checkmark", kind:"answer"}
+            {"label": "Dot A with A×B", "tex": "\\vec A\\cdot(\\vec A\\times\\vec B) = A_x(A_yB_z - A_zB_y) + A_y(A_zB_x - A_xB_z) + A_z(A_xB_y - A_yB_x)"},
+            {"label": "Expand", "tex": "= A_xA_yB_z - A_xA_zB_y + A_yA_zB_x - A_xA_yB_z + A_xA_zB_y - A_yA_zB_x"},
+            {"label": "Terms cancel in pairs", "tex": "= 0 \\;\\Rightarrow\\; \\vec A\\times\\vec B \\perp \\vec A\\;\\checkmark", "kind": "key"},
+            {"label": "Swap A ↔ B in each bracket", "tex": "\\vec B\\times\\vec A = -\\,\\vec A\\times\\vec B\\;\\checkmark"},
+            {"label": "Parallel vectors", "tex": "\\vec B = \\lambda\\vec A \\Rightarrow A_yB_z - A_zB_y = \\lambda(A_yA_z - A_zA_y) = 0,\\ \\text{etc.} \\Rightarrow \\vec A\\times\\vec B = 0\\;\\checkmark", "kind": "answer"}
           ],
           action(c){
        dFlow(c, ['components: right triangle','3-D length: Pythagoras twice','dot product: law of cosines','projection & angle: divide','cross product: unit-vector table','checks: ⊥, order, parallel']);
@@ -1152,8 +1163,10 @@
           pose:'write',
           say:"The magnitude: root of 4 squared plus 3 squared — exactly 5 kilometres. A 3-4-5 triangle, nature's favourite. When physics hands you one, say thank you and move along briskly. I mark the right angle on the sketch — it is the licence Pythagoras requires before he will work for us.",
           board:[
-            {label:'Pythagoras, licensed by the right angle', tex:'R = \\sqrt{R_x^2 + R_y^2} = \\sqrt{(4.00)^2+(3.00)^2}\\ \\mathrm{km}', kind:'key'},
-            {label:'Magnitude', tex:'R = 5.00\\ \\mathrm{km}', kind:'answer'}
+            {"label": "Pythagoras, licensed by the right angle", "tex": "R = \\sqrt{R_x^2 + R_y^2}", "kind": "key"},
+            {"label": "Substitute", "tex": "R = \\sqrt{(4.00)^2+(3.00)^2}\\ \\mathrm{km}"},
+            {"label": "Square", "tex": "R = \\sqrt{16.0 + 9.00}\\ \\mathrm{km} = \\sqrt{25.0}\\ \\mathrm{km}"},
+            {"label": "Magnitude", "tex": "R = 5.00\\ \\mathrm{km}", "kind": "answer"}
           ],
           action(c){
             const {M}=c;
@@ -1167,8 +1180,10 @@
           pose:'point',
           say:"And the direction? Tangent of theta is 3 over 4, giving 36.9 degrees north of east. State it in words — in all my years, 'that way' has never once received full marks.",
           board:[
-            {label:'Direction', tex:'\\theta = \\tan^{-1}\\!\\left(\\tfrac{R_y}{R_x}\\right) = \\tan^{-1}\\!\\left(\\tfrac{3.00}{4.00}\\right)'},
-            {label:'In words', tex:'\\theta = 36.9^{\\circ}\\ \\text{north of east}', kind:'answer'}
+            {"label": "Direction", "tex": "\\theta = \\tan^{-1}\\!\\left(\\frac{R_y}{R_x}\\right) = \\tan^{-1}\\!\\left(\\frac{3.00}{4.00}\\right)"},
+            {"label": "Ratio", "tex": "\\tan^{-1}(0.750)"},
+            {"label": "Evaluate", "tex": "\\theta = 36.9^{\\circ}"},
+            {"label": "In words", "tex": "\\theta = 36.9^{\\circ}\\ \\text{north of east}", "kind": "answer"}
           ],
           action(c){ arc(c, 0,0, 1.3, 0, 36.87, {color:GREEN, label:'θ', lr:20}); } },
         { map:5, title:'Check: magnitudes do not add',
@@ -1268,8 +1283,11 @@
           pose:'excited',
           say:"Reassemble: magnitude 8.26 metres, at 83 degrees above the x axis. Nearly vertical — precisely as the sketch promised. I do love it when a plan comes together.",
           board:[
-            {label:'Magnitude', tex:'R = \\sqrt{R_x^2+R_y^2} = \\sqrt{(1.00)^2+(8.20)^2} = 8.26\\ \\mathrm{m}', kind:'answer'},
-            {label:'Direction', tex:'\\theta = \\tan^{-1}\\!\\left(\\tfrac{8.20}{1.00}\\right) = 83.0^{\\circ}\\ \\text{above the } +x \\text{ axis}', kind:'answer'}
+            {"label": "Magnitude", "tex": "R = \\sqrt{R_x^2+R_y^2} = \\sqrt{(1.00)^2+(8.20)^2}"},
+            {"label": "Square and add", "tex": "R = \\sqrt{1.00 + 67.24} = \\sqrt{68.24}"},
+            {"label": "Evaluate", "tex": "R = 8.26\\ \\mathrm{m}", "kind": "answer"},
+            {"label": "Direction", "tex": "\\theta = \\tan^{-1}\\!\\left(\\frac{R_y}{R_x}\\right) = \\tan^{-1}\\!\\left(\\frac{8.20}{1.00}\\right) = \\tan^{-1}(8.20)"},
+            {"label": "Evaluate", "tex": "\\theta = 83.0^{\\circ}\\ \\text{above the } +x \\text{ axis}", "kind": "answer"}
           ],
           action(c){ arc(c, 0,0, 1.3, 0, 83, {color:GREEN}); label(c, 2.57,0.36, '83°', {fs:12, color:GREEN, italic:true, anchor:'middle'}); } },
         { map:5, title:'Check the quadrant — and the folly of 11',
@@ -1325,7 +1343,10 @@
           pose:'write',
           say:"The dot product: multiply matching components and add. 2 times 4, plus 3 times minus 1, plus minus 1 times 2: that is 8 minus 3 minus 2 — exactly 3. No fuss, no drama. The dot product is a very tidy accountant.",
           board:[
-            {label:'Matching components, multiplied and added', tex:'\\vec A\\cdot\\vec B = (2)(4) + (3)(-1) + (-1)(2) = 3.00', kind:'key'}
+            {"label": "Component rule", "tex": "\\vec A\\cdot\\vec B = A_xB_x + A_yB_y + A_zB_z"},
+            {"label": "Substitute", "tex": "= (2)(4) + (3)(-1) + (-1)(2)"},
+            {"label": "Each product", "tex": "= 8 - 3 - 2"},
+            {"label": "Sum", "tex": "\\vec A\\cdot\\vec B = 3.00", "kind": "key"}
           ] },
         { map:3, title:'The magnitudes',
           think:'Why do magnitudes discard direction — and why is that exactly what we need here?',
@@ -1333,8 +1354,10 @@
           pose:'write',
           say:"Now the magnitudes. Square, add, take the root — the oldest recipe in the cookbook. A is root 14, about 3.74; B is root 21, about 4.58. Magnitudes discard direction on purpose — they answer 'how much' with the serene indifference of a butcher's scale, which is precisely what the cosine formula requires of them.",
           board:[
-            {tex:'A = \\sqrt{2^2+3^2+(-1)^2} = \\sqrt{14.0} = 3.74'},
-            {tex:'B = \\sqrt{4^2+(-1)^2+2^2} = \\sqrt{21.0} = 4.58'}
+            {"label": "Magnitude of A", "tex": "A = \\sqrt{A_x^2+A_y^2+A_z^2} = \\sqrt{2^2+3^2+(-1)^2} = \\sqrt{4+9+1}"},
+            {"tex": "A = \\sqrt{14.0} = 3.74"},
+            {"label": "Magnitude of B", "tex": "B = \\sqrt{4^2+(-1)^2+2^2} = \\sqrt{16+1+4}"},
+            {"tex": "B = \\sqrt{21.0} = 4.58"}
           ] },
         { map:4, title:'Divide, then arccos',
           think:'All three ingredients are on the table — what remains?',
@@ -1342,8 +1365,10 @@
           pose:'excited',
           say:"Divide: cosine of phi is 3 over 3.74 times 4.58 — 0.175. The inverse cosine hands us 79.9 degrees, no questions asked.",
           board:[
-            {label:'Assemble', tex:'\\cos\\phi = \\frac{3.00}{(3.74)(4.58)} = 0.175'},
-            {label:'The angle', tex:'\\phi = \\cos^{-1}(0.175) = 79.9^{\\circ}', kind:'answer'}
+            {"label": "Assemble", "tex": "\\cos\\phi = \\frac{\\vec A\\cdot\\vec B}{AB} = \\frac{3.00}{(3.74)(4.58)}"},
+            {"label": "Denominator", "tex": "(3.74)(4.58) = 17.1"},
+            {"label": "Divide", "tex": "\\cos\\phi = \\frac{3.00}{17.1} = 0.175"},
+            {"label": "The angle", "tex": "\\phi = \\cos^{-1}(0.175) = 79.9^{\\circ}", "kind": "answer"}
           ],
           action(c){
             const A=proj(2,3,-1), B=proj(4,-1,2);
@@ -1400,7 +1425,9 @@
           pose:'write',
           say:"Since neither vector has a z component, the determinant collapses gracefully: only the k-hat term survives — A x B y minus A y B x. The rest simply excuse themselves from the table. Determinants look bureaucratic until you watch one shed every irrelevant term of its own accord — the mathematics files its own paperwork, which is more than can be said of most bureaucracies.",
           board:[
-            {label:'Planar shortcut', tex:'A_z = B_z = 0 \\;\\Rightarrow\\; \\vec A\\times\\vec B = (A_xB_y - A_yB_x)\\,\\khat', kind:'key', move:'collapse'}
+            {"label": "Full component formula", "tex": "\\vec A\\times\\vec B = (A_yB_z - A_zB_y)\\,\\ihat + (A_zB_x - A_xB_z)\\,\\jhat + (A_xB_y - A_yB_x)\\,\\khat"},
+            {"label": "Planar: A_z = B_z = 0", "tex": "(A_y\\cdot 0 - 0\\cdot B_y)\\,\\ihat + (0\\cdot B_x - A_x\\cdot 0)\\,\\jhat = 0"},
+            {"label": "Only k̂ survives", "tex": "\\vec A\\times\\vec B = (A_xB_y - A_yB_x)\\,\\khat", "kind": "key"}
           ] },
         { map:3, title:'Compute — mind the minus',
           think:'Where does the double negative hide, and what does it become?',
@@ -1408,8 +1435,10 @@
           pose:'write',
           say:"Plug in: 2 times 4, minus 3 times minus 1. Eight plus three — eleven! A minus times a minus became a plus: the oldest plot twist in mathematics. A cross B is 11.0 k-hat, metres squared.",
           board:[
-            {tex:'\\vec A\\times\\vec B = \\big[(2)(4) - (3)(-1)\\big]\\khat'},
-            {label:'Result', tex:'\\vec A\\times\\vec B = 11.0\\,\\khat\\ \\mathrm{m^2}', kind:'answer'}
+            {"label": "Substitute", "tex": "\\vec A\\times\\vec B = \\big[(2)(4) - (3)(-1)\\big]\\khat"},
+            {"label": "Each product", "tex": "= \\big[8 - (-3)\\big]\\khat"},
+            {"label": "Mind the minus", "tex": "= (8 + 3)\\,\\khat"},
+            {"label": "Result", "tex": "\\vec A\\times\\vec B = 11.0\\,\\khat\\ \\mathrm{m^2}", "kind": "answer"}
           ] },
         { map:4, title:'Direction: the right hand rules',
           think:'Curl the fingers from A toward B — where does the thumb point?',
@@ -1433,10 +1462,10 @@
           pose:'think',
           say:"Now comes the check: the magnitude should equal A B sine phi. 3.61 times 4.12 times sine of 47.7 degrees... 11.0. It agrees! Two methods, one answer — that is how physicists manage to sleep at night. One last warning, and it is a classic: order matters. B cross A is minus 11 k-hat — into the page. Reverse the order, flip the sign.",
           board:[
-            {tex:'A = \\sqrt{2^2+3^2} = 3.61,\\qquad B = \\sqrt{(-1)^2+4^2} = 4.12'},
-            {label:'Independent route', tex:'|\\vec A\\times\\vec B| = AB\\sin\\phi = (3.61)(4.12)\\sin 47.7^{\\circ} = 11.0 \\;\\checkmark', kind:'key'},
-            {text:'Pitfall: B × A = −A × B = −11.0 k̂ (into the page). Order matters!', kind:'warn'},
-            {label:'Reusable method', text:'planar? → collapse to (AxBy − AyBx)k̂ → compute with signs → right-hand rule → check with AB sin φ', kind:'answer'}
+            {"label": "Magnitudes", "tex": "A = \\sqrt{2^2+3^2} = \\sqrt{13} = 3.61,\\qquad B = \\sqrt{(-1)^2+4^2} = \\sqrt{17} = 4.12"},
+            {"label": "Angle from the dot product", "tex": "\\cos\\phi = \\frac{(2)(-1)+(3)(4)}{(3.61)(4.12)} = \\frac{10}{14.9} = 0.673 \\Rightarrow \\phi = 47.7^{\\circ}"},
+            {"label": "Independent route", "tex": "|\\vec A\\times\\vec B| = AB\\sin\\phi = (3.61)(4.12)\\sin 47.7^{\\circ} = 11.0 \\;\\checkmark", "kind": "key"},
+            {"text": "Pitfall: B × A = −A × B = −11.0 k̂ (into the page). Order matters!", "kind": "warn"}
           ] },
       ]
     },
@@ -1497,9 +1526,10 @@
           pose:'write',
           say:"Part a — the angle. The dot product of the two sides: 1 plus 0 plus 0 — just 1. So small! A small dot product between sizeable vectors whispers 'nearly perpendicular' before any arccosine confirms it. The magnitudes are root 5 and root 10, so the cosine is 1 over root 50 — about 0.141 — giving 81.9 degrees at P. Nearly a right angle, exactly as the tiny dot product foretold — a modest oracle, but a reliable one.",
           board:[
-            {tex:'\\vec{PQ}\\cdot\\vec{PR} = (-1)(-1) + (2)(0) + (0)(3) = 1.00'},
-            {tex:'|\\vec{PQ}| = \\sqrt{5.00},\\qquad |\\vec{PR}| = \\sqrt{10.0}'},
-            {label:'The angle at P', tex:'\\cos\\phi = \\frac{1.00}{\\sqrt{5.00}\\,\\sqrt{10.0}} = 0.141 \\;\\Rightarrow\\; \\phi = 81.9^{\\circ}', kind:'answer'}
+            {"label": "Dot product", "tex": "\\vec{PQ}\\cdot\\vec{PR} = (-1)(-1) + (2)(0) + (0)(3) = 1 + 0 + 0 = 1.00"},
+            {"label": "Lengths", "tex": "|\\vec{PQ}| = \\sqrt{(-1)^2+2^2+0^2} = \\sqrt{5.00},\\qquad |\\vec{PR}| = \\sqrt{(-1)^2+0^2+3^2} = \\sqrt{10.0}"},
+            {"label": "Cosine", "tex": "\\cos\\phi = \\frac{1.00}{\\sqrt{5.00}\\,\\sqrt{10.0}} = \\frac{1.00}{\\sqrt{50.0}} = \\frac{1.00}{7.07} = 0.141"},
+            {"label": "The angle at P", "tex": "\\phi = \\cos^{-1}(0.141) = 81.9^{\\circ}", "kind": "answer"}
           ],
           action(c){
             const P=proj(1,0,0), Q=proj(0,2,0), R=proj(0,0,3);
@@ -1527,9 +1557,12 @@
           pose:'write',
           say:"Compute the cross product, component by component, minus signs minded: 6 i-hat, plus 3 j-hat, plus 2 k-hat. Its magnitude: root of 36 plus 9 plus 4 — root 49 — exactly 7! So the area is half of 7: 3.50 square metres. When numbers come out this clean, smile politely — then verify anyway. Cleanliness is not correctness.",
           board:[
-            {tex:'\\vec{PQ}\\times\\vec{PR} = (2\\cdot 3 - 0)\\,\\ihat + (0-(-1)(3))\\,\\jhat + (0-(2)(-1))\\,\\khat = 6\\,\\ihat + 3\\,\\jhat + 2\\,\\khat', kind:'key', move:'ritual'},
-            {tex:'\\big|\\vec{PQ}\\times\\vec{PR}\\big| = \\sqrt{6^2+3^2+2^2} = \\sqrt{49.0} = 7.00'},
-            {label:'The area', tex:'\\text{Area} = \\tfrac12(7.00) = 3.50\\ \\mathrm{m^2}', kind:'answer'}
+            {"label": "x component", "tex": "(PQ_y PR_z - PQ_z PR_y) = (2)(3) - (0)(0) = 6"},
+            {"label": "y component", "tex": "(PQ_z PR_x - PQ_x PR_z) = (0)(-1) - (-1)(3) = 3"},
+            {"label": "z component", "tex": "(PQ_x PR_y - PQ_y PR_x) = (-1)(0) - (2)(-1) = 2"},
+            {"label": "Assemble", "tex": "\\vec{PQ}\\times\\vec{PR} = 6\\,\\ihat + 3\\,\\jhat + 2\\,\\khat", "kind": "key"},
+            {"label": "Magnitude", "tex": "\\big|\\vec{PQ}\\times\\vec{PR}\\big| = \\sqrt{36+9+4} = \\sqrt{49.0} = 7.00"},
+            {"label": "The area", "tex": "\\text{Area} = \\tfrac12(7.00) = 3.50\\ \\mathrm{m^2}", "kind": "answer"}
           ] },
         { map:6, title:'Two roads, one answer',
           think:'Can part (a)’s angle rebuild part (b)’s area independently?',
@@ -1582,7 +1615,9 @@
           pose:"write",
           say:"The magnitude is Pythagoras in modern dress: the square root of A x squared plus A y squared. Nine plus sixteen is twenty five; the root is five. Notice the minus sign perished inside the square — magnitudes forget directions, which is precisely why we must remember them separately.",
           board:[
-            {label:"Pythagoras", tex:"A = \\sqrt{A_x^2 + A_y^2} = \\sqrt{(-3.00)^2 + (4.00)^2} = 5.00\\ \\mathrm{m}", kind:"answer"}
+            {"label": "Pythagoras", "tex": "A = \\sqrt{A_x^2 + A_y^2} = \\sqrt{(-3.00)^2 + (4.00)^2}"},
+            {"label": "Square (signs vanish)", "tex": "A = \\sqrt{9.00 + 16.0} = \\sqrt{25.0}"},
+            {"tex": "A = 5.00\\ \\mathrm{m}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 0,0, -3,4, {color:GREEN, w:3.5});
@@ -1643,7 +1678,8 @@
           pose:"write",
           say:"Pythagoras generalises without complaint: square all three components, add, take the root. Four plus nine plus thirty six is forty nine — a perfect square, because textbook authors are kind. B equals seven.",
           board:[
-            {label:"3D Pythagoras", tex:"B = \\sqrt{2^2 + 3^2 + 6^2} = \\sqrt{49} = 7.00", kind:"answer"}
+            {"label": "3D Pythagoras", "tex": "B = \\sqrt{B_x^2 + B_y^2 + B_z^2} = \\sqrt{2^2 + (-3)^2 + 6^2}"},
+            {"tex": "B = \\sqrt{4 + 9 + 36} = \\sqrt{49} = 7.00", "kind": "answer"}
           ],
           action(c){
        boxAt(c, 1.6,1, 1.2,2.0, {fill:'#2E6DA4', stroke:'#1D4568'});
@@ -1662,8 +1698,9 @@
           pose:"write",
           say:"Divide every component by seven. Two sevenths, minus three sevenths, six sevenths — as decimals, point two eight six, minus point four two nine, point eight five seven. The result carries no units and no length worth mentioning: it is direction, distilled.",
           board:[
-            {label:"The unit vector", tex:"\\hat B = \\frac{\\vec B}{B} = 0.286\\,\\ihat - 0.429\\,\\jhat + 0.857\\,\\khat", kind:"answer"},
-            {label:"Length check", tex:"\\sqrt{0.286^2 + 0.429^2 + 0.857^2} = 1.00\\;\\checkmark"}
+            {"label": "Divide each component by B", "tex": "\\hat B = \\frac{\\vec B}{B} = \\frac{2.00}{7.00}\\,\\ihat - \\frac{3.00}{7.00}\\,\\jhat + \\frac{6.00}{7.00}\\,\\khat"},
+            {"label": "The unit vector", "tex": "\\hat B = 0.286\\,\\ihat - 0.429\\,\\jhat + 0.857\\,\\khat", "kind": "answer"},
+            {"label": "Length check", "tex": "\\sqrt{0.286^2 + 0.429^2 + 0.857^2} = \\sqrt{0.0818 + 0.184 + 0.735} = 1.00\\;\\checkmark"}
           ]
         },
         { map:3, title:"The angle with z",
@@ -1715,7 +1752,9 @@
           pose:"write",
           say:"Dot products pair like with like: x with x, y with y, z with z — because unit vectors of different axes are perpendicular and contribute nothing. Three times minus one, plus four times two, plus zero times two: minus three plus eight, which is five.",
           board:[
-            {label:"Component recipe", tex:"\\vec A\\cdot\\vec B = (3)(-1) + (4)(2) + (0)(2) = 5", kind:"answer"}
+            {"label": "Component recipe", "tex": "\\vec A\\cdot\\vec B = A_xB_x + A_yB_y + A_zB_z"},
+            {"label": "Substitute (A_z = 0)", "tex": "= (3)(-1) + (4)(2) + (0)(2)"},
+            {"tex": "= -3 + 8 + 0 = 5", "kind": "answer"}
           ]
         },
         { map:2, title:"The two magnitudes",
@@ -1724,7 +1763,8 @@
           pose:"write",
           say:"For the angle we need both lengths. A is the beloved three four five triangle: five. B is root of one plus four plus four — root nine — three. The numbers in this problem were chosen by somebody who wanted you to succeed.",
           board:[
-            {tex:"A = \\sqrt{3^2+4^2} = 5, \\qquad B = \\sqrt{1+4+4} = 3"}
+            {"tex": "A = \\sqrt{3^2+4^2} = \\sqrt{9+16} = \\sqrt{25} = 5"},
+            {"tex": "B = \\sqrt{(-1)^2+2^2+2^2} = \\sqrt{1+4+4} = \\sqrt9 = 3"}
           ]
         },
         { map:3, title:"Extract the angle",
@@ -1733,7 +1773,8 @@
           pose:"point",
           say:"The geometry definition — A dot B equals A B cosine phi — now runs in reverse. Cosine of phi equals five over fifteen: one third. Phi is seventy point five degrees. A cosine of a third means the vectors are well apart, but still on speaking terms.",
           board:[
-            {label:"Geometry from algebra", tex:"\\cos\\phi = \\frac{\\vec A\\cdot\\vec B}{AB} = \\frac{5}{15} = \\frac13 \\;\\Rightarrow\\; \\phi = 70.5^{\\circ}", kind:"answer"}
+            {"label": "Geometry from algebra", "tex": "\\cos\\phi = \\frac{\\vec A\\cdot\\vec B}{AB} = \\frac{5}{(5)(3)} = \\frac{5}{15} = \\frac13"},
+            {"tex": "\\phi = \\cos^{-1}(0.333) = 70.5^{\\circ}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 1,0.5, 6.5,0.5, {color:GREEN, w:3.5, label:'A', fs:14, at:'mid', side:-1});
@@ -1779,7 +1820,9 @@
           pose:"write",
           say:"Leg one: two point five cosine thirty east, two point five sine thirty north — two point one six five and one point two five. Leg two: minus four east, nothing north. Leg three points west AND south, so both components are negative: minus one point zero six one each. The words west and south are minus signs wearing hats.",
           board:[
-            {label:"Leg by leg (km)", tex:"\\begin{aligned}\\text{1: }&(2.165,\\;1.250)\\\\ \\text{2: }&(-4.000,\\;0)\\\\ \\text{3: }&(-1.061,\\;-1.061)\\end{aligned}"}
+            {"label": "Leg 1: 2.50 km at 30.0°", "tex": "(2.50\\cos30.0^\\circ,\\ 2.50\\sin30.0^\\circ) = (2.165,\\ 1.250)"},
+            {"label": "Leg 2: 4.00 km west", "tex": "(-4.000,\\ 0)"},
+            {"label": "Leg 3: 1.50 km at 45.0° S of W", "tex": "(-1.50\\cos45.0^\\circ,\\ -1.50\\sin45.0^\\circ) = (-1.061,\\ -1.061)"}
           ],
           action(c){
        arrow(c, 0,0, 2.165,1.25, {color:GREEN, w:3, label:'1', fs:12, at:'mid', side:-1});
@@ -1793,7 +1836,9 @@
           pose:"write",
           say:"Now the great virtue of components: addition is columnwise. The x column: two point one six five, minus four, minus one point zero six one — total minus two point eight nine six. The y column: one point two five, zero, minus one point zero six one — total plus zero point one eight nine. The boat ends west of the start, and just barely north.",
           board:[
-            {label:"Column sums", tex:"R_x = -2.896\\ \\mathrm{km}, \\qquad R_y = +0.189\\ \\mathrm{km}", kind:"key"}
+            {"label": "x column", "tex": "R_x = 2.165 + (-4.000) + (-1.061) = -2.896\\ \\mathrm{km}"},
+            {"label": "y column", "tex": "R_y = 1.250 + 0 + (-1.061) = +0.189\\ \\mathrm{km}"},
+            {"label": "Signs", "text": "R_x < 0, R_y > 0: quadrant II, just north of west.", "kind": "key"}
           ],
           action(c){
        arrow(c, 0,0, -2.896,0.189, {color:GOLD, w:3.5, label:'R', fs:14, at:'mid'});
@@ -1805,8 +1850,10 @@
           pose:"point",
           say:"Magnitude: root of two point eight nine six squared plus zero point one eight nine squared — two point nine zero kilometres. The angle: R x is negative, so we correct the arctangent by one hundred eighty, landing at one hundred seventy six point three degrees — in sailor's language, three point seven degrees north of west.",
           board:[
-            {tex:"R = \\sqrt{2.896^2 + 0.189^2} = 2.90\\ \\mathrm{km}", kind:"answer"},
-            {tex:"\\theta = 180^{\\circ} - \\tan^{-1}\\!\\frac{0.189}{2.896} = 176.3^{\\circ}\\ \\text{(3.7° N of W)}", kind:"answer"}
+            {"tex": "R = \\sqrt{R_x^2 + R_y^2} = \\sqrt{(2.896)^2 + (0.189)^2} = \\sqrt{8.387 + 0.036}"},
+            {"tex": "R = \\sqrt{8.42} = 2.90\\ \\mathrm{km}", "kind": "answer"},
+            {"label": "Reference angle", "tex": "\\tan^{-1}\\!\\frac{0.189}{2.896} = 3.7^{\\circ}"},
+            {"label": "Quadrant II", "tex": "\\theta = 180^{\\circ} - 3.7^{\\circ} = 176.3^{\\circ}\\ \\text{(3.7° N of W)}", "kind": "answer"}
           ]
         },
         { map:4, title:"Distance is not displacement",
@@ -1851,7 +1898,9 @@
           pose:"write",
           say:"Minus two, minus three is minus five east — five west, in honest words. One minus four is minus three north — three south. The displacement is minus five i minus three j kilometres: quadrant three of the map, southwest-ish.",
           board:[
-            {tex:"\\vec d = (-2.00-3.00)\\,\\ihat + (1.00-4.00)\\,\\jhat = -5.00\\,\\ihat - 3.00\\,\\jhat\\ \\mathrm{km}", kind:"answer"}
+            {"label": "Subtract x", "tex": "d_x = (-2.00) - 3.00 = -5.00\\ \\mathrm{km}"},
+            {"label": "Subtract y", "tex": "d_y = 1.00 - 4.00 = -3.00\\ \\mathrm{km}"},
+            {"tex": "\\vec d = -5.00\\,\\ihat - 3.00\\,\\jhat\\ \\mathrm{km}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 3,4, -2,1, {color:GOLD, w:3.5, label:'d', fs:14, at:'mid', side:-1});
@@ -1863,7 +1912,8 @@
           pose:"write",
           say:"The length: root of twenty five plus nine, root thirty four — five point eight three kilometres. A respectable morning's walk.",
           board:[
-            {tex:"d = \\sqrt{5.00^2 + 3.00^2} = \\sqrt{34} = 5.83\\ \\mathrm{km}", kind:"answer"}
+            {"tex": "d = \\sqrt{d_x^2 + d_y^2} = \\sqrt{(-5.00)^2 + (-3.00)^2} = \\sqrt{25 + 9}"},
+            {"tex": "d = \\sqrt{34} = 5.83\\ \\mathrm{km}", "kind": "answer"}
           ]
         },
         { map:3, title:"Which way",
@@ -1872,7 +1922,9 @@
           pose:"point",
           say:"Both components negative — quadrant three. Inverse tangent of three over five is thirty one degrees, and since we are west and south, the bearing reads: thirty one degrees south of west. Say it like a navigator and no quadrant confusion can survive.",
           board:[
-            {tex:"\\tan^{-1}\\!\\frac{3.00}{5.00} = 31.0^{\\circ} \\;\\Rightarrow\\; \\text{31.0° south of west}", kind:"answer"}
+            {"label": "Reference angle", "tex": "\\tan^{-1}\\!\\frac{|d_y|}{|d_x|} = \\tan^{-1}\\!\\frac{3.00}{5.00} = 31.0^{\\circ}"},
+            {"label": "Signs", "text": "d_x < 0 (west), d_y < 0 (south): quadrant III."},
+            {"tex": "\\text{31.0° south of west}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 3,4, -2,1, {color:GOLD, w:3.5});
@@ -1916,10 +1968,10 @@
           pose:"write",
           say:"Each component of the cross product is built from the OTHER two axes, cyclically: x from y and z, y from z and x, z from x and y. Three times two minus minus one times minus one: five. Minus one times one minus two times two: minus five. Two times minus one minus three times one: minus five. So five, minus five, minus five.",
           board:[
-            {tex:"(\\vec A\\times\\vec B)_x = A_yB_z - A_zB_y = 6 - 1 = 5"},
-            {tex:"(\\vec A\\times\\vec B)_y = A_zB_x - A_xB_z = -1 - 4 = -5"},
-            {tex:"(\\vec A\\times\\vec B)_z = A_xB_y - A_yB_x = -2 - 3 = -5"},
-            {label:"Assembled", tex:"\\vec A\\times\\vec B = 5\\,\\ihat - 5\\,\\jhat - 5\\,\\khat", kind:"answer"}
+            {"label": "x", "tex": "(\\vec A\\times\\vec B)_x = A_yB_z - A_zB_y = (3)(2) - (-1)(-1) = 6 - 1 = 5"},
+            {"label": "y", "tex": "(\\vec A\\times\\vec B)_y = A_zB_x - A_xB_z = (-1)(1) - (2)(2) = -1 - 4 = -5"},
+            {"label": "z", "tex": "(\\vec A\\times\\vec B)_z = A_xB_y - A_yB_x = (2)(-1) - (3)(1) = -2 - 3 = -5"},
+            {"label": "Assembled", "tex": "\\vec A\\times\\vec B = 5\\,\\ihat - 5\\,\\jhat - 5\\,\\khat", "kind": "answer"}
           ]
         },
         { map:2, title:"Its magnitude",
@@ -1928,7 +1980,8 @@
           pose:"write",
           say:"The magnitude: root of twenty five plus twenty five plus twenty five — five root three, eight point six six. Three equal components make for tidy arithmetic; nature is rarely so obliging, but examples may be.",
           board:[
-            {tex:"|\\vec A\\times\\vec B| = \\sqrt{75} = 5\\sqrt3 = 8.66", kind:"answer"}
+            {"tex": "|\\vec A\\times\\vec B| = \\sqrt{5^2 + (-5)^2 + (-5)^2} = \\sqrt{25+25+25} = \\sqrt{75}"},
+            {"tex": "= 5\\sqrt3 = 8.66", "kind": "answer"}
           ]
         },
         { map:3, title:"The perpendicularity audit",
@@ -1937,8 +1990,8 @@
           pose:"point",
           say:"Now the audit. Dot the answer with A: ten minus fifteen plus five — zero. Dot it with B: five plus five minus ten — zero. Two zeros, no rounding, no mercy. If either dot product had survived, the cross product would contain an arithmetic slip somewhere in its cycle.",
           board:[
-            {tex:"\\vec A\\cdot(\\vec A\\times\\vec B) = 10 - 15 + 5 = 0\\;\\checkmark", kind:"key"},
-            {tex:"\\vec B\\cdot(\\vec A\\times\\vec B) = 5 + 5 - 10 = 0\\;\\checkmark", kind:"key"}
+            {"tex": "\\vec A\\cdot(\\vec A\\times\\vec B) = (2)(5) + (3)(-5) + (-1)(-5) = 10 - 15 + 5 = 0\\;\\checkmark", "kind": "key"},
+            {"tex": "\\vec B\\cdot(\\vec A\\times\\vec B) = (1)(5) + (-1)(-5) + (2)(-5) = 5 + 5 - 10 = 0\\;\\checkmark", "kind": "key"}
           ],
           action(c){
        arrow(c, 4,1, 7,2.2, {color:GREEN, w:3, label:'A', fs:13});
@@ -1953,9 +2006,10 @@
           pose:"think",
           say:"A bonus lesson. From A B sine phi equals eight point six six, sine phi is point nine four five — but that allows BOTH seventy point nine and one hundred nine point one degrees. The sine never fixes a quadrant. Ask the dot product: A dot B is minus three, negative, so the angle is obtuse. One hundred nine point one degrees. Sine measures; cosine testifies.",
           board:[
-            {tex:"\\sin\\phi = \\frac{8.66}{\\sqrt{14}\\sqrt{6}} = 0.945 \\;\\Rightarrow\\; \\phi = 70.9^{\\circ} \\text{ or } 109.1^{\\circ}", kind:"warn"},
-            {tex:"\\vec A\\cdot\\vec B = -3 < 0 \\;\\Rightarrow\\; \\phi = 109.1^{\\circ}", kind:"answer"},
-            {label:"Reusable method", text:"cyclic components → magnitude → dot-with-both audit = 0 → let cos, not sin, settle the quadrant", kind:"answer"}
+            {"label": "Magnitudes", "tex": "A = \\sqrt{4+9+1} = \\sqrt{14},\\qquad B = \\sqrt{1+1+4} = \\sqrt6"},
+            {"tex": "\\sin\\phi = \\frac{|\\vec A\\times\\vec B|}{AB} = \\frac{8.66}{\\sqrt{14}\\sqrt{6}} = \\frac{8.66}{9.17} = 0.945 \\;\\Rightarrow\\; \\phi = 70.9^{\\circ} \\text{ or } 109.1^{\\circ}", "kind": "warn"},
+            {"label": "Dot decides", "tex": "\\vec A\\cdot\\vec B = (2)(1)+(3)(-1)+(-1)(2) = -3 < 0 \\;\\Rightarrow\\; \\phi = 109.1^{\\circ}", "kind": "answer"},
+            {"label": "Reusable method", "text": "cyclic components → magnitude → dot-with-both audit = 0 → let cos, not sin, settle the quadrant", "kind": "answer"}
           ]
         },
       ]
@@ -1983,7 +2037,9 @@
           pose:"write",
           say:"Work: four times three plus three times two — twelve plus six — eighteen joules. A scalar: no direction, no components, just an amount of energy transferred. The part of the force perpendicular to the path contributed precisely nothing, which is the dot product's entire editorial position.",
           board:[
-            {label:"Work", tex:"W = \\vec F\\cdot\\vec d = (4.00)(3.00) + (3.00)(2.00) = 18.0\\ \\mathrm{J}", kind:"answer"}
+            {"label": "Work", "tex": "W = \\vec F\\cdot\\vec d = F_xd_x + F_yd_y"},
+            {"tex": "= (4.00)(3.00) + (3.00)(2.00) = 12.0 + 6.00"},
+            {"tex": "W = 18.0\\ \\mathrm{J}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 0,0, 3,2, {color:BLUE, w:3.5, label:'d', fs:14, at:'mid', side:-1});
@@ -1997,8 +2053,10 @@
           pose:"write",
           say:"Torque: r cross F. With both vectors flat in the x y plane, the cross product can only point along z. Tau z equals r x F y minus r y F x: two times three minus minus one times four — six plus four — ten newton metres, along plus k.",
           board:[
-            {label:"Torque", tex:"\\tau_z = r_xF_y - r_yF_x = (2.00)(3.00) - (-1.00)(4.00) = 10.0\\ \\mathrm{N\\cdot m}", kind:"answer"},
-            {tex:"\\vec\\tau = 10.0\\,\\khat\\ \\mathrm{N\\cdot m}", kind:"answer"}
+            {"label": "Planar cross", "tex": "\\tau_z = r_xF_y - r_yF_x"},
+            {"tex": "= (2.00)(3.00) - (-1.00)(4.00) = 6.00 + 4.00"},
+            {"tex": "\\tau_z = 10.0\\ \\mathrm{N\\cdot m}", "kind": "answer"},
+            {"tex": "\\vec\\tau = 10.0\\,\\khat\\ \\mathrm{N\\cdot m}", "kind": "answer"}
           ],
           action(c){
        circleAt(c, 0,0, 0.18, {stroke:GOLD, w:3});
@@ -2058,8 +2116,8 @@
           pose:"write",
           say:"A: four at sixty degrees — two along x, three point four six four along y. B: five at one hundred fifty — cosine is negative there, minus four point three three zero, and sine gives two point five. B leans backwards over the negative x axis, as its angle promised.",
           board:[
-            {tex:"\\vec A = (4.00\\cos60^{\\circ},\\,4.00\\sin60^{\\circ}) = (2.000,\\;3.464)\\ \\mathrm{N}"},
-            {tex:"\\vec B = (5.00\\cos150^{\\circ},\\,5.00\\sin150^{\\circ}) = (-4.330,\\;2.500)\\ \\mathrm{N}"}
+            {"tex": "A_x = 4.00\\cos60^{\\circ} = (4.00)(0.500) = 2.000,\\quad A_y = 4.00\\sin60^{\\circ} = (4.00)(0.866) = 3.464"},
+            {"tex": "B_x = 5.00\\cos150^{\\circ} = (5.00)(-0.866) = -4.330,\\quad B_y = 5.00\\sin150^{\\circ} = (5.00)(0.500) = 2.500"}
           ],
           action(c){
        arrow(c, 0,0, 2,3.464, {color:GREEN, w:3, label:'A', fs:13});
@@ -2072,8 +2130,9 @@
           pose:"write",
           say:"Add: minus two point three three zero, plus five point nine six four. Then C is the negative of that — flip BOTH signs: plus two point three three zero, minus five point nine six four newtons. Negating a vector keeps its length and reverses its arrow; nothing else changes.",
           board:[
-            {tex:"\\vec A + \\vec B = (-2.330,\\;5.964)\\ \\mathrm{N}"},
-            {tex:"\\vec C = (2.330,\\;-5.964)\\ \\mathrm{N}", kind:"answer"}
+            {"label": "x", "tex": "A_x + B_x = 2.000 + (-4.330) = -2.330\\ \\mathrm{N}"},
+            {"label": "y", "tex": "A_y + B_y = 3.464 + 2.500 = 5.964\\ \\mathrm{N}"},
+            {"label": "Negate", "tex": "\\vec C = -(\\vec A + \\vec B) = (2.330,\\;-5.964)\\ \\mathrm{N}", "kind": "answer"}
           ]
         },
         { map:3, title:"Magnitude and direction",
@@ -2082,8 +2141,9 @@
           pose:"point",
           say:"Magnitude: six point four zero newtons. Direction: inverse tangent of minus five point nine six four over two point three three zero is minus sixty eight point seven degrees — and since C x is positive, quadrant four is exactly where the vector lives, so for once the calculator's answer stands unedited. Sixty eight point seven degrees below the plus x axis.",
           board:[
-            {tex:"C = \\sqrt{2.330^2 + 5.964^2} = 6.40\\ \\mathrm{N}", kind:"answer"},
-            {tex:"\\theta = \\tan^{-1}\\!\\frac{-5.964}{2.330} = -68.7^{\\circ}\\ \\text{(no correction: } C_x>0)", kind:"answer"}
+            {"tex": "C = \\sqrt{2.330^2 + 5.964^2} = \\sqrt{5.43 + 35.57} = \\sqrt{41.0}"},
+            {"tex": "C = 6.40\\ \\mathrm{N}", "kind": "answer"},
+            {"tex": "\\theta = \\tan^{-1}\\!\\frac{-5.964}{2.330} = \\tan^{-1}(-2.560) = -68.7^{\\circ}\\ \\text{(no correction: } C_x>0)", "kind": "answer"}
           ],
           action(c){
        arrow(c, 0,0, 2.33,-1.3, {color:GOLD, w:3.5, label:'C', fs:14});
@@ -2155,7 +2215,9 @@
           pose:"write",
           say:"Dot them: one plus one minus one — one. Divide by root three times root three — three. Cosine of phi is one third, so phi is seventy point five degrees. The same one-third cosine we met with the sailboat's cousins earlier; it haunts three dimensional geometry wherever symmetric threes appear.",
           board:[
-            {tex:"\\cos\\phi = \\frac{\\vec D_1\\cdot\\vec D_2}{3} = \\frac{1+1-1}{3} = \\frac13 \\;\\Rightarrow\\; \\phi = 70.5^{\\circ}", kind:"answer"}
+            {"label": "Dot", "tex": "\\vec D_1\\cdot\\vec D_2 = (1)(1) + (1)(1) + (1)(-1) = 1"},
+            {"label": "Magnitudes", "tex": "|\\vec D_1||\\vec D_2| = \\sqrt3\\cdot\\sqrt3 = 3"},
+            {"tex": "\\cos\\phi = \\frac{1}{3} \\;\\Rightarrow\\; \\phi = \\cos^{-1}(0.333) = 70.5^{\\circ}", "kind": "answer"}
           ]
         },
         { map:3, title:"Part (b): diagonal meets edge",
@@ -2164,7 +2226,8 @@
           pose:"point",
           say:"Against an edge — take the k edge itself. D one dot k is simply one, over root three times one: cosine theta equals one over root three, theta is fifty four point seven degrees. Crystallographers and chemists call this the magic angle; to us it is one dot product on a Tuesday.",
           board:[
-            {tex:"\\cos\\theta = \\frac{\\vec D_1\\cdot\\khat}{\\sqrt3} = \\frac{1}{\\sqrt3} \\;\\Rightarrow\\; \\theta = 54.7^{\\circ}", kind:"answer"}
+            {"label": "Dot with the z edge", "tex": "\\vec D_1\\cdot\\khat = (1)(0)+(1)(0)+(1)(1) = 1,\\qquad |\\khat| = 1"},
+            {"tex": "\\cos\\theta = \\frac{1}{\\sqrt3} = 0.577 \\;\\Rightarrow\\; \\theta = 54.7^{\\circ}", "kind": "answer"}
           ],
           action(c){
        const P=(x,y,z)=>[1.2 + 4*(x + 0.45*z), 0.8 + 4*(y + 0.32*z)];
@@ -2214,7 +2277,10 @@
           pose:"write",
           say:"Perpendicular to A means dot product with A equal to zero. Expand: A dot A plus k times B dot A. A dot A is nine plus four, thirteen. B dot A is three minus eight, minus five. Thirteen minus five k equals zero.",
           board:[
-            {tex:"(\\vec A + k\\vec B)\\cdot\\vec A = A^2 + k\\,(\\vec B\\cdot\\vec A) = 13 - 5k = 0", kind:"key"}
+            {"label": "Perpendicular ⇔ dot = 0", "tex": "(\\vec A + k\\vec B)\\cdot\\vec A = 0"},
+            {"label": "Distribute", "tex": "\\vec A\\cdot\\vec A + k\\,(\\vec B\\cdot\\vec A) = 0"},
+            {"label": "Pieces", "tex": "A^2 = 3^2 + (-2)^2 = 13,\\qquad \\vec B\\cdot\\vec A = (1)(3) + (4)(-2) = -5"},
+            {"tex": "13 - 5k = 0", "kind": "key"}
           ]
         },
         { map:2, title:"Solve — and then audit",
@@ -2238,7 +2304,9 @@
           pose:"point",
           say:"The projection of B along A is B dot A over the magnitude of A: minus five over root thirteen — minus one point three nine. Without the division the dot product mixes in A's own length; dividing leaves the pure shadow of B on A's direction.",
           board:[
-            {label:"Projection", tex:"B_{\\parallel} = \\vec B\\cdot\\hat A = \\frac{\\vec A\\cdot\\vec B}{A} = \\frac{-5}{\\sqrt{13}} = -1.39", kind:"answer"}
+            {"tex": "B_{\\parallel} = \\vec B\\cdot\\hat A = \\frac{\\vec A\\cdot\\vec B}{A}"},
+            {"tex": "A = \\sqrt{13} = 3.61,\\qquad \\vec A\\cdot\\vec B = -5"},
+            {"tex": "B_{\\parallel} = \\frac{-5}{3.61} = -1.39", "kind": "answer"}
           ],
           action(c){
        arrow(c, 0,0, 3,-2, {color:GREEN, w:3, label:'A', fs:13});
@@ -2586,7 +2654,7 @@
       const rows = [...stack.children];
       const spills = () => stack.scrollHeight > stack.clientHeight + 1 || rows.some(r => r.scrollWidth > stack.clientWidth + 1);
       const run = () => { let sc = 1.5; stack.style.setProperty('--boardScale', sc);
-        while(sc > 1.0 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
+        while(sc > 0.8 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
       /* pass 1: formulas unbroken; if that forces a small font, pass 2 lets long formulas wrap at operators */
       stack.classList.remove('wrap-ok');
       const tight = run();
