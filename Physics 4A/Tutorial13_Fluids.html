@@ -1011,9 +1011,11 @@
           pose:"write", solo:true,
           say:"Take a thin horizontal slab of fluid, area A, thickness d y, at height y. It is at rest, so the vertical forces balance. The fluid below pushes up with p times A. The fluid above pushes down with p plus d p, times A. And the slab's weight is its density times its volume times g: rho A d y g. Balance: p A minus p plus d p, times A, minus rho g A d y equals zero. The area cancels, leaving d p d y equals minus rho g: pressure falls as you go up. For a liquid of constant density, integrate down from the surface, where the pressure is p nought, to depth h: p equals p nought plus rho g h. The shape of the container never entered.",
           board:[
-            {label:"Forces on the slab", tex:"pA - (p + dp)A - \\rho g A\\,dy = 0"},
-            {label:"Divide by A dy", tex:"\\frac{dp}{dy} = -\\rho g"},
-            {tex:"p = p_0 + \\rho g h", kind:"key"}
+            {"label": "Up positive; slab of area A, thickness dy", "tex": "\\text{up: } pA,\\quad \\text{down: } (p + dp)A,\\quad \\text{weight } \\rho gA\\,dy"},
+            {"label": "Equilibrium", "tex": "pA - (p + dp)A - \\rho g A\\,dy = 0"},
+            {"label": "Simplify", "tex": "-A\\,dp - \\rho g A\\,dy = 0"},
+            {"label": "Divide by A dy", "tex": "\\frac{dp}{dy} = -\\rho g"},
+            {"label": "Integrate; depth h = y₀ − y", "tex": "p = p_0 + \\rho g h", "kind": "key"}
           ],
           action(c){
        dPoly(c, [[0.5,0.3],[9.5,0.3],[9.5,6.4],[0.5,6.4]], {fill:'rgba(127,184,232,.22)', stroke:BLUE});
@@ -1030,9 +1032,10 @@
           pose:"point", solo:true,
           say:"Look again at p equals p nought plus rho g h. The depth term is fixed by the fluid and the geometry. So if you raise the surface pressure by some amount delta p, say by pushing on a piston, the pressure at every point in the fluid rises by exactly that same delta p. That is Pascal's principle, derived rather than postulated. A hydraulic lift exploits it: two pistons of areas A one and A two at the same height share the same pressure change. So F one over A one equals F two over A two, and the output force is multiplied by A two over A one. Energy is not created: the small piston must move a distance A two over A one times larger.",
           board:[
-            {label:"Raise p₀ by Δp", tex:"p(h) = (p_0 + \\Delta p) + \\rho g h \\;\\Rightarrow\\; \\text{every } p \\text{ rises by } \\Delta p"},
-            {tex:"\\frac{F_1}{A_1} = \\frac{F_2}{A_2} \\;\\Rightarrow\\; F_2 = \\frac{A_2}{A_1}F_1", kind:"key"},
-            {label:"No free lunch", tex:"A_1 d_1 = A_2 d_2 \\Rightarrow F_1 d_1 = F_2 d_2"}
+            {"label": "Raise p₀ by Δp", "tex": "p(h) = (p_0 + \\Delta p) + \\rho g h \\;\\Rightarrow\\; \\text{every } p \\text{ rises by } \\Delta p"},
+            {"label": "Same pressure at both pistons", "tex": "\\frac{F_1}{A_1} = \\frac{F_2}{A_2}"},
+            {"tex": "F_2 = \\frac{A_2}{A_1}F_1", "kind": "key"},
+            {"label": "Volume conserved", "tex": "A_1 d_1 = A_2 d_2 \\Rightarrow F_1 d_1 = F_2 d_2"}
           ],
           action(c){
        dLine(c, [[0.5,5.5],[0.5,0.4],[9.5,0.4],[9.5,4.5]], {color:BLUE, w:2.5});
@@ -1050,9 +1053,11 @@
           pose:"point", solo:true,
           say:"Here is Archimedes' argument, one of the most elegant in physics. Submerge an object of volume V. The surrounding fluid pushes on its surface, and the net push is the buoyant force B. Now imagine removing the object and filling the same space with fluid. The surrounding fluid cannot tell the difference: the pressure on the surface is exactly the same, so the net pressure force is still B. But that blob of fluid simply sits there in equilibrium, so B must exactly balance its weight, rho fluid V g. Therefore B equals the weight of the displaced fluid, for any shape. For a floating object, B equals its own weight, so the submerged fraction equals the ratio of the densities.",
           board:[
-            {label:"Replacement argument", text:"Same surface, same pressures ⇒ same net force B on the fluid blob.", kind:"note"},
-            {tex:"B = \\rho_{\\rm fluid}\\,V_{\\rm sub}\\,g", kind:"key"},
-            {label:"Floating", tex:"\\rho_{\\rm obj} V g = \\rho_{\\rm fluid} V_{\\rm sub} g \\;\\Rightarrow\\; \\frac{V_{\\rm sub}}{V} = \\frac{\\rho_{\\rm obj}}{\\rho_{\\rm fluid}}", kind:"answer"}
+            {"label": "Replacement argument", "text": "Same surface, same pressures ⇒ same net force B on a blob of fluid.", "kind": "note"},
+            {"label": "The blob floats in place", "tex": "B = w_{\\rm blob} = (\\rho_{\\rm fluid}V_{\\rm sub})\\,g"},
+            {"tex": "B = \\rho_{\\rm fluid}\\,V_{\\rm sub}\\,g", "kind": "key"},
+            {"label": "Floating: B = w", "tex": "\\rho_{\\rm fluid} V_{\\rm sub} g = \\rho_{\\rm obj} V g"},
+            {"tex": "\\frac{V_{\\rm sub}}{V} = \\frac{\\rho_{\\rm obj}}{\\rho_{\\rm fluid}}", "kind": "answer"}
           ],
           action(c){
        dPoly(c, [[0.2,0.3],[10.2,0.3],[10.2,6.4],[0.2,6.4]], {fill:'rgba(127,184,232,.22)', stroke:BLUE});
@@ -1070,9 +1075,10 @@
           pose:"write", solo:true,
           say:"Now moving fluids. In steady flow through a pipe, in a short time d t the fluid crossing a cross-section of area A moves a distance v d t, so it fills a volume A v d t and carries a mass rho A v d t. In steady flow, mass cannot pile up between two sections, so the mass flowing in per second equals the mass flowing out: rho one A one v one equals rho two A two v two. For a liquid, the density barely changes, so A one v one equals A two v two. The volume flow rate is constant. Narrow the pipe and the fluid speeds up, which is why you put your thumb over the end of a garden hose.",
           board:[
-            {label:"Mass through a section", tex:"dm = \\rho A v\\,dt"},
-            {label:"Steady flow", tex:"\\rho_1A_1v_1 = \\rho_2A_2v_2"},
-            {tex:"A_1v_1 = A_2v_2\\quad(\\text{incompressible})", kind:"key"}
+            {"label": "Volume through section in dt", "tex": "dV = A\\,(v\\,dt)"},
+            {"label": "Mass", "tex": "dm = \\rho\\,dV = \\rho A v\\,dt"},
+            {"label": "Steady: in = out", "tex": "\\rho_1A_1v_1\\,dt = \\rho_2A_2v_2\\,dt"},
+            {"label": "Incompressible (ρ₁ = ρ₂)", "tex": "A_1v_1 = A_2v_2", "kind": "key"}
           ],
           action(c){
        dLine(c, [[0.2,5.6],[4.0,5.6],[6.0,4.4],[10.2,4.4]], {color:BLUE, w:2.5});
@@ -1091,9 +1097,12 @@
           pose:"write", solo:true,
           say:"Follow a small parcel of fluid, volume d V, as it moves from section one to section two. Apply the work-energy theorem, assuming no viscosity. The fluid behind it pushes it forward with pressure p one, doing work p one d V. The fluid ahead resists with p two, doing work minus p two d V. Gravity does work minus rho d V g times y two minus y one. The change in kinetic energy is one half rho d V times v two squared minus v one squared. Set the total work equal to delta K and divide by d V. Rearranging, p plus one half rho v squared plus rho g y is the same at both points. That is Bernoulli's equation: energy conservation per unit volume. Where fluid speeds up, its pressure drops.",
           board:[
-            {label:"Work on the parcel", tex:"(p_1 - p_2)\\,dV - \\rho\\,dV\\,g(y_2 - y_1) = \\tfrac12\\rho\\,dV\\,(v_2^2 - v_1^2)"},
-            {tex:"p + \\tfrac12\\rho v^2 + \\rho g y = \\text{const along a streamline}", kind:"key"},
-            {label:"Assumptions", text:"Steady, incompressible, no viscosity.", kind:"warn"}
+            {"label": "Pressure work", "tex": "W_p = p_1A_1\\,ds_1 - p_2A_2\\,ds_2 = (p_1 - p_2)\\,dV"},
+            {"label": "Gravity work", "tex": "W_g = -\\rho\\,dV\\,g(y_2 - y_1)"},
+            {"label": "Change in K", "tex": "\\Delta K = \\tfrac12\\rho\\,dV\\,(v_2^2 - v_1^2)"},
+            {"label": "Work–energy, divide by dV", "tex": "p_1 - p_2 - \\rho g(y_2 - y_1) = \\tfrac12\\rho(v_2^2 - v_1^2)"},
+            {"label": "Regroup", "tex": "p + \\tfrac12\\rho v^2 + \\rho g y = \\text{const along a streamline}", "kind": "key"},
+            {"label": "Assumptions", "text": "Steady, incompressible, no viscosity.", "kind": "warn"}
           ],
           action(c){
        dLine(c, [[0.2,1.6],[3.6,1.6],[6.4,4.0],[10.2,4.0]], {color:BLUE, w:2.5});
@@ -1112,9 +1121,10 @@
           pose:"point", solo:true,
           say:"A wide open tank has a small hole a depth h below the surface. Apply Bernoulli's equation between a point on the surface and a point in the emerging jet. Both are open to the atmosphere, so the pressures are equal and cancel. The surface is wide, so by continuity it descends very slowly; set its speed to zero. What remains is rho g h equals one half rho v squared. So the jet's speed is the square root of two g h, exactly the speed of a stone dropped from the surface to the hole. Torricelli found this in sixteen forty-three; Bernoulli's equation shows why it is no coincidence: in both cases, gravitational energy becomes kinetic energy.",
           board:[
-            {label:"Bernoulli, surface → jet", tex:"p_{\\rm atm} + 0 + \\rho g h = p_{\\rm atm} + \\tfrac12\\rho v^2 + 0"},
-            {tex:"v = \\sqrt{2gh}", kind:"key"},
-            {label:"Same as free fall", text:"The jet leaves as fast as a stone dropped through h.", kind:"note"}
+            {"label": "Surface (1) and jet (2)", "tex": "p_1 = p_2 = p_{\\rm atm},\\quad v_1 \\approx 0,\\quad y_1 - y_2 = h"},
+            {"label": "Bernoulli", "tex": "p_{\\rm atm} + 0 + \\rho g h = p_{\\rm atm} + \\tfrac12\\rho v^2 + 0"},
+            {"label": "Cancel p_atm and ρ", "tex": "gh = \\tfrac12 v^2"},
+            {"tex": "v = \\sqrt{2gh}", "kind": "key"}
           ],
           action(c){
        dLine(c, [[0.6,6.6],[0.6,0.4],[5.6,0.4],[5.6,6.6]], {color:BLUE, w:2.5});
@@ -1194,7 +1204,9 @@ diff:"Basic",
           pose:"write",
           say:"The large piston has one hundred times the area, so it pushes with one hundred times the force: ten thousand newtons — a tonne of lift from a firm handshake. There it is on the stage, the fluid pressing up on the wide piston. Only the area RATIO matters; the centimetres cancel without ever meeting a conversion factor.",
           board:[
-            {label:"The lift", tex:"F_2 = F_1\\,\\frac{A_2}{A_1} = (100)\\frac{500}{5.00} = 1.00\\times10^{4}\\ \\mathrm{N}", kind:"answer"}
+            {"label": "Same pressure", "tex": "\\frac{F_2}{A_2} = \\frac{F_1}{A_1}"},
+            {"tex": "F_2 = F_1\\,\\frac{A_2}{A_1} = (100)\\frac{500}{5.00} = (100)(100)"},
+            {"tex": "F_2 = 1.00\\times10^{4}\\ \\mathrm{N}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 2.2,1.0, 2.2,2.0, {color:GREEN, w:5}); textAt(c, 2.2,0.55, 'F₂ = 10⁴ N', {fs:12, italic:true, color:GREEN, anchor:'middle'});
@@ -1248,8 +1260,10 @@ diff:"Basic",
           pose:"write",
           say:"The gauge pressure — the excess above atmospheric: a thousand kilograms per cubic metre, times 9.8, times 10 metres — 98 thousand pascals. The absolute pressure adds the atmosphere on top: 199 kilopascals, essentially two atmospheres. Water doubles your ambient pressure every ten metres, indefinitely, without apology.",
           board:[
-            {label:"Gauge", tex:"p_{\\rm gauge} = \\rho gh = (1.00\\times10^{3})(9.80)(10.0) = 9.80\\times10^{4}\\ \\mathrm{Pa}", kind:"answer"},
-            {label:"Absolute", tex:"p_{\\rm abs} = 1.013\\times10^{5} + 0.980\\times10^{5} = 1.99\\times10^{5}\\ \\mathrm{Pa}", kind:"answer"}
+            {"label": "Gauge", "tex": "p_{\\rm gauge} = \\rho gh = (1.00\\times10^{3})(9.80)(10.0)"},
+            {"tex": "p_{\\rm gauge} = 9.80\\times10^{4}\\ \\mathrm{Pa}", "kind": "answer"},
+            {"label": "Absolute", "tex": "p_{\\rm abs} = p_{\\rm atm} + p_{\\rm gauge} = 1.013\\times10^{5} + 0.980\\times10^{5}"},
+            {"tex": "p_{\\rm abs} = 1.99\\times10^{5}\\ \\mathrm{Pa}", "kind": "answer"}
           ],
           action(c){ dashLine(c, 3.1,0.5, 3.1,10.5, {}); textAt(c, 3.3,5.3, 'h = 10.0 m', {fs:10.5, italic:true}); }
         },
@@ -1325,9 +1339,10 @@ diff:"Intermediate",
           pose:"write",
           say:"Buoyancy equals rho-water V g, so the volume is 19 over 9800 — 1.94 litres. And the mass, from the dry weighing, is 5 kilograms. Density: mass over volume — 2580 kilograms per cubic metre. Two thousand six hundred kilograms per cubic metre — the density of respectable granite, and a number obtained without ruler, calliper, or damage to the specimen. Buoyancy is nondestructive testing, vintage 250 BC.",
           board:[
-            {label:"Volume", tex:"V = \\frac{B}{\\rho_{\\rm w}g} = \\frac{19.0}{(1000)(9.80)} = 1.94\\times10^{-3}\\ \\mathrm{m^3}"},
-            {label:"Mass", tex:"m = \\frac{w}{g} = \\frac{49.0}{9.80} = 5.00\\ \\mathrm{kg}"},
-            {label:"Density", tex:"\\rho = \\frac{m}{V} = \\frac{5.00}{1.94\\times10^{-3}} = 2.58\\times10^{3}\\ \\mathrm{kg/m^3}", kind:"answer"}
+            {"label": "From B = ρ_w V g", "tex": "V = \\frac{B}{\\rho_{\\rm w}g} = \\frac{19.0}{(1000)(9.80)}"},
+            {"tex": "V = 1.94\\times10^{-3}\\ \\mathrm{m^3}"},
+            {"label": "Mass", "tex": "m = \\frac{w}{g} = \\frac{49.0}{9.80} = 5.00\\ \\mathrm{kg}"},
+            {"tex": "\\rho = \\frac{m}{V} = \\frac{5.00}{1.94\\times10^{-3}} = 2.58\\times10^{3}\\ \\mathrm{kg/m^3}", "kind": "answer"}
           ],
           action(c){
        textAt(c, 0.5,0.3, 'B = 19.0 N → V = 1.94 L', {fs:10, italic:true, color:'#1D4568'});
@@ -1378,7 +1393,9 @@ diff:"Intermediate",
           pose:"point",
           say:"Let us take part a. Area goes as diameter squared, so halving the diameter quarters the area — and the speed must QUADRUPLE: 8 metres per second through the throat. Watch the traffic compress. The continuity equation is merely the fluid refusing to vanish: what enters must exit, so narrow passages demand haste. Every thumb over every garden hose has verified this law with a satisfying spray.",
           board:[
-            {label:"The speed", tex:"v_2 = v_1\\left(\\frac{d_1}{d_2}\\right)^2 = 2.00\\times4 = 8.00\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "Continuity", "tex": "v_2 = v_1\\frac{A_1}{A_2} = v_1\\frac{\\pi d_1^2/4}{\\pi d_2^2/4} = v_1\\left(\\frac{d_1}{d_2}\\right)^2"},
+            {"tex": "v_2 = 2.00\\left(\\frac{4.00}{2.00}\\right)^2 = 2.00\\times4"},
+            {"tex": "v_2 = 8.00\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){
        const {M}=c;
@@ -1399,7 +1416,9 @@ diff:"Intermediate",
           pose:"write",
           say:"Part b — Bernoulli's equation, horizontal so the height terms cancel: the pressure DIFFERENCE is half rho times v-two squared minus v-one squared — half of a thousand times 60 — 30 kilopascals. And here is the celebrated surprise: the FAST section has the LOWER pressure. The two standpipes on the stage are the proof an engineer would trust — water climbs higher where the pressure is higher, and the wide, SLOW section wins.",
           board:[
-            {label:"The pressure drop", tex:"p_1 - p_2 = \\tfrac12\\rho(v_2^2 - v_1^2) = \\tfrac12(1000)(64.0-4.00) = 3.00\\times10^{4}\\ \\mathrm{Pa}", kind:"answer"}
+            {"label": "Level (y₁ = y₂)", "tex": "p_1 + \\tfrac12\\rho v_1^2 = p_2 + \\tfrac12\\rho v_2^2"},
+            {"tex": "p_1 - p_2 = \\tfrac12\\rho(v_2^2 - v_1^2) = \\tfrac12(1000)(64.0 - 4.00)"},
+            {"tex": "p_1 - p_2 = (500)(60.0) = 3.00\\times10^{4}\\ \\mathrm{Pa}", "kind": "answer"}
           ],
           action(c){
        const {M}=c;
@@ -1456,7 +1475,9 @@ diff:"Challenging",
           pose:"write",
           say:"Let us take part a. Bernoulli's equation between the surface and the hole. Both are open to the atmosphere — same pressure. The surface creeps downward negligibly. What remains is rho g h converting to half rho v squared: v equals root 2 g h — 8.85 metres per second. Torricelli's theorem: the jet emerges exactly as fast as if it had FALLEN the four metres. Gravity accepts payment in either currency, height or speed, at a fixed exchange rate.",
           board:[
-            {label:"Torricelli", tex:"p_1 = p_2 = p_{\\rm atm},\\; v_1 \\approx 0:\\quad v_2 = \\sqrt{2gh} = \\sqrt{2(9.80)(4.00)} = 8.85\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "Bernoulli, surface → hole", "tex": "p_{\\rm atm} + 0 + \\rho gh = p_{\\rm atm} + \\tfrac12\\rho v_2^2 + 0"},
+            {"tex": "v_2 = \\sqrt{2gh} = \\sqrt{2(9.80)(4.00)} = \\sqrt{78.4}"},
+            {"tex": "v_2 = 8.85\\ \\mathrm{m/s}", "kind": "answer"}
           ]
         },
         { map:2, title:"Act 2: the jet as projectile",
@@ -1465,8 +1486,9 @@ diff:"Challenging",
           pose:"point",
           say:"On we go to part b. The jet leaves horizontally, one metre up. Fall time: root of 2 over 9.8 — 0.452 seconds. Range: 8.85 times 0.452 — almost exactly 4 metres from the tank. Watch the arc. Note the elegant relay: Bernoulli's equation set the exit speed, then plain projectile motion carried the water to the floor — two chapters of this course cooperating on one wet problem.",
           board:[
-            {label:"Fall time", tex:"t = \\sqrt{\\frac{2d}{g}} = \\sqrt{\\frac{2(1.00)}{9.80}} = 0.452\\ \\mathrm{s}"},
-            {label:"The range", tex:"x = v_2t = (8.85)(0.452) = 4.00\\ \\mathrm{m}", kind:"answer"}
+            {"label": "Horizontal launch, fall d", "tex": "d = \\tfrac12gt^2 \\Rightarrow t = \\sqrt{\\frac{2d}{g}}"},
+            {"tex": "t = \\sqrt{\\frac{2(1.00)}{9.80}} = \\sqrt{0.204} = 0.452\\ \\mathrm{s}"},
+            {"tex": "x = v_2t = (8.85)(0.452) = 4.00\\ \\mathrm{m}", "kind": "answer"}
           ],
           action(c){
        plotCurve(c, t=>[2.28+8.85*t, 1.05-4.9*t*t], 0, 0.452, {color:'#5B82A6', w:3.5, dur:1400});
@@ -1484,9 +1506,9 @@ diff:"Challenging",
           pose:"excited",
           say:"And now the jewel — the check that is also a theorem. In general the range is 2 root h d: perfectly SYMMETRIC in depth-below-surface and height-above-floor. Swap them — a hole 1 metre down and 4 metres up — and the jet lands on the SAME spot; there is its dashed twin arc on the stage, slower on exit but with longer to fall. Two different holes, one puddle. When a formula displays symmetry that nothing in the problem demanded, physics is showing you its jewellery. Do admire it. And with that — fluids, concluded.",
           board:[
-            {label:"The theorem", tex:"x = 2\\sqrt{hd} \\;\\text{— symmetric in } h \\text{ and } d", kind:"key"},
-            {label:"Two holes, one puddle", text:"Check: (h,d) = (4,1) and (1,4) land at the same x = 4.00 m. Two holes, one puddle ✓", kind:"key"},
-            {label:"Reusable method", text:"Bernoulli surface→hole (Torricelli) → hand the jet to kinematics → admire x = 2√(hd)", kind:"answer"}
+            {"label": "Symbolically", "tex": "x = \\sqrt{2gh}\\cdot\\sqrt{\\frac{2d}{g}} = \\sqrt{4hd}"},
+            {"tex": "x = 2\\sqrt{hd} \\;\\text{— symmetric in } h \\text{ and } d", "kind": "key"},
+            {"label": "Two holes, one puddle", "text": "(h, d) = (4, 1) and (1, 4) land at the same x = 4.00 m ✓", "kind": "key"}
           ],
           action(c){
        plotCurve(c, t=>[2.28+4.43*t, 4.0-4.9*t*t], 0, 0.903, {color:PURPLE, w:2.5, dash:'6,4', dur:1400});
@@ -1519,7 +1541,8 @@ diff:"Challenging",
           pose:"write",
           say:"Density: mass over volume — point six seven five over two point five ten to the minus four — two thousand seven hundred kilograms per cubic metre. Nearly three tonnes to the cube; metals are crowded neighbourhoods.",
           board:[
-            {tex:"\\rho = \\frac{m}{V} = \\frac{0.675}{250\\times10^{-6}} = 2700\\ \\mathrm{kg/m^3}", kind:"answer"}
+            {"tex": "\\rho = \\frac{m}{V} = \\frac{0.675\\ \\mathrm{kg}}{250\\times10^{-6}\\ \\mathrm{m^3}} = \\frac{0.675}{2.50\\times10^{-4}}"},
+            {"tex": "\\rho = 2700\\ \\mathrm{kg/m^3}", "kind": "answer"}
           ]
         },
         { map:2, title:"Specific gravity",
@@ -1572,7 +1595,8 @@ diff:"Challenging",
           pose:"write",
           say:"The water's own contribution: rho g h — a thousand times nine point eight times twelve — one point one eight times ten to the five pascals. Twelve metres of pond outweighs, per square metre, the entire hundred-kilometre atmosphere above it. Water is heavy; air mostly bluffs.",
           board:[
-            {tex:"p_{\\rm gauge} = \\rho gh = (1000)(9.80)(12.0) = 1.18\\times10^{5}\\ \\mathrm{Pa}", kind:"answer"}
+            {"tex": "p_{\\rm gauge} = \\rho gh = (1000)(9.80)(12.0)"},
+            {"tex": "p_{\\rm gauge} = 1.18\\times10^{5}\\ \\mathrm{Pa}", "kind": "answer"}
           ]
         },
         { map:2, title:"Absolute pressure",
@@ -1581,7 +1605,9 @@ diff:"Challenging",
           pose:"write",
           say:"Absolute: add the atmosphere pressing on the lake's surface — two point one nine times ten to the five pascals, about two point two atmospheres, squeezing the diver from all directions with perfect impartiality.",
           board:[
-            {tex:"p = p_{\\rm atm} + \\rho gh = 2.19\\times10^{5}\\ \\mathrm{Pa} \\approx 2.2\\ \\mathrm{atm}", kind:"answer"}
+            {"tex": "p = p_{\\rm atm} + \\rho gh = 1.013\\times10^{5} + 1.176\\times10^{5}"},
+            {"tex": "p = 2.19\\times10^{5}\\ \\mathrm{Pa}", "kind": "answer"},
+            {"label": "In atmospheres", "tex": "\\frac{2.19\\times10^{5}}{1.013\\times10^{5}} \\approx 2.2\\ \\mathrm{atm}"}
           ]
         },
         { map:3, title:"The diver's rule of ten",
@@ -1626,7 +1652,9 @@ diff:"Challenging",
           pose:"write",
           say:"Fifty litres displaced: a thousand times point zero five times nine point eight — four hundred ninety newtons of upward assistance, unconditional and immediate.",
           board:[
-            {tex:"B = (1000)(0.0500)(9.80) = 490\\ \\mathrm{N}", kind:"answer"}
+            {"label": "Fully submerged", "tex": "V_{\\rm displaced} = V = 0.0500\\ \\mathrm{m^3}"},
+            {"tex": "B = (1000)(0.0500)(9.80)"},
+            {"tex": "B = 490\\ \\mathrm{N}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 5,-4, 5,-1.5, {color:GREEN, w:3, label:'B = 490 N', fs:12, side:-1});
@@ -1639,7 +1667,9 @@ diff:"Challenging",
           pose:"write",
           say:"Equilibrium: scale plus buoyancy carries the weight. T equals eight hundred minus four ninety — three hundred ten newtons. The object has not lost a gram; it has merely found a partner willing to carry sixty percent of the load. Underwater, everything hires the water.",
           board:[
-            {tex:"T = w - B = 800 - 490 = 310\\ \\mathrm{N}", kind:"answer"}
+            {"label": "Equilibrium", "tex": "T + B - w = 0"},
+            {"tex": "T = w - B = 800 - 490"},
+            {"tex": "T = 310\\ \\mathrm{N}", "kind": "answer"}
           ]
         },
         { map:3, title:"Sink or float: the density verdict",
@@ -1682,7 +1712,9 @@ diff:"Challenging",
           pose:"write",
           say:"Cancel g, divide by the total volume: the submerged fraction is simply the density RATIO — nine seventeen over ten twenty five, zero point eight nine five. Size never entered; shape never entered. A berg the size of a county and an ice cube in gin obey the identical fraction.",
           board:[
-            {tex:"\\frac{V_{\\rm sub}}{V} = \\frac{\\rho_{\\rm ice}}{\\rho_{\\rm sw}} = \\frac{917}{1025} = 0.895", kind:"answer", move:"cancel g, V"}
+            {"label": "Cancel g", "tex": "\\rho_{\\rm sw}V_{\\rm sub} = \\rho_{\\rm ice}V"},
+            {"tex": "\\frac{V_{\\rm sub}}{V} = \\frac{\\rho_{\\rm ice}}{\\rho_{\\rm sw}} = \\frac{917}{1025}"},
+            {"tex": "\\frac{V_{\\rm sub}}{V} = 0.895", "kind": "answer"}
           ]
         },
         { map:2, title:"Ninety percent hidden",
@@ -1726,7 +1758,8 @@ diff:"Challenging",
           pose:"talk",
           say:"The tap delivers twelve litres a minute — garden units. Physics wants cubic metres per second: twelve thousandths of a cube, over sixty seconds — two times ten to the minus four. This Q is the river's identity; every cross-section downstream must pass it in full.",
           board:[
-            {tex:"Q = \\frac{12.0\\times10^{-3}\\ \\mathrm{m^3}}{60\\ \\mathrm{s}} = 2.00\\times10^{-4}\\ \\mathrm{m^3/s}", kind:"key"}
+            {"label": "Litres to m³", "tex": "12.0\\ \\mathrm{L} = 12.0\\times10^{-3}\\ \\mathrm{m^3}"},
+            {"tex": "Q = \\frac{12.0\\times10^{-3}\\ \\mathrm{m^3}}{60\\ \\mathrm{s}} = 2.00\\times10^{-4}\\ \\mathrm{m^3/s}", "kind": "key"}
           ]
         },
         { map:1, title:"Speed in the hose",
@@ -1735,7 +1768,9 @@ diff:"Challenging",
           pose:"write",
           say:"In the hose, radius one centimetre: v equals Q over pi r squared — zero point six three seven metres per second. A gentle amble; you could outwalk your own hose water.",
           board:[
-            {tex:"v_{\\rm hose} = \\frac{Q}{\\pi(0.0100)^2} = 0.637\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "Area", "tex": "A_{\\rm hose} = \\pi(0.0100)^2 = 3.14\\times10^{-4}\\ \\mathrm{m^2}"},
+            {"tex": "v_{\\rm hose} = \\frac{Q}{A} = \\frac{2.00\\times10^{-4}}{3.14\\times10^{-4}}"},
+            {"tex": "v_{\\rm hose} = 0.637\\ \\mathrm{m/s}", "kind": "answer"}
           ]
         },
         { map:2, title:"Speed in the nozzle",
@@ -1744,7 +1779,9 @@ diff:"Challenging",
           pose:"write",
           say:"The nozzle quarters the diameter, so the area falls SIXTEENFOLD — and the same Q must squeeze through. Speed: ten point two metres per second, sixteen times the amble. Continuity, A one v one equals A two v two, is just the river refusing to lose water.",
           board:[
-            {tex:"v_{\\rm nozzle} = \\frac{Q}{\\pi(0.00250)^2} = 10.2\\ \\mathrm{m/s} \\quad(\\times16)", kind:"answer"}
+            {"label": "Area", "tex": "A_{\\rm noz} = \\pi(0.00250)^2 = 1.96\\times10^{-5}\\ \\mathrm{m^2}"},
+            {"tex": "v_{\\rm nozzle} = \\frac{2.00\\times10^{-4}}{1.96\\times10^{-5}}"},
+            {"tex": "v_{\\rm nozzle} = 10.2\\ \\mathrm{m/s}\\quad(\\times16)", "kind": "answer"}
           ],
           action(c){
        arrow(c, 2,3.2, 3.6,3.2, {color:BLUE, w:2.5, label:'0.64 m/s', fs:11, side:-1});
@@ -1785,7 +1822,9 @@ diff:"Challenging",
           pose:"talk",
           say:"Half the diameter, a quarter the area, four times the speed: v two is eight metres per second. Continuity speaks first in every pipe problem — it needs no pressures, only geometry.",
           board:[
-            {tex:"v_2 = v_1\\left(\\frac{d_1}{d_2}\\right)^2 = 2.00\\times4 = 8.00\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "Continuity", "tex": "A_1v_1 = A_2v_2 \\Rightarrow v_2 = v_1\\left(\\frac{d_1}{d_2}\\right)^2"},
+            {"tex": "v_2 = 2.00\\left(\\frac{4.00}{2.00}\\right)^2 = 2.00\\times4"},
+            {"tex": "v_2 = 8.00\\ \\mathrm{m/s}", "kind": "answer"}
           ]
         },
         { map:1, title:"Bernoulli on the level",
@@ -1803,7 +1842,8 @@ diff:"Challenging",
           pose:"write",
           say:"The difference: half of a thousand times sixty four minus four — thirty thousand pascals, a third of an atmosphere LOWER in the narrow throat. Fast water is cheap water, pressure-wise.",
           board:[
-            {tex:"p_1 - p_2 = \\tfrac12\\rho(v_2^2 - v_1^2) = \\tfrac12(1000)(60.0) = 3.00\\times10^{4}\\ \\mathrm{Pa}", kind:"answer"}
+            {"tex": "p_1 - p_2 = \\tfrac12\\rho(v_2^2 - v_1^2) = \\tfrac12(1000)(64.0 - 4.00)"},
+            {"tex": "p_1 - p_2 = (500)(60.0) = 3.00\\times10^{4}\\ \\mathrm{Pa}", "kind": "answer"}
           ],
           action(c){
        label(c, 1.6,5.4, 'high p, slow', {fs:11, color:BLUE});
@@ -1842,7 +1882,8 @@ diff:"Challenging",
           pose:"talk",
           say:"The pipe halves its cross-section, so the speed doubles: three metres per second up top. Continuity is settled before Bernoulli is even consulted — the two laws work in that order, always.",
           board:[
-            {tex:"v_2 = v_1\\frac{A_1}{A_2} = 1.50\\times2 = 3.00\\ \\mathrm{m/s}", kind:"answer"}
+            {"tex": "A_1v_1 = A_2v_2 \\Rightarrow v_2 = v_1\\frac{A_1}{A_2} = 1.50\\times\\frac{0.0200}{0.0100}"},
+            {"tex": "v_2 = 3.00\\ \\mathrm{m/s}", "kind": "answer"}
           ]
         },
         { map:1, title:"Bernoulli, all three terms",
@@ -1851,7 +1892,8 @@ diff:"Challenging",
           pose:"write",
           say:"Now the full Bernoulli, no term excused: pressure plus rho g y plus half rho v squared, conserved along the stream. Solve for the upper pressure: p one, minus the climb's toll, minus the speed-up's toll. Two separate taxes on the same account.",
           board:[
-            {tex:"p_2 = p_1 - \\rho g(y_2-y_1) - \\tfrac12\\rho(v_2^2 - v_1^2)", kind:"key"}
+            {"label": "Bernoulli", "tex": "p_1 + \\tfrac12\\rho v_1^2 + \\rho gy_1 = p_2 + \\tfrac12\\rho v_2^2 + \\rho gy_2"},
+            {"tex": "p_2 = p_1 - \\rho g(y_2-y_1) - \\tfrac12\\rho(v_2^2 - v_1^2)", "kind": "key"}
           ]
         },
         { map:2, title:"Evaluate the two tolls",
@@ -1860,7 +1902,10 @@ diff:"Challenging",
           pose:"write",
           say:"The climb: rho g times three — twenty nine thousand four hundred pascals, the lion's share. The speed-up: half a thousand times six point seven five — a mere thirty four hundred. Together: one point six seven times ten to the five at the top. Height is expensive; in modest plumbing, speed is nearly free.",
           board:[
-            {tex:"p_2 = 2.00\\times10^{5} - 29400 - 3375 = 1.67\\times10^{5}\\ \\mathrm{Pa}", kind:"answer"}
+            {"label": "Height toll", "tex": "\\rho g\\Delta y = (1000)(9.80)(3.00) = 29\\,400\\ \\mathrm{Pa}"},
+            {"label": "Speed toll", "tex": "\\tfrac12\\rho(v_2^2 - v_1^2) = \\tfrac12(1000)(9.00 - 2.25) = 3375\\ \\mathrm{Pa}"},
+            {"tex": "p_2 = 200\\,000 - 29\\,400 - 3375 = 167\\,000\\ \\mathrm{Pa}"},
+            {"tex": "p_2 = 1.67\\times10^{5}\\ \\mathrm{Pa}", "kind": "answer"}
           ]
         },
         { map:3, title:"When the pressure runs out",
@@ -1908,7 +1953,10 @@ diff:"Challenging",
           pose:"write",
           say:"Each strip at depth y carries rho g y times its area w d y. Integrate: one half rho g w h squared — twenty four and a half MILLION newtons, the weight of a small ocean liner, applied sideways. Atmosphere, pressing equally on both faces, politely cancels.",
           board:[
-            {tex:"F = \\int_0^h\\rho gy\\,w\\,dy = \\tfrac12\\rho gwh^2 = 2.45\\times10^{7}\\ \\mathrm{N}", kind:"answer"}
+            {"label": "Strip at depth y", "tex": "dF = p\\,dA = (\\rho gy)(w\\,dy)"},
+            {"tex": "F = \\int_0^h\\rho gwy\\,dy = \\rho gw\\left[\\frac{y^2}{2}\\right]_0^h = \\tfrac12\\rho gwh^2"},
+            {"tex": "F = \\tfrac12(1000)(9.80)(50.0)(10.0)^2"},
+            {"tex": "F = 2.45\\times10^{7}\\ \\mathrm{N}", "kind": "answer"}
           ]
         },
         { map:2, title:"Where does it act?",
@@ -1917,7 +1965,9 @@ diff:"Challenging",
           pose:"write",
           say:"A resultant needs an address. Take torques about the base: the integral delivers rho g w h cubed over six, and dividing by F places the equivalent force at h over THREE — three point three three metres up, not the halfway point. The deep strips, pushing hardest, drag the centroid downward.",
           board:[
-            {tex:"\\bar y = \\frac{\\tau}{F} = \\frac{\\rho gwh^3/6}{\\rho gwh^2/2} = \\frac{h}{3}\\ \\text{above the base} = 3.33\\ \\mathrm{m}", kind:"answer"}
+            {"label": "Torque about the base", "tex": "\\tau = \\int_0^h(h - y)\\,\\rho gwy\\,dy = \\rho gw\\left(\\frac{h^3}{2} - \\frac{h^3}{3}\\right) = \\frac{\\rho gwh^3}{6}"},
+            {"tex": "\\bar y = \\frac{\\tau}{F} = \\frac{\\rho gwh^3/6}{\\rho gwh^2/2} = \\frac{h}{3}"},
+            {"tex": "\\bar y = \\frac{10.0}{3} = 3.33\\ \\mathrm{m\\ above\\ the\\ base}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 5.2,-6.67, 7.9,-6.67, {color:GOLD, w:3.5, label:'F at h/3', fs:12, at:'mid', side:-1});
@@ -1954,7 +2004,8 @@ diff:"Challenging",
           pose:"talk",
           say:"Part a is the iceberg's cousin: the submerged fraction equals the density ratio, six hundred over a thousand — sixty percent under, FORTY percent riding high. Wood at six hundred kilograms per cubic metre is a confident floater.",
           board:[
-            {tex:"\\frac{V_{\\rm sub}}{V} = \\frac{600}{1000} = 0.600 \\;\\Rightarrow\\; 40\\%\\ \\text{above}", kind:"answer"}
+            {"label": "Floating", "tex": "\\frac{V_{\\rm sub}}{V} = \\frac{\\rho_{\\rm wood}}{\\rho_w} = \\frac{600}{1000} = 0.600"},
+            {"tex": "1 - 0.600 = 0.400 \\Rightarrow 40\\%\\ \\text{above}", "kind": "answer"}
           ]
         },
         { map:1, title:"Part (b): the full-submersion budget",
@@ -1963,7 +2014,8 @@ diff:"Challenging",
           pose:"write",
           say:"Now sink it — barely — with lead slung underneath. At the threshold of full submersion, total weight equals total buoyancy, and note with care: the LEAD's volume also displaces water. Weight side: two plus m. Buoyancy side: the wood's three point three three litres plus the lead's m over eleven thousand three hundred, all times rho w g.",
           board:[
-            {tex:"(2.00+m)g = \\rho_w\\left(V_w + \\frac{m}{11300}\\right)g, \\quad V_w = \\frac{2.00}{600} = 3.33\\times10^{-3}\\ \\mathrm{m^3}", kind:"key"}
+            {"label": "Wood volume", "tex": "V_w = \\frac{2.00}{600} = 3.33\\times10^{-3}\\ \\mathrm{m^3}"},
+            {"label": "Weight = buoyancy", "tex": "(2.00 + m)g = \\rho_w\\left(V_w + \\frac{m}{11\\,300}\\right)g", "kind": "key"}
           ]
         },
         { map:2, title:"Solve",
@@ -1972,7 +2024,9 @@ diff:"Challenging",
           pose:"write",
           say:"Cancel g and collect: two plus m equals three point three three plus point zero eight eight five m. m equals one point three three over point nine one one five — one point four six kilograms of lead, hung below, and the wood's crown just kisses the surface.",
           board:[
-            {tex:"2.00 + m = 3.33 + 0.0885m \\;\\Rightarrow\\; m = 1.46\\ \\mathrm{kg}", kind:"answer"}
+            {"label": "Cancel g; multiply out", "tex": "2.00 + m = 1000(3.33\\times10^{-3}) + \\frac{1000}{11\\,300}m"},
+            {"tex": "2.00 + m = 3.33 + 0.0885\\,m"},
+            {"tex": "0.9115\\,m = 1.33 \\Rightarrow m = 1.46\\ \\mathrm{kg}", "kind": "answer"}
           ],
           action(c){
        boxAt(c, 5,-4.5, 1.1,0.9, {fill:'#555a66', stroke:'#333844'});
@@ -2022,7 +2076,8 @@ diff:"Challenging",
           pose:"write",
           say:"Bookkeeping on the volume: the level falls at A d h d t, and the hole exports a times root two g h. Equate with a minus sign and the tank's future is fully specified: a first order equation in h.",
           board:[
-            {tex:"A\\frac{dh}{dt} = -a\\sqrt{2gh}", kind:"key"}
+            {"label": "Volume leaving = volume drop", "tex": "A\\,dh = -a\\,v\\,dt"},
+            {"tex": "A\\frac{dh}{dt} = -a\\sqrt{2gh}", "kind": "key"}
           ]
         },
         { map:2, title:"Separate and integrate",
@@ -2031,7 +2086,9 @@ diff:"Challenging",
           pose:"write",
           say:"Separate: d h over root h to the left, the constants and d t to the right. The left integrates to two root h; run it from full to empty and: two root h nought equals a over A, root two g, times the drain time. The calculus is three lines; the waiting is longer.",
           board:[
-            {tex:"\\int_{h_0}^0\\frac{dh}{\\sqrt h} = -\\frac{a}{A}\\sqrt{2g}\\,t \\;\\Rightarrow\\; 2\\sqrt{h_0} = \\frac{a}{A}\\sqrt{2g}\\,t", kind:"key"}
+            {"label": "Separate", "tex": "\\frac{dh}{\\sqrt h} = -\\frac{a}{A}\\sqrt{2g}\\,dt"},
+            {"label": "Integrate", "tex": "\\int_{h_0}^0 h^{-1/2}dh = \\Big[2\\sqrt h\\Big]_{h_0}^0 = -2\\sqrt{h_0}"},
+            {"tex": "2\\sqrt{h_0} = \\frac{a}{A}\\sqrt{2g}\\,t", "kind": "key"}
           ]
         },
         { map:3, title:"Evaluate",
@@ -2040,7 +2097,9 @@ diff:"Challenging",
           pose:"write",
           say:"Solve: t equals A over a — ten thousand — times root of two h nought over g — zero point six three nine seconds, the free-fall time from two metres. Six thousand four hundred seconds; a bit under two hours. The formula factors into pure meaning: the fall time, multiplied by how many hole-areas must share the exit.",
           board:[
-            {tex:"t = \\frac{A}{a}\\sqrt{\\frac{2h_0}{g}} = 10^{4}\\times0.639 = 6.39\\times10^{3}\\ \\mathrm{s} \\approx 1.8\\ \\mathrm{h}", kind:"answer"}
+            {"tex": "t = \\frac{A}{a}\\cdot\\frac{2\\sqrt{h_0}}{\\sqrt{2g}} = \\frac{A}{a}\\sqrt{\\frac{2h_0}{g}}"},
+            {"tex": "t = \\frac{1.00}{1.00\\times10^{-4}}\\sqrt{\\frac{2(2.00)}{9.80}} = 10^{4}\\times0.639"},
+            {"tex": "t = 6.39\\times10^{3}\\ \\mathrm{s} \\approx 1.8\\ \\mathrm{h}", "kind": "answer"}
           ]
         },
         { map:4, title:"The long, slow tail",
