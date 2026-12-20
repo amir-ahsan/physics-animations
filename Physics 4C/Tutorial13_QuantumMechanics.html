@@ -1016,9 +1016,11 @@
           pose:"write", solo:true,
           say:"We want an equation for the matter wave psi. Start with a free particle of definite momentum: psi equals A sin k x, with p equals h-bar k. Differentiate twice: psi double prime equals minus k squared psi. Multiply by minus h-bar squared over two m: we get h-bar squared k squared over two m times psi, which is p squared over two m times psi, the kinetic energy times psi. So the operator minus h-bar squared over two m d squared by d x squared measures kinetic energy. Now conservation of energy, kinetic plus potential equals E, suggests: minus h-bar squared over two m psi double prime plus U of x psi equals E psi. That is the time-independent Schrödinger equation. It is not derived from deeper principles; it is a guess, made plausible this way, and confirmed by every experiment since.",
           board:[
-            {label:"Free particle", tex:"\\psi = A\\sin kx \\Rightarrow -\\frac{\\hbar^2}{2m}\\psi'' = \\frac{(\\hbar k)^2}{2m}\\psi = K\\psi"},
-            {label:"Add potential energy", tex:"K + U = E"},
-            {tex:"-\\frac{\\hbar^2}{2m}\\frac{d^2\\psi}{dx^2} + U(x)\\psi = E\\psi", kind:"key"}
+            {"label": "Free particle", "tex": "\\psi = A\\sin kx \\Rightarrow \\psi'' = -k^2\\psi"},
+            {"label": "Multiply by −ħ²/2m", "tex": "-\\frac{\\hbar^2}{2m}\\psi'' = \\frac{(\\hbar k)^2}{2m}\\psi"},
+            {"label": "de Broglie p = ħk", "tex": "\\frac{(\\hbar k)^2}{2m} = \\frac{p^2}{2m} = K"},
+            {"label": "Add potential energy", "tex": "K = E - U(x)"},
+            {"label": "Schrödinger equation", "tex": "-\\frac{\\hbar^2}{2m}\\frac{d^2\\psi}{dx^2} + U(x)\\psi = E\\psi", "kind": "key"}
           ],
           action(c){
        plotCurve(c, x => 3.4 + 1.6*Math.sin(2*Math.PI*x/3), 0, 10, {color:BLUE, w:3, N:300});
@@ -1032,9 +1034,10 @@
           pose:"talk", solo:true,
           say:"What is psi? Max Born's answer: psi itself is not observable, but the square of its magnitude is a probability density. The probability of finding the particle between x and x plus d x is psi squared d x. Since the particle is certainly somewhere, the probabilities add to one: the integral of psi squared over all space equals one, the normalisation condition. This is what fixes the amplitude A in our solutions. It also tells us what makes an acceptable wavefunction: psi must be finite, single-valued and continuous, and its slope must be continuous wherever the potential is finite. These conditions, not any extra rule, are what make energies quantised.",
           board:[
-            {label:"Born rule", tex:"P(x\\ \\text{to}\\ x+dx) = |\\psi(x)|^2\\,dx", kind:"key"},
-            {label:"Normalisation", tex:"\\int_{-\\infty}^{\\infty}|\\psi|^2\\,dx = 1", kind:"key"},
-            {label:"Good ψ", text:"Finite, single-valued, continuous; ψ′ continuous where U is finite.", kind:"note"}
+            {"label": "Born rule", "tex": "P(x\\ \\text{to}\\ x+dx) = |\\psi(x)|^2\\,dx", "kind": "key"},
+            {"label": "Somewhere, for sure", "tex": "\\int_{-\\infty}^{\\infty}|\\psi|^2\\,dx = 1", "kind": "key"},
+            {"label": "Probability in [a, b]", "tex": "P_{ab} = \\int_a^b|\\psi|^2\\,dx"},
+            {"label": "Good ψ", "text": "Finite, single-valued, continuous; ψ′ continuous where U is finite.", "kind": "note"}
           ],
           action(c){
        dAxes(c, 'x', '|ψ|²');
@@ -1050,9 +1053,12 @@
           pose:"write", solo:true,
           say:"Trap a particle between impenetrable walls at x equals zero and x equals L. Outside, the potential is infinite and psi is zero. Inside, U is zero, so the Schrödinger equation reads psi double prime equals minus k squared psi, with k squared equals two m E over h-bar squared. The general solution is A sin k x plus B cos k x. Continuity at x equals zero requires psi zero, so B is zero. At x equals L, sin k L must vanish: k L equals n pi, with n a positive integer. Then the energy, h-bar squared k squared over two m, is n squared h squared over eight m L squared. Normalisation fixes A: the integral of A squared sin squared over the well is A squared L over two, so A equals the square root of two over L. Quantised energies come purely from fitting the wave between the walls.",
           board:[
-            {label:"Inside", tex:"\\psi = A\\sin kx + B\\cos kx,\\quad k^2 = \\frac{2mE}{\\hbar^2}"},
-            {label:"Boundaries", tex:"\\psi(0) = 0 \\Rightarrow B = 0;\\quad \\psi(L) = 0 \\Rightarrow kL = n\\pi"},
-            {tex:"E_n = \\frac{n^2h^2}{8mL^2},\\qquad \\psi_n = \\sqrt{\\frac2L}\\sin\\frac{n\\pi x}{L}", kind:"key"}
+            {"label": "Inside, U = 0", "tex": "\\psi'' = -k^2\\psi,\\quad k^2 = \\frac{2mE}{\\hbar^2}"},
+            {"label": "General solution", "tex": "\\psi = A\\sin kx + B\\cos kx"},
+            {"label": "Left wall", "tex": "\\psi(0) = B = 0"},
+            {"label": "Right wall", "tex": "\\psi(L) = A\\sin kL = 0 \\Rightarrow kL = n\\pi"},
+            {"label": "Energies", "tex": "E_n = \\frac{\\hbar^2k_n^2}{2m} = \\frac{\\hbar^2\\pi^2n^2}{2mL^2} = \\frac{n^2h^2}{8mL^2}", "kind": "key"},
+            {"label": "Normalise", "tex": "A^2\\frac{L}{2} = 1 \\Rightarrow \\psi_n = \\sqrt{\\frac2L}\\sin\\frac{n\\pi x}{L}", "kind": "key"}
           ],
           action(c){
        dLine(c, [[1.0,0],[1.0,7.0]], {color:CHALKC, w:4}); dLine(c, [[9.0,0],[9.0,7.0]], {color:CHALKC, w:4});
@@ -1068,9 +1074,11 @@
           pose:"write", solo:true,
           say:"A mass on a spring has potential energy one half m omega squared x squared. Classically, its lowest energy is zero: at rest at the bottom. Quantum mechanics forbids that, because sitting still at a point would mean delta x and delta p both zero. Estimate the ground state: with spreads delta x and delta p, the average energy is about delta p squared over two m plus one half m omega squared delta x squared. The uncertainty principle at its minimum sets delta p equals h-bar over two delta x. Substitute and minimise with respect to delta x: the best delta x squared is h-bar over two m omega, and the energy comes out to one half h-bar omega. The exact solution of the Schrödinger equation confirms it, a Gaussian ground state, and gives the full ladder: E n equals n plus a half, h-bar omega, equally spaced.",
           board:[
-            {label:"Energy with spreads", tex:"E \\approx \\frac{(\\Delta p)^2}{2m} + \\frac12 m\\omega^2(\\Delta x)^2,\\quad \\Delta p = \\frac{\\hbar}{2\\Delta x}"},
-            {label:"Minimise", tex:"(\\Delta x)^2 = \\frac{\\hbar}{2m\\omega} \\Rightarrow E_{\\min} = \\tfrac12\\hbar\\omega"},
-            {tex:"E_n = \\left(n + \\tfrac12\\right)\\hbar\\omega", kind:"key"}
+            {"label": "Energy with spreads", "tex": "E \\approx \\frac{(\\Delta p)^2}{2m} + \\frac12 m\\omega^2(\\Delta x)^2"},
+            {"label": "Use Δp = ħ/2Δx", "tex": "E \\approx \\frac{\\hbar^2}{8m(\\Delta x)^2} + \\frac12 m\\omega^2(\\Delta x)^2"},
+            {"label": "dE/d(Δx²) = 0", "tex": "\\frac{\\hbar^2}{8m(\\Delta x)^4} = \\frac12m\\omega^2 \\Rightarrow (\\Delta x)^2 = \\frac{\\hbar}{2m\\omega}"},
+            {"label": "Substitute back", "tex": "E_{\\min} = \\frac{\\hbar\\omega}{4} + \\frac{\\hbar\\omega}{4} = \\tfrac12\\hbar\\omega"},
+            {"label": "Full ladder", "tex": "E_n = \\left(n + \\tfrac12\\right)\\hbar\\omega", "kind": "key"}
           ],
           action(c){
        plotCurve(c, x => 0.22*(x-5)*(x-5), 0.2, 9.8, {color:CHALKC, w:3, N:200});
@@ -1084,9 +1092,11 @@
           pose:"write", solo:true,
           say:"A particle with energy E meets a barrier of height U greater than E. Classically it bounces back. Inside the barrier, U minus E is positive, so the Schrödinger equation becomes psi double prime equals kappa squared psi, with kappa equal to the square root of two m times U minus E, over h-bar. The solutions are no longer oscillations but exponentials, e to the plus or minus kappa x. For a wide barrier, the growing one is negligible, so the wave decays as e to the minus kappa x. After a width L the amplitude has fallen by e to the minus kappa L, and the probability, its square, by e to the minus two kappa L. On the far side, psi oscillates again with a small amplitude: the particle has tunnelled. Because of the exponential, tunnelling is exquisitely sensitive to L, which is what makes the scanning tunnelling microscope work.",
           board:[
-            {label:"Inside the barrier", tex:"\\psi'' = \\kappa^2\\psi,\\quad \\kappa = \\frac{\\sqrt{2m(U - E)}}{\\hbar}"},
-            {label:"Decaying solution", tex:"\\psi \\propto e^{-\\kappa x}"},
-            {tex:"T \\approx e^{-2\\kappa L}", kind:"key"}
+            {"label": "Inside, U > E", "tex": "-\\frac{\\hbar^2}{2m}\\psi'' = (E - U)\\psi"},
+            {"label": "Rearrange", "tex": "\\psi'' = \\frac{2m(U - E)}{\\hbar^2}\\psi = \\kappa^2\\psi"},
+            {"label": "Decay constant", "tex": "\\kappa = \\frac{\\sqrt{2m(U - E)}}{\\hbar}"},
+            {"label": "Thick barrier: decaying root", "tex": "\\psi \\propto e^{-\\kappa x}"},
+            {"label": "Ratio of |ψ|² across", "tex": "T \\approx \\frac{|\\psi(L)|^2}{|\\psi(0)|^2} = e^{-2\\kappa L}", "kind": "key"}
           ],
           action(c){
        dPoly(c, [[4.0,0],[6.0,0],[6.0,5.4],[4.0,5.4]], {fill:'rgba(232,120,104,.18)', stroke:RED});
@@ -1103,9 +1113,10 @@
           pose:"think", solo:true,
           say:"Checks. In the infinite well, the energies scale as one over m L squared: for a marble in a shoebox the levels are so close together they look continuous, the classical limit. For an electron in an atom-sized box they are electron-volts apart, matching atomic spectra in scale. The ground state energy is not zero, consistent with the uncertainty principle: confining a particle costs energy. At large n, the probability density has so many wiggles that it averages to uniform, just like a classical particle bouncing at constant speed. And the tunnelling exponent grows with the square root of mass, so heavy objects essentially never tunnel. Alpha decay, in the next lecture, is a beautiful counterexample on the nuclear scale.",
           board:[
-            {label:"Classical limit", tex:"E_{n+1} - E_n \\propto \\frac{1}{mL^2} \\to 0"},
-            {label:"Zero-point", text:"E₁ > 0: confinement costs energy (uncertainty principle).", kind:"note"},
-            {label:"Heavy particles", tex:"\\kappa \\propto \\sqrt{m} \\Rightarrow T\\to 0", kind:"answer"}
+            {"label": "Level gap", "tex": "E_{n+1} - E_n = (2n + 1)\\frac{h^2}{8mL^2}"},
+            {"label": "Big box or heavy mass", "tex": "\\frac{1}{mL^2} \\to 0 \\Rightarrow \\text{gaps} \\to 0"},
+            {"label": "Zero-point", "text": "E₁ > 0: confinement costs energy (uncertainty principle).", "kind": "note"},
+            {"label": "Heavy particles", "tex": "\\kappa \\propto \\sqrt{m} \\Rightarrow T = e^{-2\\kappa L}\\to 0", "kind": "answer"}
           ],
           action(c){
        dFlow(c, ['ψ = sin kx ⇒ kinetic operator','K + U = E ⇒ Schrödinger equation','Born: |ψ|² is probability','box: kL = nπ ⇒ Eₙ ∝ n²','oscillator: ½ħω, equally spaced','barrier: T ≈ e^(−2κL)']);
@@ -1134,8 +1145,8 @@ diff:"Basic",
           pose:"talk",
           say:"An electron in an atom-sized box: a quarter of a nanometre. The energy ladder is n squared times E-one, so the whole problem is computing ONE number — the scale E-one — and multiplying by squares. This is the quantum habit worth acquiring immediately: compute the SCALE of a problem first, and the spectrum, the transitions, and the intuition all follow from that single number.",
           board:[
-            {label:"Given", text:"L = 0.250 nm; electron, m_ec² = 511 keV."},
-            {label:"The ladder", tex:"E_n = n^2\\frac{h^2}{8mL^2} = n^2\\frac{(hc)^2}{8(m_ec^2)L^2}", kind:"key"}
+            {"label": "Given", "text": "L = 0.250 nm; electron, m_ec² = 511 keV."},
+            {"label": "The ladder", "tex": "E_n = n^2\\frac{h^2}{8mL^2} = n^2\\frac{(hc)^2}{8(m_ec^2)L^2}", "kind": "key"}
           ]
         },
         { map:1, title:"The scale of the box",
@@ -1144,8 +1155,11 @@ diff:"Basic",
           pose:"write",
           say:"Compute the scale in spectroscopist’s units — h c squared over eight m c squared L squared: 1240 squared, over eight times five hundred and eleven thousand times 0.250 squared. Six point nought two electron-volts. Then the ladder: E-two is four E-one, twenty-four point one; E-three is nine E-one, fifty-four point two.",
           board:[
-            {label:"E₁", tex:"E_1 = \\frac{(1240)^2}{8(511\\times10^3)(0.250)^2} = 6.02\\ \\mathrm{eV}", kind:"answer"},
-            {label:"The rungs", tex:"E_2 = 4E_1 = 24.1\\ \\mathrm{eV}, \\qquad E_3 = 9E_1 = 54.2\\ \\mathrm{eV}", kind:"answer"}
+            {"label": "Numerator", "tex": "(hc)^2 = (1240\\ \\mathrm{eV\\,nm})^2 = 1.538\\times10^{6}\\ \\mathrm{eV^2\\,nm^2}"},
+            {"label": "Denominator", "tex": "8(511\\times10^{3}\\ \\mathrm{eV})(0.250\\ \\mathrm{nm})^2 = 2.555\\times10^{5}\\ \\mathrm{eV\\,nm^2}"},
+            {"label": "E₁", "tex": "E_1 = \\frac{1.538\\times10^{6}}{2.555\\times10^{5}} = 6.02\\ \\mathrm{eV}", "kind": "answer"},
+            {"label": "E₂", "tex": "E_2 = 4E_1 = 4(6.02) = 24.1\\ \\mathrm{eV}", "kind": "answer"},
+            {"label": "E₃", "tex": "E_3 = 9E_1 = 9(6.02) = 54.2\\ \\mathrm{eV}", "kind": "answer"}
           ],
           action(c){
        const {M}=c;
@@ -1164,8 +1178,8 @@ diff:"Basic",
           pose:"point",
           say:"Part b: the photon that lifts the electron from rung one to rung two must carry the GAP, not either level: delta-E is three E-one — eighteen point one electron-volts. Wavelength: 1240 over 18.1 — sixty-eight point seven nanometres, far ultraviolet. Notice the accident that is not an accident: atom-sized boxes give electron-volt spacings — precisely the energy scale of chemistry and of visible-adjacent light. Same h squared over eight m L squared.",
           board:[
-            {label:"The gap", tex:"\\Delta E_{12} = E_2 - E_1 = 3E_1 = 18.1\\ \\mathrm{eV}", kind:"key"},
-            {label:"The photon", tex:"\\lambda = \\frac{hc}{\\Delta E} = \\frac{1240}{18.1} = 68.7\\ \\mathrm{nm}\\ \\ (\\text{far UV})", kind:"answer"}
+            {"label": "The gap", "tex": "\\Delta E_{12} = E_2 - E_1 = 4E_1 - E_1 = 3E_1 = 18.1\\ \\mathrm{eV}", "kind": "key"},
+            {"label": "The photon", "tex": "\\lambda = \\frac{hc}{\\Delta E} = \\frac{1240}{18.1} = 68.7\\ \\mathrm{nm}\\ \\ (\\text{far UV})", "kind": "answer"}
           ],
           action(c){
        arrow(c, 5,6.02, 5,24.1, {color:GOLD, w:3, label:'hf = 3E₁', fs:12, at:'mid', side:1});
@@ -1177,8 +1191,11 @@ diff:"Basic",
           pose:"write",
           say:"For part c, the dust grain — one microgram in a one-millimetre box: E-one is h squared over eight m L squared with honest SI numbers — five point five ten-to-the-minus-53 joules. Thermal energy at room temperature exceeds this by thirty-two orders of magnitude. The ladder exists, but its rungs are so fine it is a RAMP.",
           board:[
-            {label:"The rung", tex:"E_1 = \\frac{(6.626\\times10^{-34})^2}{8(10^{-9})(10^{-3})^2} = 5.5\\times10^{-53}\\ \\mathrm J", kind:"answer"},
-            {label:"vs thermal", text:"k_BT ≈ 4×10⁻²¹ J: thermal energy dwarfs the rung by ~10³². The ladder is a ramp.", kind:"key"}
+            {"label": "Mass, box", "tex": "m = 1.0\\ \\mu\\mathrm g = 10^{-9}\\ \\mathrm{kg},\\quad L = 10^{-3}\\ \\mathrm m"},
+            {"label": "Numerator", "tex": "h^2 = (6.626\\times10^{-34})^2 = 4.39\\times10^{-67}"},
+            {"label": "Denominator", "tex": "8mL^2 = 8(10^{-9})(10^{-3})^2 = 8\\times10^{-15}"},
+            {"label": "The rung", "tex": "E_1 = \\frac{4.39\\times10^{-67}}{8\\times10^{-15}} = 5.5\\times10^{-53}\\ \\mathrm J", "kind": "answer"},
+            {"label": "vs thermal", "text": "k_BT ≈ 4×10⁻²¹ J: thermal energy dwarfs the rung by ~10³². The ladder is a ramp.", "kind": "key"}
           ],
           action(c){
        const {M}=c;
@@ -1194,8 +1211,8 @@ diff:"Basic",
           pose:"excited",
           say:"The moral, in one line: quantization is real for EVERYTHING and visible only where h squared over eight m L squared rivals the energies at play — electrons in atoms, yes; dust in millimetres, never. Newtonian mechanics is what a quantum ladder looks like from far away.",
           board:[
-            {label:"The moral", text:"Same law, both regimes. Discreteness fades as mL² grows — the correspondence principle in numbers.", kind:"key"},
-            {label:"Reusable method", text:"compute E₁ once → rungs are n²E₁ → photons bridge gaps → compare the rung with k_BT", kind:"answer"}
+            {"label": "The moral", "text": "Same law, both regimes. Discreteness fades as mL² grows — the correspondence principle in numbers.", "kind": "key"},
+            {"label": "Reusable method", "text": "compute E₁ once → rungs are n²E₁ → photons bridge gaps → compare the rung with k_BT", "kind": "answer"}
           ]
         },
       ]
@@ -1221,7 +1238,7 @@ diff:"Challenging",
           pose:"talk",
           say:"Now we EARN the box formulas: the Schrödinger equation, end to end. Inside the well U is zero, so the equation reads minus h-bar squared over two m, psi double-prime, equals E psi. The walls are infinitely tall, so psi must VANISH at x equals zero and x equals L — a quantum string, clamped at both ends.",
           board:[
-            {label:"The problem", tex:"-\\frac{\\hbar^2}{2m}\\psi^{\\prime\\prime} = E\\psi, \\qquad \\psi(0) = \\psi(L) = 0", kind:"key"}
+            {"label": "The problem", "tex": "-\\frac{\\hbar^2}{2m}\\psi'' = E\\psi, \\qquad \\psi(0) = \\psi(L) = 0", "kind": "key"}
           ]
         },
         { map:1, title:"Step 1: the general solution",
@@ -1230,8 +1247,9 @@ diff:"Challenging",
           pose:"write",
           say:"Step one, the general solution. Define k squared as two m E over h-bar squared, and the equation becomes psi double-prime equals minus k squared psi — the oscillator equation we have met in every wave chapter. General solution: A sine k x plus B cosine k x.",
           board:[
-            {label:"The ODE", tex:"\\psi^{\\prime\\prime} = -k^2\\psi, \\qquad k^2 \\equiv \\frac{2mE}{\\hbar^2}", kind:"key"},
-            {label:"General solution", tex:"\\psi(x) = A\\sin kx + B\\cos kx"}
+            {"label": "Divide by −ħ²/2m", "tex": "\\psi'' = -\\frac{2mE}{\\hbar^2}\\psi"},
+            {"label": "Name the constant", "tex": "\\psi'' = -k^2\\psi, \\qquad k^2 \\equiv \\frac{2mE}{\\hbar^2}", "kind": "key"},
+            {"label": "General solution", "tex": "\\psi(x) = A\\sin kx + B\\cos kx"}
           ],
           action(c){
        plotCurve(c, x=>[x, 5.4+1.1*Math.sin(Math.PI*x/10)], 0, 10, {color:BLUE, w:2.4, dur:800});
@@ -1246,8 +1264,11 @@ diff:"Challenging",
           pose:"point", fresh:true,
           say:"Step two, the boundaries do the quantizing. Psi of zero equals zero KILLS the cosine: B is zero. Psi of L equals zero then demands sine k L equals zero — k L must be a whole number of pi. n equals zero would erase the particle, so n runs one, two, three. There it is: quantization, appearing exactly as it did for the guitar string in Tutorial 5. The energies follow from k equals n pi over L: E-n equals n squared h squared over eight m L squared.",
           board:[
-            {label:"The killings", tex:"\\psi(0)=0\\Rightarrow B=0; \\qquad \\psi(L)=0\\Rightarrow kL = n\\pi,\\ n=1,2,3,\\ldots", kind:"key"},
-            {label:"The energies", tex:"E_n = \\frac{\\hbar^2k^2}{2m} = \\frac{\\hbar^2\\pi^2n^2}{2mL^2} = n^2\\frac{h^2}{8mL^2}", kind:"answer"}
+            {"label": "Left wall", "tex": "\\psi(0) = A\\sin 0 + B\\cos 0 = B = 0"},
+            {"label": "Right wall", "tex": "\\psi(L) = A\\sin kL = 0"},
+            {"label": "A ≠ 0, so", "tex": "kL = n\\pi \\Rightarrow k_n = \\frac{n\\pi}{L},\\ n = 1, 2, 3, \\ldots", "kind": "key"},
+            {"label": "Energies", "tex": "E_n = \\frac{\\hbar^2k_n^2}{2m} = \\frac{\\hbar^2\\pi^2n^2}{2mL^2}"},
+            {"label": "With ħ = h/2π", "tex": "E_n = \\frac{h^2}{4\\pi^2}\\cdot\\frac{\\pi^2n^2}{2mL^2} = n^2\\frac{h^2}{8mL^2}", "kind": "answer"}
           ],
           action(c){
        const {M}=c;
@@ -1266,8 +1287,10 @@ diff:"Challenging",
           pose:"write",
           say:"Step three, normalisation — Born’s rule insists the particle is SOMEWHERE, so the integral of A squared sine squared must equal one. The half-angle identity does the work: sine squared is one minus cosine of twice the angle, over two. The cosine integrates to a sine evaluated at multiples of two pi — zero — leaving exactly L over two. So A is root two over L.",
           board:[
-            {label:"The integral", tex:"\\int_0^L\\sin^2\\frac{n\\pi x}{L}dx = \\int_0^L\\frac{1-\\cos(2n\\pi x/L)}{2}dx = \\frac{L}{2}"},
-            {label:"The amplitude", tex:"A^2\\frac{L}{2} = 1\\ \\Rightarrow\\ A = \\sqrt{\\frac{2}{L}}", kind:"answer"}
+            {"label": "Born", "tex": "\\int_0^L A^2\\sin^2\\frac{n\\pi x}{L}\\,dx = 1"},
+            {"label": "Half-angle", "tex": "\\int_0^L\\sin^2\\frac{n\\pi x}{L}dx = \\int_0^L\\frac{1 - \\cos(2n\\pi x/L)}{2}dx"},
+            {"label": "Cosine integrates to zero", "tex": "= \\frac{L}{2} - 0 = \\frac{L}{2}"},
+            {"label": "The amplitude", "tex": "A^2\\frac{L}{2} = 1\\ \\Rightarrow\\ A = \\sqrt{\\frac{2}{L}}", "kind": "answer"}
           ],
           action(c){
        shade(c, x=>1.6*Math.pow(Math.sin(Math.PI*(x-10.8)/3.4),2), 10.8, 14.2, {color:GOLD, op:.35});
@@ -1282,9 +1305,9 @@ diff:"Challenging",
           pose:"excited",
           say:"Assembled: psi-n equals root two over L, sine n pi x over L, with E-n equals n squared h squared over eight m L squared. Solve, impose boundaries, normalise — three steps, and every box problem in this chapter is a corollary. Keep the recipe; the wells change, the ritual does not.",
           board:[
-            {label:"The result", tex:"\\boxed{\\ \\psi_n = \\sqrt{\\tfrac{2}{L}}\\sin\\tfrac{n\\pi x}{L}, \\qquad E_n = n^2\\tfrac{h^2}{8mL^2}\\ }", kind:"answer"},
-            {label:"The ritual", text:"The ritual: solve → boundaries quantize → normalize. Everything else is interpretation.", kind:"key"},
-            {label:"Reusable method", text:"general solution → boundaries quantize k → energies follow → normalize by Born", kind:"answer"}
+            {"label": "The result", "tex": "\\boxed{\\ \\psi_n = \\sqrt{\\tfrac{2}{L}}\\sin\\tfrac{n\\pi x}{L}, \\qquad E_n = n^2\\tfrac{h^2}{8mL^2}\\ }", "kind": "answer"},
+            {"label": "The ritual", "text": "The ritual: solve → boundaries quantize → normalize. Everything else is interpretation.", "kind": "key"},
+            {"label": "Reusable method", "text": "general solution → boundaries quantize k → energies follow → normalize by Born", "kind": "answer"}
           ]
         },
       ]
@@ -1313,7 +1336,7 @@ diff:"Challenging",
           pose:"talk",
           say:"Born’s rule, put to work. The ground-state density psi-one squared is the single hump on the stage. Question a: how often is the particle found in the LEFT QUARTER of the box? Question b: in the middle half? A classical particle bouncing to and fro answers uniformly: a quarter and a half. Let us see what the quantum says.",
           board:[
-            {label:"The contest", tex:"P = \\int_0^{L/4}\\frac{2}{L}\\sin^2\\frac{\\pi x}{L}\\,dx\\ \\ \\text{vs classical } \\tfrac14", kind:"key"}
+            {"label": "The contest", "tex": "P = \\int_0^{L/4}\\frac{2}{L}\\sin^2\\frac{\\pi x}{L}\\,dx\\ \\ \\text{vs classical } \\tfrac14", "kind": "key"}
           ]
         },
         { map:1, title:"Set up with the half-angle",
@@ -1322,7 +1345,9 @@ diff:"Challenging",
           pose:"write",
           say:"Set up the integral with the half-angle identity — sine squared becomes one minus cosine two pi x over L, all over two. The one integrates to x; the cosine to a sine with the factor L over two pi in front. Evaluate from zero to L over four.",
           board:[
-            {label:"The integral", tex:"P = \\frac{2}{L}\\int_0^{L/4}\\frac{1-\\cos(2\\pi x/L)}{2}dx = \\frac{1}{L}\\Big[x - \\frac{L}{2\\pi}\\sin\\frac{2\\pi x}{L}\\Big]_0^{L/4}", kind:"key"}
+            {"label": "Half-angle", "tex": "P = \\frac{2}{L}\\int_0^{L/4}\\frac{1 - \\cos(2\\pi x/L)}{2}dx"},
+            {"label": "Simplify", "tex": "P = \\frac{1}{L}\\int_0^{L/4}\\Big(1 - \\cos\\frac{2\\pi x}{L}\\Big)dx"},
+            {"label": "Antiderivative", "tex": "P = \\frac{1}{L}\\Big[x - \\frac{L}{2\\pi}\\sin\\frac{2\\pi x}{L}\\Big]_0^{L/4}", "kind": "key"}
           ],
           action(c){
        dashLine(c, 2.5,0, 2.5,2.2, {color:'#8A7D60'});
@@ -1337,7 +1362,10 @@ diff:"Challenging",
           pose:"point",
           say:"At x equals L over four, the sine’s argument is pi over two — sine equals ONE, its maximum mischief. So P equals one quarter minus one over two pi: 0.250 minus 0.159 — nine point one per cent. The classical answer was twenty-five. The ground state genuinely SHUNS the walls, where its amplitude must die.",
           board:[
-            {label:"The result", tex:"P = \\frac{1}{L}\\Big(\\frac{L}{4} - \\frac{L}{2\\pi}\\Big) = \\frac14 - \\frac{1}{2\\pi} = 0.250 - 0.159 = 0.091", kind:"answer"}
+            {"label": "Upper limit", "tex": "x = \\frac L4:\\ \\ \\frac{L}{4} - \\frac{L}{2\\pi}\\sin\\frac{\\pi}{2} = \\frac L4 - \\frac{L}{2\\pi}"},
+            {"label": "Lower limit", "tex": "x = 0:\\ \\ 0 - 0 = 0"},
+            {"label": "Divide by L", "tex": "P = \\frac14 - \\frac{1}{2\\pi} = 0.250 - 0.159"},
+            {"label": "Result", "tex": "P = 0.091", "kind": "answer"}
           ],
           action(c){
        shade(c, x=>2.0*Math.pow(Math.sin(Math.PI*x/10),2), 0, 2.5, {color:RED, op:0.4});
@@ -1350,8 +1378,9 @@ diff:"Challenging",
           pose:"write",
           say:"Part b rides on symmetry: the RIGHT quarter matches the left, so the two outer quarters carry twice 0.091 — eighteen point two per cent — and the middle half claims the remaining EIGHTY-ONE POINT EIGHT. Classical: fifty. The quantum ground state piles up under its single antinode like a cat in the warmest spot of the house.",
           board:[
-            {label:"The census", tex:"P_{\\rm outer} = 2(0.091) = 0.182\\ \\Rightarrow\\ P_{\\rm mid} = 1 - 0.182 = 0.818", kind:"answer"},
-            {label:"The comparison", text:"Quantum: 9% · 82% · 9%. Classical: 25% · 50% · 25%.", kind:"key"}
+            {"label": "Two outer quarters", "tex": "P_{\\rm outer} = 2(0.091) = 0.182"},
+            {"label": "The middle half", "tex": "P_{\\rm mid} = 1 - 0.182 = 0.818", "kind": "answer"},
+            {"label": "The comparison", "text": "Quantum: 9% · 82% · 9%. Classical: 25% · 50% · 25%.", "kind": "key"}
           ],
           action(c){
        shade(c, x=>2.0*Math.pow(Math.sin(Math.PI*x/10),2), 2.5, 7.5, {color:GREEN, op:0.35});
@@ -1364,8 +1393,8 @@ diff:"Challenging",
           pose:"excited",
           say:"And the reconciliation: excite the particle to large n, and psi-n squared oscillates so rapidly that any detector of finite width averages it to uniform — the classical quarter and half return. The correspondence principle, visible inside one integral. Where the wave has room for many wiggles, Newtonian mechanics wakes up.",
           board:[
-            {label:"The bridge", text:"Large n: |ψₙ|² wiggles average to uniform — classical probabilities recovered. Correspondence, again.", kind:"key"},
-            {label:"Reusable method", text:"Born integral with half-angle → evaluate at the mischief points → symmetry for the rest → large-n reconciliation", kind:"answer"}
+            {"label": "The bridge", "text": "Large n: |ψₙ|² wiggles average to uniform — classical probabilities recovered. Correspondence, again.", "kind": "key"},
+            {"label": "Reusable method", "text": "Born integral with half-angle → evaluate at the mischief points → symmetry for the rest → large-n reconciliation", "kind": "answer"}
           ]
         },
       ]
@@ -1393,7 +1422,7 @@ diff:"Challenging",
           pose:"talk",
           say:"Time to audit the ground state against Heisenberg. We need its position spread delta-x — which requires the expectation of x and of x squared — and its momentum spread, which we are given: delta-p equals pi h-bar over L, since the average momentum is zero and p squared is fixed by the energy.",
           board:[
-            {label:"The plan", tex:"\\Delta x = \\sqrt{\\langle x^2\\rangle - \\langle x\\rangle^2}, \\qquad \\Delta p = \\hbar k_1 = \\frac{\\pi\\hbar}{L}", kind:"key"}
+            {"label": "The plan", "tex": "\\Delta x = \\sqrt{\\langle x^2\\rangle - \\langle x\\rangle^2}, \\qquad \\Delta p = \\hbar k_1 = \\frac{\\pi\\hbar}{L}", "kind": "key"}
           ]
         },
         { map:1, title:"⟨x⟩ costs nothing",
@@ -1402,7 +1431,8 @@ diff:"Challenging",
           pose:"point",
           say:"The average position needs no integral: psi-one squared is symmetric about the centre, so x-average is L over two — the seesaw balances at its middle. Mark it. Symmetry arguments are the aristocracy of calculation — they answer before the integral is even written, and they are never wrong when their premise holds. Learn to spot the balanced seesaw.",
           board:[
-            {label:"By symmetry", tex:"\\langle x\\rangle = \\frac{L}{2}\\ \\ (\\text{by symmetry})", kind:"key"}
+            {"label": "Definition", "tex": "\\langle x\\rangle = \\int_0^L x\\,|\\psi_1|^2\\,dx"},
+            {"label": "|ψ₁|² symmetric about L/2", "tex": "\\langle x\\rangle = \\frac{L}{2}", "kind": "key"}
           ],
           action(c){
        dashLine(c, 5,0, 5,2.1, {color:'#8A7D60'});
@@ -1415,8 +1445,9 @@ diff:"Challenging",
           pose:"write",
           say:"X-squared demands honest calculus. Split with the half-angle identity: the average of x squared is one over L times the integral of x squared, MINUS one over L times the integral of x squared cosine two pi x over L. The first piece is elementary — L cubed over three, so L squared over three after the division. The second, x squared against a cosine, must surrender to integration by parts. Let us not wave our hands; watch it happen.",
           board:[
-            {label:"The split", tex:"\\langle x^2\\rangle = \\frac{1}{L}\\int_0^Lx^2dx - \\frac{1}{L}\\int_0^Lx^2\\cos\\frac{2\\pi x}{L}dx"},
-            {label:"The elementary piece", tex:"\\frac{1}{L}\\int_0^Lx^2dx = \\frac{L^2}{3}\\ \\ (\\text{elementary; the cosine piece: by parts})"}
+            {"label": "Definition", "tex": "\\langle x^2\\rangle = \\frac{2}{L}\\int_0^L x^2\\sin^2\\frac{\\pi x}{L}\\,dx"},
+            {"label": "Half-angle split", "tex": "\\langle x^2\\rangle = \\frac{1}{L}\\int_0^Lx^2dx - \\frac{1}{L}\\int_0^Lx^2\\cos\\frac{2\\pi x}{L}dx"},
+            {"label": "Elementary piece", "tex": "\\frac{1}{L}\\int_0^Lx^2dx = \\frac{1}{L}\\cdot\\frac{L^3}{3} = \\frac{L^2}{3}"}
           ]
         },
         { map:3, title:"Two passes of parts",
@@ -1425,9 +1456,11 @@ diff:"Challenging",
           pose:"write",
           say:"Two passes of parts, each knocking one power off the x squared. Write a for two pi over L. The first pass hands back a boundary term carrying sine a x — which vanishes, since sine of two pi is zero — and leaves an integral of x sine a x. The second pass surrenders only its cosine boundary term: cosine of two pi is one, giving minus L over a. Assemble: two L over a squared — L cubed over two pi squared — and after dividing by L, the cosine piece is L squared over two pi squared.",
           board:[
-            {label:"First pass", tex:"\\int_0^Lx^2\\cos ax\\,dx = \\underbrace{\\Big[\\tfrac{x^2\\sin ax}{a}\\Big]_0^L}_{=\\,0} - \\frac{2}{a}\\int_0^Lx\\sin ax\\,dx, \\qquad a \\equiv \\frac{2\\pi}{L}", move:"by parts"},
-            {label:"Second pass", tex:"\\int_0^Lx\\sin ax\\,dx = -\\frac{L}{a}\\ \\Rightarrow\\ \\int_0^Lx^2\\cos ax\\,dx = \\frac{2L}{a^2} = \\frac{L^3}{2\\pi^2}"},
-            {label:"The average", tex:"\\langle x^2\\rangle = \\frac{L^2}{3} - \\frac{L^2}{2\\pi^2}", kind:"answer"}
+            {"label": "Let a = 2π/L; first parts", "tex": "\\int_0^Lx^2\\cos ax\\,dx = \\Big[\\frac{x^2\\sin ax}{a}\\Big]_0^L - \\frac{2}{a}\\int_0^Lx\\sin ax\\,dx"},
+            {"label": "sin aL = sin 2π = 0", "tex": "\\Big[\\frac{x^2\\sin ax}{a}\\Big]_0^L = 0"},
+            {"label": "Second parts", "tex": "\\int_0^Lx\\sin ax\\,dx = \\Big[-\\frac{x\\cos ax}{a}\\Big]_0^L + \\int_0^L\\frac{\\cos ax}{a}dx = -\\frac{L}{a}"},
+            {"label": "Combine", "tex": "\\int_0^Lx^2\\cos ax\\,dx = -\\frac2a\\Big(-\\frac La\\Big) = \\frac{2L}{a^2} = \\frac{L^3}{2\\pi^2}"},
+            {"label": "The average", "tex": "\\langle x^2\\rangle = \\frac{L^2}{3} - \\frac{L^2}{2\\pi^2}", "kind": "answer"}
           ]
         },
         { map:4, title:"Assemble — and the verdict",
@@ -1436,8 +1469,10 @@ diff:"Challenging",
           pose:"write",
           say:"Assemble the spread: delta-x squared is one third minus one over two pi squared, minus the square of one half — 0.0327 in units of L squared — so delta-x is 0.1808 L. Roughly a fifth of the box: the state is not AT the centre; it is a cloud AROUND it. The arrow on the stage spans one delta-x to either side of the mean.",
           board:[
-            {label:"Δx", tex:"\\Delta x = L\\sqrt{\\tfrac13 - \\tfrac{1}{2\\pi^2} - \\tfrac14} = L\\sqrt{0.0327} = 0.1808\\,L", kind:"answer"},
-            {label:"Reusable method", text:"symmetry for ⟨x⟩ → parts for ⟨x²⟩ → Δx → multiply by Δp → compare with ℏ/2", kind:"answer"}
+            {"label": "Variance", "tex": "(\\Delta x)^2 = \\frac{L^2}{3} - \\frac{L^2}{2\\pi^2} - \\frac{L^2}{4}"},
+            {"label": "Numbers", "tex": "(\\Delta x)^2 = L^2(0.3333 - 0.0507 - 0.2500) = 0.0327\\,L^2"},
+            {"label": "Δx", "tex": "\\Delta x = L\\sqrt{0.0327} = 0.1808\\,L", "kind": "answer"},
+            {"label": "Reusable method", "text": "symmetry for ⟨x⟩ → parts for ⟨x²⟩ → Δx → multiply by Δp → compare with ℏ/2", "kind": "answer"}
           ],
           action(c){
        arrow(c, 5-1.808,1.0, 5+1.808,1.0, {color:PURPLE, w:2.5, label:'⟨x⟩ ± Δx,  Δx = 0.18 L', fs:11.5, at:'mid', side:-1});
@@ -1449,8 +1484,10 @@ diff:"Challenging",
           pose:"excited",
           say:"The confrontation: delta-x times delta-p is 0.1808 L times pi h-bar over L — the box size CANCELS — 0.568 h-bar. Heisenberg demands at least one half. We clear the floor by fourteen per cent: the box ground state is nearly as economical as nature permits — only the oscillator’s Gaussian achieves the bound exactly. Check.",
           board:[
-            {tex:"\\Delta x\\,\\Delta p = (0.1808L)\\frac{\\pi\\hbar}{L} = 0.568\\,\\hbar > 0.5\\,\\hbar\\ \\checkmark"},
-            {text:"Just 14% above the floor. Only the oscillator’s Gaussian ground state hits ℏ/2 exactly."}
+            {"label": "Product", "tex": "\\Delta x\\,\\Delta p = (0.1808L)\\cdot\\frac{\\pi\\hbar}{L}"},
+            {"label": "L cancels", "tex": "\\Delta x\\,\\Delta p = 0.1808\\pi\\,\\hbar = 0.568\\,\\hbar"},
+            {"label": "Heisenberg", "tex": "0.568\\,\\hbar > 0.5\\,\\hbar\\ \\checkmark", "kind": "answer"},
+            {"label": "Margin", "text": "Just 14% above the floor. Only the oscillator’s Gaussian ground state hits ℏ/2 exactly."}
           ]
         },
       ]
@@ -1477,8 +1514,8 @@ diff:"Intermediate",
           pose:"talk",
           say:"Hydrogen chloride is two masses on a stiff quantum spring, vibrating at eight point six six ten-to-the-13 hertz. Near its minimum EVERY potential is a parabola, so the oscillator spectrum applies: rungs at n plus one half, h-bar omega. 'Every potential is a parabola near its minimum' is the most profitable half-truth in physics — it is why one solved oscillator retells the story of every molecule, bridge, and quartz watch in existence.",
           board:[
-            {label:"Given", text:"f = 8.66×10¹³ Hz."},
-            {label:"The ladder", tex:"E_n = \\Big(n+\\tfrac12\\Big)hf", kind:"key"}
+            {"label": "Given", "text": "f = 8.66×10¹³ Hz."},
+            {"label": "The ladder", "tex": "E_n = \\Big(n+\\tfrac12\\Big)hf", "kind": "key"}
           ]
         },
         { map:1, title:"Part (a): spacing and zero-point",
@@ -1487,8 +1524,10 @@ diff:"Intermediate",
           pose:"write",
           say:"Let us take part a. The rung spacing is simply h f: 4.136 ten-to-the-minus-15 times 8.66 ten-to-the-13 — nought point three five eight electron-volts. And the ground rung sits HALF a spacing above the well bottom: 0.179 e-V of zero-point energy. Even at absolute zero, H-C-l trembles — the uncertainty principle collecting rent on confinement.",
           board:[
-            {label:"The rung", tex:"\\hbar\\omega = hf = (4.136\\times10^{-15})(8.66\\times10^{13}) = 0.358\\ \\mathrm{eV}", kind:"answer"},
-            {label:"Zero-point", tex:"E_0 = \\tfrac12\\hbar\\omega = 0.179\\ \\mathrm{eV}\\ \\ (\\text{zero-point: motion at } T=0)", kind:"answer"}
+            {"label": "Spacing", "tex": "E_{n+1} - E_n = hf"},
+            {"label": "The rung", "tex": "hf = (4.136\\times10^{-15}\\ \\mathrm{eV\\,s})(8.66\\times10^{13}\\ \\mathrm{Hz}) = 0.358\\ \\mathrm{eV}", "kind": "answer"},
+            {"label": "Zero-point", "tex": "E_0 = \\tfrac12 hf = \\tfrac12(0.358) = 0.179\\ \\mathrm{eV}", "kind": "answer"},
+            {"label": "Meaning", "text": "Zero-point: motion even at T = 0."}
           ],
           action(c){
        for(let n=0;n<4;n++){
@@ -1503,7 +1542,9 @@ diff:"Intermediate",
           pose:"point",
           say:"On we go to part b. The zero-to-one absorption swallows one full rung: lambda equals 1240 over 0.358 — three thousand four hundred and sixty nanometres. Three and a half MICRONS: infrared. Molecular vibrations paint the infrared spectrum — the physics of both IR spectroscopy and the greenhouse effect, in one number.",
           board:[
-            {label:"The line", tex:"\\lambda = \\frac{hc}{\\Delta E} = \\frac{1240}{0.358} = 3.46\\times10^{3}\\ \\mathrm{nm} = 3.46\\ \\mu\\mathrm m\\ \\ (\\text{infrared})", kind:"answer"}
+            {"label": "One rung absorbed", "tex": "\\Delta E = hf = 0.358\\ \\mathrm{eV}"},
+            {"label": "Wavelength", "tex": "\\lambda = \\frac{hc}{\\Delta E} = \\frac{1240}{0.358} = 3.46\\times10^{3}\\ \\mathrm{nm}"},
+            {"label": "Result", "tex": "\\lambda = 3.46\\ \\mu\\mathrm m\\ \\ (\\text{infrared})", "kind": "answer"}
           ],
           action(c){
        arrow(c, 5,0.32, 5,1.04, {color:GOLD, w:3, label:'hf', fs:12});
@@ -1515,7 +1556,10 @@ diff:"Intermediate",
           pose:"write",
           say:"For part c, the Boltzmann census: the excited population is e to the minus delta-E over k-B T — e to the minus 0.358 over 0.0253 — e to the minus fourteen point two: seven ten-to-the-minus-7. Fewer than one molecule in a million vibrates at room temperature.",
           board:[
-            {label:"The fraction", tex:"\\frac{N_1}{N_0} = e^{-\\Delta E/k_BT} = e^{-0.358/0.0253} = e^{-14.2} = 7\\times10^{-7}", kind:"answer"}
+            {"label": "Room temperature", "tex": "k_BT = \\frac{293}{11\\,600}\\ \\mathrm{eV} = 0.0253\\ \\mathrm{eV}"},
+            {"label": "Boltzmann", "tex": "\\frac{N_1}{N_0} = e^{-\\Delta E/k_BT} = e^{-0.358/0.0253}"},
+            {"label": "Exponent", "tex": "\\frac{0.358}{0.0253} = 14.2"},
+            {"label": "Result", "tex": "\\frac{N_1}{N_0} = e^{-14.2} = 7\\times10^{-7}", "kind": "answer"}
           ],
           action(c){
        const {M}=c;
@@ -1531,8 +1575,8 @@ diff:"Intermediate",
           pose:"excited",
           say:"And here, quietly, Tutorial 2’s equipartition puzzle dissolves. Rotations, spaced a THOUSANDTH of an electron-volt, are liberally excited at room temperature; vibrations, at a third of an e-V, are frozen out. Each energy scale thaws at its own temperature — which is why diatomic heat capacities climb in steps rather than sitting at the classical value. Quantum mechanics was hiding in the steam tables all along.",
           board:[
-            {label:"The dissolve", text:"Rotations (~10⁻³ eV): excited. Vibrations (0.358 eV): frozen. Equipartition fails one rung at a time.", kind:"key"},
-            {label:"Reusable method", text:"hf as the rung → ½hf zero-point → photon = one rung → Boltzmann decides who is excited", kind:"answer"}
+            {"label": "The dissolve", "text": "Rotations (~10⁻³ eV): excited. Vibrations (0.358 eV): frozen. Equipartition fails one rung at a time.", "kind": "key"},
+            {"label": "Reusable method", "text": "hf as the rung → ½hf zero-point → photon = one rung → Boltzmann decides who is excited", "kind": "answer"}
           ]
         },
       ]
@@ -1557,8 +1601,8 @@ diff:"Challenging",
           pose:"talk",
           say:"The exponential that images atoms. An electron of five electron-volts meets a ten-electron-volt wall. Classically: reflection, full stop. Quantum mechanically the wave function DECAYS inside the wall rather than dying — and whatever amplitude survives to the far side, leaks on.",
           board:[
-            {label:"Given", text:"E = 5.0 eV, U₀ = 10.0 eV, so U₀ − E = 5.0 eV."},
-            {label:"The leak law", tex:"\\kappa = \\frac{\\sqrt{2m(U_0-E)}}{\\hbar}, \\qquad T \\approx e^{-2\\kappa L}", kind:"key"}
+            {"label": "Given", "text": "E = 5.0 eV, U₀ = 10.0 eV, so U₀ − E = 5.0 eV."},
+            {"label": "The leak law", "tex": "\\kappa = \\frac{\\sqrt{2m(U_0-E)}}{\\hbar}, \\qquad T \\approx e^{-2\\kappa L}", "kind": "key"}
           ]
         },
         { map:1, title:"Part (a): the decay constant",
@@ -1567,8 +1611,11 @@ diff:"Challenging",
           pose:"write",
           say:"For part a, the decay constant: root of two times the electron mass times five electron-volts in joules, over h-bar — one point one five ten-to-the-10 per metre. Its reciprocal says the wave function loses a factor of e every 0.087 nanometres — less than an atomic radius.",
           board:[
-            {label:"κ", tex:"\\kappa = \\frac{\\sqrt{2(9.11\\times10^{-31})(5.0)(1.60\\times10^{-19})}}{1.055\\times10^{-34}} = 1.15\\times10^{10}\\ \\mathrm{m^{-1}}", kind:"answer"},
-            {label:"The rate", text:"One factor of e lost every 0.087 nm."}
+            {"label": "Deficit in joules", "tex": "U_0 - E = (5.0)(1.60\\times10^{-19}) = 8.0\\times10^{-19}\\ \\mathrm J"},
+            {"label": "Under the root", "tex": "2m(U_0 - E) = 2(9.11\\times10^{-31})(8.0\\times10^{-19}) = 1.46\\times10^{-48}"},
+            {"label": "Root", "tex": "\\sqrt{1.46\\times10^{-48}} = 1.21\\times10^{-24}\\ \\mathrm{kg\\,m/s}"},
+            {"label": "κ", "tex": "\\kappa = \\frac{1.21\\times10^{-24}}{1.055\\times10^{-34}} = 1.15\\times10^{10}\\ \\mathrm{m^{-1}}", "kind": "answer"},
+            {"label": "Decay length", "tex": "\\frac1\\kappa = 0.087\\ \\mathrm{nm}"}
           ],
           action(c){
        plotCurve(c, t=>[4.2+1.8*t, 0.9*Math.exp(-2.07*t)], 0, 1, {color:GOLD, w:2.5, dur:700});
@@ -1582,8 +1629,10 @@ diff:"Challenging",
           pose:"point",
           say:"The transmissions: at half a nanometre, two kappa L is eleven point five, and T is e to the minus 11.5 — one ten-to-the-minus-5. Widen the gap by ONE ANGSTROM — 0.60 nanometres — and two kappa L is 13.8: T drops to one ten-to-the-minus-6. One atom of extra distance, one full order of magnitude.",
           board:[
-            {label:"At 0.50 nm", tex:"L = 0.50\\ \\mathrm{nm}:\\ 2\\kappa L = 11.5,\\ T \\approx e^{-11.5} = 1.0\\times10^{-5}", kind:"answer"},
-            {label:"At 0.60 nm", tex:"L = 0.60\\ \\mathrm{nm}:\\ 2\\kappa L = 13.8,\\ T \\approx 1.0\\times10^{-6}", kind:"answer"}
+            {"label": "2κL, 0.50 nm", "tex": "2(1.15\\times10^{10})(0.50\\times10^{-9}) = 11.5"},
+            {"label": "T", "tex": "T \\approx e^{-11.5} = 1.0\\times10^{-5}", "kind": "answer"},
+            {"label": "2κL, 0.60 nm", "tex": "2(1.15\\times10^{10})(0.60\\times10^{-9}) = 13.8"},
+            {"label": "T", "tex": "T \\approx e^{-13.8} = 1.0\\times10^{-6}", "kind": "answer"}
           ]
         },
         { map:3, title:"Part (b): how an STM feels atoms",
@@ -1592,8 +1641,9 @@ diff:"Challenging",
           pose:"write",
           say:"Part b is already answered: retracting an STM tip by 0.10 nanometres divides the current by e to the two kappa times a tenth of a nanometre — about TEN. That savage sensitivity is the whole instrument: scan a tip across a surface holding the current constant, and the feedback signal traces out individual atoms. The 1986 Nobel Prize, riding on one exponent.",
           board:[
-            {label:"The ratio", tex:"\\frac{I(L)}{I(L+0.1\\ \\mathrm{nm})} = e^{2\\kappa(0.1\\ \\mathrm{nm})} = e^{2.3} \\approx 10", kind:"key"},
-            {label:"The instrument", text:"One atomic diameter of gap = 10× the signal. That is how an STM feels atoms."}
+            {"label": "Ratio of currents", "tex": "\\frac{I(L)}{I(L + \\delta)} = \\frac{e^{-2\\kappa L}}{e^{-2\\kappa(L + \\delta)}} = e^{2\\kappa\\delta}"},
+            {"label": "δ = 0.10 nm", "tex": "e^{2(1.15\\times10^{10})(0.10\\times10^{-9})} = e^{2.3} \\approx 10", "kind": "key"},
+            {"label": "The instrument", "text": "One atomic diameter of gap = 10× the signal. That is how an STM feels atoms."}
           ],
           action(c){
        const {M}=c;
@@ -1607,9 +1657,9 @@ diff:"Challenging",
           pose:"excited",
           say:"For part c, your chair. Scale the exponent: for seventy kilograms and any macroscopic barrier, two kappa L is of order ten-to-the-35, making T e to the minus ten-to-the-35 — a zero beyond all zeros, unvisited in the lifetime of any number of universes. The SAME formula runs a working microscope and guarantees your furniture. Only the exponent changes — and the exponent is everything.",
           board:[
-            {label:"The exponent", tex:"\\text{you: } 2\\kappa L \\sim 10^{35}\\ \\Rightarrow\\ T \\sim e^{-10^{35}}"},
-            {label:"The moral", text:"Same law spans the STM and the impossibility of falling through chairs. Trust the exponent.", kind:"key"},
-            {label:"Reusable method", text:"κ from the deficit → T ≈ e^{−2κL} → tenfold per ~0.1 nm → scale exponents before dismissing miracles", kind:"answer"}
+            {"label": "Your exponent", "tex": "\\text{you: } 2\\kappa L \\sim 10^{35}\\ \\Rightarrow\\ T \\sim e^{-10^{35}}"},
+            {"label": "The moral", "text": "Same law spans the STM and the impossibility of falling through chairs. Trust the exponent.", "kind": "key"},
+            {"label": "Reusable method", "text": "κ from the deficit → T ≈ e^{−2κL} → tenfold per ~0.1 nm → scale exponents before dismissing miracles", "kind": "answer"}
           ]
         },
       ]
@@ -1633,15 +1683,18 @@ diff:"Challenging",
       think:"The wave must vanish at both walls — the same fitting as a guitar string. What follows for E?",
       say:"The particle in a box is quantum mechanics' guitar string: the wave function must die at both infinite walls, so only whole half-wavelengths fit, and with wavelength quantised, momentum and energy follow. The allowed energies climb as n squared times a base rung set by the box.",
       board:[
-        {label:"The ladder", tex:"E_n = \\frac{n^2h^2}{8mL^2}", kind:"key"}
-      ]
+            {"label": "The ladder", "tex": "E_n = \\frac{n^2h^2}{8mL^2}", "kind": "key"}
+          ]
     },
     { map:1, title:"The bottom rung", pose:"write",
       think:"Assemble h²/8m_eL² at L = 0.2 nm.",
       say:"Evaluate the base: h squared over eight electron masses times L squared — nine point four zero electron-volts. An atom-sized box charges atomic-scale rent; the formula and the chemistry agree on the price.",
       board:[
-        {label:"Ground state", tex:"E_1 = \\frac{(6.626\\times10^{-34})^2}{8(9.11\\times10^{-31})(2.00\\times10^{-10})^2} = 9.40\\ \\text{eV}", kind:"answer"}
-      ],
+            {"label": "Numerator", "tex": "h^2 = (6.626\\times10^{-34})^2 = 4.39\\times10^{-67}"},
+            {"label": "Denominator", "tex": "8mL^2 = 8(9.11\\times10^{-31})(2.00\\times10^{-10})^2 = 2.92\\times10^{-49}"},
+            {"label": "Divide", "tex": "E_1 = \\frac{4.39\\times10^{-67}}{2.92\\times10^{-49}} = 1.51\\times10^{-18}\\ \\mathrm J"},
+            {"label": "To eV", "tex": "E_1 = \\frac{1.51\\times10^{-18}}{1.602\\times10^{-19}} = 9.40\\ \\text{eV}", "kind": "answer"}
+          ],
       action(c){
         dashLine(c, 2.5, 1.7, 7.5, 1.7, {color:GOLD});
         label(c, 8.4, 1.7, 'n=1: 9.4', {fs:10, color:GOLD});
@@ -1651,8 +1704,9 @@ diff:"Challenging",
       think:"E₂ = 4E₁, E₃ = 9E₁ — the gaps widen going up.",
       say:"The upper rungs are multiples: four times and nine times the base — thirty-seven point six and eighty-four point six e V. Notice the ladder's signature: gaps widen as you climb, the opposite of hydrogen's crowding levels. Show me a spectrum's spacing pattern and I will tell you the shape of its confinement.",
       board:[
-        {label:"Excited", tex:"E_2 = 4E_1 = 37.6\\ \\text{eV},\\qquad E_3 = 9E_1 = 84.6\\ \\text{eV}", kind:"answer"}
-      ],
+            {"label": "n = 2", "tex": "E_2 = 2^2E_1 = 4(9.40) = 37.6\\ \\text{eV}", "kind": "answer"},
+            {"label": "n = 3", "tex": "E_3 = 3^2E_1 = 9(9.40) = 84.6\\ \\text{eV}", "kind": "answer"}
+          ],
       action(c){
         dashLine(c, 2.5, 3.1, 7.5, 3.1, {color:GREEN});
         label(c, 8.5, 3.1, 'n=2: 37.6', {fs:10, color:GREEN});
@@ -1664,9 +1718,9 @@ diff:"Challenging",
       think:"Why can't E = 0? And what does halving L do to every level?",
       say:"Two audits. First, the profound one: the lowest rung is nine point four e V, not zero — a confined particle can never be at rest, for rest would mean exact position and exact zero momentum together, which Heisenberg forbids; this is the confinement energy of last tutorial, now exact. Second, the engineering dial: L squared sits downstairs, so halving the box quadruples every level — size is the master volume knob of quantum energies. Reusable method: E n equals n squared h squared over eight m L squared; the floor is E one, never zero, and widening gaps as n squared fingerprint the hard-walled box.",
       board:[
-        {label:"No rest", tex:"E_{\\min} = E_1 > 0\\ \\text{— zero-point energy, Heisenberg enforced}", kind:"key"},
-        {label:"Reusable method", text:"Base rung from h²/8mL², scale by n². L ÷ 2 ⇒ E × 4. Gaps ∝ (2n+1): they widen upward.", kind:"answer"}
-      ]
+            {"label": "No rest", "tex": "E_{\\min} = E_1 > 0\\ \\text{— zero-point energy, Heisenberg enforced}", "kind": "key"},
+            {"label": "Reusable method", "text": "Base rung from h²/8mL², scale by n². L ÷ 2 ⇒ E × 4. Gaps ∝ (2n+1): they widen upward.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -1690,16 +1744,17 @@ diff:"Challenging",
       think:"We never see levels directly — what do we actually observe?",
       say:"No spectrometer has ever seen an energy level; what we observe are the jumps between them. When the electron drops a rung, the energy difference departs as one photon — h f equals E initial minus E final. Spectra are the ladder's shadow, and reading them backwards is how every level diagram in physics was ever drawn.",
       board:[
-        {label:"Emission", tex:"hf = E_i - E_f", kind:"key"}
-      ]
+            {"label": "Emission", "tex": "hf = E_i - E_f", "kind": "key"}
+          ]
     },
     { map:1, title:"Price the drop", pose:"write",
       think:"E₂ − E₁ = 3E₁ — then 1240 over it.",
       say:"Two to one: the gap is four minus one — three times the base rung, twenty-eight point two e V. The photon: twelve forty over twenty-eight point two — forty-four nanometres, extreme ultraviolet. Our atom-sized box emits well beyond what eyes or glass can handle.",
       board:[
-        {label:"Gap", tex:"\\Delta E = E_2 - E_1 = 3E_1 = 28.2\\ \\text{eV}", kind:"answer"},
-        {label:"Wavelength", tex:"\\lambda = \\frac{1240}{28.2} = 44.0\\ \\text{nm (extreme UV)}", kind:"answer"}
-      ],
+            {"label": "Gap", "tex": "\\Delta E = E_2 - E_1 = 4E_1 - E_1 = 3E_1"},
+            {"label": "Substitute", "tex": "\\Delta E = 3(9.40) = 28.2\\ \\text{eV}", "kind": "answer"},
+            {"label": "Wavelength", "tex": "\\lambda = \\frac{hc}{\\Delta E} = \\frac{1240}{28.2} = 44.0\\ \\text{nm (extreme UV)}", "kind": "answer"}
+          ],
       action(c){
         arrow(c, 5.0, 4.6, 5.0, 1.8, {color:PURPLE, w:2.5});
         plotCurve(c, t => [5.3 + 3.2*t, 3.2 + 0.25*Math.sin(16*t)], 0, 1, {color:PURPLE, w:2});
@@ -1710,9 +1765,9 @@ diff:"Challenging",
       think:"ΔE ∝ 1/L² — how big a box brings this line into the visible?",
       say:"The audit turns our toy into a product on store shelves. The gap scales as one over L squared: widen the box from a fifth of a nanometre to a few nanometres and the line slides from deep ultraviolet into the visible. That is exactly a semiconductor quantum dot — a crystal a few nanometres across whose glow colour is chosen by its diameter at manufacture: big dots red, small dots blue, pure particle-in-a-box economics lighting your television screen. Reusable method: gaps, not levels, make light; twelve forty converts; and one over L squared is the tuning dial nature and industry both use.",
       board:[
-        {label:"Quantum dots", tex:"\\Delta E \\propto \\frac{1}{L^2}:\\ \\text{size} \\to \\text{colour — QLED displays}", kind:"key"},
-        {label:"Reusable method", text:"λ = 1240/ΔE(eV). Levels are inferred, transitions observed. Bigger box, redder light.", kind:"answer"}
-      ]
+            {"label": "Quantum dots", "tex": "\\Delta E \\propto \\frac{1}{L^2}:\\ \\text{size} \\to \\text{colour — QLED displays}", "kind": "key"},
+            {"label": "Reusable method", "text": "λ = 1240/ΔE(eV). Levels are inferred, transitions observed. Bigger box, redder light.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -1734,22 +1789,24 @@ diff:"Challenging",
       think:"|ψ|² is probability density — what must its total integral be?",
       say:"Born's rule gives the wave function its meaning: psi squared is probability density, and the particle must certainly be somewhere in the box, so the integral of psi squared over the well equals exactly one. That contract — normalisation — is what pins the amplitude A, which the Schrödinger equation alone leaves free.",
       board:[
-        {label:"Normalisation", tex:"\\int_0^L |\\psi|^2\\,dx = 1", kind:"key"}
-      ]
+            {"label": "Normalisation", "tex": "\\int_0^L |\\psi|^2\\,dx = 1", "kind": "key"}
+          ]
     },
     { map:1, title:"Fix the amplitude", pose:"write",
       think:"The average of sin² over whole half-periods is ½ — no integral table needed.",
       say:"The integral of sine squared across the well needs no table: over complete half-periods, sine squared averages one half, so the integral is L over two. A squared times L over two equals one: A is root two over L. Every infinite-well state, any n, carries this same amplitude — the average-of-a-half argument never cares how many humps.",
       board:[
-        {label:"Amplitude", tex:"A^2\\frac{L}{2} = 1 \\Rightarrow A = \\sqrt{\\frac{2}{L}}", kind:"answer", move:"⟨sin²⟩ = ½"}
-      ]
+            {"label": "Set up", "tex": "A^2\\int_0^L\\sin^2\\frac{\\pi x}{L}\\,dx = 1"},
+            {"label": "Average of sin² is ½", "tex": "\\int_0^L\\sin^2\\frac{\\pi x}{L}\\,dx = \\frac{L}{2}"},
+            {"label": "Solve", "tex": "A^2\\frac{L}{2} = 1 \\Rightarrow A = \\sqrt{\\frac{2}{L}}", "kind": "answer"}
+          ]
     },
     { map:2, title:"The left half, without integrating", pose:"write",
       think:"|ψ|² is mirror-symmetric about the centre — split the total.",
       say:"Now the left-half probability — and hold your pencil. The density sine squared is perfectly mirror-symmetric about the centre of the well: left and right halves must carry equal shares of the total one. The answer is one half, exactly, by inspection. The integral would have cost five minutes and delivered the same number.",
       board:[
-        {label:"Left half", tex:"|\\psi|^2\\ \\text{symmetric about } \\tfrac{L}{2} \\Rightarrow P = \\tfrac{1}{2}\\ \\text{exactly}", kind:"answer"}
-      ],
+            {"label": "Left half", "tex": "|\\psi|^2\\ \\text{symmetric about } \\tfrac{L}{2} \\Rightarrow P = \\tfrac{1}{2}\\ \\text{exactly}", "kind": "answer"}
+          ],
       action(c){
         dashLine(c, 5.0, 1.2, 5.0, 5.3, {color:DIMC});
         label(c, 3.4, 1.7, 'P = ½', {fs:12, color:GREEN});
@@ -1760,9 +1817,9 @@ diff:"Challenging",
       think:"When symmetry can't answer — asymmetric intervals — what's the next tool?",
       say:"The audit files the tools in order of reach. First tool: symmetry — instant, exact, and immune to algebra slips; it settled today's question outright. Second tool: the honest integral with the half-angle identity — required the moment the interval breaks the symmetry, as the very next example's middle third will. Reaching for calculus before checking symmetry is the amateur's tell. Reusable method: normalise with the sine-squared-averages-to-half shortcut, giving root two over L for every well state; then interrogate each probability interval for symmetry before integrating anything.",
       board:[
-        {label:"Hierarchy", tex:"\\text{1: symmetry (exact, free)};\\quad \\text{2: } \\sin^2 = \\tfrac{1-\\cos}{2}\\ \\text{integral}", kind:"key"},
-        {label:"Reusable method", text:"A = √(2/L) for all n. Symmetric interval ⇒ read off the fraction; else integrate — next example does.", kind:"answer"}
-      ]
+            {"label": "Hierarchy", "tex": "\\text{1: symmetry (exact, free)};\\quad \\text{2: } \\sin^2 = \\tfrac{1-\\cos}{2}\\ \\text{integral}", "kind": "key"},
+            {"label": "Reusable method", "text": "A = √(2/L) for all n. Symmetric interval ⇒ read off the fraction; else integrate — next example does.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -1786,31 +1843,35 @@ diff:"Challenging",
       think:"The middle third IS symmetric about L/2 — so why isn't the answer ⅓?",
       say:"The middle third is symmetric about the centre — but symmetry only tells us the outer thirds match each other; it cannot say how much the peaked middle claims. When symmetry runs dry, the half-angle identity opens the sine-squared integral: sine squared u is one minus cosine two u, over two. To work.",
       board:[
-        {label:"The tool", tex:"\\sin^2 u = \\frac{1 - \\cos 2u}{2}", kind:"key"}
-      ]
+            {"label": "The tool", "tex": "\\sin^2 u = \\frac{1 - \\cos 2u}{2}", "kind": "key"},
+            {"label": "Set up", "tex": "P = \\frac{2}{L}\\int_{L/3}^{2L/3}\\sin^2\\frac{\\pi x}{L}\\,dx"}
+          ]
     },
     { map:1, title:"Run the integral", pose:"write",
       think:"Antiderivative: x/L − sin(2πx/L)/2π, evaluated at the thirds.",
       say:"With normalisation two over L in front, the antiderivative is x over L minus sine of two pi x over L, over two pi. At the limits: the straight piece gives one third, and the sine terms — at two-thirds pi and four-thirds pi — conspire into root three over two pi. Total: zero point six zero nine.",
       board:[
-        {label:"Integral", tex:"P = \\left[\\frac{x}{L} - \\frac{1}{2\\pi}\\sin\\frac{2\\pi x}{L}\\right]_{L/3}^{2L/3} = \\frac{1}{3} + \\frac{\\sqrt{3}}{2\\pi}", kind:"key"},
-        {label:"Value", tex:"P = 0.609", kind:"answer"}
-      ]
+            {"label": "Antiderivative", "tex": "P = \\left[\\frac{x}{L} - \\frac{1}{2\\pi}\\sin\\frac{2\\pi x}{L}\\right]_{L/3}^{2L/3}"},
+            {"label": "Upper", "tex": "\\frac23 - \\frac{1}{2\\pi}\\sin\\frac{4\\pi}{3} = \\frac23 + \\frac{1}{2\\pi}\\cdot\\frac{\\sqrt3}{2}"},
+            {"label": "Lower", "tex": "\\frac13 - \\frac{1}{2\\pi}\\sin\\frac{2\\pi}{3} = \\frac13 - \\frac{1}{2\\pi}\\cdot\\frac{\\sqrt3}{2}"},
+            {"label": "Subtract", "tex": "P = \\frac{1}{3} + \\frac{\\sqrt{3}}{2\\pi} = 0.333 + 0.276", "kind": "key"},
+            {"label": "Value", "tex": "P = 0.609", "kind": "answer"}
+          ]
     },
     { map:2, title:"Sixty-one against thirty-three", pose:"write",
       think:"What would a classical bouncing particle give for the same interval?",
       say:"Now the comparison that gives the number teeth. A classical particle bouncing wall to wall at constant speed spends equal time everywhere: the middle third gets exactly one third. Our quantum ground state concentrates sixty-one per cent there — nearly double — because psi squared crests at the centre and dies toward the walls. Where the thing is depends on which mechanics you ask.",
       board:[
-        {label:"Face-off", tex:"P_{\\text{quantum}} = 0.609\\quad \\text{vs}\\quad P_{\\text{classical}} = 0.333", kind:"answer"}
-      ]
+            {"label": "Face-off", "tex": "P_{\\text{quantum}} = 0.609\\quad \\text{vs}\\quad P_{\\text{classical}} = 0.333", "kind": "answer"}
+          ]
     },
     { map:3, title:"Audit: crank n and watch Newton return", pose:"think",
       think:"At n = 50, |ψ|² has fifty humps in the interval — what does the average do?",
       say:"The audit asks where the disagreement goes as we climb the ladder. At large n the density becomes a rapid flutter of many narrow humps; any interval wide enough to hold several averages them to one half, and the probability of the middle third slides back to one third — the classical answer, recovered from within quantum mechanics. Bohr's correspondence principle again: the old physics is the smoothed limit of the new. Reusable method: half-angle identity for any sine-squared stretch; benchmark against the classical uniform density; and expect the two to reconcile as n grows.",
       board:[
-        {label:"Correspondence", tex:"n \\gg 1:\\ \\langle\\sin^2\\rangle \\to \\tfrac{1}{2} \\Rightarrow P \\to \\tfrac{1}{3}\\ \\text{(classical)}", kind:"key"},
-        {label:"Reusable method", text:"P = ∫(2/L)sin² dx via half-angle. Ground states bulge centrally; high states flatten to classical uniformity.", kind:"answer"}
-      ]
+            {"label": "Correspondence", "tex": "n \\gg 1:\\ \\langle\\sin^2\\rangle \\to \\tfrac{1}{2} \\Rightarrow P \\to \\tfrac{1}{3}\\ \\text{(classical)}", "kind": "key"},
+            {"label": "Reusable method", "text": "P = ∫(2/L)sin² dx via half-angle. Ground states bulge centrally; high states flatten to classical uniformity.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -1835,31 +1896,35 @@ diff:"Challenging",
       think:"The bond is a spring — what does quantum mechanics do to its oscillator?",
       say:"The carbon–oxygen bond is a stiff little spring, and the molecule a mass on it, humming at sixty-four terahertz. Quantised, the harmonic oscillator yields the second great ladder of this course: E n equals n plus one half, times h-bar omega. Mark the contrast with the box — these rungs are evenly spaced, every gap identical.",
       board:[
-        {label:"Oscillator ladder", tex:"E_n = \\left(n + \\tfrac{1}{2}\\right)\\hbar\\omega\\ \\text{— even rungs}", kind:"key"}
-      ]
+            {"label": "Oscillator ladder", "tex": "E_n = \\left(n + \\tfrac{1}{2}\\right)\\hbar\\omega\\ \\text{— even rungs}", "kind": "key"}
+          ]
     },
     { map:1, title:"Spacing, and the restless floor", pose:"write",
       think:"ħω from 2πf; the floor is half a rung up.",
       say:"Omega is two pi f; h-bar omega comes to zero point two six six e V — the universal gap of this ladder. And the floor: half a quantum, zero point one three three e V, present even at absolute zero. Cool CO to the last microkelvin and the bond still trembles — zero-point motion, Heisenberg's tax on any particle held in a potential's grip.",
       board:[
-        {label:"Spacing", tex:"\\hbar\\omega = (1.055\\times10^{-34})(4.03\\times10^{14}) = 0.266\\ \\text{eV}", kind:"answer"},
-        {label:"Zero point", tex:"E_0 = \\tfrac{1}{2}\\hbar\\omega = 0.133\\ \\text{eV — motion at } T = 0", kind:"answer"}
-      ]
+            {"label": "Angular frequency", "tex": "\\omega = 2\\pi f = 2\\pi(6.42\\times10^{13}) = 4.03\\times10^{14}\\ \\mathrm{rad/s}"},
+            {"label": "Spacing", "tex": "\\hbar\\omega = (1.055\\times10^{-34})(4.03\\times10^{14}) = 4.26\\times10^{-20}\\ \\mathrm J"},
+            {"label": "In eV", "tex": "\\hbar\\omega = \\frac{4.26\\times10^{-20}}{1.602\\times10^{-19}} = 0.266\\ \\text{eV}", "kind": "answer"},
+            {"label": "Zero point", "tex": "E_0 = \\tfrac{1}{2}\\hbar\\omega = \\tfrac12(0.266) = 0.133\\ \\text{eV}", "kind": "answer"}
+          ]
     },
     { map:2, title:"The molecule's infrared signature", pose:"write",
       think:"1240 over 0.266 — where in the spectrum does CO absorb?",
       say:"The zero-to-one absorption: twelve forty over zero point two six six — four point six seven microns, mid-infrared. That single line is carbon monoxide's fingerprint across the universe: astronomers map interstellar clouds by it, and the sensor in your garage sniffs exhaust with it. One spring constant, read at interstellar and domestic range alike.",
       board:[
-        {label:"Absorption", tex:"\\lambda = \\frac{1240}{0.266} = 4.67\\ \\mu\\text{m (infrared)}", kind:"answer"}
-      ]
+            {"label": "Absorption", "tex": "\\lambda = \\frac{hc}{\\hbar\\omega} = \\frac{1240}{0.266} = 4.67\\times10^{3}\\ \\text{nm}"},
+            {"label": "Result", "tex": "\\lambda = 4.67\\ \\mu\\text{m (infrared)}", "kind": "answer"}
+          ]
     },
     { map:3, title:"Audit: a cold ladder in a warm room", pose:"think",
       think:"Compare ħω with k_BT at 300 K — where does the population sit?",
       say:"The audit joins this ladder to thermodynamics. Room temperature's thermal coin, k B T, is about one fortieth of an e V — our rung costs ten of those. The Boltzmann factor, e to the minus ten, is a hundredth of a per cent: virtually every CO molecule in this room sits on the ground rung, its vibration frozen out. There is the resolution of the kinetic-theory staircase — diatomic heat capacities miss the vibrational contribution at three hundred kelvin for precisely this reason. Reusable method: h-bar omega prices the rung, twelve forty places the line, and the ratio h-bar omega to k B T decides whether the mode is alive or frozen.",
       board:[
-        {label:"Frozen", tex:"\\frac{\\hbar\\omega}{k_BT} \\approx 10 \\Rightarrow e^{-10}:\\ \\text{all in } n = 0", kind:"key"},
-        {label:"Reusable method", text:"Even rungs ħω; floor at ħω/2. Mode active only when k_BT ≳ ħω — the quantum root of C_V's staircase.", kind:"answer"}
-      ]
+            {"label": "Ratio", "tex": "\\frac{\\hbar\\omega}{k_BT} = \\frac{0.266}{0.0253} \\approx 10"},
+            {"label": "Frozen", "tex": "e^{-10} \\approx 5\\times10^{-5}:\\ \\text{all in } n = 0", "kind": "key"},
+            {"label": "Reusable method", "text": "Even rungs ħω; floor at ħω/2. Mode active only when k_BT ≳ ħω — the quantum root of C_V's staircase.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -1882,30 +1947,34 @@ diff:"Challenging",
       think:"The box formula applies to anything confined — so apply it to a bead.",
       say:"Quantum mechanics writes no exemptions: the bead in its groove is a particle in a box, subject to the same E n as the electron. The fun is in the numbers. We know the bead's energy — half m v squared — so let us ask which rung of its ladder it occupies.",
       board:[
-        {label:"Setup", tex:"E_n = \\frac{n^2h^2}{8mL^2} = \\frac{1}{2}mv^2", kind:"key"}
-      ]
+            {"label": "Setup", "tex": "E_n = \\frac{n^2h^2}{8mL^2} = \\frac{1}{2}mv^2", "kind": "key"}
+          ]
     },
     { map:1, title:"Solve for the rung number", pose:"write",
       think:"n = 2mvL/h — milligrams and centimetres against 10⁻³⁴.",
       say:"Solve: n equals two m v L over h. Grams, centimetres per second, centimetres — against Planck's ten to the minus thirty-four. The quotient: three times ten to the twenty-six. The bead sits on rung number three hundred trillion trillion. Perfectly quantised, absurdly high.",
       board:[
-        {label:"Quantum number", tex:"n = \\frac{2mvL}{h} = \\frac{2(10^{-3})(10^{-2})(10^{-2})}{6.626\\times10^{-34}} = 3.0\\times10^{26}", kind:"answer"}
-      ]
+            {"label": "Solve for n²", "tex": "n^2 = \\frac{8mL^2}{h^2}\\cdot\\frac12mv^2 = \\frac{4m^2v^2L^2}{h^2}"},
+            {"label": "Root", "tex": "n = \\frac{2mvL}{h}"},
+            {"label": "Substitute", "tex": "n = \\frac{2(10^{-3})(10^{-2})(10^{-2})}{6.626\\times10^{-34}} = \\frac{2\\times10^{-7}}{6.626\\times10^{-34}}"},
+            {"label": "Result", "tex": "n = 3.0\\times10^{26}", "kind": "answer"}
+          ]
     },
     { map:2, title:"Measure the rung gaps", pose:"write",
       think:"ΔE/E = (2n+1)/n² ≈ 2/n — evaluate at n = 3×10²⁶.",
       say:"Adjacent rungs differ fractionally by two over n: seven parts in ten to the twenty-seven. No thermometer, interferometer, or conceivable instrument resolves such a hair — the ladder is, for every purpose, a continuous ramp. The bead's wavelength tells the same story: ten to the minus twenty-nine metres, laughably beyond detection.",
       board:[
-        {label:"Spacing", tex:"\\frac{\\Delta E}{E} \\approx \\frac{2}{n} = 7\\times10^{-27}\\ \\text{— continuum in practice}", kind:"answer"}
-      ]
+            {"label": "Gap ratio", "tex": "\\frac{E_{n+1} - E_n}{E_n} = \\frac{2n + 1}{n^2} \\approx \\frac{2}{n}"},
+            {"label": "Substitute", "tex": "\\frac{2}{3.0\\times10^{26}} = 7\\times10^{-27}\\ \\text{— continuum in practice}", "kind": "answer"}
+          ]
     },
     { map:3, title:"Audit: Newton as a limiting case", pose:"think",
       think:"Same laws, different n — what makes classical physics 'true'?",
       say:"The audit states the correspondence principle in its cleanest form. Nothing about the bead escapes quantum law — it obeys the identical formula as the electron in Example seven. But at n of ten to the twenty-six, discreteness smooths into continuity, wavelengths shrink below all meaning, and the quantum equations reproduce Newton's answers to more decimal places than reality can check. Classical mechanics is not overthrown; it is quantum mechanics viewed from the top of a very tall ladder. Reusable method: compute n for any confined object via two m v L over h — n near one demands the full quantum treatment; n astronomical certifies the classical shortcut, with two over n as your error bar.",
       board:[
-        {label:"Correspondence", tex:"n \\to \\infty:\\ \\text{quantum} \\to \\text{classical, seamlessly}", kind:"key"},
-        {label:"Reusable method", text:"n = 2mvL/h is the quantum-classical gauge: n ~ 1 quantum; n ≫ 1 Newton, accurate to ~2/n.", kind:"answer"}
-      ]
+            {"label": "Correspondence", "tex": "n \\to \\infty:\\ \\text{quantum} \\to \\text{classical, seamlessly}", "kind": "key"},
+            {"label": "Reusable method", "text": "n = 2mvL/h is the quantum-classical gauge: n ~ 1 quantum; n ≫ 1 Newton, accurate to ~2/n.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -1930,23 +1999,25 @@ diff:"Challenging",
       think:"Outside, E < U₀ — classically off-limits. What does Schrödinger's equation do there?",
       say:"Classically, our two-e V electron can never stand where the potential charges five — the wall is absolute. Schrödinger's equation is gentler: in the forbidden region it reads psi double prime equals kappa squared psi, whose bounded solution is a dying exponential. The wave function does not stop at the wall; it fades into it.",
       board:[
-        {label:"Forbidden region", tex:"\\psi'' = \\kappa^2\\psi \\Rightarrow \\psi \\propto e^{-\\kappa x}", kind:"key"}
-      ]
+            {"label": "Forbidden region", "tex": "\\psi'' = \\kappa^2\\psi \\Rightarrow \\psi \\propto e^{-\\kappa x}", "kind": "key"}
+          ]
     },
     { map:1, title:"Compute the fade rate", pose:"write",
       think:"κ from the energy deficit U₀ − E = 3 eV.",
       say:"Kappa is set by the deficit — how far below the barrier the electron sits: root of two m times three e V, over h-bar. Nine ish times ten to the nine per metre. Its reciprocal, the penetration depth, is zero point one one three nanometres — the distance over which the presence fades by a factor e.",
       board:[
-        {label:"Decay constant", tex:"\\kappa = \\frac{\\sqrt{2m_e(U_0 - E)}}{\\hbar} = 8.87\\times10^{9}\\ \\text{m}^{-1}", kind:"answer"},
-        {label:"Depth", tex:"\\frac{1}{\\kappa} = 0.113\\ \\text{nm}", kind:"answer"}
-      ]
+            {"label": "Deficit", "tex": "U_0 - E = 5.00 - 2.00 = 3.00\\ \\text{eV} = 4.81\\times10^{-19}\\ \\mathrm J"},
+            {"label": "Under the root", "tex": "2m_e(U_0 - E) = 2(9.11\\times10^{-31})(4.81\\times10^{-19}) = 8.76\\times10^{-49}"},
+            {"label": "Decay constant", "tex": "\\kappa = \\frac{\\sqrt{8.76\\times10^{-49}}}{1.055\\times10^{-34}} = \\frac{9.36\\times10^{-25}}{1.055\\times10^{-34}} = 8.87\\times10^{9}\\ \\text{m}^{-1}", "kind": "answer"},
+            {"label": "Depth", "tex": "\\frac{1}{\\kappa} = \\frac{1}{8.87\\times10^{9}} = 1.13\\times10^{-10}\\ \\mathrm m = 0.113\\ \\text{nm}", "kind": "answer"}
+          ]
     },
     { map:2, title:"An atom-deep haunting", pose:"write",
       think:"0.113 nm compared with an atomic diameter — the leak is not negligible.",
       say:"Pause on the scale: the electron maintains real, measurable probability a full atomic diameter inside the classically impossible zone. Not a mathematical courtesy — scanning tunnelling microscopes harvest exactly these spilled tails to image surfaces atom by atom. The forbidden region is merely expensive, not closed.",
       board:[
-        {label:"Scale", tex:"\\frac{1}{\\kappa} \\approx \\text{one atomic diameter of trespass}", kind:"key"}
-      ],
+            {"label": "Scale", "tex": "\\frac{1}{\\kappa} \\approx \\text{one atomic diameter of trespass}", "kind": "key"}
+          ],
       action(c){
         plotCurve(c, t => [t, 2.6 + 1.1*Math.sin(Math.PI*(t-3.0)/4.0)], 3.0, 7.0, {color:BLUE, w:2.5});
         plotCurve(c, t => [t, 2.6 + 1.1*Math.exp(-(t-7.0)/0.45)*0.0 + 1.1*Math.exp(-(t-7.0)*2.2)*(t>7.0?1:0)], 7.0, 9.0, {color:RED, w:2});
@@ -1958,9 +2029,9 @@ diff:"Challenging",
       think:"Spilling makes the well 'effectively wider' — so each E_n moves which way? And as binding weakens?",
       say:"Two consequences for the audit. First, the levels: the spilling tails give the wave function extra elbow room — an effectively wider well — and since energies run inversely with width squared, every level sits lower than its infinite-well counterpart. Second, the trend: as the deficit U nought minus E shrinks, kappa falls and the tail stretches — weakly bound states balloon into diffuse halos, which is why an atom's outermost electron and the barely bound deuteron sprawl so far beyond their nominal radii. Reusable method: kappa from the energy deficit; one over kappa gauges the trespass; finite walls always lower levels; and the shallower the binding, the larger the state.",
       board:[
-        {label:"Levels sink", tex:"\\text{effective } L\\uparrow \\Rightarrow E_n\\ \\text{below infinite-well values}", kind:"key"},
-        {label:"Reusable method", text:"κ = √(2mΔU)/ħ; tail length 1/κ ∝ 1/√deficit. Loosely bound = spatially huge. STM reads these tails.", kind:"answer"}
-      ]
+            {"label": "Levels sink", "tex": "\\text{effective } L\\uparrow \\Rightarrow E_n\\ \\text{below infinite-well values}", "kind": "key"},
+            {"label": "Reusable method", "text": "κ = √(2mΔU)/ħ; tail length 1/κ ∝ 1/√deficit. Loosely bound = spatially huge. STM reads these tails.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -1982,31 +2053,34 @@ diff:"Challenging",
       think:"The tail e^(−κx) reaches the far side of a thin barrier — then what?",
       say:"Last example's dying tail becomes this example's escape route: if the barrier is thin enough, the exponential reaches the far side still alive, and there the wave resumes free oscillation — the particle has tunnelled. The transmission probability is governed by e to the minus two kappa L: the tail's squared remnant after the crossing.",
       board:[
-        {label:"Tunneling", tex:"T \\approx e^{-2\\kappa L}", kind:"key"}
-      ]
+            {"label": "Tunneling", "tex": "T \\approx e^{-2\\kappa L}", "kind": "key"}
+          ]
     },
     { map:1, title:"Kappa for this barrier", pose:"write",
       think:"Deficit U₀ − E = 5 eV — assemble κ.",
       say:"The deficit is five e V: kappa comes to one point one five times ten to the ten per metre. Every nanometre of barrier costs the exponent twenty-three — keep that exchange rate in mind as we price the two widths.",
       board:[
-        {label:"Decay constant", tex:"\\kappa = \\frac{\\sqrt{2m_e(5.00\\ \\text{eV})}}{\\hbar} = 1.15\\times10^{10}\\ \\text{m}^{-1}", kind:"answer"}
-      ]
+            {"label": "Deficit", "tex": "U_0 - E = 10.0 - 5.00 = 5.00\\ \\text{eV} = 8.01\\times10^{-19}\\ \\mathrm J"},
+            {"label": "Decay constant", "tex": "\\kappa = \\frac{\\sqrt{2(9.11\\times10^{-31})(8.01\\times10^{-19})}}{1.055\\times10^{-34}} = 1.15\\times10^{10}\\ \\text{m}^{-1}", "kind": "answer"}
+          ]
     },
     { map:2, title:"Two widths, five orders apart", pose:"write",
       think:"2κL = 11.5 then 22.9 — exponentiate both.",
       say:"Half a nanometre: exponent eleven and a half — transmission one in ninety thousand. Double to a full nanometre: exponent twenty-three — one in ten billion. Doubling the wall multiplied the opacity a hundred-thousand-fold. No classical quantity responds to geometry with such violence; this is the exponential at full fury.",
       board:[
-        {label:"0.500 nm", tex:"T \\approx e^{-11.5} = 1.1\\times10^{-5}", kind:"answer"},
-        {label:"1.00 nm", tex:"T \\approx e^{-22.9} = 1.1\\times10^{-10}", kind:"answer"}
-      ]
+            {"label": "Exponent, 0.500 nm", "tex": "2\\kappa L = 2(1.15\\times10^{10})(0.500\\times10^{-9}) = 11.5"},
+            {"label": "T", "tex": "T \\approx e^{-11.5} = 1.1\\times10^{-5}", "kind": "answer"},
+            {"label": "Exponent, 1.00 nm", "tex": "2\\kappa L = 2(1.15\\times10^{10})(1.00\\times10^{-9}) = 22.9"},
+            {"label": "T", "tex": "T \\approx e^{-22.9} = 1.1\\times10^{-10}", "kind": "answer"}
+          ]
     },
     { map:3, title:"Audit: sensitivity as a career", pose:"think",
       think:"What instruments and phenomena are BUILT on this hair-trigger dependence?",
       say:"The audit turns the fury into employment. The scanning tunnelling microscope parks a needle an atom's breadth above a surface and reads the tunnelling current: because T swings an order of magnitude per ångström of gap, the needle senses single-atom bumps — the exponential is the magnifying glass. And ahead in nuclear physics: alpha particles tunnel out of nuclei through Coulomb barriers, where modest variations in barrier size swing half-lives across thirty orders of magnitude, from microseconds to aeons — same exponent, cosmic stakes. A prefactor of order unity — here about four — never competes with e to the minus twenty. Reusable method: kappa from the deficit, T as e to the minus two kappa L, and whenever data spans absurd ranges, suspect an exponent linear in some modest parameter.",
       board:[
-        {label:"Employment", tex:"\\text{STM: atomic relief};\\quad \\alpha\\text{-decay: } 10^{30}\\ \\text{range of half-lives}", kind:"key"},
-        {label:"Reusable method", text:"T ≈ e^(−2κL); each 1/κ of width costs e². Exponential sensitivity IS the instrument.", kind:"answer"}
-      ]
+            {"label": "Employment", "tex": "\\text{STM: atomic relief};\\quad \\alpha\\text{-decay: } 10^{30}\\ \\text{range of half-lives}", "kind": "key"},
+            {"label": "Reusable method", "text": "T ≈ e^(−2κL); each 1/κ of width costs e². Exponential sensitivity IS the instrument.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -2031,31 +2105,35 @@ diff:"Challenging",
       think:"The wave separates into x, y, z factors — what do the energies do?",
       say:"In three dimensions the box problem falls apart — in the best sense: the wave function factors into an x wave, a y wave, and a z wave, each with its own quantum number, and the energies simply add. One base unit, h squared over eight m L squared — here zero point three seven six e V — multiplied by the sum of three squares.",
       board:[
-        {label:"3D box", tex:"E = \\frac{h^2}{8m_eL^2}\\left(n_1^2 + n_2^2 + n_3^2\\right),\\quad \\frac{h^2}{8m_eL^2} = 0.376\\ \\text{eV}", kind:"key"}
-      ]
+            {"label": "3D box", "tex": "E = \\frac{h^2}{8m_eL^2}\\left(n_1^2 + n_2^2 + n_3^2\\right)", "kind": "key"},
+            {"label": "Unit", "tex": "\\frac{h^2}{8m_eL^2} = \\frac{4.39\\times10^{-67}}{8(9.11\\times10^{-31})(10^{-9})^2} = 6.02\\times10^{-20}\\ \\mathrm J = 0.376\\ \\text{eV}"}
+          ]
     },
     { map:1, title:"The unique ground floor", pose:"write",
       think:"(1,1,1): sum of squares = 3 — how many ways to write it?",
       say:"The ground state takes the minimum in each direction: one, one, one — sum of squares three, energy one point one three e V. And only one wave function achieves it: the ground floor is single occupancy.",
       board:[
-        {label:"Ground", tex:"(1,1,1):\\ E = 3(0.376) = 1.13\\ \\text{eV — unique}", kind:"answer"}
-      ]
+            {"label": "Lowest sum", "tex": "(1,1,1):\\ 1 + 1 + 1 = 3"},
+            {"label": "Ground", "tex": "E = 3(0.376) = 1.13\\ \\text{eV — unique}", "kind": "answer"}
+          ]
     },
     { map:2, title:"The first excited: a three-way tie", pose:"write",
       think:"Promote ONE axis to 2: (2,1,1), (1,2,1), (1,1,2) — same sum of squares.",
       say:"To excite, promote one direction to two: sum of squares six, energy two point two six e V. But which direction? The cube does not care — x, y, and z are indistinguishable — so three genuinely different wave functions, humping along three different axes, share one identical energy. That is degeneracy: distinct states, one price, bought by symmetry.",
       board:[
-        {label:"First excited", tex:"(2,1,1),\\ (1,2,1),\\ (1,1,2):\\ E = 6(0.376) = 2.26\\ \\text{eV}", kind:"answer"},
-        {label:"Degeneracy", tex:"g = 3\\ \\text{— the cube's three axes are twins}", kind:"key"}
-      ]
+            {"label": "Next sum", "tex": "(2,1,1):\\ 4 + 1 + 1 = 6"},
+            {"label": "First excited", "tex": "E = 6(0.376) = 2.26\\ \\text{eV}", "kind": "answer"},
+            {"label": "Same sum", "tex": "(2,1,1),\\ (1,2,1),\\ (1,1,2)"},
+            {"label": "Degeneracy", "tex": "g = 3\\ \\text{— the cube's three axes are twins}", "kind": "key"}
+          ]
     },
     { map:3, title:"Audit: break the symmetry, split the tie", pose:"think",
       think:"Stretch one edge of the box slightly — what happens to the threefold level?",
       say:"The audit performs the diagnostic experiment of all spectroscopy. Stretch the box along z by a hair: the z-excited state cheapens — bigger L, lower cost — while its two siblings hold price, and the single threefold level splits into resolved lines. Degeneracy is symmetry's signature, and its splitting is symmetry's obituary: exactly this logic underlies the p x, p y, p z orbitals of atoms and the Zeeman splitting of spectral lines in a magnetic field, where the field plays the role of the stretch. Count the split lines, and you have counted the hidden states. Reusable method: separable potentials give additive energies over quantum-number triples; tally degeneracies by counting permutations of the squares; and read any level-splitting as a symmetry being broken.",
       board:[
-        {label:"The diagnostic", tex:"\\text{stretch } z:\\ (1,1,2)\\ \\text{drops — one line becomes two}", kind:"key"},
-        {label:"Reusable method", text:"E ∝ n₁²+n₂²+n₃²; degeneracy = permutation count. Splitting patterns reveal broken symmetries — Zeeman's trick.", kind:"answer"}
-      ]
+            {"label": "The diagnostic", "tex": "\\text{stretch } z:\\ (1,1,2)\\ \\text{drops — one line becomes two}", "kind": "key"},
+            {"label": "Reusable method", "text": "E ∝ n₁²+n₂²+n₃²; degeneracy = permutation count. Splitting patterns reveal broken symmetries — Zeeman's trick.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -2079,22 +2157,26 @@ diff:"Challenging",
       think:"Every energy eigenstate spins a phase e^(−iEt/ħ) — at its OWN rate. What if we mix two?",
       say:"In quantum time evolution, every energy level spins an invisible phase clock, e to the minus i E t over h-bar — faster for higher rungs. A single level alone: one clock, and its phase cancels in psi squared. But prepare the electron in a superposition of two levels and two clocks tick at different rates. Their disagreement is about to become visible.",
       board:[
-        {label:"The state", tex:"\\Psi = \\frac{1}{\\sqrt{2}}\\left[\\psi_1e^{-iE_1t/\\hbar} + \\psi_2e^{-iE_2t/\\hbar}\\right]", kind:"key"}
-      ]
+            {"label": "The state", "tex": "\\Psi = \\frac{1}{\\sqrt{2}}\\left[\\psi_1e^{-iE_1t/\\hbar} + \\psi_2e^{-iE_2t/\\hbar}\\right]", "kind": "key"}
+          ]
     },
     { map:1, title:"Square, and find the beat", pose:"write",
       think:"|a+b|² = |a|²+|b|²+2Re(a*b) — the cross term keeps the clock difference.",
       say:"Take the modulus squared. The diagonal terms drop their phases as always. But the cross term retains the ratio of the clocks — e to the i delta E t over h-bar plus its conjugate: a cosine of the energy difference times time. The probability density inherits a heartbeat.",
       board:[
-        {label:"Density", tex:"|\\Psi|^2 = \\tfrac{1}{2}\\left[\\psi_1^2 + \\psi_2^2 + 2\\psi_1\\psi_2\\cos\\frac{(E_2-E_1)t}{\\hbar}\\right]", kind:"answer", move:"cross term survives"}
-      ]
+            {"label": "Square", "tex": "|\\Psi|^2 = \\tfrac12\\left[\\psi_1^2 + \\psi_2^2 + \\psi_1\\psi_2\\left(e^{i(E_2 - E_1)t/\\hbar} + e^{-i(E_2 - E_1)t/\\hbar}\\right)\\right]"},
+            {"label": "Euler", "tex": "e^{i\\theta} + e^{-i\\theta} = 2\\cos\\theta"},
+            {"label": "Density", "tex": "|\\Psi|^2 = \\tfrac{1}{2}\\left[\\psi_1^2 + \\psi_2^2 + 2\\psi_1\\psi_2\\cos\\frac{(E_2-E_1)t}{\\hbar}\\right]", "kind": "answer"}
+          ]
     },
     { map:2, title:"Watch the charge slosh", pose:"write",
       think:"ψ₁ψ₂ is positive on the left, negative on the right — the cosine swings the weight.",
       say:"Read the geometry: psi one psi two is positive in the left half of the well and negative in the right, so as the cosine swings, probability sloshes left, then right, then left — the electron's charge cloud rocks in the box like water in a carried pan. The angular frequency: delta E over h-bar — four point three times ten to the sixteen radians per second, petahertz territory.",
       board:[
-        {label:"Frequency", tex:"\\omega = \\frac{E_2 - E_1}{\\hbar} = 4.28\\times10^{16}\\ \\text{rad/s},\\quad f = 6.8\\times10^{15}\\ \\text{Hz}", kind:"answer"}
-      ],
+            {"label": "Gap", "tex": "E_2 - E_1 = 3E_1 = 28.2\\ \\text{eV} = 4.52\\times10^{-18}\\ \\mathrm J"},
+            {"label": "Angular frequency", "tex": "\\omega = \\frac{E_2 - E_1}{\\hbar} = \\frac{4.52\\times10^{-18}}{1.055\\times10^{-34}} = 4.28\\times10^{16}\\ \\text{rad/s}"},
+            {"label": "Frequency", "tex": "f = \\frac{\\omega}{2\\pi} = 6.8\\times10^{15}\\ \\text{Hz}", "kind": "answer"}
+          ],
       action(c){
         arrow(c, 3.6, 0.6, 6.4, 0.6, {color:PURPLE, w:2});
         arrow(c, 6.4, 0.3, 3.6, 0.3, {color:PURPLE, w:2});
@@ -2105,9 +2187,10 @@ diff:"Challenging",
       think:"Compare this f with the 2→1 photon of Example 8 — and what does 'stationary' now mean?",
       say:"The audit closes the deepest loop in the tutorial. Compare our sloshing frequency with the photon emitted in the two-to-one transition, Example eight: identical, to the digit. And a rocking charge distribution is an oscillating dipole — which radiates at its rocking frequency. There is emission, explained: an atom mid-transition is a superposition, its charge sloshing at delta E over h-bar, broadcasting light at precisely that frequency until the upper component drains away. Conversely a pure energy state has one clock, a frozen psi squared, and radiates nothing — 'stationary' is not a metaphor; it is why atoms in eigenstates persist instead of collapsing in a flash. Motion, in quantum mechanics, is always an interference between energies. Reusable method: superpose, square, and keep the cross term — its cosine at delta E over h-bar is at once the system's internal motion and the frequency of any light it exchanges.",
       board:[
-        {label:"The loop closes", tex:"f_{\\text{slosh}} = f_{\\text{photon}}(2\\to1)\\ \\text{— emission is sloshing charge}", kind:"key"},
-        {label:"Reusable method", text:"Eigenstate: static |Ψ|², no radiation. Superposition: beats at ΔE/ħ — the quantum origin of every spectral line.", kind:"answer"}
-      ]
+            {"label": "Photon check", "tex": "f = \\frac{c}{\\lambda} = \\frac{3.00\\times10^{8}}{44.0\\times10^{-9}} = 6.8\\times10^{15}\\ \\text{Hz}\\ \\checkmark"},
+            {"label": "The loop closes", "tex": "f_{\\text{slosh}} = f_{\\text{photon}}(2\\to1)\\ \\text{— emission is sloshing charge}", "kind": "key"},
+            {"label": "Reusable method", "text": "Eigenstate: static |Ψ|², no radiation. Superposition: beats at ΔE/ħ — the quantum origin of every spectral line.", "kind": "answer"}
+          ]
     }
   ]
 }
