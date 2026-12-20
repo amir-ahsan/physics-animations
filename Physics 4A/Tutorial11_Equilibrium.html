@@ -1018,9 +1018,11 @@
           pose:"write", solo:true,
           say:"A practical question: about which point should we take torques? Any point, if the forces balance. Here is why. Measure positions from a new origin, shifted by r nought. Each force's lever arm becomes r i minus r nought. The new total torque is the sum of r i minus r nought, crossed with F i. Split it: the old torque, minus r nought crossed with the sum of the forces. If the net force is zero, that second term vanishes, and the torque is the same about every point. So choose the pivot cleverly: put it where unknown forces act, and their torques vanish from the equation, often leaving a single unknown to solve for.",
           board:[
-            {label:"Shift the origin", tex:"\\sum\\vec\\tau' = \\sum(\\vec r_i - \\vec r_0)\\times\\vec F_i = \\sum\\vec\\tau - \\vec r_0\\times\\sum\\vec F_i"},
-            {tex:"\\sum\\vec F = 0 \\;\\Rightarrow\\; \\sum\\vec\\tau' = \\sum\\vec\\tau\\ \\text{ for every point}", kind:"key"},
-            {label:"Strategy", text:"Take torques about the point where the most unknown forces act.", kind:"answer"}
+            {"label": "New origin at r₀", "tex": "\\vec r_i' = \\vec r_i - \\vec r_0"},
+            {"label": "Torque about r₀", "tex": "\\sum\\vec\\tau' = \\sum(\\vec r_i - \\vec r_0)\\times\\vec F_i"},
+            {"label": "Distribute", "tex": "= \\sum\\vec r_i\\times\\vec F_i - \\vec r_0\\times\\sum\\vec F_i = \\sum\\vec\\tau - \\vec r_0\\times\\sum\\vec F_i"},
+            {"label": "Equilibrium", "tex": "\\sum\\vec F = 0 \\;\\Rightarrow\\; \\sum\\vec\\tau' = \\sum\\vec\\tau\\ \\text{ for every point}", "kind": "key"},
+            {"label": "Strategy", "text": "Take torques about the point where the most unknown forces act.", "kind": "answer"}
           ],
           action(c){
        circleAt(c, 1.0,1.0, 0.15, {fill:CHALKC}); label(c, 0.4,0.4, 'O', {fs:13, color:CHALKC});
@@ -1038,9 +1040,11 @@
           pose:"write", solo:true,
           say:"We always draw a body's weight as a single arrow at one point. Why is that allowed, and where? Each particle's weight is m i g, and its torque about the origin is r i cross m i g. If g is the same everywhere across the body, factor it out: the total torque is the sum of m i r i, crossed with g. That sum is M times r c m, by the definition of the centre of mass. So the total gravitational torque is r c m cross M g: exactly the torque of the whole weight acting at the centre of mass. The centre of gravity is the centre of mass, provided g is uniform. For a mountain-sized body, or a satellite, the two can differ slightly.",
           board:[
-            {label:"Torque of all the weights", tex:"\\sum\\vec r_i\\times m_i\\vec g = \\Big(\\sum m_i\\vec r_i\\Big)\\times\\vec g"},
-            {tex:"= \\vec r_{\\rm cm}\\times M\\vec g", kind:"key"},
-            {label:"Assumption", text:"Uniform g. For huge bodies the centre of gravity shifts slightly.", kind:"warn"}
+            {"label": "Torque of all the weights", "tex": "\\sum\\vec r_i\\times m_i\\vec g"},
+            {"label": "Same g for all", "tex": "= \\Big(\\sum m_i\\vec r_i\\Big)\\times\\vec g"},
+            {"label": "cm definition", "tex": "\\sum m_i\\vec r_i = M\\vec r_{\\rm cm}"},
+            {"tex": "\\sum\\vec r_i\\times m_i\\vec g = \\vec r_{\\rm cm}\\times M\\vec g", "kind": "key"},
+            {"label": "Assumption", "text": "Uniform g. For huge bodies the centre of gravity shifts slightly.", "kind": "warn"}
           ],
           action(c){
        dPoly(c, [[1,2.5],[9,2.5],[9,3.2],[1,3.2]], {fill:'rgba(201,143,82,.4)', stroke:'#8a5a24'});
@@ -1055,9 +1059,12 @@
           pose:"write", solo:true,
           say:"A uniform ladder of length L and mass m leans against a frictionless wall at angle theta to the floor. Forces: weight m g at the middle, the wall's normal force P horizontally at the top, the floor's normal force N up, and floor friction f toward the wall at the foot. Vertical balance: N equals m g. Horizontal balance: f equals P. Torques about the foot, which removes both N and f: the weight's lever arm is L over two cos theta, the wall force's lever arm is L sin theta. So m g L over two cos theta equals P L sin theta, giving P equals m g over two tan theta. Friction needed is the same. It must not exceed mu s N, which is mu s m g. So tan theta must be at least one over two mu s.",
           board:[
-            {label:"Forces", tex:"N = mg,\\qquad f = P"},
-            {label:"Torques about the foot", tex:"mg\\,\\tfrac L2\\cos\\theta = P\\,L\\sin\\theta \\;\\Rightarrow\\; P = \\frac{mg}{2\\tan\\theta}"},
-            {label:"No slipping", tex:"\\frac{mg}{2\\tan\\theta} \\le \\mu_s mg \\;\\Rightarrow\\; \\tan\\theta \\ge \\frac{1}{2\\mu_s}", kind:"key"}
+            {"label": "Vertical", "tex": "N - mg = 0 \\Rightarrow N = mg"},
+            {"label": "Horizontal", "tex": "f - P = 0 \\Rightarrow f = P\\ \\ (P = \\text{wall push})"},
+            {"label": "Torques about the foot", "tex": "P\\,L\\sin\\theta - mg\\,\\tfrac L2\\cos\\theta = 0"},
+            {"tex": "P = \\frac{mg\\cos\\theta}{2\\sin\\theta} = \\frac{mg}{2\\tan\\theta}"},
+            {"label": "No slipping: f ≤ μN", "tex": "\\frac{mg}{2\\tan\\theta} \\le \\mu_s mg"},
+            {"tex": "\\tan\\theta \\ge \\frac{1}{2\\mu_s}", "kind": "key"}
           ],
           action(c){
        ground(c, 0, 10, 0.3); dLine(c, [[9.2,0.3],[9.2,7.2]], {color:DIMC, w:2.5});
@@ -1077,9 +1084,10 @@
           pose:"write", solo:true,
           say:"Real bodies are not perfectly rigid; they stretch a little. Experiment shows that, for small deformations, the stress, force per unit area, is proportional to the strain, fractional change in length. The constant of proportionality is Young's modulus Y, a property of the material. So F over A equals Y times delta L over L nought. Rearranged, F equals Y A over L nought, times delta L. That is Hooke's law, F equals k x, with a spring constant k equals Y A over L nought. A rod is a very stiff spring. Double the cross-section and it is twice as stiff; double the length and it is half as stiff, just like two springs in series. The elastic energy stored is one half k delta L squared.",
           board:[
-            {label:"Hooke for materials", tex:"\\frac{F}{A} = Y\\,\\frac{\\Delta L}{L_0}"},
-            {tex:"F = \\frac{YA}{L_0}\\,\\Delta L \\;\\Rightarrow\\; k_{\\rm rod} = \\frac{YA}{L_0}", kind:"key"},
-            {label:"Stored energy", tex:"U = \\tfrac12 k\\,\\Delta L^2 = \\tfrac12\\frac{YA}{L_0}\\Delta L^2"}
+            {"label": "Stress ∝ strain", "tex": "\\frac{F}{A} = Y\\,\\frac{\\Delta L}{L_0}"},
+            {"label": "Solve for F", "tex": "F = \\frac{YA}{L_0}\\,\\Delta L"},
+            {"label": "Compare F = kx", "tex": "k_{\\rm rod} = \\frac{YA}{L_0}", "kind": "key"},
+            {"label": "Stored energy", "tex": "U = \\int_0^{\\Delta L}k\\,x\\,dx = \\tfrac12 k\\,\\Delta L^2 = \\tfrac12\\frac{YA}{L_0}\\Delta L^2"}
           ],
           action(c){
        dPoly(c, [[0.4,3.0],[7.0,3.0],[7.0,4.0],[0.4,4.0]], {fill:'rgba(127,184,232,.4)', stroke:'#2E6DA4'});
@@ -1137,7 +1145,8 @@ diff:"Basic",
           pose:"write",
           say:"Set the torques about the pivot against each other: 30 kilograms of child at 2 metres, versus 40 kilograms at the unknown x. The g's appear on both sides and promptly cancel — gravity referees this match but does not score in it. The seesaw is torque's most democratic classroom: no student has ever needed the formula explained after sitting on one, only the notation.",
           board:[
-            {label:"The balance", tex:"(30.0\\,g)(2.00) = (40.0\\,g)\\,x", kind:"key", move:"cancel g"}
+            {"label": "Torques about the pivot", "tex": "m_1g\\,d_1 - m_2g\\,x = 0"},
+            {"tex": "(30.0\\,g)(2.00) = (40.0\\,g)\\,x", "kind": "key"}
           ],
           action(c){
        el('line',{x1:c.M.X(-2.8),y1:c.M.Y(0.85),x2:c.M.X(2.8),y2:c.M.Y(0.85),stroke:'#B5793B','stroke-width':7,'stroke-linecap':'round'},c.svg);
@@ -1152,7 +1161,8 @@ diff:"Basic",
           pose:"point",
           say:"We solve: x equals 30 times 2 over 40 — 1.5 metres. The heavier child sits closer in. Every playground in the world runs this experiment daily, with excellent reproducibility. Mass times lever arm on one side, mass times lever arm on the other — statics reduced to a market stall negotiation, concluded in one line.",
           board:[
-            {label:"The seat", tex:"x = \\frac{m_1 d_1}{m_2} = \\frac{(30.0)(2.00)}{40.0} = 1.50\\ \\mathrm{m}", kind:"answer"}
+            {"label": "Cancel g", "tex": "x = \\frac{m_1 d_1}{m_2} = \\frac{(30.0)(2.00)}{40.0} = \\frac{60.0}{40.0}"},
+            {"tex": "x = 1.50\\ \\mathrm{m}", "kind": "answer"}
           ],
           action(c){
        boxAt(c, 1.5,0.95, 0.62,0.62, {fill:'#B5793B'});
@@ -1221,8 +1231,9 @@ diff:"Intermediate",
           pose:"write",
           say:"Torques about A — chosen precisely so N-A, whatever it is, contributes nothing. The lever arms are marked on the stage: N-B lifts at 4 metres; the beam drags at 2; the person at 3. We solve: N-B is 2200 over 4 — 550 newtons. Choosing the pivot at A was not luck but strategy — place your pivot atop the force you know least, and that force is silenced for the whole calculation. Statics rewards a well-chosen ignorance.",
           board:[
-            {label:"Axis chosen to silence N_A", tex:"N_B(4.00) - (200)(2.00) - (600)(3.00) = 0", kind:"key"},
-            {label:"Support B", tex:"N_B = \\frac{(200)(2.00)+(600)(3.00)}{4.00} = \\frac{2200}{4.00} = 550\\ \\mathrm{N}", kind:"answer"}
+            {"label": "Torques about A (CCW +)", "tex": "N_B(4.00) - (200)(2.00) - (600)(3.00) = 0", "kind": "key"},
+            {"tex": "4.00\\,N_B = 400 + 1800 = 2200"},
+            {"tex": "N_B = \\frac{2200}{4.00} = 550\\ \\mathrm{N}", "kind": "answer"}
           ],
           action(c){
        dashLine(c, 0,2.45, 2,2.45, {color:RED}); textAt(c, 1.0,2.58, '2.00 m', {fs:11.5, italic:true, color:RED, anchor:'middle'});
@@ -1295,7 +1306,8 @@ diff:"Intermediate",
           pose:"write",
           say:"Force balance is quick: vertically, the floor carries everything — n-f is 98 newtons. Horizontally, friction must exactly match the wall's push: f equals n-w. But n-w is still unknown, and forces alone cannot find it. We need torque. Force balance alone leaving unknowns unsettled is statics' polite hint: some information in a rigid body lives in the TORQUES, and no amount of force bookkeeping will ever surface it.",
           board:[
-            {label:"Newton, x and y", tex:"n_f = mg = 98.0\\ \\mathrm{N}, \\qquad f_s = n_w", kind:"key"}
+            {"label": "Vertical", "tex": "n_f - mg = 0 \\Rightarrow n_f = (10.0)(9.80) = 98.0\\ \\mathrm{N}"},
+            {"label": "Horizontal", "tex": "f_s - n_w = 0 \\Rightarrow f_s = n_w", "kind": "key"}
           ]
         },
         { map:3, title:"Torques about the foot",
@@ -1304,7 +1316,10 @@ diff:"Intermediate",
           pose:"write",
           say:"Torques about the FOOT — dismissing both floor forces in one stroke. Look at the two dashed lever arms on the stage: the wall pushes with lever arm L sine theta, the full 4-metre height; gravity drags at half L cosine theta, just 1.5 metres of base. We solve: n-w equals m g over 2 tangent theta — 98 over 2.67 — 36.8 newtons. The torque equation is really a contest between those two distances, and the height is winning handsomely.",
           board:[
-            {label:"The torque equation", tex:"n_w(L\\sin\\theta) = mg\\left(\\tfrac{L}{2}\\cos\\theta\\right) \\;\\Rightarrow\\; n_w = \\frac{mg}{2\\tan\\theta} = \\frac{98.0}{2(1.333)} = \\frac{98.0}{2.666} = 36.8\\ \\mathrm{N}", kind:"key"}
+            {"label": "Torques about the foot", "tex": "n_w(L\\sin\\theta) - mg\\left(\\tfrac{L}{2}\\cos\\theta\\right) = 0"},
+            {"label": "Cancel L", "tex": "n_w = \\frac{mg\\cos\\theta}{2\\sin\\theta} = \\frac{mg}{2\\tan\\theta}"},
+            {"tex": "n_w = \\frac{98.0}{2(1.333)} = \\frac{98.0}{2.666}"},
+            {"tex": "n_w = 36.8\\ \\mathrm{N}", "kind": "key"}
           ],
           action(c){
        dashLine(c, 3,0.05, 3,4.0, {color:GOLD}); textAt(c, 3.12,3.4, 'L sinθ = 4.00 m', {fs:11.5, italic:true, color:'#8A5A24'});
@@ -1317,9 +1332,9 @@ diff:"Intermediate",
           pose:"excited",
           say:"No slipping requires f, which is 36.8, to stay within mu times n-f, which is mu times 98. So mu must be at least 0.375. The check, from the formula's shape: a STEEPER ladder needs less friction — tangent theta grows, the demand shrinks — precisely why sensible people stand ladders up steep and why the horizontal ladder is a stunt performed once.",
           board:[
-            {label:"Minimum friction", tex:"\\mu_s \\ge \\frac{n_w}{n_f} = \\frac{36.8}{98.0} = 0.375", kind:"answer"},
-            {label:"Limit check", text:"Check: steeper ladder → larger tanθ → less friction needed ✓ (experience concurs).", kind:"key"},
-            {label:"Reusable method", text:"exploit the frictionless wall → force balance → axis at the foot kills two unknowns → f ≤ μn gives the verdict", kind:"answer"}
+            {"label": "Need f_s ≤ μ_s n_f", "tex": "n_w \\le \\mu_s n_f"},
+            {"tex": "\\mu_s \\ge \\frac{n_w}{n_f} = \\frac{36.8}{98.0} = 0.375", "kind": "answer"},
+            {"label": "Limit check", "text": "Steeper ladder → larger tanθ → less friction needed ✓", "kind": "note"}
           ]
         },
       ]
@@ -1352,7 +1367,8 @@ diff:"Basic",
           pose:"write",
           say:"First the cross-section: radius one millimetre, area pi r squared — 3.14 times ten to the minus six square metres. A wire is mostly length; its cross-section is a rounding error you could inhale. Hold the two numbers side by side — a metre of length against millionths of a square metre of cross-section — and you see why stretching, however small, is inevitable: the load funnels through almost nothing.",
           board:[
-            {label:"The area", tex:"A = \\pi r^2 = \\pi(1.00\\times10^{-3})^2 = 3.14\\times10^{-6}\\ \\mathrm{m^2}", kind:"key"}
+            {"label": "Radius", "tex": "r = \\frac{d}{2} = 1.00\\ \\mathrm{mm} = 1.00\\times10^{-3}\\ \\mathrm{m}"},
+            {"tex": "A = \\pi r^2 = \\pi(1.00\\times10^{-3})^2 = 3.14\\times10^{-6}\\ \\mathrm{m^2}", "kind": "key"}
           ],
           action(c){
        const {M}=c;
@@ -1378,7 +1394,9 @@ diff:"Basic",
           pose:"write",
           say:"The stretch: F L over A Y — 1.59 millimetres. On a two-metre wire, that is a strain of eight parts in ten thousand — invisible to the eye, dutiful to the formula. Young's modulus is the material's private constant, stiffness distilled: geometry decides how MUCH wire there is; Y decides what the wire is made of, morally speaking.",
           board:[
-            {label:"The stretch", tex:"\\Delta L = \\frac{FL_0}{AY} = \\frac{(500)(2.00)}{(3.14\\times10^{-6})(2.00\\times10^{11})} = 1.59\\ \\mathrm{mm}", kind:"answer"}
+            {"label": "Solve the law for ΔL", "tex": "\\Delta L = \\frac{F L_0}{AY} = \\frac{\\text{stress}}{Y}L_0"},
+            {"tex": "\\Delta L = \\frac{1.59\\times10^{8}}{2.00\\times10^{11}}(2.00) = (7.96\\times10^{-4})(2.00)"},
+            {"tex": "\\Delta L = 1.59\\times10^{-3}\\ \\mathrm{m} = 1.59\\ \\mathrm{mm}", "kind": "answer"}
           ]
         },
         { map:4, title:"Check the regime",
@@ -1436,7 +1454,10 @@ diff:"Challenging",
           pose:"write",
           say:"Part a — torques about the HINGE, evicting both hinge components at once. The cable's lever arm is L sine 30 — the dashed perpendicular from hinge to cable on the stage; the weights drag at L over 2 and at L. The L's cancel — they nearly always do — leaving T equal to 490 over 0.5: 980 newtons. Nine hundred and eighty newtons in the cable to hold a 490-newton ensemble — shallow cable angles are extortionate, a fact known to every sign-hanger and ignored by every architect exactly once.",
           board:[
-            {label:"The tension", tex:"T(L\\sin 30^{\\circ}) = 196\\,\\tfrac{L}{2} + 392\\,L \\;\\Rightarrow\\; T = \\frac{98.0+392}{0.500} = 980\\ \\mathrm{N}", kind:"answer"}
+            {"label": "Weights", "tex": "w_{\\rm strut} = (20.0)(9.80) = 196\\ \\mathrm{N},\\quad w_{\\rm sign} = (40.0)(9.80) = 392\\ \\mathrm{N}"},
+            {"label": "Torques about the hinge", "tex": "T(L\\sin 30^{\\circ}) - 196\\,\\tfrac{L}{2} - 392\\,L = 0"},
+            {"label": "Cancel L", "tex": "0.500\\,T = 98.0 + 392 = 490"},
+            {"tex": "T = \\frac{490}{0.500} = 980\\ \\mathrm{N}", "kind": "answer"}
           ],
           action(c){
        dashLine(c, 0,0, 1.0,1.73, {color:GOLD});
@@ -1449,8 +1470,9 @@ diff:"Challenging",
           pose:"write",
           say:"Part b — force balance. Horizontally, the hinge must oppose the cable's pull toward the wall: H-x equals T cosine 30 — 849 newtons, pushing outward. Vertically: the weights total 588; the cable lifts T sine 30, which is 490; the hinge supplies the remaining 98 newtons.",
           board:[
-            {label:"Horizontal", tex:"H_x = T\\cos 30^{\\circ} = (980)(0.866) = 849\\ \\mathrm{N}", kind:"answer"},
-            {label:"Vertical", tex:"H_y = (196 + 392) - T\\sin 30^{\\circ} = 588 - (980)(0.500) = 98.0\\ \\mathrm{N}", kind:"answer"}
+            {"label": "Horizontal", "tex": "H_x - T\\cos 30^{\\circ} = 0 \\Rightarrow H_x = (980)(0.866) = 849\\ \\mathrm{N}", "kind": "answer"},
+            {"label": "Vertical", "tex": "H_y + T\\sin 30^{\\circ} - 196 - 392 = 0"},
+            {"tex": "H_y = 588 - (980)(0.500) = 588 - 490 = 98.0\\ \\mathrm{N}", "kind": "answer"}
           ]
         },
         { map:4, title:"Check with a fresh witness",
@@ -1509,7 +1531,10 @@ diff:"Challenging",
           pose:"write",
           say:"About the left end: F R at four metres turns one way; the plank's one hundred ninety six newtons at the two metre midpoint and the toolbox's two ninety four at one metre turn the other. Balance: F R equals three ninety two plus two ninety four, over four — one hundred seventy two newtons.",
           board:[
-            {tex:"F_R(4.00) = (196)(2.00) + (294)(1.00) \\;\\Rightarrow\\; F_R = 172\\ \\mathrm{N}", kind:"answer"}
+            {"label": "Weights", "tex": "w_{\\rm plank} = (20.0)(9.80) = 196\\ \\mathrm{N},\\quad w_{\\rm box} = (30.0)(9.80) = 294\\ \\mathrm{N}"},
+            {"label": "Torques about left end", "tex": "F_R(4.00) - (196)(2.00) - (294)(1.00) = 0"},
+            {"tex": "4.00\\,F_R = 392 + 294 = 686"},
+            {"tex": "F_R = \\frac{686}{4.00} = 172\\ \\mathrm{N}", "kind": "answer"}
           ]
         },
         { map:3, title:"Forces finish the job",
@@ -1518,7 +1543,8 @@ diff:"Challenging",
           pose:"write",
           say:"Now the force balance: the pair must jointly carry four hundred ninety newtons, so F L is four ninety minus one seventy two — three hundred nineteen. Nearly double the partner's load: proximity to the toolbox is proximity to its bill. Choose your end of the plank with care.",
           board:[
-            {tex:"F_L = 196 + 294 - 172 = 319\\ \\mathrm{N}", kind:"answer"}
+            {"label": "Vertical", "tex": "F_L + F_R - 196 - 294 = 0"},
+            {"tex": "F_L = 490 - 171.5 = 319\\ \\mathrm{N}", "kind": "answer"}
           ]
         },
         { map:4, title:"Re-pivot to verify",
@@ -1553,7 +1579,8 @@ diff:"Challenging",
           pose:"talk",
           say:"Elasticity begins by normalising the load: stress is force per unit area. Five thousand newtons across one square centimetre — ten to the minus four square metres — is fifty megapascals. Steel yields at a few hundred; we are working the material at perhaps a fifth of its patience.",
           board:[
-            {tex:"\\sigma = \\frac{F}{A} = \\frac{5000}{1.00\\times10^{-4}} = 5.0\\times10^{7}\\ \\mathrm{Pa}", kind:"answer"}
+            {"label": "Area", "tex": "A = 1.00\\ \\mathrm{cm^2} = 1.00\\times10^{-4}\\ \\mathrm{m^2}"},
+            {"tex": "\\sigma = \\frac{F}{A} = \\frac{5000}{1.00\\times10^{-4}} = 5.0\\times10^{7}\\ \\mathrm{Pa}", "kind": "answer"}
           ]
         },
         { map:1, title:"Strain: the material's reply",
@@ -1562,7 +1589,8 @@ diff:"Challenging",
           pose:"write",
           say:"The material answers through Young's modulus: strain equals stress over Y — two and a half parts in ten thousand. A dimensionless whisper: each metre of rod grows by a quarter of a millimetre.",
           board:[
-            {tex:"\\varepsilon = \\frac{\\sigma}{Y} = \\frac{5.0\\times10^{7}}{2.0\\times10^{11}} = 2.5\\times10^{-4}", kind:"answer"}
+            {"label": "Hooke: σ = Yε", "tex": "\\varepsilon = \\frac{\\sigma}{Y} = \\frac{5.0\\times10^{7}}{2.0\\times10^{11}}"},
+            {"tex": "\\varepsilon = 2.5\\times10^{-4}", "kind": "answer"}
           ]
         },
         { map:2, title:"Elongation",
@@ -1571,7 +1599,8 @@ diff:"Challenging",
           pose:"write",
           say:"Elongation is strain times original length: half a millimetre over the two metre rod. Invisible to the eye, decisive to the engineer — bridges live and die by summed half-millimetres.",
           board:[
-            {tex:"\\Delta L = \\varepsilon L_0 = (2.5\\times10^{-4})(2.00) = 0.50\\ \\mathrm{mm}", kind:"answer"}
+            {"tex": "\\Delta L = \\varepsilon L_0 = (2.5\\times10^{-4})(2.00\\ \\mathrm{m})"},
+            {"tex": "\\Delta L = 5.0\\times10^{-4}\\ \\mathrm{m} = 0.50\\ \\mathrm{mm}", "kind": "answer"}
           ]
         },
         { map:3, title:"Read the formula's scaling",
@@ -1614,7 +1643,9 @@ diff:"Challenging",
           pose:"write",
           say:"Divide: ten megapascals against a bulk modulus of two point two gigapascals — minus four and a half parts per thousand. Under the weight of a kilometre of ocean, water yields less than half a percent of its volume. Stubborn stuff.",
           board:[
-            {tex:"\\frac{\\Delta V}{V_0} = -\\frac{\\Delta p}{B} = -\\frac{1.0\\times10^{7}}{2.2\\times10^{9}} = -4.5\\times10^{-3}", kind:"answer"}
+            {"label": "Solve for ΔV/V₀", "tex": "\\frac{\\Delta V}{V_0} = -\\frac{\\Delta p}{B}"},
+            {"tex": "= -\\frac{1.0\\times10^{7}}{2.2\\times10^{9}}"},
+            {"tex": "\\frac{\\Delta V}{V_0} = -4.5\\times10^{-3}\\ \\ (0.45\\%\\ \\text{smaller})", "kind": "answer"}
           ]
         },
         { map:2, title:"Nearly — but not perfectly — incompressible",
@@ -1660,7 +1691,9 @@ diff:"Challenging",
           pose:"write",
           say:"Only the cable's PERPENDICULAR component turns the beam: T sine forty, at the full three metres. Against it, the beam's hundred newtons at the midpoint. T equals one hundred fifty over three sine forty: seventy seven point eight newtons.",
           board:[
-            {tex:"T\\sin40.0^{\\circ}(3.00) = (100)(1.50) \\;\\Rightarrow\\; T = 77.8\\ \\mathrm{N}", kind:"answer"}
+            {"label": "Torques about the hinge", "tex": "T\\sin40.0^{\\circ}(3.00) - (100)(1.50) = 0"},
+            {"tex": "T(0.643)(3.00) = 150 \\Rightarrow 1.928\\,T = 150"},
+            {"tex": "T = \\frac{150}{1.928} = 77.8\\ \\mathrm{N}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 3,1, 2.1,1.75, {color:GOLD, w:3, label:'T', fs:13, side:-1});
@@ -1673,7 +1706,9 @@ diff:"Challenging",
           pose:"write",
           say:"With T known, force balance interrogates the hinge. Horizontally: the cable hauls the beam toward the wall with T cosine forty — fifty nine point six — so the hinge pushes back OUTWARD with the same. Vertically: the cable lifts fifty; the hinge supplies the remaining fifty, upward.",
           board:[
-            {tex:"H_x = T\\cos40^{\\circ} = 59.6\\ \\mathrm{N}\\ \\text{(outward)}; \\quad H_y = 100 - 50.0 = 50.0\\ \\mathrm{N}\\ \\text{(up)}", kind:"answer"}
+            {"label": "Horizontal", "tex": "H_x = T\\cos40^{\\circ} = (77.8)(0.766) = 59.6\\ \\mathrm{N}\\ \\text{(outward)}", "kind": "answer"},
+            {"label": "Vertical", "tex": "H_y + T\\sin40^{\\circ} - 100 = 0"},
+            {"tex": "H_y = 100 - (77.8)(0.643) = 100 - 50.0 = 50.0\\ \\mathrm{N}\\ \\text{(up)}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 0,1, 0.9,1, {color:GREEN, w:2.5, label:'Hx', fs:11, side:-1});
@@ -1725,7 +1760,8 @@ diff:"Challenging",
           pose:"write",
           say:"Vertically the wall abstains — frictionless walls push only sideways — so the floor carries everything: n f equals eight hundred eighty two newtons. Half the answer's denominator, secured.",
           board:[
-            {tex:"n_f = 196 + 686 = 882\\ \\mathrm{N}", kind:"key"}
+            {"label": "Weights", "tex": "(20.0)(9.80) = 196\\ \\mathrm{N},\\quad (70.0)(9.80) = 686\\ \\mathrm{N}"},
+            {"label": "Vertical", "tex": "n_f = 196 + 686 = 882\\ \\mathrm{N}", "kind": "key"}
           ]
         },
         { map:2, title:"Torques about the foot",
@@ -1734,7 +1770,10 @@ diff:"Challenging",
           pose:"write",
           say:"Torques about the foot, where two unknowns loiter armless. The weights lean on their HORIZONTAL lever arms — r cosine sixty each — while the wall's push acts at the top's full height, five sine sixty. Solve: n w equals two forty five plus eleven forty three, over four point three three — three hundred twenty one newtons.",
           board:[
-            {tex:"n_w(5.00\\sin60^{\\circ}) = 196(1.25) + 686(1.67) \\;\\Rightarrow\\; n_w = 321\\ \\mathrm{N}", kind:"answer"}
+            {"label": "Lever arms (× cos 60°)", "tex": "2.50\\cos60^\\circ = 1.25\\ \\mathrm{m},\\quad 3.33\\cos60^\\circ = 1.67\\ \\mathrm{m}"},
+            {"label": "Wall force arm", "tex": "5.00\\sin60^{\\circ} = 4.33\\ \\mathrm{m}"},
+            {"label": "Torques about the foot", "tex": "n_w(4.33) = 196(1.25) + 686(1.67) = 245 + 1143 = 1388"},
+            {"tex": "n_w = \\frac{1388}{4.33} = 321\\ \\mathrm{N}", "kind": "answer"}
           ]
         },
         { map:3, title:"Horizontal ledger → μ",
@@ -1743,7 +1782,8 @@ diff:"Challenging",
           pose:"write",
           say:"Horizontally, only the foot's friction opposes the wall's push: f equals three twenty one. The minimum coefficient: three twenty one over eight eighty two — zero point three six four. A dry wooden floor obliges; a waxed one may not.",
           board:[
-            {tex:"\\mu_{s,\\min} = \\frac{f}{n_f} = \\frac{321}{882} = 0.364", kind:"answer"}
+            {"label": "Horizontal", "tex": "f = n_w = 321\\ \\mathrm{N}"},
+            {"tex": "\\mu_{s,\\min} = \\frac{f}{n_f} = \\frac{321}{882} = 0.364", "kind": "answer"}
           ]
         },
         { map:4, title:"Why ladders slip at the top",
@@ -1790,7 +1830,9 @@ diff:"Challenging",
           pose:"write",
           say:"Torques about B, silencing its force. The board's three ninety two acts half a metre beyond the fulcrum; the diver's six eighty six, two full metres beyond; both turn the board the SAME way — tip-downward. Our assumed-up F A also turns it that way from the other side. Three terms, one sign: something must give.",
           board:[
-            {tex:"-F_A(1.00) - (392)(0.500) - (686)(2.00) = 0", kind:"key"}
+            {"label": "Weights", "tex": "(40.0)(9.80) = 392\\ \\mathrm{N}\\ \\text{at } 1.50\\ \\mathrm{m},\\quad (70.0)(9.80) = 686\\ \\mathrm{N}\\ \\text{at } 3.00\\ \\mathrm{m}"},
+            {"label": "Arms from B", "tex": "A: 1.00\\ \\mathrm{m\\ left};\\ \\text{board cm}: 0.500\\ \\mathrm{m\\ right};\\ \\text{diver}: 2.00\\ \\mathrm{m\\ right}"},
+            {"label": "Torques about B", "tex": "-F_A(1.00) - (392)(0.500) - (686)(2.00) = 0", "kind": "key"}
           ]
         },
         { map:2, title:"F_A = −1568 N: read the minus",
@@ -1799,7 +1841,8 @@ diff:"Challenging",
           pose:"write",
           say:"Solve: F A equals MINUS fifteen hundred sixty eight newtons. The minus is the message: the left end must be held DOWN — the bolts strain in tension against a board trying to see-saw its near end skyward. Remove them and the diver departs early, board and all.",
           board:[
-            {tex:"F_A = -1568\\ \\mathrm{N}\\ \\text{— i.e. } 1.57\\ \\mathrm{kN\\ downward\\ (bolts\\ in\\ tension)}", kind:"answer"}
+            {"tex": "F_A = -(196 + 1372) = -1568\\ \\mathrm{N}"},
+            {"label": "Read the sign", "tex": "F_A = 1.57\\ \\mathrm{kN\\ downward\\ (bolts\\ in\\ tension)}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 0,0.7, 0,-0.9, {color:RED, w:3, label:'1.57 kN down', fs:11});
@@ -1811,7 +1854,8 @@ diff:"Challenging",
           pose:"write",
           say:"The force balance now reads: B must lift the board, the diver, AND the bolts' downward pull. Two point six five kilonewtons — two and a half times the actual weight it hosts. The fulcrum earns its name the hard way.",
           board:[
-            {tex:"F_B = 1568 + 392 + 686 = 2.65\\times10^{3}\\ \\mathrm{N}", kind:"answer"}
+            {"label": "Vertical", "tex": "F_A + F_B - 392 - 686 = 0"},
+            {"tex": "F_B = 1568 + 392 + 686 = 2646\\ \\mathrm{N} = 2.65\\times10^{3}\\ \\mathrm{N}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 1,-0.05, 1,1.6, {color:GREEN, w:3.5, label:'2.65 kN up', fs:11, side:-1});
@@ -1861,7 +1905,9 @@ diff:"Challenging",
           pose:"write",
           say:"Geometry: the centre of gravity perches half the height up — sixty centimetres — and half the width in from the downhill edge — thirty. The plumb line reaches that corner when tangent theta equals thirty over sixty: twenty six point six degrees. Note the ratio is WIDTH over HEIGHT — squat crates cling; tall ones topple.",
           board:[
-            {tex:"\\tan\\theta_{\\rm tip} = \\frac{0.300}{0.600} = 0.500 \\;\\Rightarrow\\; \\theta_{\\rm tip} = 26.6^{\\circ}", kind:"answer"}
+            {"label": "cg height and half-base", "tex": "h_{\\rm cg} = 0.600\\ \\mathrm{m},\\quad \\tfrac12 w = 0.300\\ \\mathrm{m}"},
+            {"label": "Vertical through cg hits the edge", "tex": "\\tan\\theta_{\\rm tip} = \\frac{w/2}{h_{\\rm cg}} = \\frac{0.300}{0.600} = 0.500"},
+            {"tex": "\\theta_{\\rm tip} = \\tan^{-1}(0.500) = 26.6^{\\circ}", "kind": "answer"}
           ]
         },
         { map:2, title:"The sliding angle",
@@ -1870,7 +1916,8 @@ diff:"Challenging",
           pose:"write",
           say:"Sliding's threshold is an old acquaintance: the crate lets go when tangent theta reaches mu s — point four — twenty one point eight degrees. Two thresholds now stand on the same axis, and the mountain will reach one of them first.",
           board:[
-            {tex:"\\tan\\theta_{\\rm slide} = \\mu_s = 0.400 \\;\\Rightarrow\\; \\theta_{\\rm slide} = 21.8^{\\circ}", kind:"answer"}
+            {"label": "Repose angle", "tex": "\\tan\\theta_{\\rm slide} = \\mu_s = 0.400"},
+            {"tex": "\\theta_{\\rm slide} = \\tan^{-1}(0.400) = 21.8^{\\circ}", "kind": "answer"}
           ]
         },
         { map:3, title:"The verdict — and the design dial",
@@ -1916,8 +1963,10 @@ diff:"Challenging",
           pose:"write",
           say:"About the hinge: the boom's nineteen sixty at three metres and the load's four thousand nine hundred at six — both scaled by cosine fifty — against T at the four point six metre height. T equals twenty two thousand seven hundred over four point six: four point nine three kilonewtons.",
           board:[
-            {tex:"T(6.00\\sin50^{\\circ}) = 1960(3.00\\cos50^{\\circ}) + 4900(6.00\\cos50^{\\circ})", kind:"key"},
-            {tex:"T = \\frac{3780 + 18900}{4.596} = 4.93\\times10^{3}\\ \\mathrm{N}", kind:"answer"}
+            {"label": "Weights", "tex": "(200)(9.80) = 1960\\ \\mathrm{N},\\quad (500)(9.80) = 4900\\ \\mathrm{N}"},
+            {"label": "Torques about the hinge", "tex": "T(6.00\\sin50^{\\circ}) = 1960(3.00\\cos50^{\\circ}) + 4900(6.00\\cos50^{\\circ})", "kind": "key"},
+            {"label": "Numbers", "tex": "T(4.596) = 1960(1.928) + 4900(3.857) = 3780 + 18\\,900"},
+            {"tex": "T = \\frac{22\\,680}{4.596} = 4.93\\times10^{3}\\ \\mathrm{N}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 4.36,4.6, 6.3,4.6, {color:GOLD, w:3, label:'T', fs:13});
@@ -1929,7 +1978,9 @@ diff:"Challenging",
           pose:"write",
           say:"Force balance: horizontally the hinge must counter the cable's full four point nine three; vertically it carries both weights, six point eight six kilonewtons. Magnitude: eight point four five kilonewtons, aimed fifty four point three degrees above horizontal.",
           board:[
-            {tex:"H_x = 4.93, \\ H_y = 1.96+4.90 = 6.86\\ \\mathrm{kN}: \\quad H = 8.45\\ \\mathrm{kN}\\ \\text{at } 54.3^{\\circ}", kind:"answer"}
+            {"label": "Horizontal", "tex": "H_x = T = 4.93\\ \\mathrm{kN}"},
+            {"label": "Vertical", "tex": "H_y = 1.96 + 4.90 = 6.86\\ \\mathrm{kN}"},
+            {"tex": "H = \\sqrt{4.93^2 + 6.86^2} = 8.45\\ \\mathrm{kN},\\quad \\tan^{-1}\\frac{6.86}{4.93} = 54.3^{\\circ}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 0.5,0, 1.7,1.65, {color:GREEN, w:3, label:'H', fs:13, side:-1});
@@ -1978,7 +2029,8 @@ diff:"Challenging",
           pose:"write",
           say:"Steel, stiff at two hundred gigapascals: a quarter millimetre. Aluminum, at seventy: zero point seven one millimetres — nearly three times the stretch under the identical stress. Young's modulus is precisely this ratio of temperaments, laid bare.",
           board:[
-            {tex:"\\Delta L_{\\rm steel} = \\frac{\\sigma L}{Y_s} = 0.25\\ \\mathrm{mm}; \\qquad \\Delta L_{\\rm Al} = \\frac{\\sigma L}{Y_{Al}} = 0.71\\ \\mathrm{mm}", kind:"answer"}
+            {"tex": "\\Delta L_{\\rm steel} = \\frac{\\sigma L}{Y_s} = \\frac{(5.0\\times10^{7})(1.00)}{2.0\\times10^{11}} = 2.5\\times10^{-4}\\ \\mathrm{m}", "kind": "answer"},
+            {"tex": "\\Delta L_{\\rm Al} = \\frac{\\sigma L}{Y_{Al}} = \\frac{(5.0\\times10^{7})(1.00)}{7.0\\times10^{10}} = 7.1\\times10^{-4}\\ \\mathrm{m}", "kind": "answer"}
           ]
         },
         { map:2, title:"Total the chain",
@@ -1996,8 +2048,9 @@ diff:"Challenging",
           pose:"excited",
           say:"Ask what single material would mimic the pair, and a familiar pattern surfaces: two over Y effective equals one over Y steel plus one over Y aluminum — the RECIPROCALS add. Y effective: one hundred four gigapascals. Springs in series, resistors in series, rods in series: nature keeps reusing one law — when elements share the flow and split the displacement, it is the compliances that sum. File the pattern; it will greet you again in circuits.",
           board:[
-            {tex:"\\frac{2}{Y_{\\rm eff}} = \\frac{1}{Y_s} + \\frac{1}{Y_{Al}} \\;\\Rightarrow\\; Y_{\\rm eff} = 1.04\\times10^{11}\\ \\mathrm{Pa}", kind:"answer"},
-            {label:"Reusable method", text:"series ⇒ common stress → per-rod ΔL = σL/Y → add stretches → reciprocals of Y combine (compliances add)", kind:"answer"}
+            {"label": "Total strain over 2L", "tex": "\\frac{\\sigma(2L)}{Y_{\\rm eff}} = \\frac{\\sigma L}{Y_s} + \\frac{\\sigma L}{Y_{Al}}"},
+            {"label": "Cancel σL", "tex": "\\frac{2}{Y_{\\rm eff}} = \\frac{1}{Y_s} + \\frac{1}{Y_{Al}} = 5.0\\times10^{-12} + 1.43\\times10^{-11} = 1.93\\times10^{-11}"},
+            {"tex": "Y_{\\rm eff} = \\frac{2}{1.93\\times10^{-11}} = 1.04\\times10^{11}\\ \\mathrm{Pa}", "kind": "answer"}
           ]
         },
       ]
@@ -2022,7 +2075,8 @@ diff:"Challenging",
           pose:"talk",
           say:"A hanging cable is its own load, and unevenly so: a cross-section at height y carries only the cable BELOW it — tension rho g A y, nothing at the free bottom tip, everything at the top. A single delta L formula cannot serve a tension that will not sit still; we must slice and integrate.",
           board:[
-            {label:"Varying tension", tex:"T(y) = \\rho gAy \\;\\Rightarrow\\; \\sigma(y) = \\rho gy\\ \\text{(0 at bottom, max at top)}", kind:"key"}
+            {"label": "Weight below height y", "tex": "T(y) = (\\rho A y)\\,g"},
+            {"tex": "\\sigma(y) = \\frac{T}{A} = \\rho gy\\ \\text{(0 at bottom, max at top)}", "kind": "key"}
           ],
           action(c){
        arrow(c, 1.9,7.2, 1.9,5.6, {color:RED, w:3});
@@ -2037,7 +2091,10 @@ diff:"Challenging",
           pose:"write",
           say:"Each sliver d y, under its local stress, stretches by rho g y over Y, d y. Integrate from bottom to top: rho g L squared over two Y. Numbers: seventy eight hundred times nine point eight times ten thousand, over four times ten to the eleven — one point nine millimetres, for a hundred metres of self-supporting steel.",
           board:[
-            {tex:"\\Delta L = \\int_0^L\\frac{\\rho gy}{Y}dy = \\frac{\\rho gL^2}{2Y} = \\frac{(7800)(9.80)(100)^2}{2(2.0\\times10^{11})} = 1.9\\ \\mathrm{mm}", kind:"answer"}
+            {"label": "Sliver dy stretches", "tex": "d(\\Delta L) = \\frac{\\sigma(y)}{Y}\\,dy = \\frac{\\rho g y}{Y}\\,dy"},
+            {"tex": "\\Delta L = \\int_0^L\\frac{\\rho gy}{Y}dy = \\frac{\\rho g}{Y}\\cdot\\frac{L^2}{2}"},
+            {"tex": "\\Delta L = \\frac{(7800)(9.80)(100)^2}{2(2.0\\times10^{11})} = \\frac{7.64\\times10^{8}}{4.0\\times10^{11}}"},
+            {"tex": "\\Delta L = 1.9\\times10^{-3}\\ \\mathrm{m} = 1.9\\ \\mathrm{mm}", "kind": "answer"}
           ]
         },
         { map:2, title:"Why exactly half",
@@ -2055,8 +2112,8 @@ diff:"Challenging",
           pose:"excited",
           say:"The maximum stress, up at the anchorage, is rho g L — seven point six megapascals here, a trifle. But the formula grows with LENGTH alone: set it against steel's breaking stress and a uniform cable snaps under its own weight at roughly five kilometres, regardless of thickness — thicker means heavier in exact proportion. Hence deep-mine hoists and dreamed-of space elevators TAPER, thick where the burden gathers. A hundred-metre integral, and suddenly you are doing aerospace materials science.",
           board:[
-            {tex:"\\sigma_{\\max} = \\rho gL = 7.6\\times10^{6}\\ \\mathrm{Pa}; \\quad L_{\\rm break} = \\frac{\\sigma_{\\rm break}}{\\rho g}\\approx5\\ \\mathrm{km}", kind:"answer"},
-            {label:"Reusable method", text:"T(y) from the weight below → integrate strain over the length → the ½ from averaging the ramp → ρgL sets the self-breaking scale", kind:"answer"}
+            {"tex": "\\sigma_{\\max} = \\rho gL = (7800)(9.80)(100) = 7.6\\times10^{6}\\ \\mathrm{Pa}", "kind": "answer"},
+            {"label": "Breaks when ρgL = σ_break", "tex": "L_{\\rm break} = \\frac{\\sigma_{\\rm break}}{\\rho g} \\approx \\frac{4\\times10^{8}}{7.6\\times10^{4}} \\approx 5\\ \\mathrm{km}"}
           ]
         },
       ]
