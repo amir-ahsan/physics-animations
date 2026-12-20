@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -843,6 +844,32 @@
       }
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -984,6 +1011,126 @@
        for(let k=0;k<8;k++){ const a=k*Math.PI/4;
          textAt(c, 3.15*Math.cos(a)-0.15, 0.4+3.15*Math.sin(a)-0.2, '+', {fs:13, color:'#C0392B'}); }
        textAt(c, -5.2,-3.75, 'E = 0 in the metal; the inner wall mirrors it', {fs:12.5, italic:true});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving Gauss's law and its applications",
+      problem:"Professor Ahsan derives Gauss's law from the field of a point charge, then uses it to derive the fields of a charged sphere (outside and inside), an infinite line, an infinite sheet, and the surface of a conductor.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Flux","Gauss's law","Sphere","Line & sheet","Conductors","Checks"],
+      steps:[
+        { map:0, title:"Electric flux",
+          think:"How much field 'flows' through a small surface of area dA tilted at angle φ to the field?",
+          model:"dΦ = E·dA = E dA cos φ.",
+          pose:"talk", solo:true,
+          say:"Gauss's law is about flux, so define it first. Picture field lines passing through a small patch of surface with area d A. Give the patch an area vector, perpendicular to it, with length d A. The flux through the patch is E dot d A, the field times the area times the cosine of the angle between the field and the normal. Face-on, the flux is E d A; edge-on, zero. For a closed surface, we always take the normal pointing outward and add up the flux over the whole surface. Field lines leaving count as positive, field lines entering count as negative.",
+          board:[
+            {label:"Flux through a patch", tex:"d\\Phi_E = \\vec E\\cdot d\\vec A = E\\,dA\\cos\\phi"},
+            {label:"Closed surface (outward normal)", tex:"\\Phi_E = \\oint\\vec E\\cdot d\\vec A", kind:"key"}
+          ],
+          action(c){
+       dPoly(c, [[3,1.2],[6,2.0],[6,5.6],[3,4.8]], {fill:'rgba(127,184,232,.3)', stroke:BLUE});
+       arrow(c, 4.5,3.4, 6.6,2.6, {color:GREEN, w:3, label:'dA', fs:13, side:-1});
+       [1.8,3.0,4.2,5.4].forEach(y => arrow(c, 0.4,y, 9.6,y, {color:GOLD, w:1.6, head:8}));
+       label(c, 9.8,6.2, 'E', {fs:14, color:GOLD});
+       arc(c, 4.5,3.4, 1.4, -21, 0, {color:'#888', label:'φ'});
+     }
+        },
+        { map:1, title:"Gauss's law from a point charge",
+          think:"Compute the flux of kq/r² through a sphere centred on q. Does the radius matter?",
+          model:"(kq/r²)(4πr²) = q/ε₀ for every r, and for any enclosing surface.",
+          pose:"write", solo:true,
+          say:"Surround a point charge q with a sphere of radius r centred on it. Everywhere on the sphere the field is radial, parallel to the outward normal, with the same magnitude k q over r squared. So the flux is just the field times the area: k q over r squared times four pi r squared. The r squared cancels. With k equals one over four pi epsilon nought, the flux is q over epsilon nought, regardless of the radius. Now deform the surface into any shape: each small cone of field lines from the charge crosses the new surface with the same flux, because the area grows as r squared while the field falls as one over r squared. A charge outside contributes zero, since its lines enter and leave. Superpose: the total flux equals the enclosed charge over epsilon nought.",
+          board:[
+            {label:"Sphere around q", tex:"\\Phi = \\frac{kq}{r^2}\\cdot 4\\pi r^2 = 4\\pi k q = \\frac{q}{\\varepsilon_0}"},
+            {label:"Key fact", text:"Area ∝ r² and E ∝ 1/r²: the radius cancels, any shape works.", kind:"note"},
+            {tex:"\\oint\\vec E\\cdot d\\vec A = \\frac{Q_{\\rm enc}}{\\varepsilon_0}", kind:"key"}
+          ],
+          action(c){
+       circleAt(c, 4.0,3.3, 0.25, {fill:RED, stroke:RED});
+       circleAt(c, 4.0,3.3, 1.6, {stroke:BLUE, dash:'6,4'});
+       dPoly(c, [[1.0,0.6],[7.6,0.3],[9.0,3.6],[7.0,6.6],[1.6,6.4],[0.4,3.4]], {stroke:GREEN, dash:'4,4'});
+       for(let i=0;i<8;i++){ const a = i*Math.PI/4 + 0.2; arrow(c, 4.0+0.4*Math.cos(a), 3.3+0.4*Math.sin(a), 4.0+3.0*Math.cos(a), 3.3+3.0*Math.sin(a), {color:GOLD, w:1.8, head:8}); }
+       circleAt(c, 9.6,6.4, 0.2, {fill:RED, stroke:RED});
+       label(c, 9.6,5.6, 'outside: net 0', {fs:11, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:2, title:"A uniformly charged sphere",
+          think:"Use a concentric Gaussian sphere of radius r, outside and then inside the charge.",
+          model:"Outside: kQ/r². Inside: kQr/R³, growing linearly.",
+          pose:"write", solo:true,
+          say:"A solid sphere of radius R holds charge Q spread uniformly through its volume. By symmetry, the field is radial and depends only on r. Choose a Gaussian surface that respects the symmetry: a concentric sphere of radius r. Then the flux is simply E times four pi r squared. Outside the ball, the enclosed charge is all of Q, so E equals k Q over r squared, exactly as if all the charge sat at the centre. Inside, the enclosed charge is only the fraction of the volume inside radius r: Q times r cubed over R cubed. Then E times four pi r squared equals Q r cubed over epsilon nought R cubed, so E equals k Q r over R cubed. The field grows linearly from zero at the centre to its peak at the surface, where the two formulas agree.",
+          board:[
+            {label:"Symmetry", tex:"\\oint\\vec E\\cdot d\\vec A = E\\cdot 4\\pi r^2"},
+            {label:"Outside, r ≥ R", tex:"E = \\frac{kQ}{r^2}", kind:"key"},
+            {label:"Inside, r < R", tex:"Q_{\\rm enc} = Q\\frac{r^3}{R^3} \\;\\Rightarrow\\; E = \\frac{kQ}{R^3}\\,r", kind:"key"}
+          ],
+          action(c){
+       dAxes(c, 'r', 'E');
+       plotCurve(c, r => 1.6*r, 0, 3.5, {color:GOLD, w:3.5});
+       plotCurve(c, r => 5.6*12.25/(r*r), 3.5, 10, {color:GOLD, w:3.5});
+       dashLine(c, 3.5,0, 3.5,5.6, {});
+       label(c, 3.5,-0.55, 'R', {fs:13, color:CHALKC, anchor:'middle', italic:true});
+       label(c, 1.4,4.2, '∝ r', {fs:13, color:GREEN});
+       label(c, 7.2,2.6, '∝ 1/r²', {fs:13, color:GREEN});
+     }
+        },
+        { map:3, title:"Line and sheet in one line each",
+          think:"Choose a cylinder for the line and a pillbox for the sheet. Which faces carry flux?",
+          model:"Line: E·2πrL = λL/ε₀. Sheet: 2EA = σA/ε₀.",
+          pose:"write", solo:true,
+          say:"Remember the integral we needed for the infinite line last tutorial? Gauss's law does it in a line. Surround the line with a cylinder of radius r and length L. The field is radial, so no flux passes through the flat end caps; through the curved side it is E times two pi r L. The enclosed charge is lambda L. So E equals lambda over two pi epsilon nought r: identical. For the infinite sheet, use a pillbox of face area A straddling the sheet. Field lines pierce both faces outward, and none cross the sides. Flux: two E A. Enclosed charge: sigma A. So E equals sigma over two epsilon nought, again matching the ring-by-ring integration, with a fraction of the effort.",
+          board:[
+            {label:"Line: cylinder", tex:"E\\,(2\\pi r L) = \\frac{\\lambda L}{\\varepsilon_0} \\;\\Rightarrow\\; E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}", kind:"key"},
+            {label:"Sheet: pillbox", tex:"2EA = \\frac{\\sigma A}{\\varepsilon_0} \\;\\Rightarrow\\; E = \\frac{\\sigma}{2\\varepsilon_0}", kind:"key"},
+            {label:"Same answers as integration", text:"Symmetry + Gauss replaces the integral.", kind:"note"}
+          ],
+          action(c){
+       dLine(c, [[2.2,0.2],[2.2,7.0]], {color:RED, w:4});
+       el('ellipse',{cx:c.M.X(2.2), cy:c.M.Y(5.6), rx:c.M.S(1.3), ry:c.M.S(0.4), fill:'none', stroke:BLUE,'stroke-width':2}, c.svg);
+       el('ellipse',{cx:c.M.X(2.2), cy:c.M.Y(1.6), rx:c.M.S(1.3), ry:c.M.S(0.4), fill:'none', stroke:BLUE,'stroke-width':2,'stroke-dasharray':'4,4'}, c.svg);
+       dLine(c, [[0.9,5.6],[0.9,1.6]], {color:BLUE, w:2}); dLine(c, [[3.5,5.6],[3.5,1.6]], {color:BLUE, w:2});
+       arrow(c, 3.5,3.6, 4.8,3.6, {color:GOLD, w:2.5, label:'E', fs:12});
+       dLine(c, [[7.6,0.2],[7.6,7.0]], {color:RED, w:4});
+       dPoly(c, [[6.6,2.6],[8.6,2.6],[8.6,4.6],[6.6,4.6]], {stroke:BLUE, w:2});
+       arrow(c, 8.6,3.6, 10.0,3.6, {color:GOLD, w:2.5, label:'E', fs:12});
+       arrow(c, 6.6,3.6, 5.6,3.6, {color:GOLD, w:2.5});
+     }
+        },
+        { map:4, title:"Conductors: inside zero, at the surface σ/ε₀",
+          think:"In electrostatic equilibrium charges in a conductor are at rest. What must E be inside?",
+          model:"E = 0 inside ⇒ Q_enc = 0 ⇒ excess charge on the surface; just outside, E = σ/ε₀.",
+          pose:"point", solo:true,
+          say:"In a conductor, free charges move whenever they feel a field. Once everything settles, they are at rest, so the field inside the conductor material must be zero. Apply Gauss's law to a surface drawn just inside the conductor: the flux is zero, so the enclosed charge is zero. Any excess charge must sit on the outer surface. Now draw a small pillbox through the surface, with one face inside the metal and one just outside. Inside, the field is zero. Outside, it must be perpendicular to the surface, otherwise charges would slide along it. The only flux is E A through the outer face, and the enclosed charge is sigma A. So E equals sigma over epsilon nought: twice the isolated sheet, because all the lines leave on one side.",
+          board:[
+            {label:"Equilibrium", tex:"\\vec E_{\\rm inside} = 0 \\Rightarrow Q_{\\rm enc} = 0\\ \\text{(charge on surface)}"},
+            {label:"Pillbox, one face inside", tex:"EA = \\frac{\\sigma A}{\\varepsilon_0}"},
+            {tex:"E_{\\rm surface} = \\frac{\\sigma}{\\varepsilon_0},\\ \\perp\\text{ to the surface}", kind:"key"}
+          ],
+          action(c){
+       dPoly(c, [[0.4,0.4],[5.0,0.4],[5.0,6.6],[0.4,6.6]], {fill:'rgba(159,180,163,.3)', stroke:DIMC});
+       label(c, 2.6,3.4, 'E = 0', {fs:15, color:CHALKC, anchor:'middle'});
+       [1.2,2.4,3.6,4.8,6.0].forEach(y => { label(c, 5.25,y-0.2, '+', {fs:13, color:RED, anchor:'middle'}); arrow(c, 5.5,y, 8.4,y, {color:GOLD, w:2.2}); });
+       dPoly(c, [[4.4,2.8],[6.2,2.8],[6.2,4.0],[4.4,4.0]], {stroke:BLUE, w:2.5});
+       label(c, 8.0,6.8, 'E = σ/ε₀', {fs:14, color:GOLD, anchor:'middle'});
+     }
+        },
+        { map:5, title:"Checks",
+          think:"Do the inside and outside sphere formulas agree at r = R? Does Gauss reproduce Coulomb?",
+          model:"Both give kQ/R² ✓; a point charge gives back kq/r² ✓.",
+          pose:"think", solo:true,
+          say:"Checks. At the surface of the charged ball, the inside formula, k Q r over R cubed, gives k Q over R squared, exactly the outside formula. The field is continuous, as it must be with no surface charge layer. Run Gauss's law backward on a point charge: a sphere, E times four pi r squared equals q over epsilon nought, gives k q over r squared, Coulomb's law. Consistent. The conductor's surface field is twice the isolated sheet's, which makes sense: the isolated sheet sends half its lines each way, while the conductor sends them all outward. Remember Gauss's law is always true, but only useful when symmetry lets you pull E outside the integral.",
+          board:[
+            {label:"Continuity at r = R", tex:"\\frac{kQR}{R^3} = \\frac{kQ}{R^2}\\;\\checkmark"},
+            {label:"Back to Coulomb", tex:"E\\,4\\pi r^2 = \\frac{q}{\\varepsilon_0} \\Rightarrow E = \\frac{kq}{r^2}\\;\\checkmark"},
+            {label:"When to use it", text:"Always true; useful only with spherical, cylindrical or planar symmetry.", kind:"warn"}
+          ],
+          action(c){
+       dFlow(c, ['flux: Φ = ∮E·dA','point charge ⇒ Φ = Q_enc/ε₀','sphere: kQ/r² out, kQr/R³ in','line: λ/2πε₀r;  sheet: σ/2ε₀','conductor: 0 inside, σ/ε₀ outside','checks: continuity, Coulomb']);
      }
         },
       ]
@@ -1954,8 +2101,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2047,7 +2195,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2056,7 +2204,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

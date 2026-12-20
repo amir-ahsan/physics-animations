@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -828,6 +829,32 @@
        Each example: pathway chips + chapter steps.
        board lines: {label?, tex? | text?, kind?: key|answer|warn|note, move?}
        ============================================================ */
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -953,6 +980,136 @@
        plotCurve(c, w=>[w, -3.3+2.6/Math.sqrt(1+14*Math.pow(w/7.6-7.6/w,2))], 5.2, 10.6, {color:RED, w:2.5, dur:900});
        dashLine(c, 7.6,-3.3, 7.6,-0.7, {color:'#8A7D60'});
        textAt(c, 7.6,-0.4, 'ω₀: current peaks, Z = R', {fs:11.5, italic:true, anchor:'middle'});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving the rules of AC circuits",
+      problem:"Professor Ahsan derives the phase and reactance of resistors, inductors and capacitors, the impedance of a series RLC circuit by adding phasors, the resonance frequency, rms values from the average of cos², the average power IV cos φ, and the transformer ratio.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["R, L, C","Impedance","Resonance","rms","Power","Transformer","Checks"],
+      steps:[
+        { map:0, title:"Reactance from the element laws",
+          think:"With i = I cos ωt, find v_L = L di/dt and v_C = q/C. Which way is each shifted?",
+          model:"V_L = IωL, leads by 90°; V_C = I/(ωC), lags by 90°.",
+          pose:"write", solo:true,
+          say:"Drive a sinusoidal current i equals I cos omega t through each element and find its voltage. A resistor: v equals i R, in phase, with amplitude I R. An inductor: v equals L d i d t, which is minus I omega L sin omega t, or I omega L cos of omega t plus ninety degrees. The voltage leads the current by a quarter cycle, with amplitude I times omega L. The capacitor: its charge is the integral of the current, I over omega sin omega t, and v equals q over C, which is I over omega C cos of omega t minus ninety degrees. The voltage lags by a quarter cycle, with amplitude I over omega C. The quantities omega L and one over omega C act like frequency-dependent resistances: the reactances.",
+          board:[
+            {label:"Inductor", tex:"v_L = L\\frac{di}{dt} = I\\omega L\\cos(\\omega t + 90^\\circ) \\;\\Rightarrow\\; X_L = \\omega L", kind:"key"},
+            {label:"Capacitor", tex:"v_C = \\frac{1}{C}\\int i\\,dt = \\frac{I}{\\omega C}\\cos(\\omega t - 90^\\circ) \\;\\Rightarrow\\; X_C = \\frac{1}{\\omega C}", kind:"key"},
+            {label:"Mnemonic", text:"ELI the ICE man: voltage leads in L, current leads in C.", kind:"note"}
+          ],
+          action(c){
+       el('line',{x1:c.M.X(-0.5),y1:c.M.Y(3.3),x2:c.M.X(10.6),y2:c.M.Y(3.3),stroke:DIMC,'stroke-width':2},c.svg);
+       plotCurve(c, t => 3.3 + 2.0*Math.cos(t*1.1), 0, 10, {color:GREEN, w:3, N:100});
+       plotCurve(c, t => 3.3 + 2.8*Math.cos(t*1.1 + Math.PI/2), 0, 10, {color:GOLD, w:2.5, dash:'6,4', N:100});
+       plotCurve(c, t => 3.3 + 1.4*Math.cos(t*1.1 - Math.PI/2), 0, 10, {color:BLUE, w:2.5, dash:'3,4', N:100});
+       label(c, 0.3,6.6, 'i', {fs:14, color:GREEN}); label(c, 2.0,6.6, 'v_L (leads)', {fs:12, color:GOLD}); label(c, 5.4,6.6, 'v_C (lags)', {fs:12, color:BLUE});
+     }
+        },
+        { map:1, title:"Impedance of a series RLC circuit",
+          think:"In series the current is common. Add the voltage phasors: V_R along I, V_L up, V_C down.",
+          model:"V = I√(R² + (X_L − X_C)²) ⇒ Z; tan φ = (X_L − X_C)/R.",
+          pose:"write", solo:true,
+          say:"Put R, L and C in series, so the same current flows through all three. Represent each voltage as a rotating arrow, a phasor, whose projection gives the instantaneous value. Draw the current phasor along the horizontal. The resistor's voltage, I R, lies along it. The inductor's, I X L, points straight up, ninety degrees ahead. The capacitor's, I X C, points straight down. The source voltage is their vector sum. The vertical parts combine to I times X L minus X C, and Pythagoras gives the total: V equals I times the square root of R squared plus X L minus X C squared. That square root is the impedance Z. The source voltage leads the current by an angle phi with tan phi equals X L minus X C over R.",
+          board:[
+            {label:"Add the phasors", tex:"V^2 = (IR)^2 + (IX_L - IX_C)^2"},
+            {tex:"Z = \\sqrt{R^2 + (X_L - X_C)^2},\\qquad V = IZ", kind:"key"},
+            {label:"Phase", tex:"\\tan\\phi = \\frac{X_L - X_C}{R}"}
+          ],
+          action(c){
+       arrow(c, 1.0,2.0, 7.0,2.0, {color:GREEN, w:3.5, label:'IR', fs:13, side:-1});
+       arrow(c, 7.0,2.0, 7.0,6.8, {color:GOLD, w:3, label:'IX_L', fs:12, side:-1});
+       arrow(c, 7.4,6.8, 7.4,4.8, {color:BLUE, w:3, label:'IX_C', fs:12});
+       arrow(c, 1.0,2.0, 7.0,4.8, {color:RED, w:3.5, label:'V = IZ', fs:13, at:'mid'});
+       arc(c, 1.0,2.0, 1.6, 0, 25, {color:'#888', label:'φ'});
+     }
+        },
+        { map:2, title:"Resonance",
+          think:"For a fixed source amplitude, when is the current largest?",
+          model:"When Z is smallest: X_L = X_C ⇒ ω₀ = 1/√(LC).",
+          pose:"point", solo:true,
+          say:"With a fixed source amplitude V, the current amplitude is V over Z. Z is smallest when the reactances cancel, X L equals X C, leaving just R. So the current peaks when omega L equals one over omega C, which gives omega nought equals one over the square root of L C: the very frequency at which the LC circuit oscillates on its own. Drive any oscillator at its natural frequency and it responds most strongly. At resonance the current is V over R, in phase with the voltage. The smaller R is, the taller and narrower the resonance peak. That sharpness is how a radio picks out one station from all the others filling the air.",
+          board:[
+            {label:"Smallest Z", tex:"X_L = X_C \\;\\Rightarrow\\; \\omega_0 L = \\frac{1}{\\omega_0 C}"},
+            {tex:"\\omega_0 = \\frac{1}{\\sqrt{LC}},\\qquad I_{\\max} = \\frac VR,\\ \\phi = 0", kind:"key"},
+            {label:"Tuning", text:"Smaller R ⇒ sharper peak ⇒ better selectivity.", kind:"note"}
+          ],
+          action(c){
+       dAxes(c, 'ω', 'I');
+       const Ires = (w, R) => 6.0*R/Math.sqrt(R*R + Math.pow(w - 25/w, 2));
+       plotCurve(c, w => Ires(w, 0.8), 0.5, 10.4, {color:GOLD, w:3.5, N:160});
+       plotCurve(c, w => Ires(w, 3.0)*0.6, 0.5, 10.4, {color:BLUE, w:2.5, dash:'6,4', N:160});
+       dashLine(c, 5,0, 5,6.0, {});
+       label(c, 5,-0.55, 'ω₀', {fs:13, color:CHALKC, anchor:'middle'});
+       label(c, 6.6,5.6, 'small R', {fs:12, color:GOLD}); label(c, 7.4,2.4, 'large R', {fs:12, color:BLUE});
+     }
+        },
+        { map:3, title:"rms values",
+          think:"Average i²R over a cycle. What is the average of cos²ωt?",
+          model:"½ ⇒ I_rms = I/√2.",
+          pose:"write", solo:true,
+          say:"An AC current is zero on average, but it still heats a resistor, because the heating goes as i squared. Average the instantaneous power I squared R cos squared omega t over a cycle. Use the identity cos squared equals one half plus one half cos two omega t. The second term averages to zero over a full cycle, so the average of cos squared is one half. The average power is one half I squared R. Define the root mean square current as the steady current that would give the same heating: I r m s squared R equals one half I squared R, so I r m s equals I over root two. The same holds for voltage. Household voltage of a hundred and twenty volts r m s means a peak of about a hundred and seventy.",
+          board:[
+            {label:"Average of cos²", tex:"\\cos^2\\omega t = \\tfrac12 + \\tfrac12\\cos 2\\omega t \\;\\Rightarrow\\; \\langle\\cos^2\\rangle = \\tfrac12"},
+            {tex:"\\langle P\\rangle = \\tfrac12 I^2R = I_{\\rm rms}^2R,\\qquad I_{\\rm rms} = \\frac{I}{\\sqrt2}", kind:"key"},
+            {label:"Wall socket", text:"120 V rms ⇒ peak ≈ 170 V.", kind:"note"}
+          ],
+          action(c){
+       el('line',{x1:c.M.X(-0.5),y1:c.M.Y(0.6),x2:c.M.X(10.6),y2:c.M.Y(0.6),stroke:DIMC,'stroke-width':2},c.svg);
+       plotCurve(c, t => 0.6 + 5.6*Math.cos(t*0.9)**2, 0, 10, {color:GOLD, w:3.5, N:120});
+       dLine(c, [[0,3.4],[10,3.4]], {color:GREEN, w:2.5});
+       label(c, 8.4,4.0, 'average = ½', {fs:12, color:GREEN, anchor:'middle'});
+       label(c, 2.0,6.8, 'cos²ωt', {fs:13, color:GOLD});
+     }
+        },
+        { map:4, title:"Average power and the power factor",
+          think:"Average v·i when v = V cos(ωt + φ) and i = I cos ωt.",
+          model:"⟨P⟩ = ½VI cos φ = V_rms I_rms cos φ.",
+          pose:"write", solo:true,
+          say:"In general the voltage and current are out of phase by phi. The instantaneous power is V cos of omega t plus phi times I cos omega t. Expand the first cosine: cos omega t cos phi minus sin omega t sin phi. Multiply by I cos omega t and average. The cos squared term averages to one half; the sin times cos term averages to zero. So the average power is one half V I cos phi, or V r m s I r m s cos phi. Cos phi is called the power factor. In a pure inductor or capacitor, phi is ninety degrees and the average power is zero: energy flows in and back out each cycle. Only the resistor actually consumes energy, and cos phi equals R over Z says exactly that.",
+          board:[
+            {label:"Expand and average", tex:"\\langle VI\\cos(\\omega t + \\phi)\\cos\\omega t\\rangle = VI\\left[\\cos\\phi\\,\\langle\\cos^2\\rangle - \\sin\\phi\\,\\langle\\sin\\cos\\rangle\\right]"},
+            {tex:"\\langle P\\rangle = \\tfrac12 VI\\cos\\phi = V_{\\rm rms}I_{\\rm rms}\\cos\\phi", kind:"key"},
+            {label:"Power factor", tex:"\\cos\\phi = \\frac RZ", kind:"answer"}
+          ],
+          action(c){
+       dFlow(c, ['p = v·i, out of phase by φ','expand cos(ωt + φ)','⟨cos²⟩ = ½, ⟨sin·cos⟩ = 0','⟨P⟩ = ½VI cos φ','pure L or C: no net power']);
+     }
+        },
+        { map:5, title:"The ideal transformer",
+          think:"Both coils link the same changing flux. Compare their EMFs; then conserve power.",
+          model:"V₂/V₁ = N₂/N₁ and I₂/I₁ = N₁/N₂.",
+          pose:"write", solo:true,
+          say:"A transformer wraps two coils, with N one and N two turns, around a shared iron core that guides essentially all the flux through both. Each turn sees the same changing flux Phi. By Faraday's law, the primary's EMF is N one d Phi d t and the secondary's is N two d Phi d t. Divide: the voltage ratio equals the turns ratio, V two over V one equals N two over N one. For an ideal transformer with no losses, the power in equals the power out, V one I one equals V two I two. So the currents go the other way: I two over I one equals N one over N two. Step the voltage up a hundredfold and the current drops a hundredfold, slashing the I squared R loss in long transmission lines by a factor of ten thousand.",
+          board:[
+            {label:"Same flux per turn", tex:"\\mathcal E_1 = N_1\\frac{d\\Phi}{dt},\\quad \\mathcal E_2 = N_2\\frac{d\\Phi}{dt}"},
+            {tex:"\\frac{V_2}{V_1} = \\frac{N_2}{N_1},\\qquad \\frac{I_2}{I_1} = \\frac{N_1}{N_2}", kind:"key"},
+            {label:"Why the grid uses high voltage", text:"×100 in V ⇒ ÷100 in I ⇒ ÷10⁴ in I²R loss.", kind:"answer"}
+          ],
+          action(c){
+       dPoly(c, [[2.0,0.8],[8.0,0.8],[8.0,5.8],[2.0,5.8]], {stroke:DIMC, w:8});
+       for(let i=0;i<4;i++) el('ellipse',{cx:c.M.X(2.0), cy:c.M.Y(2.0 + i*0.8), rx:c.M.S(0.7), ry:c.M.S(0.25), fill:'none', stroke:GOLD,'stroke-width':2.5}, c.svg);
+       for(let i=0;i<7;i++) el('ellipse',{cx:c.M.X(8.0), cy:c.M.Y(1.6 + i*0.5), rx:c.M.S(0.7), ry:c.M.S(0.2), fill:'none', stroke:GREEN,'stroke-width':2.5}, c.svg);
+       label(c, 0.6,6.6, 'N₁', {fs:14, color:GOLD}); label(c, 9.0,6.6, 'N₂', {fs:14, color:GREEN});
+       arrow(c, 3.4,5.8, 6.6,5.8, {color:BLUE, w:2.5, label:'Φ', fs:13});
+     }
+        },
+        { map:6, title:"Checks",
+          think:"Check X_L and X_C at ω → 0 and ω → ∞.",
+          model:"DC: inductor = wire, capacitor = open. High ω: the reverse ✓.",
+          pose:"think", solo:true,
+          say:"Checks. At zero frequency, steady DC, X L is zero, so an inductor is just a wire, and X C is infinite, so a capacitor blocks current: exactly what we found for DC circuits after a long time. At very high frequency the roles swap: the inductor blocks and the capacitor conducts. Units: omega L is per second times volt seconds per amp, volts per amp, ohms. One over omega C is ohms too. At resonance Z equals R and the power factor is one, so the source delivers maximum power. And for R equals zero at resonance, Z would be zero and the current infinite, a reminder that real circuits always have some resistance.",
+          board:[
+            {label:"Low frequency", tex:"\\omega\\to 0:\\ X_L\\to 0,\\ X_C\\to\\infty\\;\\checkmark"},
+            {label:"Units", tex:"[\\omega L] = \\mathrm{s^{-1}}\\cdot\\mathrm{V\\,s/A} = \\Omega\\;\\checkmark"},
+            {label:"Chapter in one line", text:"v = L di/dt and q = Cv, plus phasor addition, give every AC result.", kind:"key"}
+          ],
+          action(c){
+       dFlow(c, ['X_L = ωL (leads), X_C = 1/ωC (lags)','Z = √(R² + (X_L − X_C)²)','resonance: ω₀ = 1/√(LC)','rms = peak/√2','⟨P⟩ = V_rms I_rms cos φ','transformer: V₂/V₁ = N₂/N₁']);
      }
         },
       ]
@@ -1936,8 +2093,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2029,7 +2187,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2038,7 +2196,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

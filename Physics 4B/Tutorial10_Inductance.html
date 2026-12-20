@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -879,6 +880,32 @@
       return dots;
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -1013,6 +1040,135 @@
        arrow(c, 8.0,4.9, 9.3,4.9, {color:GREEN, w:2, head:7});
        arrow(c, 9.3,4.5, 8.0,4.5, {color:GREEN, w:2, head:7});
        label(c, 7.5,2.1, 'sloshing at ω₀ = 1/√LC', {fs:11.5, color:'#2E7D4F', italic:true});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving inductance, RL transients and LC oscillations",
+      problem:"Professor Ahsan derives the self-inductance of a solenoid, the back EMF −L dI/dt, the current growth in an RL circuit, the stored energy ½LI² and magnetic energy density B²/2μ₀, and the natural frequency of an LC circuit.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Define L","Solenoid L","RL growth","Energy","Energy density","LC","Checks"],
+      steps:[
+        { map:0, title:"Self-inductance and back EMF",
+          think:"A coil's own current makes flux through itself. What happens when the current changes?",
+          model:"NΦ = LI ⇒ ℰ = −L dI/dt.",
+          pose:"talk", solo:true,
+          say:"A coil carrying current I creates a magnetic field, and that field threads the coil's own turns. The total flux linkage, N times the flux through one turn, is proportional to the current, because B is proportional to I. Call the proportionality constant the self-inductance L: N Phi equals L I. Now let the current change. By Faraday's law the coil develops an EMF equal to minus d d t of N Phi, which is minus L d I d t. This back EMF opposes the change in current, as Lenz requires: an inductor resists sudden changes in current, the way mass resists sudden changes in velocity. The unit is the henry, a volt second per amp.",
+          board:[
+            {label:"Definition", tex:"N\\Phi_B = LI"},
+            {tex:"\\mathcal E_L = -\\frac{d(N\\Phi_B)}{dt} = -L\\frac{dI}{dt}", kind:"key"},
+            {label:"Analogy", text:"L resists changes in I, as mass resists changes in v.", kind:"note"}
+          ],
+          action(c){
+       for(let i=0;i<7;i++){ el('ellipse',{cx:c.M.X(2.0 + i*1.0), cy:c.M.Y(3.3), rx:c.M.S(0.45), ry:c.M.S(1.6), fill:'none', stroke:GOLD,'stroke-width':2.5}, c.svg); }
+       [2.7,3.3,3.9].forEach(y => arrow(c, 0.6,y, 9.8,y, {color:BLUE, w:1.6, head:7}));
+       label(c, 9.6,4.6, 'B ∝ I', {fs:13, color:BLUE});
+       label(c, 5.0,6.4, 'its own flux: NΦ = LI', {fs:13, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:1, title:"Inductance of a solenoid",
+          think:"B = μ₀(N/l)I inside. Multiply by area and by N, then divide by I.",
+          model:"L = μ₀N²A/l.",
+          pose:"write", solo:true,
+          say:"Compute L for a long solenoid of N turns, length l, and cross-sectional area A. From Ampère's law, the field inside is mu nought n I, with n equal to N over l. The flux through one turn is that field times A: mu nought N I A over l. Multiply by N for all the turns: mu nought N squared I A over l. Divide by I: L equals mu nought N squared A over l. The current cancelled, so L depends only on geometry, like capacitance. Notice the N squared: doubling the turns doubles the field and doubles the number of turns it links. Filling the core with iron multiplies L by the iron's relative permeability, often by thousands.",
+          board:[
+            {label:"Field and flux", tex:"B = \\mu_0\\frac Nl I,\\qquad N\\Phi_B = N\\cdot\\mu_0\\frac Nl I\\cdot A"},
+            {tex:"L = \\frac{N\\Phi_B}{I} = \\frac{\\mu_0 N^2 A}{l}", kind:"key"},
+            {label:"Why N²", text:"N turns make the field; N turns link it.", kind:"note"}
+          ],
+          action(c){
+       for(let i=0;i<7;i++){ el('ellipse',{cx:c.M.X(2.0 + i*1.0), cy:c.M.Y(3.3), rx:c.M.S(0.45), ry:c.M.S(1.6), fill:'none', stroke:GOLD,'stroke-width':2.5}, c.svg); }
+       arrow(c, 1.6,0.9, 8.4,0.9, {color:DIMC, w:2, label:'l', fs:13, at:'mid', side:-1});
+       label(c, 9.4,3.3, 'A', {fs:14, color:CHALKC});
+       label(c, 5.0,6.4, 'N turns', {fs:13, color:GOLD, anchor:'middle'});
+     }
+        },
+        { map:2, title:"Current growth in an RL circuit",
+          think:"Loop rule: ℰ − IR − L dI/dt = 0. Separate variables.",
+          model:"I = (ℰ/R)(1 − e^(−t/τ)), τ = L/R.",
+          pose:"write", solo:true,
+          say:"Connect a battery of EMF epsilon, a resistor R and an inductor L in series and close the switch. Around the loop: epsilon minus I R minus L d I d t equals zero. Rearrange: d I d t equals, epsilon over R minus I, times R over L. Separate variables: d I over epsilon over R minus I equals R over L d t. Integrate from zero current at time zero: minus the natural log of one minus I R over epsilon equals R t over L. Exponentiate: I equals epsilon over R, times one minus e to the minus R t over L. The current rises smoothly to its final value epsilon over R, with time constant L over R. Unlike a capacitor, an inductor starts as an open circuit and ends as a plain wire.",
+          board:[
+            {label:"Loop rule", tex:"\\mathcal E - IR - L\\frac{dI}{dt} = 0"},
+            {label:"Separate", tex:"\\int_0^I\\frac{dI'}{\\mathcal E/R - I'} = \\int_0^t\\frac RL\\,dt'"},
+            {tex:"I(t) = \\frac{\\mathcal E}{R}\\left(1 - e^{-t/\\tau}\\right),\\qquad \\tau = \\frac LR", kind:"key"}
+          ],
+          action(c){
+       dAxes(c, 't', 'I');
+       dashLine(c, 0,5.6, 10,5.6, {});
+       plotCurve(c, t => 5.6*(1 - Math.exp(-t/2.2)), 0, 10, {color:GREEN, w:3.5});
+       label(c, 8.6,6.1, 'ℰ/R', {fs:13, color:CHALKC});
+       dashLine(c, 2.2,0, 2.2,3.54, {});
+       label(c, 2.2,-0.55, 'L/R', {fs:12, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:3, title:"Energy stored in an inductor",
+          think:"The power delivered to the inductor is I × L dI/dt. Integrate from 0 to I.",
+          model:"U = ½LI².",
+          pose:"write", solo:true,
+          say:"While the current grows, the battery pushes charge through the inductor against its back EMF, which takes power: the current times L d I d t. Over a short time, the energy delivered is L I d I. Integrate from zero current up to the final current I: the stored energy is one half L I squared. Compare one half C V squared for a capacitor, and one half m v squared for a mass: inductance plays the role of mass, current the role of velocity. When the circuit is switched off, this energy must go somewhere. With no path, the inductor drives the voltage as high as it takes to keep current flowing for a moment, which is why switches spark when breaking inductive circuits.",
+          board:[
+            {label:"Power into L", tex:"P = I\\cdot L\\frac{dI}{dt} \\;\\Rightarrow\\; dU = LI\\,dI"},
+            {tex:"U = \\int_0^I LI'\\,dI' = \\tfrac12 LI^2", kind:"key"},
+            {label:"Twins", text:"½LI² ↔ ½mv² ↔ ½CV²", kind:"note"}
+          ],
+          action(c){
+       dAxes(c, 'I', 'LI');
+       dShadeUnder(c, i => 0.6*i, 0, 9, 'rgba(142,210,155,.3)');
+       plotCurve(c, i => 0.6*i, 0, 9.6, {color:GREEN, w:3.5});
+       label(c, 6.6,1.4, 'area = ½LI²', {fs:13, color:CHALKC});
+     }
+        },
+        { map:4, title:"Where the energy lives: B²/2μ₀",
+          think:"Write ½LI² for a solenoid in terms of B and the volume Al.",
+          model:"U = (B²/2μ₀)(Al) ⇒ u_B = B²/2μ₀.",
+          pose:"write", solo:true,
+          say:"Just as for the capacitor, ask where the energy is. Put the solenoid's inductance, mu nought N squared A over l, into one half L I squared. Then replace I using B equals mu nought N I over l, so I equals B l over mu nought N. The N's and most of the l's cancel, leaving B squared over two mu nought, times A l. A l is the volume inside the solenoid, where the field lives. So the magnetic energy density is B squared over two mu nought. Put it beside the electric energy density, one half epsilon nought E squared: every field stores energy in the space it occupies. In an electromagnetic wave, we will find these two densities are exactly equal.",
+          board:[
+            {label:"Substitute", tex:"U = \\tfrac12\\cdot\\frac{\\mu_0N^2A}{l}\\left(\\frac{Bl}{\\mu_0 N}\\right)^2 = \\frac{B^2}{2\\mu_0}\\,(Al)"},
+            {tex:"u_B = \\frac{B^2}{2\\mu_0}", kind:"key"},
+            {label:"Companion", tex:"u_E = \\tfrac12\\varepsilon_0E^2"}
+          ],
+          action(c){
+       for(let i=0;i<7;i++){ el('ellipse',{cx:c.M.X(2.0 + i*1.0), cy:c.M.Y(3.3), rx:c.M.S(0.45), ry:c.M.S(1.6), fill:'none', stroke:GOLD,'stroke-width':2}, c.svg); }
+       dPoly(c, [[1.6,1.7],[8.4,1.7],[8.4,4.9],[1.6,4.9]], {fill:'rgba(127,184,232,.25)'});
+       label(c, 5.0,5.9, 'u = B²/2μ₀', {fs:15, color:CHALKC, anchor:'middle'});
+       label(c, 5.0,0.4, 'volume Al', {fs:12, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:5, title:"The LC circuit oscillates",
+          think:"Loop rule with no resistor: −L dI/dt − q/C = 0 and I = dq/dt. Compare with ẍ = −ω²x.",
+          model:"q̈ = −q/LC ⇒ ω = 1/√(LC).",
+          pose:"write", solo:true,
+          say:"Connect a charged capacitor directly across an inductor. The loop rule: minus L d I d t minus q over C equals zero, with I equals d q d t. So L times the second derivative of q equals minus q over C, or q double-dot equals minus one over L C times q. That is exactly the simple harmonic oscillator equation, with q in place of x. The solution is q equals Q cos omega t, with omega equals one over the square root of L C. Energy sloshes back and forth: one half q squared over C in the capacitor's electric field, one half L I squared in the inductor's magnetic field, the total constant. It is a mass on a spring, made of fields: L is the mass, one over C the spring constant.",
+          board:[
+            {label:"Loop rule", tex:"L\\ddot q + \\frac qC = 0 \\;\\Rightarrow\\; \\ddot q = -\\frac{1}{LC}q"},
+            {tex:"q = Q\\cos\\omega t,\\qquad \\omega = \\frac{1}{\\sqrt{LC}}", kind:"key"},
+            {label:"Energy", tex:"\\frac{q^2}{2C} + \\tfrac12LI^2 = \\frac{Q^2}{2C} = \\text{const}", kind:"answer"}
+          ],
+          action(c){
+       el('line',{x1:c.M.X(-0.5),y1:c.M.Y(3.3),x2:c.M.X(10.6),y2:c.M.Y(3.3),stroke:DIMC,'stroke-width':2},c.svg);
+       plotCurve(c, t => 3.3 + 2.6*Math.cos(t*1.1), 0, 10, {color:BLUE, w:3.5, N:100});
+       plotCurve(c, t => 3.3 - 2.0*Math.sin(t*1.1), 0, 10, {color:GREEN, w:2.5, dash:'5,4', N:100});
+       label(c, 0.3,6.3, 'q(t)', {fs:13, color:BLUE});
+       label(c, 2.0,0.8, 'I(t)', {fs:13, color:GREEN});
+     }
+        },
+        { map:6, title:"Checks",
+          think:"Check the units of L/R and 1/√(LC).",
+          model:"H/Ω = s ✓; 1/√(H·F) = 1/s ✓.",
+          pose:"think", solo:true,
+          say:"Checks. A henry is a volt second per amp; an ohm is a volt per amp; so L over R is seconds. A henry times a farad is volt seconds per amp times coulombs per volt, which is seconds squared; so one over root L C is per second. In the RL solution, at time zero the current is zero, because the inductor refuses a sudden change; after a long time it is epsilon over R, the inductor having become a plain wire. Both correct. And the LC solution matches the mass on a spring exactly, under the dictionary q to x, L to m, one over C to k. Every formula in this chapter came from Faraday's law applied to a circuit's own field.",
+          board:[
+            {label:"Units", tex:"\\left[\\frac LR\\right] = \\frac{\\mathrm{V\\,s/A}}{\\mathrm{V/A}} = \\mathrm s\\;\\checkmark\\qquad [LC] = \\mathrm{s^2}\\;\\checkmark"},
+            {label:"RL limits", tex:"I(0) = 0,\\quad I(\\infty) = \\frac{\\mathcal E}{R}\\;\\checkmark"},
+            {label:"Dictionary", text:"q ↔ x, L ↔ m, 1/C ↔ k, I ↔ v.", kind:"key"}
+          ],
+          action(c){
+       dFlow(c, ['NΦ = LI ⇒ ℰ = −L dI/dt','solenoid: μ₀N²A/l','RL: (ℰ/R)(1 − e^(−Rt/L))','U = ½LI²','u_B = B²/2μ₀','LC: ω = 1/√(LC)']);
      }
         },
       ]
@@ -1971,8 +2127,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2064,7 +2221,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2073,7 +2230,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

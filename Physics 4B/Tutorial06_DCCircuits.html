@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -882,6 +883,32 @@
       return dots;
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -1026,6 +1053,147 @@
          label(c, 3.0, y, (i+1)+'. '+sq, {fs:14.5, color:'#7A5A28'});
          if(i<4) arrow(c, 2.35, y-0.35, 2.35, y-1.1, {color:GOLD, w:2, head:7});
        });
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving the rules of DC circuits",
+      problem:"Professor Ahsan derives the terminal voltage of a real battery, the series and parallel resistor rules, Kirchhoff's rules from charge and energy conservation, the maximum-power-transfer condition, and the charging and discharging of an RC circuit by solving its differential equation.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Terminal V","Combinations","Kirchhoff","Max power","RC charging","Discharging","Checks"],
+      steps:[
+        { map:0, title:"EMF and terminal voltage",
+          think:"A real battery is an ideal EMF in series with an internal resistance r. Walk across it.",
+          model:"V_ab = ε − Ir.",
+          pose:"write", solo:true,
+          say:"A battery's EMF, epsilon, is the work per unit charge done by its chemistry to push charge from the negative to the positive terminal. A real battery also has some internal resistance r. Model it as an ideal EMF in series with r. Walk through it from the negative to the positive terminal, in the direction of the current I: the EMF raises the potential by epsilon, and the internal resistance lowers it by I r. So the terminal voltage is epsilon minus I r. With no current, the terminals show the full EMF. With a heavy load, the terminal voltage sags, which is why the headlights dim when you start the car.",
+          board:[
+            {label:"Walk across the battery", tex:"V_{ab} = \\varepsilon - Ir", kind:"key"},
+            {label:"With an external R", tex:"\\varepsilon - Ir - IR = 0 \\;\\Rightarrow\\; I = \\frac{\\varepsilon}{R + r}"},
+            {label:"Open circuit", text:"I = 0 ⇒ terminals read the full EMF.", kind:"note"}
+          ],
+          action(c){
+       dPoly(c, [[0.6,1.6],[6.0,1.6],[6.0,5.4],[0.6,5.4]], {stroke:DIMC, dash:'6,4'});
+       dLine(c, [[1.4,3.9],[1.4,2.9]], {color:CHALKC, w:3}); dLine(c, [[1.8,3.7],[1.8,3.1]], {color:CHALKC, w:5});
+       label(c, 1.6,4.5, 'ε', {fs:15, color:GOLD, anchor:'middle'});
+       const z = [[2.8,3.4]]; for(let i=1;i<=6;i++) z.push([2.8 + i*0.4, 3.4 + (i%2 ? 0.35 : -0.35)]); z.push([5.2,3.4]);
+       dLine(c, z, {color:GOLD, w:2.5}); dLine(c, [[1.8,3.4],[2.8,3.4]], {color:CHALKC, w:2}); dLine(c, [[5.2,3.4],[7.4,3.4]], {color:CHALKC, w:2}); dLine(c, [[-0.2,3.4],[1.4,3.4]], {color:CHALKC, w:2});
+       label(c, 4.0,4.4, 'r', {fs:14, color:GOLD, anchor:'middle', italic:true});
+       label(c, -0.4,2.6, 'a', {fs:13, color:CHALKC}); label(c, 7.6,2.6, 'b', {fs:13, color:CHALKC});
+       label(c, 3.3,0.8, 'real battery', {fs:12, color:CHALKC, italic:true, anchor:'middle'});
+     }
+        },
+        { map:1, title:"Series and parallel resistors",
+          think:"Series: same current, voltages add. Parallel: same voltage, currents add.",
+          model:"Series: R = ΣRᵢ. Parallel: 1/R = Σ1/Rᵢ.",
+          pose:"write", solo:true,
+          say:"Resistors in series carry the same current, since charge has nowhere else to go. Their voltages add: V equals I R one plus I R two. Divide by I: the equivalent resistance is R one plus R two. Resistors in parallel share the same voltage, since their ends are joined. Their currents add: I equals V over R one plus V over R two. Divide by V: one over R equals one over R one plus one over R two. Notice the parallel combination is always smaller than the smallest branch: adding a path can only make it easier for current to flow. These rules are exactly the reverse of the capacitor rules, because capacitance is Q over V while resistance is V over I.",
+          board:[
+            {label:"Series: same I", tex:"V = IR_1 + IR_2 \\Rightarrow R_{\\rm eq} = R_1 + R_2", kind:"key"},
+            {label:"Parallel: same V", tex:"I = \\frac{V}{R_1} + \\frac{V}{R_2} \\Rightarrow \\frac{1}{R_{\\rm eq}} = \\frac{1}{R_1} + \\frac{1}{R_2}", kind:"key"},
+            {label:"Parallel", text:"R_eq is smaller than the smallest branch.", kind:"note"}
+          ],
+          action(c){
+       const res = (x0,y,len) => { const z = [[x0,y]]; for(let i=1;i<=6;i++) z.push([x0 + i*len/7, y + (i%2 ? 0.3 : -0.3)]); z.push([x0+len,y]); dLine(c, z, {color:GOLD, w:2.5}); };
+       dLine(c, [[0.2,5.6],[1.0,5.6]], {color:CHALKC}); res(1.0,5.6,2.2); dLine(c, [[3.2,5.6],[4.4,5.6]], {color:CHALKC}); res(4.4,5.6,2.2); dLine(c, [[6.6,5.6],[7.6,5.6]], {color:CHALKC});
+       label(c, 4.0,6.6, 'series', {fs:12, color:CHALKC, anchor:'middle'});
+       dLine(c, [[0.2,2.4],[1.6,2.4],[1.6,3.2],[2.4,3.2]], {color:CHALKC}); dLine(c, [[1.6,2.4],[1.6,1.6],[2.4,1.6]], {color:CHALKC});
+       res(2.4,3.2,2.2); res(2.4,1.6,2.2);
+       dLine(c, [[4.6,3.2],[5.4,3.2],[5.4,1.6],[4.6,1.6]], {color:CHALKC}); dLine(c, [[5.4,2.4],[7.6,2.4]], {color:CHALKC});
+       label(c, 3.5,0.6, 'parallel', {fs:12, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:2, title:"Kirchhoff's rules from conservation laws",
+          think:"Why must currents into a junction balance? Why must voltages around a loop sum to zero?",
+          model:"Junction: charge conservation. Loop: V is single-valued (E is conservative).",
+          pose:"point", solo:true,
+          say:"Kirchhoff's two rules are not new physics; they are conservation laws in circuit clothing. The junction rule: in a steady state, charge cannot pile up at a junction, so the total current flowing in must equal the total flowing out. That is conservation of charge. The loop rule: go around any closed loop and add up the potential changes: rises across EMFs, drops across resistors in the direction of current. You return to the same point, and the potential is a single-valued function of position because the electrostatic field is conservative. So the sum must be zero, which is energy conservation per unit charge. With these two rules, any network of batteries and resistors can be solved.",
+          board:[
+            {label:"Junction (charge conservation)", tex:"\\sum I_{\\rm in} = \\sum I_{\\rm out}", kind:"key"},
+            {label:"Loop (V single-valued)", tex:"\\oint dV = \\sum\\varepsilon - \\sum IR = 0", kind:"key"},
+            {label:"Sign rule", text:"Crossing R along I: −IR. Crossing a battery − to +: +ε.", kind:"warn"}
+          ],
+          action(c){
+       circleAt(c, 2.6,3.4, 0.2, {fill:GOLD, stroke:GOLD});
+       arrow(c, 0.2,5.4, 2.4,3.6, {color:GREEN, w:2.5, label:'I₁', fs:12});
+       arrow(c, 0.2,1.4, 2.4,3.2, {color:GREEN, w:2.5, label:'I₂', fs:12, side:-1});
+       arrow(c, 2.8,3.4, 5.2,3.4, {color:RED, w:2.5, label:'I₁ + I₂', fs:12});
+       dPoly(c, [[6.2,1.0],[9.8,1.0],[9.8,5.8],[6.2,5.8]], {stroke:CHALKC, w:2});
+       arc(c, 8.0,3.4, 1.3, 30, 330, {color:BLUE});
+       label(c, 8.0,3.2, 'ΣΔV = 0', {fs:13, color:BLUE, anchor:'middle'});
+     }
+        },
+        { map:3, title:"Maximum power to the load",
+          think:"Power to R is P = ε²R/(R + r)². Differentiate with respect to R and set to zero.",
+          model:"dP/dR = 0 ⇒ R = r; P_max = ε²/4r.",
+          pose:"write", solo:true,
+          say:"Connect a load R to a battery with EMF epsilon and internal resistance r. The current is epsilon over R plus r, so the power delivered to the load is I squared R: epsilon squared R over R plus r squared. Too small an R and the load gets a big current but little voltage; too large and the current starves. Find the optimum by differentiating with respect to R. Using the quotient rule, the numerator of the derivative is epsilon squared times, R plus r squared minus two R times R plus r. Set it to zero and divide by R plus r: R plus r equals two R, so R equals r. The load should match the internal resistance. Then the maximum power is epsilon squared over four r, and the efficiency is only fifty percent.",
+          board:[
+            {label:"Power in the load", tex:"P(R) = I^2R = \\frac{\\varepsilon^2R}{(R + r)^2}"},
+            {label:"Maximise", tex:"\\frac{dP}{dR} = \\varepsilon^2\\frac{(R + r) - 2R}{(R + r)^3} = 0"},
+            {tex:"R = r,\\qquad P_{\\max} = \\frac{\\varepsilon^2}{4r}", kind:"key"}
+          ],
+          action(c){
+       dAxes(c, 'R', 'P');
+       plotCurve(c, R => 24*R/((R+2.5)*(R+2.5)), 0, 10.2, {color:GOLD, w:3.5});
+       dashLine(c, 2.5,0, 2.5,2.4, {});
+       label(c, 2.5,-0.55, 'R = r', {fs:12, color:CHALKC, anchor:'middle'});
+       label(c, 3.2,2.9, 'ε²/4r', {fs:13, color:GOLD});
+     }
+        },
+        { map:4, title:"Charging a capacitor through a resistor",
+          think:"Loop rule: ε − iR − q/C = 0 with i = dq/dt. Separate variables.",
+          model:"q = Cε(1 − e^(−t/RC)), i = (ε/R)e^(−t/RC).",
+          pose:"write", solo:true,
+          say:"Close a switch connecting an EMF epsilon, a resistor R, and an uncharged capacitor C in series. Apply the loop rule at any instant: epsilon minus i R minus q over C equals zero, and the current is the rate at which charge builds up, d q d t. Rearrange: d q d t equals, C epsilon minus q, over R C. Separate: d q over C epsilon minus q equals d t over R C. Integrate from zero charge at time zero: minus the natural log of, C epsilon minus q over C epsilon, equals t over R C. Exponentiate: q equals C epsilon times one minus e to the minus t over R C. Differentiate for the current: epsilon over R times e to the minus t over R C. The time constant R C sets the scale; after five of them the capacitor is over ninety-nine percent charged.",
+          board:[
+            {label:"Loop rule", tex:"\\varepsilon - R\\frac{dq}{dt} - \\frac qC = 0 \\;\\Rightarrow\\; \\frac{dq}{C\\varepsilon - q} = \\frac{dt}{RC}"},
+            {label:"Integrate, q(0) = 0", tex:"q(t) = C\\varepsilon\\left(1 - e^{-t/RC}\\right)", kind:"key"},
+            {label:"Current", tex:"i(t) = \\frac{dq}{dt} = \\frac{\\varepsilon}{R}e^{-t/RC},\\qquad \\tau = RC", kind:"key"}
+          ],
+          action(c){
+       dAxes(c, 't', '');
+       plotCurve(c, t => 5.6*(1 - Math.exp(-t/2.2)), 0, 10, {color:BLUE, w:3.5});
+       plotCurve(c, t => 5.6*Math.exp(-t/2.2), 0, 10, {color:GOLD, w:3});
+       dashLine(c, 0,5.6, 10,5.6, {});
+       label(c, 8.4,6.1, 'q → Cε', {fs:13, color:BLUE});
+       label(c, 1.6,6.4, 'i: ε/R at start', {fs:12, color:GOLD});
+       dashLine(c, 2.2,0, 2.2,3.54, {});
+       label(c, 2.2,-0.55, 'RC', {fs:12, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:5, title:"Discharging, and where the energy went",
+          think:"Remove the battery: −iR − q/C = 0. Then compare the battery's work with the capacitor's stored energy.",
+          model:"q = Q₀e^(−t/RC). Charging: battery gives Cε², capacitor keeps ½Cε², R burns ½Cε².",
+          pose:"write", solo:true,
+          say:"Now remove the battery and let the charged capacitor discharge through R. The loop rule becomes minus i R minus q over C equals zero, with i equals d q d t. Separating, d q over q equals minus d t over R C, so q equals Q nought e to the minus t over R C: a pure exponential decay with the same time constant. One more derivation, an energy audit of charging. The battery pushed total charge C epsilon through its EMF, doing work C epsilon squared. The capacitor ends with one half C epsilon squared. The difference, one half C epsilon squared, became heat in the resistor: integrate i squared R over all time and you get exactly that, whatever the value of R. Charging through a resistor always wastes half.",
+          board:[
+            {label:"Discharge", tex:"R\\frac{dq}{dt} = -\\frac qC \\;\\Rightarrow\\; q = Q_0\\,e^{-t/RC}", kind:"key"},
+            {label:"Energy audit (charging)", tex:"W_{\\rm batt} = C\\varepsilon^2,\\quad U_C = \\tfrac12C\\varepsilon^2,\\quad \\int_0^\\infty i^2R\\,dt = \\tfrac12C\\varepsilon^2"},
+            {label:"Surprise", text:"Exactly half is lost as heat, for any R.", kind:"warn"}
+          ],
+          action(c){
+       dAxes(c, 't', 'q');
+       plotCurve(c, t => 5.6*Math.exp(-t/2.2), 0, 10, {color:BLUE, w:3.5});
+       label(c, 0.6,6.2, 'Q₀', {fs:13, color:BLUE});
+       label(c, 5.8,2.4, 'Q₀e^(−t/RC)', {fs:13, color:BLUE});
+     }
+        },
+        { map:6, title:"Checks",
+          think:"Check the RC solution at t = 0 and t → ∞, and the units of RC.",
+          model:"t = 0: q = 0, i = ε/R ✓. t → ∞: q = Cε, i = 0 ✓. [RC] = s ✓.",
+          pose:"think", solo:true,
+          say:"Checks. At the instant the switch closes, the capacitor is uncharged and acts like a plain wire, so the current should be epsilon over R; the formula agrees. After a long time, the capacitor is full, no current flows, and the whole EMF sits across it: q equals C epsilon. Agreed. Units of R C: ohms times farads is volts per amp times coulombs per volt, coulombs per amp, which is seconds. A time, as needed. Kirchhoff's rules applied to two resistors in series give back R one plus R two, so everything is consistent. And the maximum-power result, R equals r, is why audio amplifiers and antennas are designed with matched impedances.",
+          board:[
+            {label:"Limits", tex:"t = 0:\\ i = \\frac{\\varepsilon}{R}\\;\\checkmark\\qquad t\\to\\infty:\\ q = C\\varepsilon\\;\\checkmark"},
+            {label:"Units", tex:"[RC] = \\frac{\\mathrm V}{\\mathrm A}\\cdot\\frac{\\mathrm C}{\\mathrm V} = \\mathrm s\\;\\checkmark"},
+            {label:"Chapter in one line", text:"Charge conservation + single-valued V ⇒ every circuit result.", kind:"key"}
+          ],
+          action(c){
+       dFlow(c, ['real battery: V = ε − Ir','series R add; parallel 1/R add','Kirchhoff = conservation laws','max power: R = r','RC: q = Cε(1 − e^(−t/RC))','discharge: Q₀e^(−t/RC)']);
      }
         },
       ]
@@ -2038,8 +2206,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2131,7 +2300,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2140,7 +2309,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];
