@@ -961,11 +961,11 @@
         },
         { map:2, title:"RL by incantation",
           think:"At t = 0⁺ and t → ∞, what is the inductor?",
-          model:"Current held (open if zero); then a wire. τ = L/R_seen — R in the denominator.",
+          model:"Current held (open if zero); then a wire. τ = L/R from the loop equation — R in the denominator.",
           pose:"point", solo:true,
           say:"RL circuits, by the dual incantations: just after switching, the inductor's current holds its previous value — zero if it carried nothing, making it momentarily an OPEN circuit. Long after, d-I d-t dies and the ideal inductor is a plain WIRE. Between the endpoints, the exponential bridge with tau equals L over R — and mind the DENOMINATOR: big resistance means FAST decay, opposite to R C.",
           board:[
-            {label:"The transients", tex:"I(t) = \\frac{\\varepsilon}{R}\\big(1-e^{-t/\\tau}\\big)\\ \\text{or}\\ I_0e^{-t/\\tau}, \\qquad \\tau = \\frac{L}{R_{\\rm eq}}", kind:"key"},
+            {label:"The transients", tex:"I(t) = \\frac{\\varepsilon}{R}\\big(1-e^{-t/\\tau}\\big)\\ \\text{or}\\ I_0e^{-t/\\tau}, \\qquad \\tau = \\frac{L}{R}\\ \\text{(from the loop equation)}", kind:"key"},
             {label:"The endpoints", text:"t = 0⁺: I_L held (open if zero). t → ∞: wire. R in the DENOMINATOR.", kind:"key"}
           ],
           action(c){
@@ -1434,11 +1434,11 @@ diff:"Challenging",
         },
         { map:1, title:"Part (a): just after closing",
           think:"I_L was zero — so where must the current detour?",
-          model:"Through R₁ and R₂ in series: 1.0 A each.",
+          model:"Junction: I_L = 0 ⇒ R₁ and R₂ carry the same I; loop: 12 − 4I − 8I = 0 ⇒ 1.0 A.",
           pose:"point",
-          say:"For part a, just after closing. I-L was zero and must remain zero for the instant — the inductor branch is shut. The current detours through R-one and R-two in SERIES: 12 over 12 — one ampere through each. 'Zero and must remain zero for the instant' — that is the entire etiquette of inductors at switching time, the mirror image of a capacitor's insistence that its VOLTAGE cannot jump.",
-          board:[
-            {label:"The detour", tex:"t=0^+:\\ I_L = 0;\\quad I_{R_1} = I_{R_2} = \\frac{\\varepsilon}{R_1+R_2} = \\frac{12}{12} = 1.0\\ \\mathrm A", kind:"answer"}
+          say:"For part a, just after closing. I L was zero and must remain zero for the instant: the inductor branch carries nothing. The junction rule at the node then says R one and R two carry the same current, I. Walk the loop through the battery, R one and R two: 12 minus 4 I minus 8 I equals zero, so I is one ampere through each. Zero and must remain zero for the instant: that is the entire etiquette of inductors at switching time, the mirror image of a capacitor's insistence that its VOLTAGE cannot jump.",
+          board:[{"label": "Junction (I_L = 0)", "tex": "t=0^+:\\ I_L = 0 \\Rightarrow I_{R_1} = I_{R_2} = I", "kind": "key"},
+            {"label": "Loop through R₁, R₂", "tex": "12 - 4.0\\,I - 8.0\\,I = 0 \\Rightarrow I = 1.0\\ \\mathrm A", "kind": "answer"}
           ],
           action(c){
        currentDots(c, [[0,3.6],[5.8,3.6],[5.8,0],[0,0],[0,3.6]], 6, 3600);
@@ -1446,11 +1446,11 @@ diff:"Challenging",
         },
         { map:2, title:"Part (b): the long run",
           think:"An ideal L relaxed into a wire does what to R₂?",
-          model:"Shorts it: I_R₂ = 0, I_L = 3.0 A.",
+          model:"Inner loop: 8I_R₂ = L dI/dt = 0 ⇒ I_R₂ = 0; outer loop ⇒ I_L = 3.0 A.",
           pose:"write",
-          say:"For part b, the long run. The ideal inductor relaxes into a wire — and a wire in parallel with R-two SHORTS it: no volts across R-two, no current through it. Everything flows battery, R-one, inductor: 12 over 4 — 3 amperes. The inductor has gone from roadblock to expressway.",
-          board:[
-            {label:"Steady state", tex:"t\\to\\infty:\\ V_{R_2} = 0 \\Rightarrow I_{R_2} = 0;\\quad I_{R_1} = I_L = \\frac{\\varepsilon}{R_1} = 3.0\\ \\mathrm A", kind:"answer"}
+          say:"For part b, the long run. The current has stopped changing, so the inductor's voltage, L d I by d t, is zero. The inner loop through R two and the inductor then says 8 times I R two equals zero: no current through R two. The junction rule sends everything from R one into the inductor, and the outer loop, battery, R one, inductor, gives 12 minus 4 I equals zero: 3 amperes. The inductor has gone from roadblock to expressway.",
+          board:[{"label": "Inner loop", "tex": "t\\to\\infty:\\ I_{R_2}R_2 - L\\frac{dI_L}{dt} = 0,\\ \\frac{dI_L}{dt} = 0 \\Rightarrow I_{R_2} = 0", "kind": "key"},
+            {"label": "Junction, outer loop", "tex": "I_{R_1} = I_L:\\quad 12 - 4.0\\,I_L = 0 \\Rightarrow I_L = 3.0\\ \\mathrm A", "kind": "answer"}
           ],
           action(c){
        currentDots(c, [[0,3.6],[8.2,3.6],[8.2,0],[0,0],[0,3.6]], 6, 3600, BLUE);
@@ -1460,10 +1460,9 @@ diff:"Challenging",
           think:"3 A must continue — through what, at what cost?",
           model:"Through R₂: V = 24 V, twice the battery!",
           pose:"point",
-          say:"Part c — now REOPEN the switch, and here is the sting. The battery and R-one vanish, but the inductor's 3 amperes CANNOT stop instantly — the current must flow SOMEWHERE, and its only remaining path is up through R-two. Three amperes through 8 ohms: TWENTY-FOUR volts across R-two, instantly — twice the battery that built the current in the first place.",
-          board:[
-            {label:"The spike", tex:"\\text{Reopen: } I_L = 3.0\\ \\mathrm A \\text{ must continue} \\Rightarrow V_{R_2} = I_LR_2 = (3.0)(8.0) = 24\\ \\mathrm V", kind:"key"},
-            {label:"Twice the source", text:"Twice the battery voltage — from a 12 V source! The inductive spike.", kind:"warn"}
+          say:"Part c: now REOPEN the switch, and here is the sting. The battery and R one leave the circuit, but the inductor's 3 amperes CANNOT stop instantly. The junction rule leaves it only one path: the single loop through R two. Three amperes through 8 ohms: TWENTY-FOUR volts across R two, instantly, twice the battery that built the current in the first place.",
+          board:[{"label": "The spike", "tex": "\\text{Reopen: one loop } (L, R_2),\\ I_{R_2} = I_L = 3.0\\ \\mathrm A \\Rightarrow V_{R_2} = (3.0)(8.0) = 24\\ \\mathrm V", "kind": "key"},
+            {"label": "Twice the source", "text": "Twice the battery voltage, from a 12 V source! The inductive spike.", "kind": "warn"}
           ],
           action(c){
        /* I_L cannot reverse at the reopen instant: it continues DOWN through L, back UP through R2 */
@@ -1475,12 +1474,11 @@ diff:"Challenging",
           think:"Scale R₂ up — what does the spike do?",
           model:"Scales with it: kilovolts from 12 V. τ = 5 ms decay; exact dual of T6 Ex5 ✓.",
           pose:"excited",
-          say:"That spike is why switch contacts arc and why every relay coil wears a protective diode — make R-two large and the spike scales with it, kilovolts from a torch battery. The decay: tau equals L over R-two — 5 milliseconds — and the 3 amperes dies exponentially through the resistor. The check is the duality itself: set this beside Tutorial 6's capacitor network and every sentence maps — V-C to I-L, wire to open, charge to current. Two components, one theory, mirrored.",
-          board:[
-            {label:"The decay", tex:"\\tau = \\frac{L}{R_2} = \\frac{0.040}{8.0} = 5.0\\ \\mathrm{ms}, \\qquad I_L(t) = 3.0\\,e^{-t/\\tau}\\ \\mathrm A", kind:"answer"},
-            {label:"The engineering moral", text:"Check: exact dual of T6 Ex5 (capacitor ↔ inductor, V ↔ I) ✓. Relay diodes exist because of part (c).", kind:"key"},
-            {label:"Reusable method", text:"endpoint incantations → steady state → interrupted current picks its own path → spike = I_L × R_remaining", kind:"answer"}
-          ]
+          say:"That spike is why switch contacts arc and why every relay coil wears a protective diode: make R two large and the spike scales with it, kilovolts from a torch battery. The decay comes from the loop rule on the remaining loop: L d I by d t plus I R two equals zero, so tau equals L over R two, 5 milliseconds, and the 3 amperes dies exponentially through the resistor. The check is the duality itself: set this beside Tutorial 6's capacitor network and every sentence maps: V C to I L, charge to current. Two components, one theory, mirrored.",
+          board:[{"label": "The decay (loop rule)", "tex": "L\\frac{dI_L}{dt} + I_LR_2 = 0 \\Rightarrow \\tau = \\frac{L}{R_2} = 5.0\\ \\mathrm{ms},\\quad I_L(t) = 3.0\\,e^{-t/\\tau}\\ \\mathrm A", "kind": "answer"},
+            {"label": "The engineering moral", "text": "Check: the dual of Tutorial 6's capacitor network (capacitor ↔ inductor, V ↔ I) ✓. Relay diodes exist because of part (c).", "kind": "key"},
+            {"label": "Reusable method", "text": "I_L fixed at switching → junction + loop rules at each moment → τ from the remaining loop's equation", "kind": "answer"}
+          ],
         },
       ]
     },
