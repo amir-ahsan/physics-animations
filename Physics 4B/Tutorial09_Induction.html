@@ -1034,8 +1034,11 @@
           pose:"write", solo:true,
           say:"Slide a conducting rod of length L at speed v along two rails, through a uniform magnetic field B perpendicular to the plane. Every charge in the rod moves with it, at velocity v, so it feels a magnetic force q v cross B, which points along the rod. That force pushes charges along the rod, and around the circuit if the rails are connected. The EMF is the work done per unit charge by this push, over the length of the rod: the force per charge, v B, times L. So the motional EMF is B L v. No new law was needed; this is the Lorentz force we already knew, acting on charges carried along by the rod.",
           board:[
-            {label:"Force per unit charge", tex:"\\frac{\\vec F}{q} = \\vec v\\times\\vec B,\\qquad |\\vec v\\times\\vec B| = vB"},
-            {tex:"\\mathcal E = \\int(\\vec v\\times\\vec B)\\cdot d\\vec l = vBL", kind:"key"}
+            {"label": "Force on a carrier", "tex": "\\vec F = q\\vec v\\times\\vec B"},
+            {"label": "Per unit charge", "tex": "\\frac{\\vec F}{q} = \\vec v\\times\\vec B,\\qquad v\\perp B \\Rightarrow |\\vec v\\times\\vec B| = vB"},
+            {"label": "EMF = work per charge", "tex": "\\mathcal E = \\frac{W}{q} = \\int_0^L(\\vec v\\times\\vec B)\\cdot d\\vec l"},
+            {"label": "Along the rod", "tex": "\\mathcal E = \\int_0^L vB\\,dl = vB\\int_0^L dl"},
+            {"label": "Result", "tex": "\\mathcal E = vBL", "kind": "key"}
           ],
           action(c){
        for(let x=0.6;x<10;x+=1.6) for(let y=0.6;y<7;y+=1.6) label(c, x,y, '×', {fs:12, color:DIMC, anchor:'middle'});
@@ -1052,9 +1055,11 @@
           pose:"point", solo:true,
           say:"Now look at the same situation through Faraday's law, which says the EMF around a circuit equals minus the rate of change of magnetic flux through it. The flux is B times the enclosed area. As the rod moves, the area grows: in time d t the rod sweeps out a strip of width v d t and length L, so d A d t equals L v. The rate of change of flux is B L v, exactly the motional EMF we derived from the Lorentz force. Two very different-looking arguments give the same answer. Faraday's law is more general, though: it also covers a stationary loop in a changing field, where no charge is moving and the Lorentz force cannot be the explanation.",
           board:[
-            {label:"Flux", tex:"\\Phi_B = BA = BLx"},
-            {label:"Faraday", tex:"|\\mathcal E| = \\frac{d\\Phi_B}{dt} = BL\\frac{dx}{dt} = BLv\\;\\checkmark", kind:"key"},
-            {label:"General law", tex:"\\mathcal E = -\\frac{d\\Phi_B}{dt}", kind:"key"}
+            {"label": "Circuit width L, length x", "tex": "A = Lx \\Rightarrow \\Phi_B = BA = BLx"},
+            {"label": "Rate of change", "tex": "\\frac{d\\Phi_B}{dt} = BL\\frac{dx}{dt}"},
+            {"label": "dx/dt = v", "tex": "\\frac{d\\Phi_B}{dt} = BLv"},
+            {"label": "Faraday", "tex": "|\\mathcal E| = \\frac{d\\Phi_B}{dt} = BLv\\;\\checkmark", "kind": "key"},
+            {"label": "General law", "tex": "\\mathcal E = -\\frac{d\\Phi_B}{dt}", "kind": "key"}
           ],
           action(c){
        for(let x=0.6;x<10;x+=1.6) for(let y=0.6;y<7;y+=1.6) label(c, x,y, '×', {fs:12, color:DIMC, anchor:'middle'});
@@ -1072,9 +1077,12 @@
           pose:"write", solo:true,
           say:"Close the circuit with a resistance R. The current is the EMF over R: B L v over R. Now the rod is a current-carrying wire in a magnetic field, so it feels a force I L B, which works out to B squared L squared v over R. Which way? It opposes the motion. To keep the rod moving at constant speed, you must push with that same force, delivering power F v, which is B squared L squared v squared over R. And the power dissipated in the resistor is the EMF squared over R, which is identical. Energy is perfectly conserved. Now imagine the induced current flowed the other way: the force would assist the motion, the rod would speed up, the current would grow, without limit, from nothing. Lenz's law, that induced currents oppose their cause, is energy conservation in disguise.",
           board:[
-            {label:"Current and force", tex:"I = \\frac{BLv}{R},\\qquad F = ILB = \\frac{B^2L^2v}{R}\\ (\\text{opposes } v)"},
-            {label:"Power balance", tex:"P_{\\rm you} = Fv = \\frac{(BLv)^2}{R} = \\frac{\\mathcal E^2}{R} = I^2R\\;\\checkmark", kind:"key"},
-            {label:"Lenz", text:"Any other sign would create energy from nothing.", kind:"warn"}
+            {"label": "Current", "tex": "I = \\frac{\\mathcal E}{R} = \\frac{BLv}{R}"},
+            {"label": "Force on the rod", "tex": "F = ILB = \\frac{BLv}{R}LB = \\frac{B^2L^2v}{R}\\ (\\text{opposes } v)"},
+            {"label": "Your power, v constant", "tex": "P_{\\rm you} = Fv = \\frac{B^2L^2v^2}{R}"},
+            {"label": "Rewrite", "tex": "\\frac{(BLv)^2}{R} = \\frac{\\mathcal E^2}{R} = \\frac{(IR)^2}{R} = I^2R"},
+            {"label": "Balance", "tex": "P_{\\rm you} = I^2R\\;\\checkmark", "kind": "key"},
+            {"label": "Lenz", "text": "Any other sign would create energy from nothing.", "kind": "warn"}
           ],
           action(c){
        for(let x=0.6;x<10;x+=1.6) for(let y=0.6;y<7;y+=1.6) label(c, x,y, '×', {fs:12, color:DIMC, anchor:'middle'});
@@ -1091,9 +1099,10 @@
           pose:"write", solo:true,
           say:"A generator spins a coil of N turns, each of area A, at angular speed omega in a uniform field B. The angle between the coil's normal and the field is omega t, so the flux through each turn is B A cos omega t, and through the whole coil N times that. Faraday's law: the EMF is minus d by d t of N B A cos omega t, which is N B A omega sin omega t. A sinusoidal voltage, with peak value N B A omega. Doubling the spin rate doubles both the frequency and the amplitude. The EMF is largest when the coil's plane is parallel to the field: the flux is momentarily zero there, but it is changing fastest. Every power station in the world runs on this derivation.",
           board:[
-            {label:"Flux", tex:"\\Phi_B = NBA\\cos\\omega t"},
-            {tex:"\\mathcal E = -\\frac{d\\Phi_B}{dt} = NBA\\omega\\sin\\omega t", kind:"key"},
-            {label:"Peak", tex:"\\mathcal E_{\\max} = NBA\\omega\\ \\ (\\text{when } \\Phi = 0)", kind:"answer"}
+            {"label": "Angle θ = ωt", "tex": "\\Phi_B = NBA\\cos\\theta = NBA\\cos\\omega t"},
+            {"label": "Differentiate", "tex": "\\frac{d\\Phi_B}{dt} = NBA\\frac{d}{dt}(\\cos\\omega t) = -NBA\\omega\\sin\\omega t"},
+            {"label": "Faraday", "tex": "\\mathcal E = -\\frac{d\\Phi_B}{dt} = NBA\\omega\\sin\\omega t", "kind": "key"},
+            {"label": "sin ωt = 1", "tex": "\\mathcal E_{\\max} = NBA\\omega\\ \\ (\\text{when } \\Phi = 0)", "kind": "answer"}
           ],
           action(c){
        el('line',{x1:c.M.X(-0.5),y1:c.M.Y(3.3),x2:c.M.X(10.6),y2:c.M.Y(3.3),stroke:DIMC,'stroke-width':2},c.svg);
@@ -1110,10 +1119,12 @@
           pose:"write", solo:true,
           say:"Now a case with no motion at all. A long solenoid's field B changes with time. A stationary conducting ring of radius r inside it gets an EMF, by Faraday's law. But the charges in the ring are at rest, so the magnetic force on them is zero. Something else must push them: a changing magnetic field creates an electric field. By symmetry it circles the axis, with constant size on the ring. The EMF is the work per charge around the loop, E times two pi r. The flux is pi r squared B. Faraday says E times two pi r equals pi r squared d B d t. So E equals r over two times d B d t. This field is not conservative: its line integral around a closed loop is not zero, which is why it can drive current around a ring.",
           board:[
-            {label:"Faraday in field form", tex:"\\oint\\vec E\\cdot d\\vec l = -\\frac{d\\Phi_B}{dt}"},
-            {label:"Inside, radius r", tex:"E\\,(2\\pi r) = \\pi r^2\\frac{dB}{dt}"},
-            {tex:"E = \\frac r2\\,\\frac{dB}{dt}", kind:"key"},
-            {label:"Not conservative", text:"∮E·dl ≠ 0: no potential V for this field.", kind:"warn"}
+            {"label": "Faraday in field form", "tex": "\\oint\\vec E\\cdot d\\vec l = -\\frac{d\\Phi_B}{dt}"},
+            {"label": "Circle radius r < R", "tex": "\\oint\\vec E\\cdot d\\vec l = E\\,(2\\pi r)"},
+            {"label": "Flux enclosed", "tex": "\\Phi_B = B\\,\\pi r^2 \\Rightarrow \\Big|\\frac{d\\Phi_B}{dt}\\Big| = \\pi r^2\\frac{dB}{dt}"},
+            {"label": "Equate", "tex": "E\\,(2\\pi r) = \\pi r^2\\frac{dB}{dt}"},
+            {"label": "Solve", "tex": "E = \\frac{\\pi r^2}{2\\pi r}\\frac{dB}{dt} = \\frac r2\\,\\frac{dB}{dt}", "kind": "key"},
+            {"label": "Not conservative", "text": "∮E·dl ≠ 0: no potential V for this field.", "kind": "warn"}
           ],
           action(c){
        circleAt(c, 4.5,3.3, 3.0, {fill:'rgba(127,184,232,.12)', stroke:BLUE});
@@ -1130,9 +1141,9 @@
           pose:"think", solo:true,
           say:"Checks. Units of B L v: tesla times metres times metres per second. A tesla is a newton per amp metre, so this is newton metres per amp second, which is joules per coulomb: volts. Good. A coil that does not spin, omega zero, produces no EMF: correct, since the flux is constant. The sliding rod's drag force grows with speed, like viscous drag, which is how eddy-current brakes on trains and roller coasters work. And the induced electric field inside the solenoid grows with r, just as the field of a rotating fluid grows with distance from the axis. Every result in this chapter came from the Lorentz force plus one new idea: a changing magnetic field creates an electric field.",
           board:[
-            {label:"Units", tex:"[BLv] = \\frac{\\mathrm N}{\\mathrm{A\\,m}}\\cdot\\mathrm m\\cdot\\frac{\\mathrm m}{\\mathrm s} = \\frac{\\mathrm J}{\\mathrm C} = \\mathrm V\\;\\checkmark"},
-            {label:"Limits", tex:"\\omega = 0 \\Rightarrow \\mathcal E = 0\\;\\checkmark\\qquad v = 0 \\Rightarrow F_{\\rm drag} = 0\\;\\checkmark"},
-            {label:"Chapter in one line", text:"Lorentz force + changing B makes E ⇒ ℰ = −dΦ/dt.", kind:"key"}
+            {"label": "Units", "tex": "[BLv] = \\frac{\\mathrm N}{\\mathrm{A\\,m}}\\cdot\\mathrm m\\cdot\\frac{\\mathrm m}{\\mathrm s} = \\frac{\\mathrm{N\\,m}}{\\mathrm{A\\,s}} = \\frac{\\mathrm J}{\\mathrm C} = \\mathrm V\\;\\checkmark"},
+            {"label": "Limits", "tex": "\\omega = 0 \\Rightarrow \\mathcal E = 0\\;\\checkmark\\qquad v = 0 \\Rightarrow F_{\\rm drag} = 0\\;\\checkmark"},
+            {"label": "Chapter in one line", "text": "Lorentz force + changing B makes E ⇒ ℰ = −dΦ/dt.", "kind": "key"}
           ],
           action(c){
        dFlow(c, ['Lorentz on moving charges: BLv','Faraday: ℰ = −dΦ/dt agrees','power balance ⇒ Lenz','generator: NBAω sin ωt','changing B ⇒ induced E = (r/2)dB/dt','checks: units and limits']);
@@ -1173,7 +1184,11 @@ diff:"Basic",
           pose:"write",
           say:"The rate: delta B over delta t — 0.4 tesla in a quarter second — 1.6 tesla per second. The emf: N times A times that — 200 turns, times 15 ten-to-the-minus-4 square metres, times 1.6 — 0.48 volts. Two hundred turns means the same changing flux is counted two hundred times; turns are the honest multiplier of induction.",
           board:[
-            {label:"The emf", tex:"|\\varepsilon| = NA\\frac{\\Delta B}{\\Delta t} = (200)(15\\times10^{-4})\\frac{0.50-0.10}{0.25} = 0.48\\ \\mathrm V", kind:"answer"}
+            {"label": "Only B changes", "tex": "|\\varepsilon| = N\\frac{\\Delta\\Phi_B}{\\Delta t} = NA\\frac{\\Delta B}{\\Delta t}"},
+            {"label": "Area in m²", "tex": "A = 15\\ \\mathrm{cm^2} = 15\\times10^{-4}\\ \\mathrm{m^2}"},
+            {"label": "Rate", "tex": "\\frac{\\Delta B}{\\Delta t} = \\frac{0.50-0.10}{0.25} = \\frac{0.40}{0.25} = 1.6\\ \\mathrm{T/s}"},
+            {"label": "Multiply", "tex": "|\\varepsilon| = (200)(15\\times10^{-4})(1.6) = (0.30)(1.6)"},
+            {"label": "The emf", "tex": "|\\varepsilon| = 0.48\\ \\mathrm V", "kind": "answer"}
           ]
         },
         { map:2, title:"Direction by Lenz",
@@ -1231,8 +1246,9 @@ diff:"Intermediate",
           pose:"talk",
           say:"Knob two: the AREA. A loop straddling the edge of a field region, pulled out at constant speed. The overlap area shrinks, the flux with it, and a motional emf appears: B L v — field, times the width being dragged, times the speed of the dragging. The most mechanical of all inductions: you can feel this one in your arm.",
           board:[
-            {label:"Given", text:"R = 0.50 Ω, L = 15 cm, B = 0.80 T into page, v = 2.0 m/s rightward."},
-            {label:"Motional emf", tex:"|\\varepsilon| = \\Big|\\frac{d\\Phi}{dt}\\Big| = B\\,L\\,\\Big|\\frac{dA}{dt}\\Big|\\frac{1}{L} = BLv", kind:"key"}
+            {"label": "Given", "text": "R = 0.50 Ω, L = 15 cm, B = 0.80 T into page, v = 2.0 m/s rightward."},
+            {"label": "Inside length x", "tex": "\\Phi = BA = BLx"},
+            {"label": "x shrinks at v", "tex": "\\Big|\\frac{d\\Phi}{dt}\\Big| = BL\\Big|\\frac{dx}{dt}\\Big| = BLv", "kind": "key"}
           ]
         },
         { map:1, title:"Part (a): emf and current",
@@ -1241,8 +1257,9 @@ diff:"Intermediate",
           pose:"point",
           say:"Watch the escape. Only the LEFT side of the loop still swims in the field; the overlap narrows at rate L v. The emf: 0.8 times 0.15 times 2 — 0.24 volts. The current: emf over resistance — 0.48 amperes. And Lenz's law says: into-page flux DECREASING, so the current circulates CLOCKWISE, fighting to keep the flux it is losing.",
           board:[
-            {label:"The emf", tex:"|\\varepsilon| = BLv = (0.80)(0.15)(2.0) = 0.24\\ \\mathrm V", kind:"answer"},
-            {label:"The current", tex:"I = \\frac{\\varepsilon}{R} = \\frac{0.24}{0.50} = 0.48\\ \\mathrm A\\quad(\\text{clockwise, by Lenz’s law})", kind:"answer"}
+            {"label": "The emf", "tex": "|\\varepsilon| = BLv = (0.80)(0.15)(2.0) = 0.24\\ \\mathrm V", "kind": "answer"},
+            {"label": "Ohm", "tex": "I = \\frac{\\varepsilon}{R} = \\frac{0.24}{0.50} = 0.48\\ \\mathrm A", "kind": "answer"},
+            {"label": "Direction", "text": "Into-page flux shrinking → current keeps it in → clockwise (Lenz)."}
           ],
           action(c){
        const {M}=c;
@@ -1266,7 +1283,9 @@ diff:"Intermediate",
           pose:"write",
           say:"On we go to part b. The field grips only the left, in-field side of the loop, with force B I L: 0.8 times 0.48 times 0.15 — 0.058 newtons — pointing LEFT, against the pull. Of course it does: Lenz's law again, now in mechanical dress. Induction always drags its feet. To keep constant speed, your hand supplies 0.058 newtons rightward.",
           board:[
-            {label:"The drag", tex:"F = BIL = (0.80)(0.48)(0.15) = 5.8\\times10^{-2}\\ \\mathrm N\\ (\\text{leftward — opposing the pull})", kind:"answer"}
+            {"label": "Force on the inside edge", "tex": "F = BIL"},
+            {"label": "Substitute", "tex": "F = (0.80)(0.48)(0.15) = 0.0576\\ \\mathrm N"},
+            {"label": "The drag", "tex": "F = 5.8\\times10^{-2}\\ \\mathrm N\\ (\\text{leftward — opposing the pull})", "kind": "answer"}
           ],
           action(c){
        arrow(c, -4.9,0, -11.5,0, {color:RED, w:3.5, label:'F = BIL', fs:13, at:'mid', side:1});
@@ -1279,8 +1298,9 @@ diff:"Intermediate",
           pose:"write",
           say:"For part c, the audit. Mechanical power in: force times velocity — 0.0576 times 2 — 0.12 watts. Electrical power out: I squared R — 0.48 squared times 0.5 — 0.12 watts. Exact match. Your muscles are, quite literally, heating the resistor — induction is the honest broker converting the one into the other, keeping nothing for itself.",
           board:[
-            {label:"Mechanical in", tex:"P_{\\rm mech} = Fv = (0.0576)(2.0) = 0.12\\ \\mathrm W"},
-            {label:"Electrical out", tex:"P_{\\rm elec} = I^2R = (0.48)^2(0.50) = 0.12\\ \\mathrm W\\ \\checkmark", kind:"key"}
+            {"label": "Mechanical in", "tex": "P_{\\rm mech} = Fv = (0.0576)(2.0) = 0.115\\ \\mathrm W"},
+            {"label": "Electrical out", "tex": "P_{\\rm elec} = I^2R = (0.48)^2(0.50) = (0.2304)(0.50) = 0.115\\ \\mathrm W"},
+            {"label": "Balance", "tex": "P_{\\rm mech} = P_{\\rm elec} = 0.12\\ \\mathrm W\\ \\checkmark", "kind": "key"}
           ]
         },
         { map:4, title:"The deepest lesson on the page",
@@ -1310,8 +1330,10 @@ diff:"Intermediate",
           pose:"talk",
           say:"Knob three: the ANGLE — and this knob powers civilisation. Spin a coil in a steady field and the flux swings as cosine omega t; Faraday differentiates it into an emf swinging as SINE omega t. Alternating voltage, from pure rotation. The generator is Faraday's law with a crank handle.",
           board:[
-            {label:"Given", text:"N = 150, A = 20 cm², f = 60 rev/s, B = 0.40 T."},
-            {label:"The generator law", tex:"\\Phi_B = BA\\cos\\omega t \\;\\Rightarrow\\; \\varepsilon = -N\\frac{d\\Phi_B}{dt} = NBA\\,\\omega\\sin\\omega t", kind:"key"}
+            {"label": "Given", "text": "N = 150, A = 20 cm², f = 60 rev/s, B = 0.40 T."},
+            {"label": "Flux of the coil", "tex": "\\Phi_B = BA\\cos\\omega t"},
+            {"label": "Differentiate", "tex": "\\varepsilon = -N\\frac{d\\Phi_B}{dt} = -NBA(-\\omega\\sin\\omega t)"},
+            {"label": "The generator law", "tex": "\\varepsilon = NBA\\,\\omega\\sin\\omega t", "kind": "key"}
           ]
         },
         { map:1, title:"Part (a): the peak",
@@ -1320,8 +1342,10 @@ diff:"Intermediate",
           pose:"write",
           say:"Let us take part a. Omega: 2 pi times 60 — 377 radians per second. The peak: N B A omega — 150, times 0.4, times 20 ten-to-the-minus-4, times 377 — 45 volts. Note where the muscle is: omega multiplies everything. Spin faster, harvest more — the derivative pays by the radian.",
           board:[
-            {label:"The spin", tex:"\\omega = 2\\pi f = 2\\pi(60) = 377\\ \\mathrm{rad/s}"},
-            {label:"Peak emf", tex:"\\varepsilon_0 = NBA\\omega = (150)(0.40)(20\\times10^{-4})(377) = 45\\ \\mathrm V", kind:"answer"}
+            {"label": "The spin", "tex": "\\omega = 2\\pi f = 2\\pi(60) = 377\\ \\mathrm{rad/s}"},
+            {"label": "Area in m²", "tex": "A = 20\\times10^{-4} = 2.0\\times10^{-3}\\ \\mathrm{m^2}"},
+            {"label": "NBA first", "tex": "NBA = (150)(0.40)(2.0\\times10^{-3}) = 0.12\\ \\mathrm{Wb}"},
+            {"label": "Peak emf", "tex": "\\varepsilon_0 = NBA\\omega = (0.12)(377) = 45\\ \\mathrm V", "kind": "answer"}
           ]
         },
         { map:2, title:"Watch the wave pour out",
@@ -1344,7 +1368,8 @@ diff:"Intermediate",
           pose:"write",
           say:"On we go to part b. The root-mean-square — the honest average that power calculations demand: peak over root 2 — 32 volts. When the wall socket says 120 volts, it is quoting rms; the peak is quietly 170. Sockets are modest. Root-mean-square is the average that survives squaring — the DC value that would deliver the same heating — and it is the only honest way to put one number on a quantity that spends half its life negative.",
           board:[
-            {label:"rms", tex:"\\varepsilon_{\\rm rms} = \\frac{\\varepsilon_0}{\\sqrt2} = \\frac{45}{\\sqrt2} = 32\\ \\mathrm V", kind:"answer"}
+            {"label": "rms of a sine", "tex": "\\varepsilon_{\\rm rms} = \\frac{\\varepsilon_0}{\\sqrt2}"},
+            {"label": "Substitute", "tex": "\\varepsilon_{\\rm rms} = \\frac{45}{1.414} = 32\\ \\mathrm V", "kind": "answer"}
           ],
           action(c){
        dashLine(c, 0,31.8, 0.035,31.8, {color:BLUE, dash:'7,5'});
@@ -1401,7 +1426,9 @@ diff:"Challenging",
           pose:"point",
           say:"Symmetry does the heavy lifting, exactly as in Ampère's law: the induced E must circle the axis with constant magnitude on any centred circle. So the circulation is simply E times 2 pi r, and the whole problem — like the coax last week — is bookkeeping the enclosed CHANGING flux. And Lenz's law fixes the sense: out-of-page flux growing, so E circulates CLOCKWISE, ready to drive an opposing current in any loop you might offer it.",
           board:[
-            {label:"The circulation", tex:"E\\,(2\\pi r) = \\Big|\\frac{d\\Phi_B}{dt}\\Big|_{\\rm enclosed}", kind:"key"}
+            {"label": "Circle of radius r", "tex": "\\vec E\\ \\text{tangent, same size all round}"},
+            {"label": "So", "tex": "\\oint\\vec E\\cdot d\\vec\\ell = E\\oint d\\ell = E\\,(2\\pi r)"},
+            {"label": "The circulation", "tex": "E\\,(2\\pi r) = \\Big|\\frac{d\\Phi_B}{dt}\\Big|_{\\rm enclosed}", "kind": "key"}
           ],
           action(c){
        circArrows(c, 0,0, 2, false, GREEN);
@@ -1415,8 +1442,10 @@ diff:"Challenging",
           pose:"write",
           say:"For part a, inside. A circle of radius 2 centimetres encloses flux B times pi r squared, growing at pi r squared d-B-d-t. Divide by 2 pi r: E equals r over 2, times d B d t — GROWING linearly with r. At 2 centimetres: 2 and a half millivolts per metre.",
           board:[
-            {label:"Inside formula", tex:"r<R:\\ E(2\\pi r) = \\pi r^2\\frac{dB}{dt} \\Rightarrow E = \\frac{r}{2}\\frac{dB}{dt}", kind:"key"},
-            {label:"Value", tex:"E(0.020) = \\frac{0.020}{2}(0.25) = 2.5\\times10^{-3}\\ \\mathrm{V/m}", kind:"answer"}
+            {"label": "r < R: flux", "tex": "\\Phi_B = B\\,\\pi r^2 \\Rightarrow \\frac{d\\Phi_B}{dt} = \\pi r^2\\frac{dB}{dt}"},
+            {"label": "Equate", "tex": "E(2\\pi r) = \\pi r^2\\frac{dB}{dt} \\Rightarrow E = \\frac{r}{2}\\frac{dB}{dt}", "kind": "key"},
+            {"label": "Substitute", "tex": "E(0.020) = \\frac{0.020}{2}(0.25) = (0.010)(0.25)"},
+            {"label": "Value", "tex": "E = 2.5\\times10^{-3}\\ \\mathrm{V/m}", "kind": "answer"}
           ]
         },
         { map:3, title:"Part (b): outside",
@@ -1425,8 +1454,10 @@ diff:"Challenging",
           pose:"write",
           say:"For part b, outside. The circle at 5 centimetres encloses ALL the changing flux there is — pi R squared worth — and nothing more grows beyond the solenoid wall. So E equals R squared over 2 r, d B d t — FALLING as one over r. At 5 centimetres: 2.3 millivolts per metre. An electric field, note, in EMPTY SPACE, where B itself never reaches — induction acts at a distance the field never visited.",
           board:[
-            {label:"Outside formula", tex:"r>R:\\ E(2\\pi r) = \\pi R^2\\frac{dB}{dt} \\Rightarrow E = \\frac{R^2}{2r}\\frac{dB}{dt}", kind:"key"},
-            {label:"Value", tex:"E(0.050) = \\frac{(0.030)^2}{2(0.050)}(0.25) = 2.3\\times10^{-3}\\ \\mathrm{V/m}", kind:"answer"}
+            {"label": "r > R: flux stops at R", "tex": "\\Phi_B = B\\,\\pi R^2 \\Rightarrow \\frac{d\\Phi_B}{dt} = \\pi R^2\\frac{dB}{dt}"},
+            {"label": "Equate", "tex": "E(2\\pi r) = \\pi R^2\\frac{dB}{dt} \\Rightarrow E = \\frac{R^2}{2r}\\frac{dB}{dt}", "kind": "key"},
+            {"label": "Substitute", "tex": "E(0.050) = \\frac{(0.030)^2}{2(0.050)}(0.25) = \\frac{9.0\\times10^{-4}}{0.10}(0.25)"},
+            {"label": "Value", "tex": "E = (9.0\\times10^{-3})(0.25) = 2.3\\times10^{-3}\\ \\mathrm{V/m}", "kind": "answer"}
           ]
         },
         { map:4, title:"Check the wall — and the moral",
@@ -1490,7 +1521,10 @@ diff:"Challenging",
           pose:"write",
           say:"Integrate from d-one to d-two. The one-over-x integral delivers its logarithm: mu-nought I a over 2 pi, times log of d-two over d-one. Note the structure: the flux depends on the RATIO of the distances — 8 over 2, a ratio of 4 — not their difference. Logarithms think in ratios; so does induction near a wire.",
           board:[
-            {label:"The flux", tex:"\\Phi_B = \\frac{\\mu_0 I a}{2\\pi}\\int_{d_1}^{d_2}\\frac{dx}{x} = \\frac{\\mu_0 a}{2\\pi}\\ln\\!\\frac{d_2}{d_1}\\; I", kind:"key", move:"integrate"}
+            {"label": "Add the strips", "tex": "\\Phi_B = \\int_{d_1}^{d_2}\\frac{\\mu_0 I}{2\\pi x}\\,a\\,dx"},
+            {"label": "Pull out constants", "tex": "\\Phi_B = \\frac{\\mu_0 I a}{2\\pi}\\int_{d_1}^{d_2}\\frac{dx}{x}"},
+            {"label": "Log integral", "tex": "\\int_{d_1}^{d_2}\\frac{dx}{x} = \\ln d_2 - \\ln d_1 = \\ln\\frac{d_2}{d_1}"},
+            {"label": "The flux", "tex": "\\Phi_B = \\frac{\\mu_0 a}{2\\pi}\\ln\\!\\frac{d_2}{d_1}\\; I", "kind": "key"}
           ]
         },
         { map:3, title:"Faraday differentiates",
@@ -1499,8 +1533,10 @@ diff:"Challenging",
           pose:"write",
           say:"Now Faraday's law. Everything in that expression is constant EXCEPT I, so the time derivative walks straight through to it: emf equals mu-nought a over 2 pi, log 4, times d I d t. Now we put in the numbers: 2 ten-to-the-minus-7, times 0.1, times 1.386, times 150 — 4.2 MICROVOLTS. Small, but real: this is how a nearby mains cable whispers into your headphone wires.",
           board:[
-            {label:"The emf", tex:"|\\varepsilon| = \\frac{d\\Phi_B}{dt} = \\frac{\\mu_0 a}{2\\pi}\\ln\\!\\frac{d_2}{d_1}\\,\\frac{dI}{dt}"},
-            {label:"Value", tex:"|\\varepsilon| = (2\\times10^{-7})(0.10)\\ln(4.0)(150) = 4.2\\times10^{-6}\\ \\mathrm V = 4.2\\ \\mu\\mathrm V", kind:"answer"}
+            {"label": "Only I changes", "tex": "|\\varepsilon| = \\frac{d\\Phi_B}{dt} = \\frac{\\mu_0 a}{2\\pi}\\ln\\!\\frac{d_2}{d_1}\\,\\frac{dI}{dt}"},
+            {"label": "Ratio", "tex": "\\frac{d_2}{d_1} = \\frac{8.0}{2.0} = 4.0,\\quad \\ln 4.0 = 1.386"},
+            {"label": "Geometry factor", "tex": "(2\\times10^{-7})(0.10)(1.386) = 2.77\\times10^{-8}\\ \\mathrm{H}"},
+            {"label": "Times dI/dt", "tex": "|\\varepsilon| = (2.77\\times10^{-8})(150) = 4.2\\times10^{-6}\\ \\mathrm V = 4.2\\ \\mu\\mathrm V", "kind": "answer"}
           ]
         },
         { map:4, title:"Lenz — and a preview of M",
@@ -1544,7 +1580,9 @@ diff:"Challenging",
           pose:"write",
           say:"During the ramp: two hundred turns times a hundredth of a square metre times five tesla per second — ten volts, steady for the tenth of a second the field spends climbing. Two hundred turns because each winding is a lap of the changing flux, and laps add.",
           board:[
-            {tex:"|\\mathcal{E}| = (200)(0.0100)\\frac{0.500}{0.100} = 10.0\\ \\mathrm V", kind:"answer"}
+            {"label": "Rate", "tex": "\\frac{dB}{dt} = \\frac{0.500 - 0}{0.100} = 5.00\\ \\mathrm{T/s}"},
+            {"label": "NA", "tex": "NA = (200)(0.0100) = 2.00\\ \\mathrm{m^2}"},
+            {"label": "Multiply", "tex": "|\\mathcal{E}| = NA\\frac{dB}{dt} = (2.00)(5.00) = 10.0\\ \\mathrm V", "kind": "answer"}
           ]
         },
         { map:2, title:"After the ramp: silence",
@@ -1589,7 +1627,8 @@ diff:"Challenging",
           pose:"talk",
           say:"Slide a conducting rod through a field and every charge within rides along at v, feeling q v cross B ALONG the rod — a pump with no battery. The emf: B ell v — point two times point five times four — zero point four volts, sustained as long as the sliding lasts.",
           board:[
-            {tex:"\\mathcal{E} = B\\ell v = (0.200)(0.500)(4.00) = 0.400\\ \\mathrm V", kind:"answer"}
+            {"label": "Motional emf", "tex": "\\mathcal{E} = B\\ell v"},
+            {"label": "Substitute", "tex": "\\mathcal{E} = (0.200)(0.500)(4.00) = 0.400\\ \\mathrm V", "kind": "answer"}
           ]
         },
         { map:1, title:"The circuit responds",
@@ -1598,7 +1637,7 @@ diff:"Challenging",
           pose:"write",
           say:"Closed through the rails and resistor, the pump drives a current: point four volts over two ohms — point two amperes, circulating as long as the rod keeps its appointment with motion.",
           board:[
-            {tex:"I = \\frac{\\mathcal{E}}{R} = 0.200\\ \\mathrm A", kind:"answer"}
+            {"label": "Ohm", "tex": "I = \\frac{\\mathcal{E}}{R} = \\frac{0.400}{2.00} = 0.200\\ \\mathrm A", "kind": "answer"}
           ]
         },
         { map:2, title:"Lenz sends the bill",
@@ -1607,7 +1646,9 @@ diff:"Challenging",
           pose:"point",
           say:"But now the rod carries current through a magnetic field, and I ell B — twenty millinewtons — pushes it BACKWARD, against its own motion, by Lenz's unfailing spite. To keep the rod at constant speed, someone must push with exactly that force. The generator has presented its invoice.",
           board:[
-            {tex:"F = I\\ell B = (0.200)(0.500)(0.200) = 0.0200\\ \\mathrm N\\ \\text{(opposing } v)", kind:"answer"}
+            {"label": "Force on the rod", "tex": "F = I\\ell B"},
+            {"label": "Substitute", "tex": "F = (0.200)(0.500)(0.200) = 0.0200\\ \\mathrm N\\ \\text{(opposing } v)", "kind": "answer"},
+            {"label": "To keep v constant", "text": "you must push with 0.0200 N forward."}
           ]
         },
         { map:3, title:"The books balance to the milliwatt",
@@ -1616,8 +1657,10 @@ diff:"Challenging",
           pose:"excited",
           say:"Audit: the pusher spends F v — eighty milliwatts of honest mechanical work. The resistor dissipates I squared R — eighty milliwatts of heat. Equal to the decimal: the rod is a perfect broker, converting muscle to electricity to warmth with nothing skimmed. Scale this sliding rod up, curl it into a rotating coil, and you have every power station on Earth. The invoice and the receipt always match; that is what Lenz's law is FOR.",
           board:[
-            {tex:"F v = 0.0800\\ \\mathrm W = I^2R\\;\\checkmark", kind:"key"},
-            {label:"Reusable method", text:"ε = Bℓv → I = ε/R → Lenz drag F = IℓB → verify Fv = I²R", kind:"answer"}
+            {"label": "Power you supply", "tex": "Fv = (0.0200)(4.00) = 0.0800\\ \\mathrm W"},
+            {"label": "Power to heat", "tex": "I^2R = (0.200)^2(2.00) = (0.0400)(2.00) = 0.0800\\ \\mathrm W"},
+            {"label": "Balance", "tex": "Fv = I^2R\\;\\checkmark", "kind": "key"},
+            {"label": "Reusable method", "text": "ε = Bℓv → I = ε/R → Lenz drag F = IℓB → verify Fv = I²R", "kind": "answer"}
           ]
         },
       ]
@@ -1642,7 +1685,8 @@ diff:"Challenging",
           pose:"talk",
           say:"The arithmetic half is brief: three milliwebers of flux gained in a twentieth of a second — sixty millivolts of average emf. The interesting half of this example is the DIRECTION, and that belongs entirely to Lenz.",
           board:[
-            {tex:"|\\mathcal{E}| = \\frac{(5.00-2.00)\\times10^{-3}}{0.0500} = 0.0600\\ \\mathrm V", kind:"answer"}
+            {"label": "Flux change", "tex": "\\Delta\\Phi = (5.00-2.00)\\times10^{-3} = 3.00\\times10^{-3}\\ \\mathrm{Wb}"},
+            {"label": "Average emf", "tex": "|\\mathcal{E}| = \\frac{\\Delta\\Phi}{\\Delta t} = \\frac{3.00\\times10^{-3}}{0.0500} = 0.0600\\ \\mathrm V", "kind": "answer"}
           ]
         },
         { map:1, title:"Lenz's reasoning, step by step",
@@ -1693,7 +1737,8 @@ diff:"Challenging",
           pose:"talk",
           say:"Rotate a coil in a steady field and the flux through it waves as the cosine of omega t; Faraday differentiates, and out pours a SINE of emf: N B A omega, sine omega t. A constant field, a turning frame, and alternating current is born — this is the machine humming behind every wall socket.",
           board:[
-            {tex:"\\Phi = NBA\\cos\\omega t \\;\\Rightarrow\\; \\mathcal{E} = NBA\\omega\\sin\\omega t", kind:"key"}
+            {"label": "Flux, N turns", "tex": "\\Phi = NBA\\cos\\omega t"},
+            {"label": "Differentiate", "tex": "\\mathcal{E} = -\\frac{d\\Phi}{dt} = NBA\\omega\\sin\\omega t", "kind": "key"}
           ]
         },
         { map:1, title:"The peak",
@@ -1702,7 +1747,9 @@ diff:"Challenging",
           pose:"write",
           say:"The amplitude: one hundred turns, point three tesla, a fiftieth of a square metre, and omega — three hundred seventy seven radians per second. Two hundred twenty six volts at the crest. Note omega's presence: spin faster and the SAME field yields more voltage — the generator's throttle.",
           board:[
-            {tex:"\\mathcal{E}_{\\max} = NBA\\omega = (100)(0.300)(0.0200)(377) = 226\\ \\mathrm V", kind:"answer"}
+            {"label": "ω", "tex": "\\omega = 2\\pi(60.0) = 377\\ \\mathrm{rad/s}"},
+            {"label": "NBA", "tex": "NBA = (100)(0.300)(0.0200) = 0.600\\ \\mathrm{Wb}"},
+            {"label": "Peak", "tex": "\\mathcal{E}_{\\max} = NBA\\omega = (0.600)(377) = 226\\ \\mathrm V", "kind": "answer"}
           ]
         },
         { map:2, title:"The rms",
@@ -1711,7 +1758,7 @@ diff:"Challenging",
           pose:"write",
           say:"Divide by root two for the rms: one hundred sixty volts — the figure a meter reads and a utility bills, because rms is the steady voltage that would heat a resistor equally. Wall-socket ratings worldwide are rms values of exactly such sinusoids.",
           board:[
-            {tex:"\\mathcal{E}_{\\rm rms} = \\frac{226}{\\sqrt2} = 160\\ \\mathrm V", kind:"answer"}
+            {"label": "rms", "tex": "\\mathcal{E}_{\\rm rms} = \\frac{\\mathcal E_{\\max}}{\\sqrt2} = \\frac{226}{1.414} = 160\\ \\mathrm V", "kind": "answer"}
           ]
         },
         { map:3, title:"Peak emf at ZERO flux",
@@ -1746,7 +1793,8 @@ diff:"Challenging",
           pose:"talk",
           say:"As the loop crosses the boundary, only its LEADING edge swims in the field — a B ell v rod in disguise — while the trailing edge idles in field-free space. The enclosed flux grows at rate B ell v, and Faraday and the moving-rod picture give identical answers, as they always must.",
           board:[
-            {tex:"\\mathcal{E} = B\\ell v = (0.800)(0.100)(2.00) = 0.160\\ \\mathrm V", kind:"answer"}
+            {"label": "Leading edge in the field", "tex": "\\Phi = B\\ell x \\Rightarrow \\frac{d\\Phi}{dt} = B\\ell v"},
+            {"label": "Substitute", "tex": "\\mathcal{E} = (0.800)(0.100)(2.00) = 0.160\\ \\mathrm V", "kind": "answer"}
           ]
         },
         { map:1, title:"Current and drag",
@@ -1755,7 +1803,9 @@ diff:"Challenging",
           pose:"write",
           say:"The circuit answers with point three two amperes, and the field bills the current-carrying leading edge I ell B — twenty five point six millinewtons of pure obstruction, for the twentieth of a second the entry lasts. Lenz, as ever, votes against admission.",
           board:[
-            {tex:"I = 0.320\\ \\mathrm A; \\quad F = I\\ell B = 0.0256\\ \\mathrm N\\ \\text{(opposing)}; \\quad t_{\\rm entry} = 0.0500\\ \\mathrm s", kind:"answer"}
+            {"label": "Current", "tex": "I = \\frac{\\mathcal E}{R} = \\frac{0.160}{0.500} = 0.320\\ \\mathrm A", "kind": "answer"},
+            {"label": "Drag on leading edge", "tex": "F = I\\ell B = (0.320)(0.100)(0.800) = 0.0256\\ \\mathrm N\\ \\text{(opposing)}", "kind": "answer"},
+            {"label": "Entry time", "tex": "t_{\\rm entry} = \\frac{\\ell}{v} = \\frac{0.100}{2.00} = 0.0500\\ \\mathrm s"}
           ]
         },
         { map:2, title:"Fully inside: total amnesty",
@@ -1764,7 +1814,8 @@ diff:"Challenging",
           pose:"write",
           say:"The instant the trailing edge crosses in, the story ends: the enclosed flux — now maximal — stops CHANGING, and emf, current, and force all vanish together. Deep inside the strongest field, the loop coasts as freely as in vacuum. Uniform fields punish only border crossings; residency is free. Departure, of course, will be taxed again, and in the same braking direction.",
           board:[
-            {tex:"\\text{inside: } \\frac{d\\Phi}{dt} = 0 \\Rightarrow \\mathcal{E} = I = F = 0\\ \\text{— free coasting}", kind:"answer"}
+            {"label": "Fully inside", "tex": "\\Phi = B\\ell^2 = \\text{const} \\Rightarrow \\frac{d\\Phi}{dt} = 0"},
+            {"label": "So", "tex": "\\mathcal{E} = 0 \\Rightarrow I = 0 \\Rightarrow F = 0\\ \\text{— free coasting}", "kind": "answer"}
           ]
         },
         { map:3, title:"From loop to eddy brake",
@@ -1797,7 +1848,9 @@ diff:"Challenging",
           pose:"talk",
           say:"An exponentially dying field: differentiate and the exponential — vainest of functions — reproduces itself, scaled by one over tau. The emf starts at N A B nought over tau and fades on the same clock as the field.",
           board:[
-            {tex:"\\mathcal{E} = -\\frac{d\\Phi}{dt} = \\frac{NAB_0}{\\tau}e^{-t/\\tau}", kind:"key"}
+            {"label": "Flux", "tex": "\\Phi = NAB_0e^{-t/\\tau}"},
+            {"label": "Differentiate", "tex": "\\frac{d\\Phi}{dt} = NAB_0\\Big(-\\frac1\\tau\\Big)e^{-t/\\tau}"},
+            {"label": "Faraday", "tex": "\\mathcal{E} = -\\frac{d\\Phi}{dt} = \\frac{NAB_0}{\\tau}e^{-t/\\tau}", "kind": "key"}
           ]
         },
         { map:1, title:"Evaluate at 0 and 2τ",
@@ -1806,7 +1859,8 @@ diff:"Challenging",
           pose:"write",
           say:"At the stroke of release: fifty times four thousandths times point two, over point zero five — zero point eight volts. Two time constants later: times e to the minus two — zero point one zero eight. The coil shouts, then murmurs, on the field's own schedule.",
           board:[
-            {tex:"\\mathcal{E}(0) = 0.800\\ \\mathrm V; \\quad \\mathcal{E}(2\\tau) = 0.800e^{-2} = 0.108\\ \\mathrm V", kind:"answer"}
+            {"label": "At t = 0", "tex": "\\mathcal{E}(0) = \\frac{(50)(4.00\\times10^{-3})(0.200)}{0.0500} = \\frac{0.0400}{0.0500} = 0.800\\ \\mathrm V", "kind": "answer"},
+            {"label": "t = 0.100 s = 2τ", "tex": "\\mathcal{E} = 0.800\\,e^{-2} = 0.800(0.135) = 0.108\\ \\mathrm V", "kind": "answer"}
           ]
         },
         { map:2, title:"The charge shortcut",
@@ -1815,7 +1869,9 @@ diff:"Challenging",
           pose:"write",
           say:"Now the jewel: the TOTAL charge is the integral of current — one over R times the integral of emf — which is nothing but the TOTAL flux change over R. The schedule, the time constant, the whole exponential biography: irrelevant. Fifty times four thousandths times point two, over ten ohms — four millicoulombs, whether the field died in a microsecond or a month.",
           board:[
-            {tex:"Q = \\frac{1}{R}\\int\\mathcal{E}\\,dt = \\frac{N A B_0}{R} = 4.00\\times10^{-3}\\ \\mathrm C\\ \\text{— timing-free}", kind:"answer", move:"∫ collapses"}
+            {"label": "Charge = ∫I dt", "tex": "Q = \\int_0^\\infty\\frac{\\mathcal E}{R}dt = \\frac1R\\int_0^\\infty\\Big(-\\frac{d\\Phi}{dt}\\Big)dt"},
+            {"label": "The integral collapses", "tex": "Q = \\frac{\\Phi(0)-\\Phi(\\infty)}{R} = \\frac{NAB_0 - 0}{R}"},
+            {"label": "Substitute", "tex": "Q = \\frac{0.0400}{10.0} = 4.00\\times10^{-3}\\ \\mathrm C\\ \\text{— timing-free}", "kind": "answer"}
           ]
         },
         { map:3, title:"The instrument in the theorem",
@@ -1850,7 +1906,9 @@ diff:"Challenging",
           pose:"talk",
           say:"The falling rod builds its own brake: speed makes emf, emf makes current, current in the field makes an UPWARD force — B squared ell squared v over R — that grows with every gained metre per second. Gravity is constant; the brake is progressive; their meeting is inevitable. Terminal velocity, by feedback.",
           board:[
-            {label:"The brake", tex:"F_{\\rm mag} = \\frac{B^2\\ell^2v}{R}\\ \\text{— grows with } v\\ \\text{until it meets } mg", kind:"key"}
+            {"label": "Emf at speed v", "tex": "\\mathcal E = B\\ell v \\Rightarrow I = \\frac{B\\ell v}{R}"},
+            {"label": "Magnetic force", "tex": "F_{\\rm mag} = I\\ell B = \\frac{B^2\\ell^2v}{R}\\ \\text{(upward)}"},
+            {"label": "Newton II", "tex": "m\\frac{dv}{dt} = mg - \\frac{B^2\\ell^2v}{R}", "kind": "key"}
           ]
         },
         { map:1, title:"Set the balance",
@@ -1859,7 +1917,8 @@ diff:"Challenging",
           pose:"write",
           say:"At terminal speed the ledger closes: B squared ell squared v over R equals m g. Solve: v terminal equals m g R over B squared ell squared. Read the roles: heavier falls faster, more resistance falls faster — a weaker brake — while field and length, squared in the brake, slow everything emphatically.",
           board:[
-            {tex:"v_t = \\frac{mgR}{B^2\\ell^2}", kind:"answer"}
+            {"label": "Terminal: dv/dt = 0", "tex": "mg = \\frac{B^2\\ell^2v_t}{R}"},
+            {"label": "Solve", "tex": "v_t = \\frac{mgR}{B^2\\ell^2}", "kind": "answer"}
           ]
         },
         { map:2, title:"Evaluate",
@@ -1868,7 +1927,9 @@ diff:"Challenging",
           pose:"write",
           say:"Numbers: point one times nine point eight times point two, over a quarter times a quarter — three point one four metres per second. The rod falls, but at a bicycle pace, chaperoned by its own induction.",
           board:[
-            {tex:"v_t = \\frac{(0.100)(9.80)(0.200)}{(0.500)^2(0.500)^2} = 3.14\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "Numerator", "tex": "mgR = (0.100)(9.80)(0.200) = 0.196"},
+            {"label": "Denominator", "tex": "B^2\\ell^2 = (0.500)^2(0.500)^2 = 0.0625"},
+            {"label": "Value", "tex": "v_t = \\frac{0.196}{0.0625} = 3.14\\ \\mathrm{m/s}", "kind": "answer"}
           ]
         },
         { map:3, title:"Where the gravity goes",
@@ -1877,8 +1938,10 @@ diff:"Challenging",
           pose:"excited",
           say:"At terminal speed the kinetic account is frozen, so gravity's entire income — m g v, three point zero seven watts — must be laundered directly into resistor heat: I squared R with three point nine two amperes — three point zero seven watts. Balanced. And the beloved demonstration: drop a magnet down a copper pipe and watch it descend in dignified slow motion — the same equation, with the pipe's eddy currents playing the resistor. Gravity in, warmth out, wonder retained.",
           board:[
-            {tex:"mgv_t = 3.07\\ \\mathrm W = I^2R\\ (I = 3.92\\ \\mathrm A)\\;\\checkmark", kind:"key"},
-            {label:"Reusable method", text:"brake ∝ v meets constant mg → v_t = mgR/B²ℓ² → verify the power ledger at terminal", kind:"answer"}
+            {"label": "Gravity's power", "tex": "mgv_t = (0.980)(3.14) = 3.07\\ \\mathrm W"},
+            {"label": "Current", "tex": "I = \\frac{B\\ell v_t}{R} = \\frac{(0.500)(0.500)(3.14)}{0.200} = 3.92\\ \\mathrm A"},
+            {"label": "Heat", "tex": "I^2R = (3.92)^2(0.200) = 3.07\\ \\mathrm W\\;\\checkmark", "kind": "key"},
+            {"label": "Reusable method", "text": "brake ∝ v meets constant mg → v_t = mgR/B²ℓ² → verify the power ledger at terminal", "kind": "answer"}
           ]
         },
       ]
@@ -1902,7 +1965,8 @@ diff:"Challenging",
           pose:"talk",
           say:"The wire's field fades across the loop's width, so the flux is an integral, not a product: slice the loop into strips parallel to the wire — each at its own distance r, sipping its own B — and sum from the near side to the far.",
           board:[
-            {tex:"\\Phi = \\int_d^{d+a}\\frac{\\mu_0I}{2\\pi r}b\\,dr", kind:"key"}
+            {"label": "Strip at r, width dr", "tex": "d\\Phi = B(r)\\,b\\,dr = \\frac{\\mu_0I}{2\\pi r}b\\,dr"},
+            {"label": "Add the strips", "tex": "\\Phi = \\int_d^{d+a}\\frac{\\mu_0I}{2\\pi r}b\\,dr", "kind": "key"}
           ]
         },
         { map:1, title:"The logarithm, again",
@@ -1911,7 +1975,10 @@ diff:"Challenging",
           pose:"write",
           say:"The integral of d r over r delivers its logarithm: mu nought I b over two pi, times log of d plus a over d — log three, here. The flux: four point four times ten to the minus seven webers, oscillating with the wire's sine. Note the log where naive estimation would put a over d; they agree only for skinny, distant loops.",
           board:[
-            {tex:"\\Phi = \\frac{\\mu_0I_0b}{2\\pi}\\ln\\frac{d+a}{d}\\sin\\omega t = (4.39\\times10^{-7})\\sin\\omega t\\ \\mathrm{Wb}", kind:"answer"}
+            {"label": "Integrate", "tex": "\\Phi = \\frac{\\mu_0Ib}{2\\pi}\\ln\\frac{d+a}{d}"},
+            {"label": "Numbers", "tex": "\\frac{\\mu_0I_0b}{2\\pi} = (2\\times10^{-7})(10.0)(0.200) = 4.00\\times10^{-7}"},
+            {"label": "Log", "tex": "\\ln\\frac{15.0}{5.00} = \\ln3 = 1.099"},
+            {"label": "Flux", "tex": "\\Phi = (4.00\\times10^{-7})(1.099)\\sin\\omega t = (4.39\\times10^{-7})\\sin\\omega t\\ \\mathrm{Wb}", "kind": "answer"}
           ]
         },
         { map:2, title:"Differentiate for the emf",
@@ -1920,7 +1987,9 @@ diff:"Challenging",
           pose:"write",
           say:"Faraday differentiates the sine: omega marches out front, and the peak emf is three seventy seven times our little flux — one hundred sixty six microvolts. Small — but audible, as any audio engineer who has chased mains hum will attest through gritted teeth.",
           board:[
-            {tex:"\\mathcal{E}_{\\rm peak} = \\omega\\Phi_{\\max} = (377)(4.39\\times10^{-7}) = 1.66\\times10^{-4}\\ \\mathrm V", kind:"answer"}
+            {"label": "Differentiate", "tex": "\\mathcal{E} = -\\frac{d\\Phi}{dt} = -\\omega\\Phi_{\\max}\\cos\\omega t"},
+            {"label": "ω", "tex": "\\omega = 2\\pi(60) = 377\\ \\mathrm{rad/s}"},
+            {"label": "Peak", "tex": "\\mathcal{E}_{\\rm peak} = (377)(4.39\\times10^{-7}) = 1.66\\times10^{-4}\\ \\mathrm V", "kind": "answer"}
           ]
         },
         { map:3, title:"Interference scales with ω",
@@ -1955,7 +2024,8 @@ diff:"Challenging",
           pose:"talk",
           say:"Regard one radius of the spinning disk as a rod — but a rod whose speed grows along its length, v equals omega r. Each element d r pumps its own B omega r d r of motional emf, axle toward rim; the total is an integral in waiting.",
           board:[
-            {tex:"d\\mathcal{E} = B\\omega r\\,dr", kind:"key"}
+            {"label": "Speed at radius r", "tex": "v = \\omega r"},
+            {"label": "Strip dr as a rod", "tex": "d\\mathcal{E} = Bv\\,dr = B\\omega r\\,dr", "kind": "key"}
           ]
         },
         { map:1, title:"Integrate axle to rim",
@@ -1964,7 +2034,10 @@ diff:"Challenging",
           pose:"write",
           say:"Integrate: one half B omega R squared. Three thousand revolutions per minute is three hundred fourteen radians per second: half times point five times three fourteen times point zero four — three point one four volts standing between axle and rim, as long as the spin endures.",
           board:[
-            {tex:"\\mathcal{E} = \\int_0^RB\\omega r\\,dr = \\tfrac12B\\omega R^2 = 3.14\\ \\mathrm V", kind:"answer"}
+            {"label": "Integrate", "tex": "\\mathcal{E} = \\int_0^RB\\omega r\\,dr = B\\omega\\Big[\\frac{r^2}{2}\\Big]_0^R = \\tfrac12B\\omega R^2"},
+            {"label": "ω", "tex": "\\omega = \\frac{3000\\times2\\pi}{60\\ \\mathrm s} = 314\\ \\mathrm{rad/s}"},
+            {"label": "Substitute", "tex": "\\mathcal{E} = \\tfrac12(0.500)(314)(0.200)^2 = \\tfrac12(0.500)(314)(0.0400)"},
+            {"label": "Value", "tex": "\\mathcal{E} = 3.14\\ \\mathrm V", "kind": "answer"}
           ]
         },
         { map:2, title:"Where the flux rule stumbles",
@@ -2006,7 +2079,9 @@ diff:"Challenging",
           pose:"talk",
           say:"Shove the rod and let go: its motion makes current, its current makes drag, and the drag is proportional to the speed itself. Newton records a differential equation: m d v d t equals minus B squared ell squared over R, times v. The rod writes its own deceleration schedule.",
           board:[
-            {tex:"m\\frac{dv}{dt} = -\\frac{B^2\\ell^2}{R}v", kind:"key"}
+            {"label": "Emf, current", "tex": "\\mathcal E = B\\ell v,\\quad I = \\frac{B\\ell v}{R}"},
+            {"label": "Drag", "tex": "F = I\\ell B = \\frac{B^2\\ell^2}{R}v"},
+            {"label": "Newton II", "tex": "m\\frac{dv}{dt} = -\\frac{B^2\\ell^2}{R}v", "kind": "key"}
           ]
         },
         { map:1, title:"Exponential coasting",
@@ -2015,7 +2090,9 @@ diff:"Challenging",
           pose:"write",
           say:"Separate and integrate: v equals v nought e to the minus t over tau, with tau equal to m R over B squared ell squared — zero point three two seconds. The same exponential that drains capacitors now drains momentum; nature reuses her paperwork.",
           board:[
-            {tex:"v(t) = v_0e^{-t/\\tau}, \\quad \\tau = \\frac{mR}{B^2\\ell^2} = 0.320\\ \\mathrm s", kind:"answer"}
+            {"label": "Separate", "tex": "\\frac{dv}{v} = -\\frac{B^2\\ell^2}{mR}dt = -\\frac{dt}{\\tau}"},
+            {"label": "Integrate", "tex": "\\ln\\frac{v}{v_0} = -\\frac t\\tau \\Rightarrow v(t) = v_0e^{-t/\\tau}"},
+            {"label": "τ", "tex": "\\tau = \\frac{mR}{B^2\\ell^2} = \\frac{(0.100)(0.200)}{(0.500)^2(0.500)^2} = \\frac{0.0200}{0.0625} = 0.320\\ \\mathrm s", "kind": "answer"}
           ]
         },
         { map:2, title:"A finite journey that never ends",
@@ -2024,7 +2101,8 @@ diff:"Challenging",
           pose:"write",
           say:"The total distance: the integral of the exponential — v nought tau — sixty four centimetres. The rod never mathematically halts, yet can never pass that mark: an infinite time confined to a finite journey, the boat-in-water example of Tutorial two of mechanics, reborn with magnetic drag.",
           board:[
-            {tex:"x_{\\infty} = \\int_0^{\\infty}v\\,dt = v_0\\tau = 0.640\\ \\mathrm m", kind:"answer"}
+            {"label": "Distance", "tex": "x_{\\infty} = \\int_0^{\\infty}v_0e^{-t/\\tau}dt = v_0\\tau\\big[-e^{-t/\\tau}\\big]_0^\\infty = v_0\\tau"},
+            {"label": "Value", "tex": "x_\\infty = (2.00)(0.320) = 0.640\\ \\mathrm m", "kind": "answer"}
           ]
         },
         { map:3, title:"The heat audit",
@@ -2033,7 +2111,9 @@ diff:"Challenging",
           pose:"write",
           say:"The energy books: the rod began with a fifth of a joule of kinetic wealth and ends destitute; the resistor must hold the whole estate. Integrate I squared R with the decaying current: B squared ell squared v nought squared over R, times tau over two — exactly one half m v nought squared. Audited, and clean.",
           board:[
-            {tex:"W_R = \\int_0^{\\infty}I^2R\\,dt = \\tfrac12mv_0^2 = 0.200\\ \\mathrm J\\;\\checkmark", kind:"key"}
+            {"label": "Heat rate", "tex": "I^2R = \\frac{B^2\\ell^2v^2}{R} = \\frac{B^2\\ell^2v_0^2}{R}e^{-2t/\\tau}"},
+            {"label": "Integrate", "tex": "W_R = \\frac{B^2\\ell^2v_0^2}{R}\\cdot\\frac{\\tau}{2} = \\frac{B^2\\ell^2v_0^2}{R}\\cdot\\frac{mR}{2B^2\\ell^2} = \\tfrac12mv_0^2"},
+            {"label": "Value", "tex": "W_R = \\tfrac12(0.100)(2.00)^2 = 0.200\\ \\mathrm J\\;\\checkmark", "kind": "key"}
           ]
         },
         { map:4, title:"The design dials",
