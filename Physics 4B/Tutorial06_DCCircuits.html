@@ -369,7 +369,7 @@
         <h1>Direct-Current Circuits</h1>
       </div>
       <div class="lecture-note">
-        Real batteries · reduction · Kirchhoff · RC transients<br>
+        Real batteries · Kirchhoff’s junction &amp; loop rules · RC transients<br>
         <a href="../index.html">↩ Course Hub</a>
       </div>
     </header>
@@ -914,11 +914,11 @@
     {
       tab:"Concept Review", diff:"Review",
       title:"The big picture before the problems",
-      problem:"Professor Ahsan surveys the main principles: real batteries, reduction, Kirchhoff’s rules, and RC transients.",
+      problem:"Professor Ahsan surveys the main principles: real batteries, Kirchhoff’s junction and loop rules, sign discipline, and RC transients.",
       goal:"Goal → the method",
       sim:{label:"RC charging and discharging", url:"../Simulations/sim4B_11_interactive.html"},
       world:{"x0":-1,"x1":11,"y0":-1.2,"y1":7},
-      pathway:["Real batteries","Reduction","Kirchhoff","RC","Perspective","Audit"],
+      pathway:["Real batteries","Junction & loop","Signs","RC","Perspective","Audit"],
       setup(ctx,w){
     const {svg,M}=ctx;
     el('line',{x1:M.X(1.5),y1:M.Y(0.8),x2:M.X(1.5),y2:M.Y(5.2),stroke:'#5C4B30','stroke-width':2.5},svg);
@@ -951,38 +951,33 @@
        
      }
         },
-        { map:1, title:"Reduction grammar",
-          think:"Who shares current, who shares voltage?",
-          model:"Series share I and add; parallel share V and add reciprocals.",
+        { map:1, title:"Label, junction, loop",
+          think:"How many equations do you need, and where do they come from?",
+          model:"One unknown current per branch; junction rule at the nodes, loop rule around independent loops.",
           pose:"write", solo:true,
-          say:"Reduction: SERIES resistors share the current and ADD; PARALLEL resistors share the voltage and add by reciprocals — the pair rule, product over sum, always beats the smaller one. Collapse the network step by step, find the total current, then expand back out, assigning V to parallel and I to series at each stage.",
-          board:[
-            {label:"The grammar", tex:"\\text{Series: } R_{\\rm eq} = \\sum R_i \\qquad \\text{Parallel: } R_{\\rm eq} = \\Big(\\sum\\tfrac1{R_i}\\Big)^{-1}", kind:"key"}
+          say:"Every DC circuit in this course is solved with the same two rules and nothing else. Step one: label a current in EVERY branch, with a guessed arrow. Step two: the junction rule at the nodes, current in equals current out. Step three: the loop rule around enough independent loops, the potential changes around any closed walk sum to zero. Count: you need as many independent equations as unknown currents. Then solve the algebra.",
+          board:[{"label": "The two rules", "text": "Junction: ΣI_in = ΣI_out (charge). Loop: ΣΔV = 0 (energy).", "kind": "key"},
+            {"label": "Count", "text": "Unknowns = branch currents. Equations = (nodes − 1) junctions + independent loops.", "kind": "note"}
           ],
           action(c){
        const {M}=c;
-       const box=(x,y)=>el('rect',{x:M.X(x), y:M.Y(y+0.35), width:1.3*M.s, height:0.7*M.s, fill:'#C98F52', stroke:'#8A5A24','stroke-width':2},c.svg);
-       el('line',{x1:M.X(0.4),y1:M.Y(5.3),x2:M.X(4.9),y2:M.Y(5.3),stroke:'#5C4B30','stroke-width':2.5},c.svg);
-       box(1.0,5.3); box(2.9,5.3);
-       arrow(c, 0.5,6.0, 1.4,6.0, {color:GOLD, w:2, label:'same I', fs:11});
-       label(c, 0.6,3.9, 'series: tolls in a row — they add', {fs:12.5, color:'#7A5A28'});
-       el('line',{x1:M.X(6.2),y1:M.Y(5.9),x2:M.X(9.9),y2:M.Y(5.9),stroke:'#5C4B30','stroke-width':2.5},c.svg);
-       el('line',{x1:M.X(6.2),y1:M.Y(4.4),x2:M.X(9.9),y2:M.Y(4.4),stroke:'#5C4B30','stroke-width':2.5},c.svg);
-       el('line',{x1:M.X(6.6),y1:M.Y(5.9),x2:M.X(6.6),y2:M.Y(4.4),stroke:'#5C4B30','stroke-width':2.5},c.svg);
-       el('line',{x1:M.X(9.5),y1:M.Y(5.9),x2:M.X(9.5),y2:M.Y(4.4),stroke:'#5C4B30','stroke-width':2.5},c.svg);
-       box(7.4,5.55); box(7.4,4.05);
-       label(c, 6.2,2.9, 'parallel: extra doors — resists LESS', {fs:12.5, color:'#7A5A28'});
-       label(c, 1.6,1.4, 'the pair rule: product over sum, always below the smaller', {fs:12, color:'#8A5A24', italic:true});
+       el('circle',{cx:M.X(2.6),cy:M.Y(4.4),r:6,fill:'#5C4B30'},c.svg);
+       arrow(c, 0.4,4.4, 2.3,4.4, {color:GOLD, w:2.5, label:'I₁', fs:12, at:'mid', side:-1});
+       arrow(c, 2.8,4.6, 4.4,6.0, {color:BLUE, w:2.5, label:'I₂', fs:12, at:'mid'});
+       arrow(c, 2.8,4.2, 4.4,2.8, {color:GREEN, w:2.5, label:'I₃', fs:12, at:'mid', side:-1});
+       label(c, 2.6,1.6, 'junction: I₁ = I₂ + I₃', {fs:12.5, color:'#7A5A28', anchor:'middle'});
+       el('rect',{x:M.X(6.0), y:M.Y(6.0), width:3.6*M.s, height:3.2*M.s, fill:'none', stroke:'#5C4B30','stroke-width':2.5},c.svg);
+       arc(c, 7.8,4.4, 1.0, 40, 320, {color:BLUE});
+       label(c, 7.8,4.25, 'ΣΔV = 0', {fs:12, color:BLUE, anchor:'middle'});
+       label(c, 7.8,1.6, 'loop: every closed walk', {fs:12.5, color:'#7A5A28', anchor:'middle'});
      }
         },
-        { map:2, title:"When reduction fails: Kirchhoff",
-          think:"What do the junction and loop rules conserve?",
-          model:"Charge and energy. Guess arrows boldly; negatives are information.",
+        { map:2, title:"Sign discipline",
+          think:"Walking a loop, when is a resistor a rise and when a drop?",
+          model:"With the arrow: −IR; against: +IR; battery − to +: +ε. Negatives are information.",
           pose:"point", solo:true,
-          say:"When reduction fails — multiple batteries, bridges — KIRCHHOFF: label a current in EVERY branch with a guessed arrow; junction rule, current in equals current out; loop rule, voltage changes around any closed walk sum to zero. Sign discipline: through a resistor WITH the arrow, minus I R; against it, plus; through an EMF minus-to-plus, plus epsilon. A negative answer is not failure — it is the current confessing it flows the other way.",
-          board:[
-            {label:"The two rules", text:"Junction: ΣI_in = ΣI_out. Loop: ΣΔV = 0.", kind:"key"},
-            {label:"Sign discipline", text:"With arrow: −IR; against: +IR; − to + through emf: +ε. Negative result = arrow was backwards; report the truth.", kind:"warn"}
+          say:"The loop rule only works with sign discipline. Walking through a resistor WITH your assumed current arrow, the potential drops: minus I R. Walking against it: plus I R. Through an EMF from minus to plus: plus epsilon; from plus to minus: minus epsilon. Guess arrows boldly. A negative answer is not failure; it is the current confessing it flows the other way.",
+          board:[{"label": "Sign discipline", "text": "With arrow: −IR; against: +IR; − to + through emf: +ε. Negative result = arrow was backwards; report the truth.", "kind": "warn"}
           ],
           action(c){
        const {M}=c;
@@ -995,12 +990,11 @@
         },
         { map:3, title:"RC: time enters",
           think:"What is a capacitor at t = 0⁺, and at t → ∞?",
-          model:"A wire, then an open door; τ = RC from the R it actually sees.",
+          model:"q fixed at t = 0⁺ (a capacitor with q = 0 has no voltage); I_C = 0 at t → ∞; τ from the loop equation.",
           pose:"write", solo:true,
-          say:"RC circuits bring in time. Charging: the charge creeps up as one minus e to the minus t over tau, the current dies from epsilon over R; tau equals R C is the circuit's patience. The incantations: at t zero-plus an uncharged capacitor is a plain WIRE — its voltage cannot jump; at infinity it is an OPEN circuit — no current. Analyse those two easy circuits and bridge them with tau.",
-          board:[
-            {label:"The transients", tex:"q(t) = Q_f\\big(1-e^{-t/\\tau}\\big), \\qquad i(t) = \\frac{\\varepsilon}{R}e^{-t/\\tau}, \\qquad \\tau = RC", kind:"key"},
-            {label:"The endpoints", text:"t = 0⁺: capacitor = wire. t → ∞: capacitor = open. τ from the R the capacitor actually sees.", kind:"key"}
+          say:"RC circuits bring in time. Charging: the charge creeps up as one minus e to the minus t over tau, the current dies from epsilon over R; tau equals R C is the circuit's patience. Two facts handle the endpoints: at t zero-plus a capacitor's charge, and so its voltage, cannot jump; at infinity its current is zero. Write the loop equations at those two moments, and bridge them with the tau that the loop equation itself contains.",
+          board:[{"label": "The transients", "tex": "q(t) = Q_f\\big(1-e^{-t/\\tau}\\big), \\qquad i(t) = \\frac{\\varepsilon}{R}e^{-t/\\tau}, \\qquad \\tau = RC", "kind": "key"},
+            {"label": "The endpoints", "text": "t = 0⁺: q unchanged, so V_C unchanged. t → ∞: I_C = 0. τ comes from the loop equation's coefficient of q.", "kind": "key"}
           ],
           action(c){
        const {M}=c;
@@ -1040,14 +1034,13 @@
         },
         { map:5, title:"The professional reflex",
           think:"What audit closes every circuit problem?",
-          model:"The power audit: battery watts = resistor watts + storage.",
+          model:"Junction + loop rules for everything, then the power audit.",
           pose:"excited", solo:true,
-          say:"And the professional reflex: AUDIT THE POWER. Battery watts must equal resistor watts plus whatever a charging battery absorbs — every missing watt is an algebra error waving a flag. Strategy: reduce when you can, Kirchhoff when you cannot, capacitor rules at the ends of time, and balance the books before you trust any answer. To the examples.",
-          board:[
-            {label:"The pathway", text:"Strategy: reduce → expand back; else Kirchhoff’s rules with sign discipline; RC endpoints + τ; ALWAYS run the power audit.", kind:"answer"}
+          say:"And the professional reflex: AUDIT THE POWER. Battery watts must equal resistor watts plus whatever a charging battery or capacitor absorbs; every missing watt is an algebra error waving a flag. Strategy: Kirchhoff's junction and loop rules are the foundation. Where resistors sit in series or in parallel, combine them with the rules we derived from Kirchhoff; otherwise label the branch currents and write the junction and loop equations directly. For capacitors use the charge at the two ends of time. Then balance the books before you trust any answer. To the examples.",
+          board:[{"label": "The pathway", "text": "Strategy: Kirchhoff’s rules underneath everything; combine series/parallel where the network allows (rules derived from Kirchhoff); otherwise junction + loop equations; capacitor endpoints + τ; ALWAYS run the power audit.", "kind": "answer"}
           ],
           action(c){
-       const flow=['reducible? collapse, solve, expand','not reducible? Kirchhoff, sign discipline','capacitors: wire at t=0⁺, open at t→∞','bridge the endpoints with τ = R_seen·C','power audit: every watt accounted for'];
+       const flow=['series/parallel where the network allows','else: label every branch current','junction + loop rules, signs with care','capacitors: q fixed at t=0⁺, I_C = 0 at t→∞','power audit: every watt accounted for'];
        flow.forEach((sq,i)=>{
          const y = 6.4 - i*1.5;
          label(c, 3.0, y, (i+1)+'. '+sq, {fs:14.5, color:'#7A5A28'});
@@ -1060,10 +1053,10 @@
     {
       tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
       title:"Deriving the rules of DC circuits",
-      problem:"Professor Ahsan derives the terminal voltage of a real battery, the series and parallel resistor rules, Kirchhoff's rules from charge and energy conservation, the maximum-power-transfer condition, and the charging and discharging of an RC circuit by solving its differential equation.",
+      problem:"Professor Ahsan derives the terminal voltage of a real battery, Kirchhoff's junction and loop rules from charge and energy conservation, shows the rules at work on one loop and on parallel branches, then uses only those rules to find the maximum-power-transfer condition and the charging and discharging of an RC circuit.",
       goal:"Goal → every formula earned",
       world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
-      pathway:["Terminal V","Combinations","Kirchhoff","Max power","RC charging","Discharging","Checks"],
+      pathway:["Terminal V","Kirchhoff","Rules at work","Max power","RC charging","Discharging","Checks"],
       steps:[
         { map:0, title:"EMF and terminal voltage",
           think:"A real battery is an ideal EMF in series with an internal resistance r. Walk across it.",
@@ -1086,27 +1079,7 @@
        label(c, 3.3,0.8, 'real battery', {fs:12, color:CHALKC, italic:true, anchor:'middle'});
      }
         },
-        { map:1, title:"Series and parallel resistors",
-          think:"Series: same current, voltages add. Parallel: same voltage, currents add.",
-          model:"Series: R = ΣRᵢ. Parallel: 1/R = Σ1/Rᵢ.",
-          pose:"write", solo:true,
-          say:"Resistors in series carry the same current, since charge has nowhere else to go. Their voltages add: V equals I R one plus I R two. Divide by I: the equivalent resistance is R one plus R two. Resistors in parallel share the same voltage, since their ends are joined. Their currents add: I equals V over R one plus V over R two. Divide by V: one over R equals one over R one plus one over R two. Notice the parallel combination is always smaller than the smallest branch: adding a path can only make it easier for current to flow. These rules are exactly the reverse of the capacitor rules, because capacitance is Q over V while resistance is V over I.",
-          board:[
-            {label:"Series: same I", tex:"V = IR_1 + IR_2 \\Rightarrow R_{\\rm eq} = R_1 + R_2", kind:"key"},
-            {label:"Parallel: same V", tex:"I = \\frac{V}{R_1} + \\frac{V}{R_2} \\Rightarrow \\frac{1}{R_{\\rm eq}} = \\frac{1}{R_1} + \\frac{1}{R_2}", kind:"key"},
-            {label:"Parallel", text:"R_eq is smaller than the smallest branch.", kind:"note"}
-          ],
-          action(c){
-       const res = (x0,y,len) => { const z = [[x0,y]]; for(let i=1;i<=6;i++) z.push([x0 + i*len/7, y + (i%2 ? 0.3 : -0.3)]); z.push([x0+len,y]); dLine(c, z, {color:GOLD, w:2.5}); };
-       dLine(c, [[0.2,5.6],[1.0,5.6]], {color:CHALKC}); res(1.0,5.6,2.2); dLine(c, [[3.2,5.6],[4.4,5.6]], {color:CHALKC}); res(4.4,5.6,2.2); dLine(c, [[6.6,5.6],[7.6,5.6]], {color:CHALKC});
-       label(c, 4.0,6.6, 'series', {fs:12, color:CHALKC, anchor:'middle'});
-       dLine(c, [[0.2,2.4],[1.6,2.4],[1.6,3.2],[2.4,3.2]], {color:CHALKC}); dLine(c, [[1.6,2.4],[1.6,1.6],[2.4,1.6]], {color:CHALKC});
-       res(2.4,3.2,2.2); res(2.4,1.6,2.2);
-       dLine(c, [[4.6,3.2],[5.4,3.2],[5.4,1.6],[4.6,1.6]], {color:CHALKC}); dLine(c, [[5.4,2.4],[7.6,2.4]], {color:CHALKC});
-       label(c, 3.5,0.6, 'parallel', {fs:12, color:CHALKC, anchor:'middle'});
-     }
-        },
-        { map:2, title:"Kirchhoff's rules from conservation laws",
+        { map:1, title:"Kirchhoff's rules from conservation laws",
           think:"Why must currents into a junction balance? Why must voltages around a loop sum to zero?",
           model:"Junction: charge conservation. Loop: V is single-valued (E is conservative).",
           pose:"point", solo:true,
@@ -1124,6 +1097,25 @@
        dPoly(c, [[6.2,1.0],[9.8,1.0],[9.8,5.8],[6.2,5.8]], {stroke:CHALKC, w:2});
        arc(c, 8.0,3.4, 1.3, 30, 330, {color:BLUE});
        label(c, 8.0,3.2, 'ΣΔV = 0', {fs:13, color:BLUE, anchor:'middle'});
+     }
+        },
+        { map:2, title:"Series and parallel, derived from the rules",
+          think:"Apply the loop rule to resistors around one loop, and the junction rule to branches across the same two nodes.",
+          model:"One loop: I = ε/ΣR. Branches across the battery: I = ε Σ(1/Rₖ). So series R add and parallel 1/R add, derived from the rules.",
+          pose:"write", solo:true,
+          say:"Watch the two rules at work on the simplest layouts. Resistors one after another around a single loop: there are no junctions, so the same current flows through each, and the loop rule gives epsilon minus I R one minus I R two equals zero, so I equals epsilon over R one plus R two. Resistors each connected across the battery: each forms its own loop, so the loop rule gives each branch current as epsilon over its resistance, and the junction rule adds them. So the series and parallel combination rules are not new physics: they are consequences of Kirchhoff's rules. Now that they are established, we may use them to combine resistors whenever a network allows it.",
+          board:[{"label": "One loop", "tex": "\\varepsilon - IR_1 - IR_2 = 0 \\Rightarrow I = \\frac{\\varepsilon}{R_1 + R_2}", "kind": "key"},
+            {"label": "Branches across ε", "tex": "\\varepsilon - I_kR_k = 0,\\quad I = I_1 + I_2 = \\varepsilon\\left(\\frac{1}{R_1} + \\frac{1}{R_2}\\right)", "kind": "key"},
+            {"label": "Established from the rules", "tex": "R_{\\rm series} = R_1 + R_2,\\qquad \\frac{1}{R_{\\rm par}} = \\frac{1}{R_1} + \\frac{1}{R_2}", "kind": "note"}
+          ],
+          action(c){
+       const res = (x0,y,len) => { const z = [[x0,y]]; for(let i=1;i<=6;i++) z.push([x0 + i*len/7, y + (i%2 ? 0.3 : -0.3)]); z.push([x0+len,y]); dLine(c, z, {color:GOLD, w:2.5}); };
+       dLine(c, [[0.2,5.6],[1.0,5.6]], {color:CHALKC}); res(1.0,5.6,2.2); dLine(c, [[3.2,5.6],[4.4,5.6]], {color:CHALKC}); res(4.4,5.6,2.2); dLine(c, [[6.6,5.6],[7.6,5.6]], {color:CHALKC});
+       label(c, 4.0,6.6, 'one loop', {fs:12, color:CHALKC, anchor:'middle'});
+       dLine(c, [[0.2,2.4],[1.6,2.4],[1.6,3.2],[2.4,3.2]], {color:CHALKC}); dLine(c, [[1.6,2.4],[1.6,1.6],[2.4,1.6]], {color:CHALKC});
+       res(2.4,3.2,2.2); res(2.4,1.6,2.2);
+       dLine(c, [[4.6,3.2],[5.4,3.2],[5.4,1.6],[4.6,1.6]], {color:CHALKC}); dLine(c, [[5.4,2.4],[7.6,2.4]], {color:CHALKC});
+       label(c, 3.5,0.6, 'branches across ε', {fs:12, color:CHALKC, anchor:'middle'});
      }
         },
         { map:3, title:"Maximum power to the load",
@@ -1193,7 +1185,7 @@
             {label:"Chapter in one line", text:"Charge conservation + single-valued V ⇒ every circuit result.", kind:"key"}
           ],
           action(c){
-       dFlow(c, ['real battery: V = ε − Ir','series R add; parallel 1/R add','Kirchhoff = conservation laws','max power: R = r','RC: q = Cε(1 − e^(−t/RC))','discharge: Q₀e^(−t/RC)']);
+       dFlow(c, ['real battery: V = ε − Ir','Kirchhoff = conservation laws','rules at work: loops and junctions','max power: R = r','RC: q = Cε(1 − e^(−t/RC))','discharge: Q₀e^(−t/RC)']);
      }
         },
       ]
@@ -1217,21 +1209,19 @@ diff:"Basic",
       steps:[
         { map:0, title:"Read: the honest battery",
           think:"Where does the battery's toll booth sit in the loop equation?",
-          model:"In series: ε = I(R+r).",
+          model:"Loop rule: ε − Ir − IR = 0.",
           pose:"talk",
-          say:"Circuits at last — and we begin with an honest battery. Real batteries carry a small INTERNAL resistance r, a toll booth inside the source itself. The EMF epsilon is the battery's promise; the terminal voltage is what actually appears at its jaws after the internal toll. One loop, one law: the promise equals the sum of the tolls — epsilon equals I times R plus r.",
-          board:[
-            {label:"Given", text:"ε = 12.0 V, r = 0.50 Ω, load R = 5.5 Ω. Find I, V_terminal, and audit the power."},
-            {label:"The loop", tex:"\\varepsilon = I(R + r)", kind:"key"}
-          ]
+          say:"Circuits at last, and we begin with an honest battery. Real batteries carry a small INTERNAL resistance r, a toll booth inside the source itself. The EMF epsilon is the battery's promise; the terminal voltage is what actually appears at its jaws after the internal toll. Our one tool is Kirchhoff's loop rule: walk once around the loop and the potential changes must add to zero. The battery raises the potential by epsilon; the internal resistance and the load each lower it by I times their resistance.",
+          board:[{"label": "Given", "text": "ε = 12.0 V, r = 0.50 Ω, load R = 5.5 Ω. Find I, V_terminal, and audit the power."},
+            {"label": "Loop rule", "tex": "\\varepsilon - Ir - IR = 0", "kind": "key"}
+          ],
         },
         { map:1, title:"Part (a): one loop, one current",
           think:"12 V over 6 Ω total drives what current?",
-          model:"I = 2.0 A, no committee decisions.",
+          model:"I = 2.0 A from the loop equation.",
           pose:"point",
-          say:"Let us take part a. The current: 12 volts over 5.5 plus 0.5 — over 6 ohms even — 2 amperes. Watch it circulate: one loop, one current, no committee decisions required. One loop means the current has no decisions to make — and neither do you: total EMF over total resistance, and the whole circuit surrenders in a single line.",
-          board:[
-            {label:"The current", tex:"I = \\frac{\\varepsilon}{R+r} = \\frac{12.0}{5.5+0.50} = 2.0\\ \\mathrm A", kind:"answer"}
+          say:"Let us take part a. Solve the loop equation for the current: 12 minus 0.5 I minus 5.5 I equals zero, so 6 I equals 12, and I is 2 amperes. Watch it circulate: one loop, so the same current flows everywhere around it. A single loop gives a single equation, and the whole circuit surrenders in one line.",
+          board:[{"label": "Solve the loop equation", "tex": "12.0 - 0.50I - 5.5I = 0 \\;\\Rightarrow\\; I = \\frac{12.0}{6.0} = 2.0\\ \\mathrm A", "kind": "answer"}
           ],
           action(c){
        currentDots(c, [[0,3.6],[6,3.6],[6,0],[0,0],[0,3.6]], 8, 4000);
@@ -1368,10 +1358,10 @@ diff:"Challenging",
   },
       steps:[
         { map:0, title:"Read: Kirchhoff takes the case",
-          think:"Why does reduction surrender here?",
-          model:"Two sources — no series/parallel structure survives.",
+          think:"Three branches, two batteries: how many unknowns, how many equations?",
+          model:"Three branch currents ⇒ one junction equation + two loop equations.",
           pose:"talk",
-          say:"Two batteries, three branches — reduction surrenders, and Kirchhoff takes the case. Two rules, both of them conservation laws in disguise. The JUNCTION rule: current in equals current out — charge is conserved. The LOOP rule: voltage changes around any closed loop sum to zero — energy is conserved. The procedure is mechanical, and mechanically reliable: guess directions, write the rules, solve, and let any negative answer confess the truth.",
+          say:"Two batteries, three branches, and Kirchhoff's two rules, the same rules we use for every circuit. Both are conservation laws in disguise. The JUNCTION rule: current in equals current out, because charge is conserved. The LOOP rule: voltage changes around any closed loop sum to zero, because energy is conserved. The procedure is mechanical, and mechanically reliable: guess directions, write the rules, solve, and let any negative answer confess the truth.",
           board:[
             {label:"Given", text:"ε₁ = 12 V, R₁ = 1.5 Ω left; ε₂ = 8 V, R₂ = 2 Ω right; R₃ = 6 Ω middle. Both + terminals face node A."},
             {label:"The two rules", text:"Junction: ΣI_in = ΣI_out. Loop: ΣΔV = 0 around any closed path.", kind:"key"}
@@ -1522,7 +1512,7 @@ diff:"Challenging",
       problem:"ε = 12 V (ideal), R₁ = 3.0 kΩ, R₂ = 6.0 kΩ, C = 5.0 μF in parallel with R₂; C initially uncharged, switch closes at t = 0. Find (a) all currents at t = 0⁺; (b) currents and V_C as t → ∞; (c) the charging time constant; (d) after reopening the switch: initial discharge current and time constant.",
       goal:"Goal → the switching story",
       world:{"x0":-3,"x1":10.2,"y0":-1.6,"y1":5},
-      pathway:["Read","t = 0⁺","t → ∞","The real τ","Discharge"],
+      pathway:["Read","t = 0⁺","t → ∞","τ from the loops","Discharge"],
       setup(ctx,w){
     const c={svg:ctx.svg, M:ctx.M, instant:true};
     wire(c, 0,0.8, 0,1.5); batSym(c, 0, 1.9, 'ε'); wire(c, 0,2.3, 0,3.6);
@@ -1540,11 +1530,11 @@ diff:"Challenging",
     textAt(c, 5.65,3.95, 'A', {fs:14, italic:true, color:'#5C4B30'});
   },
       steps:[
-        { map:0, title:"Read: two incantations",
+        { map:0, title:"Read: two capacitor facts",
           think:"What is the capacitor at t = 0⁺, and at t → ∞?",
           model:"A wire (V_C can't jump); an open door.",
           pose:"talk",
-          say:"The final boss of DC circuits: a capacitor sharing a branch with resistors, and a switch. No integrals required — just two magic incantations. At t equals ZERO-plus, an uncharged capacitor cannot change its voltage instantly, so it behaves as a plain WIRE. As t goes to INFINITY, a fully settled capacitor passes no current, so it behaves as an OPEN CIRCUIT. Analyse those two easy circuits, and connect them with a time constant.",
+          say:"The final boss of DC circuits: a capacitor sharing a branch with resistors, and a switch. We use only the junction and loop rules, plus two facts about capacitors. At t equals ZERO-plus, an uncharged capacitor cannot change its voltage instantly, so it behaves as a plain WIRE. As t goes to INFINITY, a fully settled capacitor passes no current, so it behaves as an OPEN CIRCUIT. Write the loop equations for those two moments, and connect them with a time constant from the same equations.",
           board:[
             {label:"Given", text:"ε = 12 V, R₁ = 3 kΩ, R₂ = 6 kΩ, C = 5 μF ∥ R₂. Switch closes at t = 0."},
             {label:"The incantations", text:"t = 0⁺: capacitor = wire (V_C can’t jump). t → ∞: capacitor = open circuit.", kind:"key"}
@@ -1552,12 +1542,11 @@ diff:"Challenging",
         },
         { map:1, title:"Part (a): just after closing",
           think:"V_C = 0 pins R₂'s voltage where — and its current?",
-          model:"Zero and zero: everything goes through C: 4.0 mA.",
+          model:"Inner loop: V_R₂ = V_C = 0 ⇒ I_R₂ = 0; outer loop ⇒ I = 4.0 mA through C.",
           pose:"point",
-          say:"For part a, just after closing. V-C is zero and cannot jump — and since C sits in PARALLEL with R-two, R-two's voltage is pinned at zero too: NO current through R-two at all. Every microampere from the battery ducks through R-one straight into the hungry capacitor: 12 over 3 thousand — 4 milliamperes.",
-          board:[
-            {label:"R₂ silenced", tex:"t=0^+:\\ V_C = 0 \\Rightarrow V_{R_2} = 0 \\Rightarrow I_{R_2} = 0", kind:"key"},
-            {label:"The currents", tex:"I_{R_1} = I_C = \\frac{\\varepsilon}{R_1} = \\frac{12}{3.0\\times10^{3}} = 4.0\\ \\mathrm{mA}", kind:"answer"}
+          say:"For part a, just after closing. V C is zero and cannot jump. Now walk the inner loop through R two and the capacitor: the loop rule says the drop across R two equals the voltage across C, which is zero. So NO current flows through R two at all. The junction rule at node A then sends every bit of the current from R one into the capacitor. The outer loop through the battery, R one and the capacitor: 12 minus 3 thousand times I minus zero equals zero, so I is 4 milliamperes.",
+          board:[{"label": "Inner loop (R₂, C)", "tex": "I_{R_2}R_2 - \\frac{q}{C} = 0,\\quad t=0^+:\\ q = 0 \\Rightarrow I_{R_2} = 0", "kind": "key"},
+            {"label": "Junction at A, then outer loop", "tex": "I_{R_1} = I_C,\\qquad 12 - (3.0\\times10^{3})\\,I_{R_1} - 0 = 0 \\Rightarrow I_{R_1} = I_C = 4.0\\ \\mathrm{mA}", "kind": "answer"}
           ],
           action(c){
        currentDots(c, [[0,3.6],[8.2,3.6],[8.2,0],[0,0],[0,3.6]], 8, 3600);
@@ -1565,36 +1554,34 @@ diff:"Challenging",
         },
         { map:2, title:"Part (b): the long run",
           think:"With C's doors closed, what circuit remains?",
-          model:"A plain series loop: 1.3 mA, V_C = 8.0 V.",
+          model:"Junction: I_R₁ = I_R₂; loop: 12 − 3000I − 6000I = 0 ⇒ 1.3 mA; V_C = 8.0 V.",
           pose:"write",
-          say:"For part b, the long run. The capacitor, now full, closes its doors — an open circuit — leaving a plain series loop: battery, R-one, R-two. The current: 12 over 9 thousand — 1.33 milliamperes through both. And V-C copies its parallel partner R-two: 1.33 milliamps times 6 k — 8 volts.",
-          board:[
-            {label:"Steady state", tex:"t\\to\\infty:\\ I_C = 0,\\quad I_{R_1} = I_{R_2} = \\frac{12}{9.0\\times10^{3}} = 1.3\\ \\mathrm{mA}", kind:"answer"},
-            {label:"The final voltage", tex:"V_C = V_{R_2} = (1.333\\ \\mathrm{mA})(6.0\\ \\mathrm{k}\\Omega) = 8.0\\ \\mathrm V", kind:"answer"}
+          say:"For part b, the long run. The capacitor is full, so its current is zero. The junction rule at A then says R one and R two carry the same current. The loop through the battery, R one and R two: 12 minus 3 thousand I minus 6 thousand I equals zero, so I is 1.33 milliamperes. And the inner loop says V C equals the drop across R two: 1.33 milliamps times 6 k, which is 8 volts.",
+          board:[{"label": "Steady state", "tex": "I_C = 0 \\Rightarrow I_{R_1} = I_{R_2} = I:\\quad 12 - 3.0\\,\\mathrm{k}\\Omega\\,I - 6.0\\,\\mathrm{k}\\Omega\\,I = 0 \\Rightarrow I = 1.3\\ \\mathrm{mA}", "kind": "answer"},
+            {"label": "Inner loop gives V_C", "tex": "V_C = IR_2 = (1.333\\ \\mathrm{mA})(6.0\\ \\mathrm{k}\\Omega) = 8.0\\ \\mathrm V", "kind": "answer"}
           ],
           action(c){
        currentDots(c, [[0,3.6],[5.8,3.6],[5.8,0],[0,0],[0,3.6]], 6, 4000, BLUE);
      }
         },
-        { map:3, title:"Part (c): the professional's τ",
-          think:"Which R does the capacitor actually see, with ε killed?",
-          model:"R₁∥R₂ = 2 kΩ: τ = 10 ms.",
+        { map:3, title:"Part (c): τ from the loop equations",
+          think:"Write the junction rule and both loop rules with q(t), then eliminate the resistor currents.",
+          model:"R₁ dq/dt = ε − q(R₁ + R₂)/(R₁R₂C) ⇒ τ = R₁R₂C/(R₁ + R₂) = 10 ms.",
           pose:"write",
-          say:"For part c, the time constant — and here is the professional's trick. Tau is R-equivalent times C, where R-equivalent is what the CAPACITOR sees looking out from its own terminals with the ideal battery replaced by a wire. Kill the source: R-one and R-two then hang side by side — parallel — 2 kiloohms. Tau charge: 2 k times 5 microfarads — 10 milliseconds.",
-          board:[
-            {label:"Kill the source, look from C", tex:"\\text{Kill } \\varepsilon \\text{ (wire): from } C,\\ R_1 \\parallel R_2 = \\frac{(3.0)(6.0)}{9.0} = 2.0\\ \\mathrm{k}\\Omega", kind:"key"},
-            {label:"The time constant", tex:"\\tau_{\\rm charge} = R_{\\rm eq}C = (2.0\\times10^{3})(5.0\\times10^{-6}) = 10\\ \\mathrm{ms}", kind:"answer"}
-          ]
+          say:"For part c, the time constant, straight from Kirchhoff. Let q be the capacitor's charge, so its current is d q by d t. Junction at A: I one equals I two plus d q by d t. Inner loop: I two R two equals q over C, so I two is q over R two C. Outer loop: epsilon minus I one R one minus q over C equals zero. Substitute I one: R one d q by d t equals epsilon minus q over C minus R one q over R two C. The coefficient of q sets the time scale: tau equals R one R two C over R one plus R two. With 3 and 6 kilohms, that is 2 kilohms times 5 microfarads, which is 10 milliseconds.",
+          board:[{"label": "Junction and inner loop", "tex": "I_1 = I_2 + \\frac{dq}{dt},\\qquad I_2 = \\frac{q}{R_2C}", "kind": "key"},
+            {"label": "Outer loop", "tex": "\\varepsilon - I_1R_1 - \\frac qC = 0 \\Rightarrow R_1\\frac{dq}{dt} = \\varepsilon - q\\,\\frac{R_1 + R_2}{R_2C}", "kind": "key"},
+            {"label": "The time constant", "tex": "\\tau_{\\rm charge} = \\frac{R_1R_2C}{R_1 + R_2} = \\frac{(3.0)(6.0)}{9.0}\\,\\mathrm{k}\\Omega\\times5.0\\ \\mu\\mathrm F = 10\\ \\mathrm{ms}", "kind": "answer"}
+          ],
         },
         { map:4, title:"Part (d): reopen the switch",
           think:"Draining through R₂ alone — why slower than charging?",
-          model:"6 kΩ alone vs 2 kΩ parallel: τ_dis = 30 ms ✓.",
+          model:"One loop, R₂ and C: τ_dis = R₂C = 30 ms ✓, slower than charging.",
           pose:"excited",
-          say:"Last of all, part d. Reopen the switch: battery and R-one exit the stage, and the capacitor — sitting at 8 volts — must drain through R-two alone. Initial discharge current: 8 over 6 k — 1.3 milliamperes. Discharge tau: 6 k times 5 micro — 30 milliseconds. The check is in the comparison: discharge is SLOWER than charge, 30 against 10, because with the battery gone the capacitor faces 6 kiloohms instead of the friendlier 2 k parallel pair. Same capacitor, different neighbourhood, different patience. That asymmetry is the exam question, and now it is yours.",
-          board:[
-            {label:"The discharge", tex:"I_{\\rm dis}(0^+) = \\frac{V_C}{R_2} = \\frac{8.0}{6.0\\times10^{3}} = 1.3\\ \\mathrm{mA}, \\qquad \\tau_{\\rm dis} = R_2C = 30\\ \\mathrm{ms}", kind:"answer"},
-            {label:"The comparison", text:"Check: discharge slower than charge (30 vs 10 ms) — the capacitor sees 6 kΩ alone vs 2 kΩ parallel ✓", kind:"key"},
-            {label:"Reusable method", text:"endpoints by incantation → τ from the R seen by C (sources killed) → separate clocks for charge and discharge", kind:"answer"}
+          say:"Last of all, part d. Reopen the switch: battery and R one leave the circuit, and the capacitor, sitting at 8 volts, drains around the single loop it shares with R two. Loop rule: q over C minus I R two equals zero, with I equal to minus d q by d t. Initial discharge current: 8 over 6 k, which is 1.3 milliamperes. Discharge tau: R two C, 6 k times 5 micro, which is 30 milliseconds. The check is in the comparison: discharge is SLOWER than charge, 30 against 10. While charging, the loop equations had the extra R one path draining the coefficient of q faster; now only R two remains. Same capacitor, different loops, different patience.",
+          board:[{"label": "The discharge loop", "tex": "\\frac qC - IR_2 = 0,\\quad I = -\\frac{dq}{dt} \\Rightarrow \\tau_{\\rm dis} = R_2C = 30\\ \\mathrm{ms}", "kind": "key"},
+            {"label": "Initial current", "tex": "I_{\\rm dis}(0^+) = \\frac{V_C}{R_2} = \\frac{8.0}{6.0\\times10^{3}} = 1.3\\ \\mathrm{mA}", "kind": "answer"},
+            {"label": "Reusable method", "text": "junction + loop rules with q(t) → endpoints (q fixed at t = 0⁺, I_C = 0 at t → ∞) → τ from the coefficient of q", "kind": "answer"}
           ],
           action(c){
        /* switch open again: the little discharge loop, battery excluded */
@@ -1629,13 +1616,12 @@ diff:"Challenging",
           ]
         },
         { map:1, title:"The current",
-          think:"r and R share the loop in series. I = ?",
-          model:"I = ε/(R+r) = 12.0/6.00 = 2.00 A.",
+          think:"Walk the loop: what does the loop rule say about I?",
+          model:"ε − Ir − IR = 0 ⇒ I = 12.0/6.00 = 2.00 A.",
           pose:"write",
-          say:"One loop, resistances in series: the current is the emf over R plus r — twelve over six — two amperes. The internal half-ohm counts exactly like any other; the battery taxes itself.",
-          board:[
-            {tex:"I = \\frac{\\mathcal{E}}{R+r} = \\frac{12.0}{6.00} = 2.00\\ \\mathrm A", kind:"answer"}
-          ]
+          say:"Walk once around the loop: the emf raises the potential by 12 volts, the internal resistance lowers it by I times a half, the load by I times five and a half. The loop rule says the total is zero, so 6 I equals twelve and the current is two amperes. The internal half-ohm counts exactly like any other; the battery taxes itself.",
+          board:[{"label": "Loop rule", "tex": "\\mathcal{E} - Ir - IR = 0 \\Rightarrow I = \\frac{12.0}{0.500 + 5.50} = 2.00\\ \\mathrm A", "kind": "answer"}
+          ],
         },
         { map:2, title:"The terminal voltage",
           think:"What does a voltmeter across the terminals read — ε, or less?",
@@ -1651,10 +1637,9 @@ diff:"Challenging",
           model:"22.0 W to the load + 2.00 W internal heat = 24.0 W = Iε ✓. Big loads sag V: the starter-motor dim.",
           pose:"excited",
           say:"Audit the power: twenty two watts reach the load, two are lost warming the battery's own innards, and the chemistry's total output — I times emf — is twenty four. The books close. And the everyday exhibit: crank a car's starter — hundreds of amperes — and I r swells until the terminals sag by volts; the headlights dim in sympathy. Your dashboard is performing this example every cold morning.",
-          board:[
-            {tex:"I^2R = 22.0 + I^2r = 2.00 \\Rightarrow I\\mathcal{E} = 24.0\\ \\mathrm W\\;\\checkmark", kind:"key"},
-            {label:"Reusable method", text:"series r → I = ε/(R+r) → V_term = ε − Ir → audit Iε = I²R + I²r", kind:"answer"}
-          ]
+          board:[{"tex": "I^2R = 22.0 + I^2r = 2.00 \\Rightarrow I\\mathcal{E} = 24.0\\ \\mathrm W\\;\\checkmark", "kind": "key"},
+            {"label": "Reusable method", "text": "loop rule ε − Ir − IR = 0 → I → V_term = ε − Ir → audit Iε = I²R + I²r", "kind": "answer"}
+          ],
         },
       ]
     },
@@ -1879,7 +1864,7 @@ diff:"Challenging",
       problem:"Two 50.0 kΩ resistors in series across 10.0 V. A voltmeter of input resistance 100 kΩ is placed across one. What does it read, and what was the true voltage?",
       goal:"Goal → reading vs truth",
       world:{"x0":-1,"x1":11,"y0":-1,"y1":8},
-      pathway:["The truth","The intruder","The reading","Meter rules"],
+      pathway:["The truth","The meter joins","The reading","Meter rules"],
       setup(ctx,w){
     resSym(ctx, 2.2,6.3, 3.8,6.3, '50k');
     resSym(ctx, 2.2,3.6, 3.8,3.6, '50k');
@@ -1889,41 +1874,40 @@ diff:"Challenging",
   },
       steps:[
         { map:0, title:"The undisturbed truth",
-          think:"Equal divider: the true voltage across either resistor?",
-          model:"5.00 V exactly, before any meter arrives.",
+          think:"One loop, two equal resistors: the true voltage across either?",
+          model:"10 − 50I − 50I = 0 ⇒ I = 0.100 mA ⇒ V = 5.00 V.",
           pose:"talk",
-          say:"Before any instrument intrudes, the two equal resistors split the ten volts with perfect fairness: five apiece. That is the TRUTH of the circuit — and we are about to watch the act of measurement bend it.",
-          board:[
-            {tex:"\\text{true: } V = \\frac{50}{50+50}\\times10.0 = 5.00\\ \\mathrm V", kind:"key"}
-          ]
+          say:"Before any instrument intrudes, there is one loop. The loop rule: 10 volts minus 50 kilohms times I, twice, equals zero, so I is a tenth of a milliampere and each resistor drops five volts. That is the TRUTH of the circuit, and we are about to watch the act of measurement bend it.",
+          board:[{"label": "One loop", "tex": "10.0 - 50I - 50I = 0 \\Rightarrow I = 0.100\\ \\mathrm{mA},\\quad V = (0.100)(50) = 5.00\\ \\mathrm V", "kind": "key"}
+          ],
         },
-        { map:1, title:"The meter is a resistor",
-          think:"100 kΩ lands in parallel with the measured 50 kΩ. New branch resistance?",
-          model:"50∥100 = 33.3 kΩ: the divider is no longer equal.",
+        { map:1, title:"The meter adds a branch",
+          think:"The 100 kΩ meter forms a new branch. Label the currents and write the junction and loop rules.",
+          model:"I = I₁ + I_m; inner loop 50I₁ = 100I_m; outer loop 10 = 50I + 50I₁.",
           pose:"write",
-          say:"A real voltmeter is a resistor with a display. Its hundred kilohms lands in PARALLEL with the fifty it means to observe: product over sum, thirty three point three kilohms. The measured branch has been diminished by the observer.",
-          board:[
-            {tex:"R_{\\rm branch} = \\frac{(50.0)(100)}{150} = 33.3\\ \\mathrm{k\\Omega}", kind:"key"}
-          ]
+          say:"A real voltmeter is a resistor with a display. Its hundred kilohms forms a new branch across the resistor it means to observe. Label I through the top resistor, I one through the measured one, and I m through the meter. Junction rule: I equals I one plus I m. Inner loop through the measured resistor and the meter: 50 I one minus 100 I m equals zero, so I m is half of I one. Outer loop: 10 minus 50 I minus 50 I one equals zero.",
+          board:[{"label": "Junction", "tex": "I = I_1 + I_m", "kind": "key"},
+            {"label": "Inner loop (resistor, meter)", "tex": "50I_1 - 100I_m = 0 \\Rightarrow I_m = \\tfrac12 I_1", "kind": "key"},
+            {"label": "Outer loop", "tex": "10.0 - 50I - 50I_1 = 0\\quad(\\mathrm{k}\\Omega,\\ \\mathrm{mA})"}
+          ],
         },
         { map:2, title:"What the meter reports",
-          think:"Recompute the divider with 33.3 vs 50.",
-          model:"V = 10 × 33.3/83.3 = 4.00 V: a 20% error, self-inflicted.",
+          think:"Solve for I₁, then the meter's voltage 50I₁.",
+          model:"I = 1.5I₁ ⇒ 10 = 125I₁ ⇒ I₁ = 0.0800 mA ⇒ V = 4.00 V: 20% low.",
           pose:"write",
-          say:"The lopsided divider now yields ten times thirty three point three over eighty three point three: FOUR volts on the display, where five was the truth. A twenty percent error, manufactured entirely by the act of looking. The meter did not lie; it reported the circuit it created.",
-          board:[
-            {tex:"V_{\\rm read} = 10.0\\times\\frac{33.3}{83.3} = 4.00\\ \\mathrm V\\ \\text{— 20\\% low}", kind:"warn"}
-          ]
+          say:"Solve. The junction gives I equals one and a half I one. The outer loop becomes 10 minus 75 I one minus 50 I one equals zero, so I one is 0.08 milliamperes, and the meter reads 50 kilohms times that: FOUR volts on the display, where five was the truth. A twenty percent error, manufactured entirely by the act of looking. The meter did not lie; it reported the circuit it created.",
+          board:[{"label": "Solve", "tex": "I = 1.5I_1:\\ 10.0 - 125I_1 = 0 \\Rightarrow I_1 = 0.0800\\ \\mathrm{mA}", "kind": "key"},
+            {"tex": "V_{\\rm read} = 50I_1 = 4.00\\ \\mathrm V\\ \\text{— 20\\% low}", "kind": "warn"}
+          ],
         },
         { map:3, title:"The two meter commandments",
           think:"State the resistance rules for voltmeters and ammeters — and check the modern 10 MΩ meter here.",
           model:"Voltmeter: R ≫ circuit (10 MΩ → 0.25% error here). Ammeter: R ≪ branch. Perturb little, then trust.",
           pose:"excited",
-          say:"Hence the two commandments of instrumentation. A VOLTMETER, sitting in parallel, must dwarf the circuit's resistances — the modern ten-megohm digital meter would err here by a quarter percent, invisible. An AMMETER, sitting in series, must vanish beneath them. Every measurement disturbs; the professional's job is to compute the disturbance and buy instruments that keep it beneath caring. Even in circuits, the observer is part of the system.",
-          board:[
-            {label:"Commandments", text:"Voltmeter: R_in ≫ circuit R (parallel). Ammeter: R_in ≪ branch R (series). Estimate the loading, always.", kind:"key"},
-            {label:"Reusable method", text:"truth first → meter = parallel resistor → recompute the divider → judge the loading error", kind:"answer"}
-          ]
+          say:"Hence the two commandments of instrumentation. A VOLTMETER, connected across a part, must draw almost no current: its resistance must dwarf the circuit's. Redo the loops with a modern ten megohm digital meter and the error here falls to a quarter percent, invisible. An AMMETER, placed in the path of the current, must add almost nothing to the loop sum: its resistance must vanish beneath the circuit's. Every measurement disturbs; the professional's job is to compute the disturbance and buy instruments that keep it beneath caring.",
+          board:[{"label": "Commandments", "text": "Voltmeter: R_in ≫ circuit R (it adds a branch). Ammeter: R_in ≪ circuit R (it adds a drop to the loop). Estimate the loading, always.", "kind": "key"},
+            {"label": "Reusable method", "text": "truth from the loop rule → add the meter's branch → junction + loop rules → judge the loading error", "kind": "answer"}
+          ],
         },
       ]
     },
@@ -2004,7 +1988,7 @@ diff:"Challenging",
           think:"Three branches, three currents — and one junction relation.",
           model:"I₁, I₂ up toward the top node; I₃ down through the 6 Ω. Junction: I₁ + I₂ = I₃.",
           pose:"talk",
-          say:"A genuine two-loop network — no series-parallel shortcut survives contact with it. Kirchhoff's full protocol: name a current per branch with a GUESSED direction — both batteries pushing up, the six-ohm draining down — and let the junction rule bind them: what flows in must flow out.",
+          say:"A genuine two-loop network, solved with Kirchhoff's full protocol: name a current per branch with a GUESSED direction — both batteries pushing up, the six-ohm draining down — and let the junction rule bind them: what flows in must flow out.",
           board:[
             {tex:"I_1 + I_2 = I_3", kind:"key"}
           ]
@@ -2054,7 +2038,7 @@ diff:"Challenging",
       problem:"A diamond of R₁, R₂ (left side) and R₃, R_x (right side), battery across top-bottom, galvanometer between midpoints. Show balance means R_x = R₂R₃/R₁; find R_x for R₁ = 100, R₂ = 200, R₃ = 150 Ω.",
       goal:"Goal → the balance condition, R_x",
       world:{"x0":-1,"x1":11,"y0":-1,"y1":8},
-      pathway:["The null idea","Two dividers","Divide","Why ratios win"],
+      pathway:["The null idea","Junction & loops","Divide","Why ratios win"],
       setup(ctx,w){
     el('line',{x1:ctx.M.X(5.5),y1:ctx.M.Y(7),x2:ctx.M.X(2),y2:ctx.M.Y(3.9),stroke:CHALKC,'stroke-width':2},ctx.svg);
     el('line',{x1:ctx.M.X(2),y1:ctx.M.Y(3.9),x2:ctx.M.X(5.5),y2:ctx.M.Y(0.8),stroke:CHALKC,'stroke-width':2},ctx.svg);
@@ -2070,21 +2054,20 @@ diff:"Challenging",
       steps:[
         { map:0, title:"The power of reading zero",
           think:"At balance the galvanometer carries NO current. What does that make each side of the diamond?",
-          model:"Two independent voltage dividers whose midpoints happen to agree.",
+          model:"Junction rule: R₁ and R₂ carry the same I_L; R₃ and R_x the same I_R.",
           pose:"talk",
-          say:"The Wheatstone bridge is measurement by SILENCE: adjust until the galvanometer between the midpoints reads exactly nothing. At that null, no current crosses the bridge wire — each side of the diamond becomes a private, undisturbed voltage divider, and the two midpoints simply happen to sit at the same potential.",
-          board:[
-            {label:"At balance", text:"I_G = 0: the two sides are independent dividers with equal midpoint potentials.", kind:"key"}
-          ]
+          say:"The Wheatstone bridge is measurement by SILENCE: adjust until the galvanometer between the midpoints reads exactly nothing. Apply the junction rule at each midpoint with zero galvanometer current: whatever flows into the left midpoint through R one must leave through R two, so they carry the same current, I L. Likewise R three and R x share I R.",
+          board:[{"label": "Junctions at balance", "tex": "I_G = 0 \\Rightarrow I_{R_1} = I_{R_2} = I_L,\\quad I_{R_3} = I_{R_x} = I_R", "kind": "key"}
+          ],
         },
-        { map:1, title:"Write both dividers",
-          think:"Equal drops from the top: I_L R₁ = I_R R₃; and from midpoint to bottom?",
-          model:"I_L R₁ = I_R R₃ and I_L R₂ = I_R R_x.",
+        { map:1, title:"Two loops through the galvanometer",
+          think:"Walk top → R₁ → galvanometer → R₃ → top, and bottom → R₂ → galvanometer → R_x → bottom.",
+          model:"−I_L R₁ + I_R R₃ = 0 and I_L R₂ − I_R R_x = 0.",
           pose:"write",
-          say:"Measure from the top node: the drop through R one must equal the drop through R three — same starting potential, same midpoint potential. Likewise below the midpoints: I L R two equals I R R x. Two statements, two nuisance currents.",
-          board:[
-            {tex:"I_LR_1 = I_RR_3; \\qquad I_LR_2 = I_RR_x", kind:"key"}
-          ]
+          say:"Now the loop rule, twice, each loop passing through the galvanometer, which has no current and so no drop. Upper loop: from the top node down through R one with I L, a drop, across the silent galvanometer, then back up through R three against I R, a rise: minus I L R one plus I R R three equals zero. Lower loop, the same way through R two and R x: I L R two minus I R R x equals zero. Two equations, two nuisance currents.",
+          board:[{"label": "Upper loop", "tex": "-I_LR_1 + I_RR_3 = 0", "kind": "key"},
+            {"label": "Lower loop", "tex": "I_LR_2 - I_RR_x = 0", "kind": "key"}
+          ],
         },
         { map:2, title:"Divide: the currents vanish",
           think:"Divide the equations. What survives?",
@@ -2100,10 +2083,9 @@ diff:"Challenging",
           model:"No battery voltage, no galvanometer calibration: the null needs sensitivity, not accuracy. Sensors ride bridges to this day.",
           pose:"excited",
           say:"Inventory what the answer does NOT contain: the battery's voltage — drift as it may; the galvanometer's calibration — it need only know ZERO from not-zero, sensitivity without accuracy. That is the genius of null methods: they replace 'measure a value' with 'detect a silence,' and silence can be detected exquisitely. Strain gauges, thermometer bridges, and half the sensor industry still ride this diamond — Wheatstone's eighteen forties are alive in every digital scale.",
-          board:[
-            {label:"Null virtues", text:"Independent of battery V and meter calibration. Detecting zero beats measuring a value.", kind:"key"},
-            {label:"Reusable method", text:"balance ⇒ two free dividers → equate drops, divide away the currents → R_x by ratio", kind:"answer"}
-          ]
+          board:[{"label": "Null virtues", "text": "Independent of battery V and meter calibration. Detecting zero beats measuring a value.", "kind": "key"},
+            {"label": "Reusable method", "text": "balance ⇒ junction rule shares the currents → two loops through the galvanometer → divide away the currents → R_x by ratio", "kind": "answer"}
+          ],
         },
       ]
     },
