@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -838,6 +839,32 @@
       el('polygon',{points:P, fill:(opt.color || 'rgba(216,228,212,.18)'), stroke:'none'}, c.svg);
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -970,6 +997,126 @@
        label(c, 1.1,4.3, 'exhaust: −u dm', {fs:13, color:RED, italic:true});
        arrow(c, 6.0,6.6, 8.2,6.6, {color:GREEN, w:3.5, label:'Δv forward', fs:13});
        label(c, 2.2,1.8, 'throw mass one way, drift the other — bookkeeping with fire', {fs:13, color:'#8A5A24', italic:true});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving momentum, collision and centre-of-mass results",
+      problem:"Professor Ahsan derives the impulse–momentum theorem, momentum conservation, the perfectly inelastic result and its kinetic-energy loss, the 1-D elastic collision formulas, the centre-of-mass equation of motion, and the rocket equation.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Impulse","Inelastic","Elastic","Centre of mass","Rocket","Checks"],
+      steps:[
+        { map:0, title:"Impulse–momentum theorem",
+          think:"Integrate ΣF = dp/dt over the collision time. What do you get on each side?",
+          model:"J = ∫ΣF dt = Δp. The impulse is the area under F(t).",
+          pose:"write", solo:true,
+          say:"Start from the second law in momentum form, sum of F equals d p d t. Multiply by d t and integrate over the time of a collision. The right side integrates to p two minus p one, the change in momentum. The left side is a new quantity, the impulse J, the integral of force over time: the area under the force-time graph. So the impulse equals the change in momentum. This is why airbags and bent knees save us. The change in momentum when you stop is fixed; spreading it over a longer time makes the area the same but the peak force smaller. Defining the average force as J over delta t makes that precise.",
+          board:[
+            {label:"Integrate the second law", tex:"\\int_{t_1}^{t_2}\\sum\\vec F\\,dt = \\int_{p_1}^{p_2} d\\vec p"},
+            {tex:"\\vec J = \\int\\sum\\vec F\\,dt = \\vec p_2 - \\vec p_1", kind:"key"},
+            {label:"Average force", tex:"F_{\\rm av} = \\frac{\\Delta p}{\\Delta t}\\quad(\\text{longer } \\Delta t \\Rightarrow \\text{smaller force})"}
+          ],
+          action(c){
+       dAxes(c, 't', 'F');
+       dShadeUnder(c, t => 5.8*Math.exp(-((t-3)**2)/0.5), 1, 5, 'rgba(232,172,86,.3)');
+       plotCurve(c, t => 5.8*Math.exp(-((t-3)**2)/0.5), 0.5, 5.5, {color:GOLD, w:3});
+       dShadeUnder(c, t => 1.6*Math.exp(-((t-7.5)**2)/6), 4.2, 10.5, 'rgba(142,210,155,.3)');
+       plotCurve(c, t => 1.6*Math.exp(-((t-7.5)**2)/6), 4.2, 10.5, {color:GREEN, w:3});
+       label(c, 3.0,6.6, 'hard stop', {fs:12, color:GOLD, anchor:'middle'});
+       label(c, 7.6,2.4, 'airbag: same area', {fs:12, color:GREEN, anchor:'middle'});
+     }
+        },
+        { map:1, title:"Perfectly inelastic: the energy loss",
+          think:"The bodies stick together. Momentum is conserved; is kinetic energy?",
+          model:"v = m₁v₁/(m₁+m₂); the fraction of K lost is m₂/(m₁+m₂).",
+          pose:"write", solo:true,
+          say:"In a collision, the internal forces are huge and brief, so external forces like friction hardly change the total momentum during the impact. Momentum is conserved. Let m one, moving at v one, hit m two at rest, and stick. Momentum: m one v one equals m one plus m two, times v. So v equals m one v one over the total. Now kinetic energy. Before: one half m one v one squared. After: one half times the total mass times v squared, which simplifies to one half m one squared v one squared over the total. The ratio of after to before is m one over m one plus m two. So the fraction lost is m two over the total. Equal masses: half the kinetic energy turns into heat, sound and deformation.",
+          board:[
+            {label:"Momentum", tex:"m_1v_1 = (m_1 + m_2)\\,v \\;\\Rightarrow\\; v = \\frac{m_1 v_1}{m_1 + m_2}", kind:"key"},
+            {label:"Kinetic energy ratio", tex:"\\frac{K_f}{K_i} = \\frac{\\tfrac12(m_1+m_2)v^2}{\\tfrac12 m_1v_1^2} = \\frac{m_1}{m_1 + m_2}"},
+            {label:"Fraction lost", tex:"\\frac{K_i - K_f}{K_i} = \\frac{m_2}{m_1 + m_2}", kind:"answer"}
+          ],
+          action(c){
+       ground(c, 0, 10.5, 1.0);
+       boxAt(c, 1.8,1.0, 1.4,1.2, {fill:'rgba(127,184,232,.6)', stroke:'#2E6DA4'});
+       boxAt(c, 5.2,1.0, 1.4,1.2, {});
+       arrow(c, 1.1,3.0, 3.4,3.0, {color:GREEN, w:3, label:'v₁', fs:13});
+       label(c, 5.2,2.8, 'at rest', {fs:12, color:CHALKC, anchor:'middle'});
+       boxAt(c, 8.2,4.4, 1.4,1.2, {fill:'rgba(127,184,232,.6)', stroke:'#2E6DA4'});
+       boxAt(c, 9.6,4.4, 1.4,1.2, {});
+       arrow(c, 7.8,6.4, 9.6,6.4, {color:GREEN, w:3, label:'v', fs:13});
+       label(c, 4.0,5.4, 'after: stuck together', {fs:12, color:CHALKC, italic:true, anchor:'middle'});
+     }
+        },
+        { map:2, title:"1-D elastic collision",
+          think:"Conserve both p and K. Factor the differences of squares and divide.",
+          model:"Relative velocity reverses; v₁' = (m₁−m₂)v₁/(m₁+m₂), v₂' = 2m₁v₁/(m₁+m₂).",
+          pose:"write", solo:true,
+          say:"In an elastic collision, kinetic energy is conserved as well. With m two initially at rest, momentum gives m one times v one minus v one prime equals m two v two prime. Energy gives m one times v one squared minus v one prime squared equals m two v two prime squared. Factor the difference of squares on the left: v one minus v one prime, times v one plus v one prime. Now divide the energy equation by the momentum equation. Almost everything cancels: v one plus v one prime equals v two prime. In words, the relative velocity simply reverses. Substitute back into the momentum equation and solve: v one prime is m one minus m two over the total, times v one; v two prime is two m one over the total, times v one.",
+          board:[
+            {label:"Momentum", tex:"m_1(v_1 - v_1') = m_2 v_2'"},
+            {label:"Energy", tex:"m_1(v_1 - v_1')(v_1 + v_1') = m_2 v_2'^2"},
+            {label:"Divide", tex:"v_1 + v_1' = v_2' \\quad(\\text{relative velocity reverses})"},
+            {tex:"v_1' = \\frac{m_1 - m_2}{m_1 + m_2}v_1,\\qquad v_2' = \\frac{2m_1}{m_1 + m_2}v_1", kind:"key"}
+          ],
+          action(c){
+       dFlow(c, ['conserve p and K','factor: a² − b² = (a − b)(a + b)','divide: v₁ + v₁′ = v₂′','substitute into momentum','solve for v₁′ and v₂′']);
+     }
+        },
+        { map:3, title:"The centre of mass moves like a particle",
+          think:"Differentiate M r_cm = Σ mᵢrᵢ twice. What happens to the internal forces?",
+          model:"M a_cm = ΣF_ext: internal forces cancel in pairs.",
+          pose:"point", solo:true,
+          say:"Define the centre of mass as the mass-weighted average position: M times r c m equals the sum of m i r i. Differentiate once: M v c m equals the sum of m i v i, which is the total momentum. Differentiate again: M a c m equals the sum of m i a i, which is the sum of all forces on all particles. Now split those forces into external and internal. By the third law, internal forces come in equal and opposite pairs, so they cancel in the sum. What remains is M a c m equals the net external force. However a body spins, tumbles or explodes, its centre of mass follows the same path as a single particle would under the external forces. A fireworks shell's centre of mass continues along the parabola after it bursts.",
+          board:[
+            {label:"Definition", tex:"M\\vec r_{\\rm cm} = \\sum m_i\\vec r_i"},
+            {label:"Once", tex:"M\\vec v_{\\rm cm} = \\sum m_i\\vec v_i = \\vec P_{\\rm tot}"},
+            {label:"Twice; internal pairs cancel", tex:"M\\vec a_{\\rm cm} = \\sum\\vec F_{\\rm ext}", kind:"key"}
+          ],
+          action(c){
+       dAxes(c, 'x', 'y');
+       plotCurve(c, x => 1.4*x - 0.16*x*x, 0, 8.75, {color:DIMC, w:2, dash:'6,5'});
+       circleAt(c, 3.0, 2.76, 0.2, {fill:GOLD, stroke:GOLD});
+       label(c, 2.0,3.6, 'burst', {fs:12, color:GOLD});
+       plotCurve(c, x => 2.76 + 1.9*(x-3) - 0.3*(x-3)**2, 3, 8.6, {color:RED, w:2});
+       plotCurve(c, x => 2.76 + 0.2*(x-3) - 0.24*(x-3)**2, 3, 7.0, {color:BLUE, w:2});
+       label(c, 6.0,6.8, 'cm stays on the parabola', {fs:12, color:CHALKC, italic:true, anchor:'middle'});
+     }
+        },
+        { map:4, title:"The rocket equation",
+          think:"In time dt the rocket ejects mass |dm| backward at speed u relative to itself. Conserve momentum.",
+          model:"m dv = −u dm ⇒ Δv = u ln(m₀/m).",
+          pose:"write", solo:true,
+          say:"A rocket in empty space has mass m and velocity v. In a short time it ejects a small mass of fuel, minus d m, backward at speed u relative to the rocket. Conserve momentum for the whole system in the original frame. Before: m v. After: the rocket has mass m plus d m and velocity v plus d v, while the exhaust has mass minus d m and velocity v minus u. Expand and drop the tiny product d m d v: everything cancels except m d v equals minus u d m. Separate variables: d v equals minus u d m over m. Integrate from the initial mass m nought to the final mass m: delta v equals u times the natural log of m nought over m. The logarithm is cruel: doubling the speed needs the square of the mass ratio.",
+          board:[
+            {label:"Momentum before = after", tex:"mv = (m + dm)(v + dv) + (-dm)(v - u)"},
+            {label:"Drop dm·dv", tex:"m\\,dv = -u\\,dm"},
+            {tex:"\\Delta v = u\\ln\\frac{m_0}{m}", kind:"key"}
+          ],
+          action(c){
+       dPoly(c, [[2,3.0],[7,3.0],[8.4,3.6],[7,4.2],[2,4.2]], {fill:'rgba(201,143,82,.55)', stroke:'#8a5a24'});
+       arrow(c, 7.4,5.4, 9.8,5.4, {color:GREEN, w:3, label:'v + dv', fs:13});
+       arrow(c, 1.8,3.6, 0.2,3.6, {color:RED, w:3}); label(c, 0.4,4.6, 'exhaust u (relative)', {fs:11, color:RED});
+       circleAt(c, 1.0,3.0, 0.15, {fill:RED, stroke:RED}); circleAt(c, 0.6,4.0, 0.12, {fill:RED, stroke:RED});
+       label(c, 4.6,1.6, 'mass m + dm  (dm < 0)', {fs:12, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:5, title:"Checks: limiting collisions",
+          think:"Test the elastic formulas for equal masses, a wall, and a bowling ball hitting a ping-pong ball.",
+          model:"Equal: velocities swap. m₂ → ∞: bounce back. m₁ ≫ m₂: v₂′ → 2v₁.",
+          pose:"think", solo:true,
+          say:"Test the elastic formulas in three limits. Equal masses: v one prime is zero and v two prime is v one; the balls swap velocities, as any pool player knows. A ball hitting a wall, m two enormous: v one prime tends to minus v one, a perfect bounce, and the wall barely moves. A bowling ball hitting a ping-pong ball, m one enormous: the bowling ball barely slows, and the ping-pong ball leaves at twice its speed, which the relative-velocity rule explains neatly. In every case, add the momenta before and after: they match. For the rocket, units check because a logarithm is dimensionless, and if no mass is ejected, m equals m nought and delta v is zero.",
+          board:[
+            {label:"Equal masses", tex:"v_1' = 0,\\quad v_2' = v_1\\;\\checkmark"},
+            {label:"Wall (m₂ → ∞)", tex:"v_1' \\to -v_1\\;\\checkmark"},
+            {label:"Bowling ball (m₁ ≫ m₂)", tex:"v_1' \\to v_1,\\quad v_2' \\to 2v_1\\;\\checkmark", kind:"answer"},
+            {label:"Rocket", tex:"m = m_0 \\Rightarrow \\Delta v = u\\ln 1 = 0\\;\\checkmark"}
+          ],
+          action(c){
+       dFlow(c, ['impulse: J = Δp','inelastic: lose m₂/(m₁+m₂) of K','elastic: relative v reverses','M a_cm = ΣF_ext','rocket: Δv = u ln(m₀/m)','checks: limits']);
      }
         },
       ]
@@ -1997,8 +2144,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2090,7 +2238,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2099,7 +2247,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

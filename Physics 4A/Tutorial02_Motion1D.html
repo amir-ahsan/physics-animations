@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -851,6 +852,32 @@
       return g;
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -973,6 +1000,134 @@
          label(c, 3.4, y, (i+1)+'. '+s, {fs:12.5, color:'#7A5A28'});
          if(i<5) arrow(c, 2.7, y-0.4, 2.7, y-1.15, {color:GOLD, w:2, head:7});
        });
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving the constant-acceleration equations",
+      problem:"Professor Ahsan derives all four constant-acceleration equations from the definitions v = dx/dt and a = dv/dt, by integration and by the geometry of the v–t graph, then derives the free-fall results for maximum height and flight time.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Definitions","Velocity","Position","Eliminate t","Graph","Free fall","Checks"],
+      steps:[
+        { map:0, title:"Start from the definitions",
+          think:"Velocity is the slope of x(t); acceleration is the slope of v(t). What undoes a slope?",
+          model:"Integration: Δv = ∫a dt and Δx = ∫v dt.",
+          pose:"talk", solo:true,
+          say:"Everything in one-dimensional kinematics comes from two definitions. Velocity is the rate of change of position, d x d t, the slope of the position graph. Acceleration is the rate of change of velocity, d v d t, the slope of the velocity graph. Differentiation goes downhill, from position to velocity to acceleration. To go uphill, from a known acceleration back to velocity and position, we undo the derivative: we integrate. The change in velocity is the integral of acceleration over time, and the change in position is the integral of velocity over time. Those two integrals are the whole machine; the famous equations are what they produce when the acceleration is constant.",
+          board:[
+            {label:"Definitions", tex:"v = \\frac{dx}{dt},\\qquad a = \\frac{dv}{dt}", kind:"key"},
+            {label:"Undo the derivative", tex:"v(t) - v_0 = \\int_0^t a\\,dt',\\qquad x(t) - x_0 = \\int_0^t v\\,dt'"}
+          ],
+          action(c){
+       dFlow(c, ['x(t)  position','v = dx/dt  velocity','a = dv/dt  acceleration']);
+       label(c, 7.6,5.6, 'differentiate ↓', {fs:13, color:BLUE});
+       label(c, 7.6,3.6, 'integrate ↑', {fs:13, color:GREEN});
+     }
+        },
+        { map:1, title:"Velocity: integrate a constant",
+          think:"If a never changes, what is the integral of a from 0 to t?",
+          model:"a·t, so v = v₀ + at.",
+          pose:"write", solo:true,
+          say:"Set the acceleration to a constant. The integral of a constant over a time interval is just the constant times the interval, so the change in velocity is a times t. Add the starting velocity v nought, and we have the first equation: v equals v nought plus a t. A straight line on the velocity graph, starting at v nought, with slope a. Notice the derivation also tells us when the equation fails: the moment the acceleration changes, the integral is no longer a times t, and the straight line bends.",
+          board:[
+            {label:"Constant a", tex:"v - v_0 = \\int_0^t a\\,dt' = a\\,t"},
+            {tex:"v = v_0 + at", kind:"key"},
+            {label:"Valid only while a is constant", text:"If a changes, go back to the integral.", kind:"warn"}
+          ],
+          action(c){
+       dAxes(c, 't', 'v');
+       plotCurve(c, t => 1.5 + 0.5*t, 0, 9.5, {color:GREEN, w:3.5});
+       dashLine(c, 0,1.5, 9.5,1.5, {});
+       label(c, -0.4,1.5, 'v₀', {fs:13, color:CHALKC, anchor:'middle', italic:true});
+       dLine(c, [[5,4],[8,4],[8,5.5]], {color:GOLD, w:2});
+       label(c, 8.3,4.6, 'slope a', {fs:12, color:GOLD, italic:true});
+     }
+        },
+        { map:2, title:"Position: integrate the velocity",
+          think:"Integrate v₀ + at' from 0 to t. What does the at' term give?",
+          model:"v₀t + ½at², so x = x₀ + v₀t + ½at².",
+          pose:"write", solo:true,
+          say:"Now feed that velocity into the second integral. The change in position is the integral from zero to t of v nought plus a t prime, d t prime. The constant v nought integrates to v nought t. The term a t prime integrates to one half a t squared, because the antiderivative of t is one half t squared. So x equals x nought plus v nought t plus one half a t squared. The position graph is a parabola: opening upward for positive acceleration, downward for negative. The one half is not decoration; it comes straight from the power rule of integration.",
+          board:[
+            {label:"Second integral", tex:"x - x_0 = \\int_0^t (v_0 + a t')\\,dt' = v_0 t + \\tfrac12 a t^2"},
+            {tex:"x = x_0 + v_0 t + \\tfrac12 a t^2", kind:"key"}
+          ],
+          action(c){
+       dAxes(c, 't', 'x');
+       plotCurve(c, t => 0.8 + 0.2*t + 0.045*t*t, 0, 9.5, {color:BLUE, w:3.5});
+       label(c, 5.0,6.4, 'parabola: x grows like t²', {fs:13, color:BLUE, italic:true, anchor:'middle'});
+     }
+        },
+        { map:3, title:"Eliminating time",
+          think:"Solve v = v₀ + at for t and substitute into the position equation. What survives?",
+          model:"v² = v₀² + 2a(x − x₀): speed and distance, no clock.",
+          pose:"point", solo:true,
+          say:"Many problems never mention time. So eliminate it. From the first equation, t equals v minus v nought, over a. Substitute into the position equation. The middle term gives v nought times v minus v nought over a. The last term gives one half a times v minus v nought squared over a squared, which is v minus v nought squared over two a. Put everything over two a and expand: the cross terms cancel, leaving v squared minus v nought squared, over two a. Multiply through: v squared equals v nought squared plus two a times the displacement. A shortcut through the algebra: average velocity is v nought plus v over two, for a straight-line graph, and displacement is that average times t. That gives the fourth equation too.",
+          board:[
+            {label:"Time from the first equation", tex:"t = \\frac{v - v_0}{a}"},
+            {label:"Substitute and simplify", tex:"x - x_0 = \\frac{v_0(v - v_0)}{a} + \\frac{(v - v_0)^2}{2a} = \\frac{v^2 - v_0^2}{2a}"},
+            {tex:"v^2 = v_0^2 + 2a\\,(x - x_0)", kind:"key"},
+            {label:"Average-velocity form", tex:"x - x_0 = \\tfrac12\\,(v_0 + v)\\,t", kind:"answer"}
+          ],
+          action(c){
+       dFlow(c, ['v = v₀ + at','solve: t = (v − v₀)/a','substitute into x(t)','cross terms cancel','v² = v₀² + 2aΔx']);
+     }
+        },
+        { map:4, title:"The graph does the same derivation",
+          think:"Displacement is the area under v(t). What shape is that area for constant acceleration?",
+          model:"A rectangle v₀t plus a triangle ½(at)t.",
+          pose:"point", solo:true,
+          say:"Here is the same result with no calculus at all. Displacement is the area under the velocity graph. For constant acceleration the graph is a straight line from v nought to v, so the area is a rectangle plus a triangle. The rectangle has height v nought and width t: area v nought t. The triangle sits on top with base t and height a t, the gain in velocity: area one half a t squared. Add them and you recover x minus x nought equals v nought t plus one half a t squared. Alternatively, treat the whole region as a trapezoid: the average of the two parallel sides, v nought plus v over two, times the width t. Geometry and calculus agree, as they must.",
+          board:[
+            {label:"Area = rectangle + triangle", tex:"\\Delta x = v_0 t + \\tfrac12 (at)\\,t = v_0 t + \\tfrac12 a t^2"},
+            {label:"Or as a trapezoid", tex:"\\Delta x = \\tfrac12(v_0 + v)\\,t", kind:"key"}
+          ],
+          action(c){
+       dAxes(c, 't', 'v');
+       dPoly(c, [[0,0],[0,1.5],[8,1.5],[8,0]], {fill:'rgba(127,184,232,.30)'});
+       dPoly(c, [[0,1.5],[8,5.5],[8,1.5]], {fill:'rgba(232,172,86,.30)'});
+       plotCurve(c, t => 1.5 + 0.5*t, 0, 8, {color:GREEN, w:3.5});
+       label(c, 4,0.7, 'v₀t', {fs:14, color:CHALKC, anchor:'middle'});
+       label(c, 5.8,2.6, '½(at)t', {fs:14, color:CHALKC, anchor:'middle'});
+       dashLine(c, 8,0, 8,5.5, {});
+       label(c, 8.4,5.6, 'v', {fs:14, color:GREEN, italic:true});
+     }
+        },
+        { map:5, title:"Free fall: height and flight time",
+          think:"With a = −g, the ball stops at the top. Which equation gives the height without time?",
+          model:"0 = v₀² − 2gH ⇒ H = v₀²/2g; up-time v₀/g, total 2v₀/g.",
+          pose:"write", solo:true,
+          say:"Apply the machine to a ball thrown straight up with speed v nought, taking up as positive so the acceleration is minus g. At the top the velocity is momentarily zero. The time-free equation gives zero equals v nought squared minus two g H, so the maximum height is v nought squared over two g. The first equation gives the time to the top: zero equals v nought minus g t, so t equals v nought over g. When does it land? Set the displacement to zero: v nought t minus one half g t squared equals zero. Factor out t: either t is zero, the launch, or t equals two v nought over g. Exactly twice the rise time: the fall mirrors the climb.",
+          board:[
+            {label:"Top: v = 0", tex:"0 = v_0^2 - 2gH \\;\\Rightarrow\\; H = \\frac{v_0^2}{2g}", kind:"key"},
+            {label:"Rise time", tex:"0 = v_0 - g\\,t_{\\rm up} \\;\\Rightarrow\\; t_{\\rm up} = \\frac{v_0}{g}"},
+            {label:"Landing: Δy = 0", tex:"t\\left(v_0 - \\tfrac12 g t\\right) = 0 \\;\\Rightarrow\\; t_{\\rm flight} = \\frac{2v_0}{g} = 2\\,t_{\\rm up}", kind:"answer"}
+          ],
+          action(c){
+       dAxes(c, 't', 'y');
+       plotCurve(c, t => 1.0*t - 0.11*t*t, 0, 9.09, {color:BLUE, w:3.5});
+       dashLine(c, 4.55,0, 4.55,2.27, {}); dashLine(c, 0,2.27, 4.55,2.27, {});
+       label(c, -0.35,2.3, 'H', {fs:14, color:CHALKC, anchor:'middle', italic:true});
+       label(c, 4.55,-0.55, 'v₀/g', {fs:12, color:CHALKC, anchor:'middle'});
+       label(c, 9.09,-0.55, '2v₀/g', {fs:12, color:CHALKC, anchor:'middle'});
+       label(c, 5.0,5.6, 'the fall mirrors the climb', {fs:13, color:BLUE, italic:true, anchor:'middle'});
+     }
+        },
+        { map:6, title:"Checks: units and limits",
+          think:"Does v₀²/2g have units of metres? What happens if g were zero?",
+          model:"(m/s)²/(m/s²) = m ✓; g → 0 sends H → ∞, as it should.",
+          pose:"think", solo:true,
+          say:"Check the results before trusting them. Units: v nought squared over g is metres squared per second squared, divided by metres per second squared, which is metres. A height, good. The flight time v nought over g is metres per second divided by metres per second squared: seconds. Good. Limits: if gravity were weaker, H grows, and with no gravity at all the ball never comes back, infinite height and infinite flight time. Scaling: double the launch speed, and the height quadruples while the flight time only doubles. Finally, put the equations to a consistency test: substitute t equals v nought over g into the position equation, and you get v nought squared over two g, the same height the time-free equation gave. Two routes, one answer.",
+          board:[
+            {label:"Units", tex:"\\frac{(\\mathrm{m/s})^2}{\\mathrm{m/s^2}} = \\mathrm{m}\\;\\checkmark,\\qquad \\frac{\\mathrm{m/s}}{\\mathrm{m/s^2}} = \\mathrm{s}\\;\\checkmark"},
+            {label:"Consistency", tex:"y(v_0/g) = v_0\\frac{v_0}{g} - \\tfrac12 g\\frac{v_0^2}{g^2} = \\frac{v_0^2}{2g}\\;\\checkmark", kind:"answer"},
+            {label:"Scaling", text:"Double v₀ ⇒ 4× the height, 2× the flight time.", kind:"warn"}
+          ],
+          action(c){
+       dFlow(c, ['v = dx/dt, a = dv/dt','integrate once: v = v₀ + at','integrate twice: x = x₀ + v₀t + ½at²','eliminate t: v² = v₀² + 2aΔx','free fall: H = v₀²/2g, T = 2v₀/g','checks: units, limits, consistency']);
      }
         },
       ]
@@ -2106,8 +2261,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2199,7 +2355,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2208,7 +2364,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

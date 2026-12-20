@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -828,6 +829,32 @@
        Each example: pathway chips + chapter steps.
        board lines: {label?, tex? | text?, kind?: key|answer|warn|note, move?}
        ============================================================ */
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     /* ------------- CONCEPT REVIEW ------------- */
@@ -947,6 +974,149 @@
     },
 
     /* ------------- EXAMPLE 1 ------------- */
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving friction, curve and drag results",
+      problem:"Professor Ahsan derives the angle of repose tan θ = μₛ, the sliding acceleration on a rough incline, the maximum speed on a flat curve, the ideal banking angle, and the velocity of a falling object with linear drag by separating variables.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Friction model","Repose","Rough incline","Flat curve","Banking","Drag","Checks"],
+      steps:[
+        { map:0, title:"The friction model",
+          think:"Static friction adjusts itself. Up to what maximum?",
+          model:"fₛ ≤ μₛN; once sliding, fₖ = μₖN.",
+          pose:"talk", solo:true,
+          say:"Friction is an empirical model, not a fundamental law, but a remarkably good one. Static friction is whatever force is needed to prevent sliding, up to a maximum of mu s times the normal force. Once the surfaces slide, kinetic friction takes over, with a magnitude mu k times N, nearly independent of speed and of contact area, and usually smaller than the static maximum. Two things to underline before deriving anything. Friction is proportional to the normal force, not to the weight, so always find N first. And the static formula is an inequality: you only use the equals sign at the threshold of slipping.",
+          board:[
+            {label:"Static", tex:"f_s \\le \\mu_s N", kind:"key"},
+            {label:"Kinetic", tex:"f_k = \\mu_k N,\\qquad \\mu_k < \\mu_s\\ (\\text{usually})", kind:"key"},
+            {label:"Always", text:"Find N first; it is not always mg.", kind:"warn"}
+          ],
+          action(c){
+       dAxes(c, 'applied P', 'f');
+       plotCurve(c, x => x, 0, 5, {color:GOLD, w:3.5});
+       plotCurve(c, x => 3.8, 5, 10, {color:BLUE, w:3.5});
+       dashLine(c, 5,3.8, 5,5, {});
+       label(c, 2.2,4.6, 'static: f = P', {fs:13, color:GOLD});
+       label(c, 5.3,5.4, 'μₛN', {fs:13, color:GOLD});
+       label(c, 7.2,4.4, 'kinetic: μₖN', {fs:13, color:BLUE});
+     }
+        },
+        { map:1, title:"The angle of repose",
+          think:"Tilt the incline until the block just starts to slip. Which two forces balance along and across the slope?",
+          model:"mg sin θ = μₛ mg cos θ ⇒ tan θ_c = μₛ.",
+          pose:"write", solo:true,
+          say:"Tilt a board with a block on it until the block is just about to slip. Across the slope, nothing accelerates, so the normal force equals m g cos theta. Along the slope, at the threshold, static friction is at its maximum, mu s N, and balances the downhill component m g sin theta. So m g sin theta equals mu s m g cos theta. The mass cancels, g cancels, and dividing by cos theta leaves tan theta critical equals mu s. That is a beautiful laboratory method: measure the angle where things start to slide and you have measured the coefficient of static friction, with no scale and no force meter.",
+          board:[
+            {label:"Across the slope", tex:"N = mg\\cos\\theta"},
+            {label:"Along, at the threshold", tex:"mg\\sin\\theta_c = \\mu_s\\,mg\\cos\\theta_c"},
+            {tex:"\\tan\\theta_c = \\mu_s", kind:"key"}
+          ],
+          action(c){
+       const th = 28*Math.PI/180;
+       dLine(c, [[0,0],[9.5,0],[9.5,9.5*Math.tan(th)],[0,0]], {color:DIMC, w:2.5});
+       const bx = 5.2, by = bx*Math.tan(th);
+       arrow(c, bx,by, bx,by-2.4, {color:RED, w:3, label:'mg', fs:13});
+       arrow(c, bx,by, bx-1.6*Math.sin(th), by+1.6*Math.cos(th), {color:GREEN, w:3, label:'N', fs:13});
+       arrow(c, bx,by, bx+1.8*Math.cos(th), by+1.8*Math.sin(th), {color:GOLD, w:3, label:'μₛN', fs:13});
+       arc(c, 0,0, 1.6, 0, 28, {color:'#888', label:'θc'});
+     }
+        },
+        { map:2, title:"Sliding down a rough incline",
+          think:"Now the block slides. Which way does kinetic friction point, and what is the net force?",
+          model:"a = g(sin θ − μₖ cos θ), down the slope.",
+          pose:"write", solo:true,
+          say:"Now let the block slide down. Kinetic friction opposes the sliding, so it points up the slope with magnitude mu k N, and N is still m g cos theta. Along the slope, taking down as positive: m g sin theta minus mu k m g cos theta equals m a. Divide by m: the acceleration is g times sin theta minus mu k cos theta. The mass has vanished again, which is why a heavy crate and a light box slide down the same ramp together. If the block is pushed UP the slope instead, friction flips to point downhill, and the deceleration becomes g times sin theta plus mu k cos theta. Always decide friction's direction from the motion, never from habit.",
+          board:[
+            {label:"Along the slope (down +)", tex:"mg\\sin\\theta - \\mu_k mg\\cos\\theta = ma"},
+            {tex:"a_{\\rm down} = g\\,(\\sin\\theta - \\mu_k\\cos\\theta)", kind:"key"},
+            {label:"Sliding up instead", tex:"a = -g\\,(\\sin\\theta + \\mu_k\\cos\\theta)", kind:"answer"}
+          ],
+          action(c){
+       const th = 32*Math.PI/180;
+       dLine(c, [[0,0],[9.5,0],[9.5,9.5*Math.tan(th)],[0,0]], {color:DIMC, w:2.5});
+       const bx = 5.6, by = bx*Math.tan(th);
+       arrow(c, bx,by, bx+1.8*Math.cos(th), by+1.8*Math.sin(th), {color:GOLD, w:3, label:'μₖN', fs:13});
+       arrow(c, bx-0.4,by+1.2, bx-0.4-2.2*Math.cos(th), by+1.2-2.2*Math.sin(th), {color:GREEN, w:3, label:'v, a', fs:13, side:-1});
+       arrow(c, bx,by, bx,by-2.4, {color:RED, w:3, label:'mg', fs:13});
+     }
+        },
+        { map:3, title:"Maximum speed on a flat curve",
+          think:"On a flat curve, what single force provides the centripetal acceleration?",
+          model:"Static friction: mv²/R ≤ μₛmg ⇒ v_max = √(μₛgR).",
+          pose:"point", solo:true,
+          say:"A car rounds a flat, unbanked curve of radius R. Something must supply the inward force m v squared over R, and on a flat road the only horizontal force is friction between the tyres and the road. It is static friction, because the tyres are not skidding sideways. Vertically, N equals m g. So we need m v squared over R to be at most mu s m g. The mass cancels, and the fastest safe speed is the square root of mu s g R. On ice, mu s drops sharply, and so does the safe speed. Note that a heavy truck and a light car share the same limit; what matters is the road and the radius.",
+          board:[
+            {label:"Inward force needed", tex:"\\frac{mv^2}{R} = f_s \\le \\mu_s mg"},
+            {tex:"v_{\\max} = \\sqrt{\\mu_s g R}", kind:"key"},
+            {label:"Mass cancels", text:"Same limit for a truck and a bicycle.", kind:"note"}
+          ],
+          action(c){
+       circleAt(c, 4.5, 3.3, 3.0, {dash:'6,5'});
+       boxAt(c, 7.5,2.9, 0.9,0.8, {});
+       arrow(c, 7.5,3.3, 5.6,3.3, {color:GOLD, w:3.5, label:'fₛ', fs:14, side:-1});
+       arrow(c, 8.3,3.3, 8.3,5.6, {color:GREEN, w:3, label:'v', fs:14, side:-1});
+       circleAt(c, 4.5,3.3, 0.1, {fill:DIMC});
+       label(c, 4.5,0.0, 'top view: friction points to the centre', {fs:12, color:CHALKC, italic:true, anchor:'middle'});
+     }
+        },
+        { map:4, title:"The ideal banking angle",
+          think:"On a frictionless banked curve, the normal force tilts. Which component points to the centre?",
+          model:"N sin θ = mv²/R, N cos θ = mg ⇒ tan θ = v²/(gR).",
+          pose:"write", solo:true,
+          say:"Engineers bank curves so that cars need no friction at all at the design speed. Tilt the road by theta and remove friction. The normal force is perpendicular to the road, so it tilts by theta from vertical. Its vertical component, N cos theta, must hold up the car: N cos theta equals m g. Its horizontal component, N sin theta, points toward the centre and provides the centripetal force: N sin theta equals m v squared over R. Divide the second equation by the first: the N and the m cancel, leaving tan theta equals v squared over g R. Faster design speeds and tighter curves need steeper banking, which is exactly why racing tracks look like walls.",
+          board:[
+            {label:"Vertical", tex:"N\\cos\\theta = mg"},
+            {label:"Horizontal (toward centre)", tex:"N\\sin\\theta = \\frac{mv^2}{R}"},
+            {label:"Divide", tex:"\\tan\\theta = \\frac{v^2}{gR}", kind:"key"}
+          ],
+          action(c){
+       const th = 25*Math.PI/180;
+       dLine(c, [[1,0.6],[9,0.6+8*Math.tan(th)]], {color:DIMC, w:3});
+       const bx = 5.6, by = 0.6 + 4.6*Math.tan(th);
+       boxAt(c, bx, by, 1.2, 0.8, {});
+       arrow(c, bx,by+0.4, bx-2.8*Math.sin(th), by+0.4+2.8*Math.cos(th), {color:GREEN, w:3.5, label:'N', fs:14});
+       arrow(c, bx,by+0.4, bx,by-2.0, {color:RED, w:3, label:'mg', fs:13});
+       arrow(c, bx,by+0.4+2.8*Math.cos(th), bx-2.8*Math.sin(th),by+0.4+2.8*Math.cos(th), {color:GOLD, w:2, dash:'5,4', label:'N sinθ', fs:12, side:1});
+       label(c, 1.0,6.6, 'centre is to the left', {fs:12, color:CHALKC, italic:true});
+     }
+        },
+        { map:5, title:"Linear drag: separate the variables",
+          think:"With drag −bv, ΣF = mg − bv. What happens to the acceleration as v grows?",
+          model:"It falls to zero at v_t = mg/b; solving gives v = v_t(1 − e^(−t/τ)).",
+          pose:"write", solo:true,
+          say:"A small object falling through a viscous fluid feels a drag force proportional to its speed, minus b v. Taking down as positive, m d v d t equals m g minus b v. As v grows the net force shrinks; it reaches zero at the terminal speed, v t equals m g over b. To find v of t, separate variables: d v over v t minus v equals d t over tau, where tau is m over b. Integrate from zero: minus the natural log of v t minus v over v t equals t over tau. Exponentiate and solve: v equals v t times one minus e to the minus t over tau. The speed rises quickly, then creeps up to v t, reaching about sixty-three percent of it after one time constant.",
+          board:[
+            {label:"Second law (down +)", tex:"m\\frac{dv}{dt} = mg - bv \\;\\Rightarrow\\; v_t = \\frac{mg}{b}"},
+            {label:"Separate, τ = m/b", tex:"\\int_0^v \\frac{dv'}{v_t - v'} = \\int_0^t \\frac{dt'}{\\tau} \\Rightarrow -\\ln\\frac{v_t - v}{v_t} = \\frac{t}{\\tau}"},
+            {tex:"v(t) = v_t\\left(1 - e^{-t/\\tau}\\right)", kind:"key"}
+          ],
+          action(c){
+       dAxes(c, 't', 'v');
+       dashLine(c, 0,5.5, 10,5.5, {});
+       label(c, 10.0,5.9, 'v_t', {fs:13, color:CHALKC, italic:true});
+       plotCurve(c, t => 5.5*(1 - Math.exp(-t/2.2)), 0, 10, {color:GREEN, w:3.5});
+       dashLine(c, 2.2,0, 2.2,3.48, {});
+       label(c, 2.2,-0.55, 'τ', {fs:13, color:CHALKC, anchor:'middle', italic:true});
+       label(c, 4.8,2.6, '63% of v_t at t = τ', {fs:12, color:GREEN, italic:true});
+     }
+        },
+        { map:6, title:"Checks: limits",
+          think:"Check v(t) at t = 0 and t → ∞, and the early-time slope.",
+          model:"v(0) = 0 ✓; v(∞) = v_t ✓; initial slope = v_t/τ = g ✓.",
+          pose:"think", solo:true,
+          say:"Check the drag solution. At t equals zero, e to the zero is one, so v is zero: dropped from rest. As t grows large, the exponential dies and v approaches v t. Now the subtle one: differentiate at t equals zero. The slope is v t over tau, which is m g over b divided by m over b: exactly g. At the very start, before any speed has built up, there is no drag, and the object falls freely. The other results pass too: banking with v equals zero needs theta zero, a flat road; the rough incline with mu k zero gives back g sin theta; and the angle of repose for a frictionless surface is zero, since it slides at any tilt.",
+          board:[
+            {label:"Drag limits", tex:"v(0) = 0,\\quad v(\\infty) = v_t,\\quad \\dot v(0) = \\frac{v_t}{\\tau} = g\\;\\checkmark"},
+            {label:"Incline, μₖ → 0", tex:"a \\to g\\sin\\theta\\;\\checkmark"},
+            {label:"Banking, v → 0", tex:"\\theta \\to 0\\;\\checkmark", kind:"answer"}
+          ],
+          action(c){
+       dFlow(c, ['friction: fₛ ≤ μₛN, fₖ = μₖN','repose: tan θ = μₛ','rough incline: g(sinθ − μₖcosθ)','flat curve: √(μₛgR)','banking: tan θ = v²/gR','drag: v_t(1 − e^(−t/τ))']);
+     }
+        },
+      ]
+    },
     {
       diff:'Basic',
       title:'Does the crate move?',
@@ -2013,8 +2183,9 @@
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2106,7 +2277,7 @@
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2115,7 +2286,7 @@
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

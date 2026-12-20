@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -833,6 +834,32 @@
       el('polygon',{points:P, fill:(opt.color || 'rgba(216,228,212,.18)'), stroke:'none'}, c.svg);
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -954,6 +981,128 @@
        arrow(c, 7.4,5.5, 9.0,5.5, {color:PURPLE, w:2.5, label:'F∥', fs:12});
        arrow(c, 8.2,3.1, 6.6,3.1, {color:PURPLE, w:2.5, side:-1});
        label(c, 6.8,1.6, 'shear S: shifted shape', {fs:10, color:'#7A5A28'});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving the conditions for equilibrium and elasticity",
+      problem:"Professor Ahsan derives why torques may be taken about any point in equilibrium, why the centre of gravity coincides with the centre of mass, the minimum safe angle of a ladder, and the stress–strain relations with the spring constant of a rod.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Two conditions","Any pivot","Centre of gravity","Ladder","Stress & strain","Checks"],
+      steps:[
+        { map:0, title:"The two conditions for equilibrium",
+          think:"For a rigid body at rest, what must be true of a_cm and of α?",
+          model:"M a_cm = ΣF_ext = 0 and Iα = Στ = 0.",
+          pose:"talk", solo:true,
+          say:"A rigid body in static equilibrium neither moves nor starts to rotate. We already derived the two laws that govern those motions. The centre of mass obeys M a c m equals the net external force, so for no translation the net external force must be zero. Rotation obeys d L d t equals the net external torque, so for no change in rotation the net torque must be zero. Two vector conditions, which for a flat problem become three scalar equations: the sum of x forces, the sum of y forces, and the sum of torques about an axis perpendicular to the page. Three equations, so at most three unknowns can be found.",
+          board:[
+            {label:"No translation", tex:"\\sum\\vec F_{\\rm ext} = 0"},
+            {label:"No rotation", tex:"\\sum\\vec\\tau_{\\rm ext} = 0", kind:"key"},
+            {label:"In a plane", text:"ΣFₓ = 0, ΣF_y = 0, Στ_z = 0: three equations, three unknowns.", kind:"note"}
+          ],
+          action(c){
+       dPoly(c, [[0.8,3.0],[9.2,3.0],[9.2,3.6],[0.8,3.6]], {fill:'rgba(201,143,82,.55)', stroke:'#8a5a24'});
+       dPoly(c, [[4.6,3.0],[5.4,3.0],[5.0,1.8]], {fill:DIMC});
+       arrow(c, 2.0,6.0, 2.0,3.7, {color:RED, w:3, label:'w₁', fs:13});
+       arrow(c, 8.0,6.4, 8.0,3.7, {color:RED, w:3, label:'w₂', fs:13});
+       arrow(c, 5.0,0.4, 5.0,1.7, {color:GREEN, w:3, label:'N', fs:13, side:-1});
+       label(c, 5.0,6.9, 'ΣF = 0 and Στ = 0', {fs:14, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:1, title:"Torques about any point",
+          think:"Move the origin by r₀. How does Σ rᵢ × Fᵢ change?",
+          model:"Στ′ = Στ − r₀ × ΣF; if ΣF = 0, the two are equal.",
+          pose:"write", solo:true,
+          say:"A practical question: about which point should we take torques? Any point, if the forces balance. Here is why. Measure positions from a new origin, shifted by r nought. Each force's lever arm becomes r i minus r nought. The new total torque is the sum of r i minus r nought, crossed with F i. Split it: the old torque, minus r nought crossed with the sum of the forces. If the net force is zero, that second term vanishes, and the torque is the same about every point. So choose the pivot cleverly: put it where unknown forces act, and their torques vanish from the equation, often leaving a single unknown to solve for.",
+          board:[
+            {label:"Shift the origin", tex:"\\sum\\vec\\tau' = \\sum(\\vec r_i - \\vec r_0)\\times\\vec F_i = \\sum\\vec\\tau - \\vec r_0\\times\\sum\\vec F_i"},
+            {tex:"\\sum\\vec F = 0 \\;\\Rightarrow\\; \\sum\\vec\\tau' = \\sum\\vec\\tau\\ \\text{ for every point}", kind:"key"},
+            {label:"Strategy", text:"Take torques about the point where the most unknown forces act.", kind:"answer"}
+          ],
+          action(c){
+       circleAt(c, 1.0,1.0, 0.15, {fill:CHALKC}); label(c, 0.4,0.4, 'O', {fs:13, color:CHALKC});
+       circleAt(c, 4.0,1.6, 0.15, {fill:BLUE}); label(c, 4.2,1.0, 'O′', {fs:13, color:BLUE});
+       arrow(c, 1.0,1.0, 3.9,1.6, {color:BLUE, w:2, label:'r₀', fs:12, at:'mid', side:-1});
+       circleAt(c, 7.0,5.0, 0.2, {fill:GOLD, stroke:GOLD});
+       arrow(c, 1.0,1.0, 6.9,4.9, {color:DIMC, w:2, label:'rᵢ', fs:12, at:'mid'});
+       arrow(c, 4.0,1.6, 6.9,4.9, {color:BLUE, w:2, dash:'5,4', label:'rᵢ − r₀', fs:12, at:'mid', side:-1});
+       arrow(c, 7.0,5.0, 9.6,6.2, {color:RED, w:3, label:'Fᵢ', fs:13});
+     }
+        },
+        { map:2, title:"Centre of gravity = centre of mass",
+          think:"Add the torques of the weights mᵢg about the origin. Where could a single total weight act to give the same torque?",
+          model:"Σ rᵢ × mᵢg = (Σmᵢrᵢ) × g = M r_cm × g.",
+          pose:"write", solo:true,
+          say:"We always draw a body's weight as a single arrow at one point. Why is that allowed, and where? Each particle's weight is m i g, and its torque about the origin is r i cross m i g. If g is the same everywhere across the body, factor it out: the total torque is the sum of m i r i, crossed with g. That sum is M times r c m, by the definition of the centre of mass. So the total gravitational torque is r c m cross M g: exactly the torque of the whole weight acting at the centre of mass. The centre of gravity is the centre of mass, provided g is uniform. For a mountain-sized body, or a satellite, the two can differ slightly.",
+          board:[
+            {label:"Torque of all the weights", tex:"\\sum\\vec r_i\\times m_i\\vec g = \\Big(\\sum m_i\\vec r_i\\Big)\\times\\vec g"},
+            {tex:"= \\vec r_{\\rm cm}\\times M\\vec g", kind:"key"},
+            {label:"Assumption", text:"Uniform g. For huge bodies the centre of gravity shifts slightly.", kind:"warn"}
+          ],
+          action(c){
+       dPoly(c, [[1,2.5],[9,2.5],[9,3.2],[1,3.2]], {fill:'rgba(201,143,82,.4)', stroke:'#8a5a24'});
+       [1.6,3.0,4.4,5.8,7.2,8.6].forEach(x => arrow(c, x,2.4, x,1.4, {color:RED, w:1.8, head:7}));
+       arrow(c, 5.0,6.4, 5.0,3.3, {color:RED, w:3.5, label:'Mg at the cm', fs:13});
+       label(c, 5.0,0.6, 'many small weights = one weight at the cm', {fs:12, color:CHALKC, italic:true, anchor:'middle'});
+     }
+        },
+        { map:3, title:"The ladder: minimum safe angle",
+          think:"Frictionless wall, rough floor. Take torques about the foot. When is the needed friction greatest?",
+          model:"f = (mg/2)cot θ ≤ μₛmg ⇒ tan θ ≥ 1/(2μₛ).",
+          pose:"write", solo:true,
+          say:"A uniform ladder of length L and mass m leans against a frictionless wall at angle theta to the floor. Forces: weight m g at the middle, the wall's normal force P horizontally at the top, the floor's normal force N up, and floor friction f toward the wall at the foot. Vertical balance: N equals m g. Horizontal balance: f equals P. Torques about the foot, which removes both N and f: the weight's lever arm is L over two cos theta, the wall force's lever arm is L sin theta. So m g L over two cos theta equals P L sin theta, giving P equals m g over two tan theta. Friction needed is the same. It must not exceed mu s N, which is mu s m g. So tan theta must be at least one over two mu s.",
+          board:[
+            {label:"Forces", tex:"N = mg,\\qquad f = P"},
+            {label:"Torques about the foot", tex:"mg\\,\\tfrac L2\\cos\\theta = P\\,L\\sin\\theta \\;\\Rightarrow\\; P = \\frac{mg}{2\\tan\\theta}"},
+            {label:"No slipping", tex:"\\frac{mg}{2\\tan\\theta} \\le \\mu_s mg \\;\\Rightarrow\\; \\tan\\theta \\ge \\frac{1}{2\\mu_s}", kind:"key"}
+          ],
+          action(c){
+       ground(c, 0, 10, 0.3); dLine(c, [[9.2,0.3],[9.2,7.2]], {color:DIMC, w:2.5});
+       const th = 60*Math.PI/180, L = 7.4, x0 = 9.2 - L*Math.cos(th);
+       dLine(c, [[x0,0.3],[9.2,0.3+L*Math.sin(th)]], {color:'#c98f52', w:5});
+       const mx = x0 + L/2*Math.cos(th), my = 0.3 + L/2*Math.sin(th);
+       arrow(c, mx,my, mx,my-2.2, {color:RED, w:3, label:'mg', fs:13});
+       arrow(c, 9.2,0.3+L*Math.sin(th), 7.4,0.3+L*Math.sin(th), {color:BLUE, w:3, label:'P', fs:13, side:-1});
+       arrow(c, x0,0.3, x0,2.6, {color:GREEN, w:3, label:'N', fs:13, side:-1});
+       arrow(c, x0,0.3, x0+1.8,0.3, {color:GOLD, w:3, label:'f', fs:13, side:-1});
+       arc(c, x0,0.3, 1.2, 0, 60, {color:'#888', label:'θ'});
+     }
+        },
+        { map:4, title:"Stress, strain, and a rod as a spring",
+          think:"Young's modulus says stress ∝ strain. Rearrange F/A = Y ΔL/L₀ into F = kΔL.",
+          model:"k = YA/L₀: thicker and shorter rods are stiffer.",
+          pose:"write", solo:true,
+          say:"Real bodies are not perfectly rigid; they stretch a little. Experiment shows that, for small deformations, the stress, force per unit area, is proportional to the strain, fractional change in length. The constant of proportionality is Young's modulus Y, a property of the material. So F over A equals Y times delta L over L nought. Rearranged, F equals Y A over L nought, times delta L. That is Hooke's law, F equals k x, with a spring constant k equals Y A over L nought. A rod is a very stiff spring. Double the cross-section and it is twice as stiff; double the length and it is half as stiff, just like two springs in series. The elastic energy stored is one half k delta L squared.",
+          board:[
+            {label:"Hooke for materials", tex:"\\frac{F}{A} = Y\\,\\frac{\\Delta L}{L_0}"},
+            {tex:"F = \\frac{YA}{L_0}\\,\\Delta L \\;\\Rightarrow\\; k_{\\rm rod} = \\frac{YA}{L_0}", kind:"key"},
+            {label:"Stored energy", tex:"U = \\tfrac12 k\\,\\Delta L^2 = \\tfrac12\\frac{YA}{L_0}\\Delta L^2"}
+          ],
+          action(c){
+       dPoly(c, [[0.4,3.0],[7.0,3.0],[7.0,4.0],[0.4,4.0]], {fill:'rgba(127,184,232,.4)', stroke:'#2E6DA4'});
+       dPoly(c, [[7.0,3.0],[7.8,3.0],[7.8,4.0],[7.0,4.0]], {fill:'rgba(232,172,86,.5)', stroke:GOLD});
+       dLine(c, [[0.4,1.8],[0.4,5.4]], {color:DIMC, w:4});
+       arrow(c, 7.8,3.5, 10.2,3.5, {color:RED, w:3.5, label:'F', fs:14});
+       arrow(c, 0.4,2.3, 7.0,2.3, {color:DIMC, w:2, label:'L₀', fs:13, at:'mid', side:-1});
+       label(c, 7.4,4.6, 'ΔL', {fs:13, color:GOLD, anchor:'middle'});
+       label(c, 3.7,5.6, 'area A', {fs:13, color:BLUE, anchor:'middle'});
+     }
+        },
+        { map:5, title:"Checks",
+          think:"Test the ladder result at μₛ → ∞ and μₛ → 0; test the rod formula's units.",
+          model:"μₛ → ∞: any angle; μₛ → 0: only vertical. [YA/L₀] = N/m ✓.",
+          pose:"think", solo:true,
+          say:"Checks. If the floor were infinitely grippy, one over two mu s is zero, and the ladder stands at any angle. If the floor were frictionless, the required tan theta is infinite: only a perfectly vertical ladder stands, which matches experience on ice. Notice the mass and length cancelled; a heavy, long ladder slips at the same angle as a short light one, as long as nobody climbs it. Units of the rod's spring constant: Young's modulus in pascals, newtons per square metre, times area over length, gives newtons per metre. Good. And the torque argument worked only because the net force was zero; in an accelerating body you must take torques about the centre of mass.",
+          board:[
+            {label:"Ladder limits", tex:"\\mu_s\\to\\infty:\\ \\text{any }\\theta;\\qquad \\mu_s\\to 0:\\ \\theta\\to 90^\\circ\\;\\checkmark"},
+            {label:"Units", tex:"\\left[\\frac{YA}{L_0}\\right] = \\frac{\\mathrm{N/m^2}\\cdot\\mathrm{m^2}}{\\mathrm{m}} = \\mathrm{N/m}\\;\\checkmark"},
+            {label:"Fine print", text:"'Any pivot' needs ΣF = 0. Accelerating? Use the cm.", kind:"warn"}
+          ],
+          action(c){
+       dFlow(c, ['ΣF = 0 and Στ = 0','ΣF = 0 ⇒ any pivot works','uniform g ⇒ cg = cm','ladder: tan θ ≥ 1/(2μₛ)','rod: k = YA/L₀','checks: limits, units']);
      }
         },
       ]
@@ -1950,8 +2099,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2043,7 +2193,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2052,7 +2202,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

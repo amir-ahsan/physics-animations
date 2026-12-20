@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -848,6 +849,32 @@
       el('polygon',{points:P, fill:(opt.color || 'rgba(216,228,212,.18)'), stroke:'none'}, c.svg);
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -986,6 +1013,133 @@
        bar(1.0, 2/3, 'disk: 2/3 forward');
        bar(-0.6, 1/2, 'hoop: 1/2 forward');
        label(c, -4.2,-2.2, 'green = translation, purple = banked in spin — the spin tax decides the race', {fs:12.5, color:'#8A5A24', italic:true});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving the rotational toolkit",
+      problem:"Professor Ahsan derives the links between linear and angular quantities, rotational kinetic energy ½Iω², the moment of inertia of a rod by integration, the parallel-axis theorem, and τ = Iα from Newton's second law.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Arc length","Rotational KE","Rod integral","Parallel axis","τ = Iα","Checks"],
+      steps:[
+        { map:0, title:"From radians to linear motion",
+          think:"Why must θ be in radians for s = rθ to hold?",
+          model:"The radian is defined by s = rθ; differentiate for v = rω and a_t = rα.",
+          pose:"write", solo:true,
+          say:"Everything in rotation rests on the definition of the radian: the angle in radians is the arc length divided by the radius. So s equals r theta, exactly, but only in radians; in degrees there is a stray factor of pi over one-eighty. For a rigid body, r is fixed for each point, so differentiate with respect to time: the speed along the arc is v equals r omega, where omega is d theta d t. Differentiate again: the tangential acceleration is r alpha. And from circular motion we already know the radial acceleration, v squared over r, which becomes omega squared r. Each point of a spinning body has the same omega but a speed proportional to its distance from the axis.",
+          board:[
+            {label:"Radian definition", tex:"\\theta = \\frac{s}{r} \\;\\Rightarrow\\; s = r\\theta"},
+            {label:"Differentiate (r fixed)", tex:"v = r\\omega,\\qquad a_t = r\\alpha", kind:"key"},
+            {label:"Radial", tex:"a_c = \\frac{v^2}{r} = \\omega^2 r"}
+          ],
+          action(c){
+       circleAt(c, 3.5,3.3, 3.0, {dash:'6,5'});
+       arrow(c, 3.5,3.3, 6.5,3.3, {color:DIMC, w:2, label:'r', fs:13, at:'mid', side:-1});
+       const th = 1.0;
+       arrow(c, 3.5,3.3, 3.5+3*Math.cos(th), 3.3+3*Math.sin(th), {color:DIMC, w:2});
+       arc(c, 3.5,3.3, 3.0, 0, 57.3, {color:GOLD, label:'s = rθ'});
+       arc(c, 3.5,3.3, 0.8, 0, 57.3, {color:'#888', label:'θ'});
+       arrow(c, 3.5+3*Math.cos(th), 3.3+3*Math.sin(th), 3.5+3*Math.cos(th)-2*Math.sin(th), 3.3+3*Math.sin(th)+2*Math.cos(th), {color:GREEN, w:3, label:'v = rω', fs:13});
+     }
+        },
+        { map:1, title:"Rotational kinetic energy",
+          think:"Add ½mᵢvᵢ² over all particles, with vᵢ = rᵢω. What factors out?",
+          model:"K = ½(Σmᵢrᵢ²)ω² = ½Iω².",
+          pose:"write", solo:true,
+          say:"A spinning wheel has kinetic energy even though its centre is still. Add up the kinetic energy of every particle: the sum of one half m i v i squared. Each particle's speed is r i omega, with the same omega for all. So the sum becomes one half, times the sum of m i r i squared, times omega squared. The bracket depends only on how the mass is arranged relative to the axis. We call it the moment of inertia, I. So rotational kinetic energy is one half I omega squared, the perfect twin of one half m v squared, with I playing the role of mass. Mass far from the axis counts heavily, because of the r squared.",
+          board:[
+            {label:"Add up particles", tex:"K = \\sum\\tfrac12 m_i v_i^2 = \\sum\\tfrac12 m_i (r_i\\omega)^2 = \\tfrac12\\Big(\\sum m_i r_i^2\\Big)\\omega^2"},
+            {label:"Define I", tex:"I = \\sum m_i r_i^2 \\;\\to\\; \\int r^2\\,dm", kind:"key"},
+            {tex:"K_{\\rm rot} = \\tfrac12 I\\omega^2", kind:"key"}
+          ],
+          action(c){
+       circleAt(c, 4.5,3.3, 0.12, {fill:CHALKC});
+       [[1.2,0.4],[2.4,2.0],[3.0,4.1],[1.8,5.2]].forEach(([r,a],i) => {
+         const x = 4.5 + r*Math.cos(a), y = 3.3 + r*Math.sin(a);
+         dLine(c, [[4.5,3.3],[x,y]], {color:DIMC, w:1.5, dash:'4,4'});
+         circleAt(c, x,y, 0.2, {fill:GOLD, stroke:GOLD});
+         arrow(c, x,y, x - 0.5*r*Math.sin(a), y + 0.5*r*Math.cos(a), {color:GREEN, w:2.5});
+       });
+       label(c, 4.5,6.9, 'same ω, speeds ∝ r', {fs:13, color:CHALKC, italic:true, anchor:'middle'});
+     }
+        },
+        { map:2, title:"Moment of inertia of a rod",
+          think:"Slice a uniform rod of mass M and length L into pieces dm = (M/L)dx. Integrate x² dm.",
+          model:"About the centre: ML²/12. About an end: ML²/3.",
+          pose:"write", solo:true,
+          say:"For a continuous body, the sum becomes an integral of r squared d m. Take a thin uniform rod, mass M, length L, rotating about its centre. Slice it into pieces of width d x; each has mass M over L times d x. Its distance from the axis is x, from minus L over two to plus L over two. So I is the integral of x squared times M over L, d x. The antiderivative is x cubed over three: evaluated at the limits it gives two times L over two cubed over three, which is L cubed over twelve. Times M over L: I equals M L squared over twelve. About one end, integrate from zero to L instead: L cubed over three, so M L squared over three, four times larger.",
+          board:[
+            {label:"Mass element", tex:"dm = \\frac{M}{L}\\,dx"},
+            {label:"About the centre", tex:"I_{\\rm cm} = \\int_{-L/2}^{L/2} x^2\\frac{M}{L}\\,dx = \\frac{M}{L}\\cdot\\frac{L^3}{12} = \\frac{1}{12}ML^2", kind:"key"},
+            {label:"About an end", tex:"I_{\\rm end} = \\int_0^L x^2\\frac{M}{L}\\,dx = \\frac13 ML^2", kind:"answer"}
+          ],
+          action(c){
+       dPoly(c, [[0.5,3.0],[9.5,3.0],[9.5,3.6],[0.5,3.6]], {fill:'rgba(201,143,82,.55)', stroke:'#8a5a24'});
+       dashLine(c, 5,1.2, 5,5.6, {});
+       label(c, 5,6.0, 'axis', {fs:12, color:CHALKC, anchor:'middle'});
+       dPoly(c, [[7.2,3.0],[7.6,3.0],[7.6,3.6],[7.2,3.6]], {fill:BLUE});
+       label(c, 7.4,2.3, 'dm', {fs:13, color:BLUE, anchor:'middle'});
+       arrow(c, 5,4.3, 7.4,4.3, {color:GOLD, w:2.5, label:'x', fs:13});
+       label(c, 0.5,2.3, '−L/2', {fs:12, color:CHALKC, anchor:'middle'});
+       label(c, 9.5,2.3, '+L/2', {fs:12, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:3, title:"The parallel-axis theorem",
+          think:"Write each particle's position as r_cm-axis offset d plus its position r′ from the centre of mass. Expand the square.",
+          model:"The cross term vanishes by the definition of the cm: I = I_cm + Md².",
+          pose:"write", solo:true,
+          say:"Is there a shortcut from the centre to the end? Yes. Place a new axis parallel to one through the centre of mass, at distance d. In the plane perpendicular to the axes, each particle's position from the new axis is the vector d plus its position r prime from the centre of mass. Square it: d squared plus r prime squared plus two d dot r prime. Multiply by m i and sum. The first term gives M d squared. The second gives I c m. The third is two d dotted into the sum of m i r prime i, and that sum is exactly zero, because it is M times the position of the centre of mass relative to itself. So I equals I c m plus M d squared. For the rod: M L squared over twelve plus M times L over two squared gives M L squared over three. It matches the integral.",
+          board:[
+            {label:"Expand", tex:"\\sum m_i|\\vec d + \\vec r_i'|^2 = Md^2 + \\sum m_i r_i'^2 + 2\\vec d\\cdot\\sum m_i\\vec r_i'"},
+            {label:"cm definition", tex:"\\sum m_i\\vec r_i' = 0"},
+            {tex:"I = I_{\\rm cm} + Md^2", kind:"key"},
+            {label:"Rod check", tex:"\\tfrac1{12}ML^2 + M\\left(\\tfrac L2\\right)^2 = \\tfrac13ML^2\\;\\checkmark", kind:"answer"}
+          ],
+          action(c){
+       dPoly(c, [[1.0,2.0],[7.5,2.0],[8.6,5.2],[2.2,5.6]], {fill:'rgba(201,143,82,.3)', stroke:'#8a5a24'});
+       circleAt(c, 4.8,3.7, 0.15, {fill:GOLD, stroke:GOLD}); label(c, 5.0,3.1, 'cm', {fs:12, color:GOLD});
+       circleAt(c, 1.6,2.6, 0.15, {fill:BLUE, stroke:BLUE}); label(c, 0.6,2.2, 'axis', {fs:12, color:BLUE});
+       arrow(c, 1.6,2.6, 4.65,3.65, {color:BLUE, w:2.5, label:'d', fs:13, at:'mid', side:-1});
+       circleAt(c, 6.8,4.6, 0.15, {fill:GREEN, stroke:GREEN});
+       arrow(c, 4.8,3.7, 6.7,4.55, {color:GREEN, w:2.5, label:'r′', fs:13, at:'mid'});
+     }
+        },
+        { map:4, title:"Torque and τ = Iα",
+          think:"Only the tangential force component turns a particle. Multiply Fₜ = maₜ by r.",
+          model:"rFₜ = mr²α; summed over the body, Στ = Iα.",
+          pose:"point", solo:true,
+          say:"Finally, the rotational second law. A force on a particle at distance r from the axis has a tangential component F t, which changes its speed, and a radial component, which does not turn it. Newton says F t equals m a t, and a t is r alpha. Multiply both sides by r: r F t equals m r squared alpha. The left side is the torque, tau. Now sum over all particles of a rigid body, all sharing the same alpha. The internal forces between particles come in pairs along the line joining them, so their torques cancel. What remains: the net external torque equals the sum of m r squared, which is I, times alpha. Torque is to rotation what force is to translation.",
+          board:[
+            {label:"One particle", tex:"F_t = m a_t = m r\\alpha \\;\\xrightarrow{\\times r}\\; rF_t = mr^2\\alpha"},
+            {label:"Torque", tex:"\\tau = rF_t = rF\\sin\\phi"},
+            {tex:"\\sum\\tau_{\\rm ext} = I\\alpha", kind:"key"}
+          ],
+          action(c){
+       circleAt(c, 2.0,3.0, 0.15, {fill:CHALKC});
+       arrow(c, 2.0,3.0, 7.0,3.0, {color:DIMC, w:2, label:'r', fs:13, at:'mid', side:-1});
+       circleAt(c, 7.0,3.0, 0.2, {fill:GOLD, stroke:GOLD});
+       arrow(c, 7.0,3.0, 9.0,6.0, {color:GOLD, w:3.5, label:'F', fs:14});
+       arrow(c, 7.0,3.0, 7.0,6.0, {color:GREEN, w:2.5, dash:'5,4', label:'Fₜ', fs:13, side:-1});
+       arrow(c, 7.0,3.0, 9.0,3.0, {color:PURPLE, w:2, dash:'5,4'});
+       label(c, 9.0,2.4, 'radial: no turn', {fs:11, color:PURPLE, anchor:'middle'});
+       arc(c, 7.0,3.0, 1.0, 0, 56, {color:'#888', label:'φ'});
+     }
+        },
+        { map:5, title:"Checks: twins and limits",
+          think:"Compare each rotational formula with its linear twin. Do the units agree?",
+          model:"I·α has units kg·m²/s² = N·m ✓; ½Iω² is in joules ✓.",
+          pose:"think", solo:true,
+          say:"Line up the twins: position and angle, velocity and angular velocity, mass and moment of inertia, force and torque, one half m v squared and one half I omega squared, F equals m a and tau equals I alpha. The units check: I alpha is kilogram metres squared per second squared, which is a newton metre, the unit of torque. One half I omega squared is in joules, because radians are dimensionless. Now a limit: shrink the rod to a point mass at distance d. I c m vanishes, and the parallel-axis theorem gives m d squared, the single-particle answer. And a hoop, all mass at radius R, has I equals M R squared, the largest possible for its mass and size.",
+          board:[
+            {label:"Units", tex:"[I\\alpha] = \\mathrm{kg\\,m^2\\,s^{-2}} = \\mathrm{N\\,m}\\;\\checkmark"},
+            {label:"Point-mass limit", tex:"I = 0 + md^2\\;\\checkmark"},
+            {label:"Twins", text:"x↔θ, v↔ω, m↔I, F↔τ, ½mv²↔½Iω², F = ma ↔ τ = Iα", kind:"key"}
+          ],
+          action(c){
+       dFlow(c, ['radian: s = rθ ⇒ v = rω','K = ½Iω²,  I = Σmr²','rod: ML²/12, ML²/3','parallel axis: I_cm + Md²','τ = Iα from Fₜ = maₜ','checks: units and limits']);
      }
         },
       ]
@@ -1965,8 +2119,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2058,7 +2213,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2067,7 +2222,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

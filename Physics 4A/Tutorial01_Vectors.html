@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -828,6 +829,32 @@
        Each example: pathway chips + chapter steps.
        board lines: {label?, tex? | text?, kind?: key|answer|warn|note, move?}
        ============================================================ */
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     /* ------------- CONCEPT REVIEW ------------- */
@@ -947,6 +974,131 @@
     },
 
     /* ------------- EXAMPLE 1: displacement components ------------- */
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving the vector toolkit from geometry",
+      problem:"Professor Ahsan derives the vector formulas used all term: components from trigonometry, the 3-D magnitude from Pythagoras twice, the component form of the dot product from the law of cosines, and the component form of the cross product from the unit-vector table.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Components","Magnitude","Dot product","Projection","Cross product","Checks"],
+      steps:[
+        { map:0, title:"Components from the right triangle",
+          think:"A vector of length A makes angle θ with the +x axis. Which side of the right triangle is Aₓ?",
+          model:"The adjacent side: Aₓ = A cos θ, A_y = A sin θ.",
+          pose:"write", solo:true,
+          say:"Every vector formula this term rests on one right triangle. Draw a vector of length A at angle theta from the positive x axis, and drop a perpendicular to the axis. The vector is the hypotenuse. The side along x is the adjacent side, so by the definition of cosine, A x equals A cos theta. The side along y is the opposite side, so A y equals A sin theta. Going backwards, Pythagoras gives the length, the square root of A x squared plus A y squared, and the tangent gives the angle. One caution that the derivation exposes: the inverse tangent only knows the ratio, so it cannot tell the first quadrant from the third. Always look at the signs of the components.",
+          board:[
+            {label:"Definitions of cos and sin", tex:"\\cos\\theta = \\frac{A_x}{A},\\quad \\sin\\theta = \\frac{A_y}{A}"},
+            {tex:"\\Rightarrow\\; A_x = A\\cos\\theta,\\qquad A_y = A\\sin\\theta", kind:"key"},
+            {label:"Back again", tex:"A = \\sqrt{A_x^2 + A_y^2},\\qquad \\tan\\theta = \\frac{A_y}{A_x}"},
+            {label:"Quadrant trap", text:"tan⁻¹ sees only the ratio: check the signs of Aₓ and A_y.", kind:"warn"}
+          ],
+          action(c){
+       dAxes(c, 'x', 'y');
+       arrow(c, 0,0, 7,5.0, {color:GOLD, w:3.5, label:'A', fs:16, at:'mid', side:1});
+       arrow(c, 0,0, 7,0, {color:BLUE, w:3});
+       arrow(c, 7,0, 7,5.0, {color:GREEN, w:3});
+       label(c, 3.5,-0.6, 'Aₓ = A cos θ', {fs:13, color:BLUE, anchor:'middle'});
+       label(c, 7.3,2.5, 'Ay = A sin θ', {fs:13, color:GREEN});
+       arc(c, 0,0, 1.6, 0, 34, {color:'#888', label:'θ'});
+     }
+        },
+        { map:1, title:"Magnitude in 3-D: Pythagoras twice",
+          think:"First find the diagonal of the floor rectangle. Then what triangle does the vector make with that diagonal?",
+          model:"d² = Aₓ² + A_y², then A² = d² + A_z².",
+          pose:"point", solo:true,
+          say:"In three dimensions, apply Pythagoras twice. Put the tail of the vector at a corner of a box with sides A x, A y and A z. First walk along the floor: the diagonal of the floor rectangle, call it d, satisfies d squared equals A x squared plus A y squared. Now the vector itself rises vertically above that diagonal, so the diagonal, the height A z, and the vector form a second right triangle. Pythagoras again: A squared equals d squared plus A z squared. Substitute, and the magnitude is the square root of the sum of all three squared components. The same pattern holds in any number of dimensions.",
+          board:[
+            {label:"Floor diagonal", tex:"d^2 = A_x^2 + A_y^2"},
+            {label:"Rise above the diagonal", tex:"A^2 = d^2 + A_z^2"},
+            {tex:"A = \\sqrt{A_x^2 + A_y^2 + A_z^2}", kind:"key"}
+          ],
+          action(c){
+       const P = (x,y,z) => { const q = proj(x,y,z); return [1.25*q[0] + 3.2, 1.25*q[1] + 2.2]; };
+       const L = (a,b,opt) => dLine(c, [P(...a), P(...b)], opt);
+       L([0,0,0],[4,0,0],{dash:'5,4'}); L([0,0,0],[0,5,0],{dash:'5,4'}); L([4,0,0],[4,5,0],{dash:'5,4'}); L([0,5,0],[4,5,0],{dash:'5,4'});
+       L([4,5,0],[4,5,4],{color:GREEN, w:2.5});
+       L([0,0,0],[4,5,0],{color:BLUE, w:2.5});
+       const a = P(0,0,0), b = P(4,5,4);
+       arrow(c, a[0],a[1], b[0],b[1], {color:GOLD, w:3.5, label:'A', fs:16});
+       const m = P(2,2.5,0); label(c, m[0]+0.3, m[1]-0.7, 'd', {fs:15, color:BLUE, italic:true});
+       const h = P(4,5,2); label(c, h[0]+0.3, h[1], 'Az', {fs:14, color:GREEN, italic:true});
+       const fx = P(2,0,0); label(c, fx[0]-0.9, fx[1]-0.2, 'Aₓ', {fs:13, color:DIMC, italic:true});
+       const fy = P(4,2.5,0); label(c, fy[0], fy[1]-0.8, 'Ay', {fs:13, color:DIMC, italic:true});
+     }
+        },
+        { map:2, title:"Dot product: from the law of cosines",
+          think:"The triangle with sides A, B and A − B: what does the law of cosines say about |A − B|²?",
+          model:"|A−B|² = A² + B² − 2AB cos φ, and also = Σ(Aᵢ − Bᵢ)². Compare.",
+          pose:"write", solo:true,
+          say:"Why does A B cos phi equal A x B x plus A y B y plus A z B z? Draw A and B from the same tail. The third side of that triangle is A minus B. Compute its length squared in two ways. Geometry first: the law of cosines says it equals A squared plus B squared minus two A B cos phi. Components second: it is the sum of A x minus B x, squared, over all three axes. Expand: A squared plus B squared minus two times the sum of A x B x and so on. Set the two expressions equal. The A squared and B squared cancel, and the factor minus two cancels, leaving exactly A B cos phi equals the sum of the products of components. The two definitions of the dot product are one and the same.",
+          board:[
+            {label:"Geometry", tex:"|\\vec A - \\vec B|^2 = A^2 + B^2 - 2AB\\cos\\phi"},
+            {label:"Components", tex:"|\\vec A - \\vec B|^2 = \\textstyle\\sum_i (A_i - B_i)^2 = A^2 + B^2 - 2\\sum_i A_iB_i"},
+            {label:"Compare", tex:"\\vec A\\cdot\\vec B \\equiv AB\\cos\\phi = A_xB_x + A_yB_y + A_zB_z", kind:"key"}
+          ],
+          action(c){
+       arrow(c, 1,0.8, 9,2.2, {color:GOLD, w:3.5, label:'A', fs:16, at:'mid', side:-1});
+       arrow(c, 1,0.8, 5,6.2, {color:BLUE, w:3.5, label:'B', fs:16, at:'mid'});
+       arrow(c, 5,6.2, 9,2.2, {color:PURPLE, w:3, dash:'6,4', label:'A − B', fs:14});
+       arc(c, 1,0.8, 1.4, 10, 53, {color:'#888', label:'φ'});
+       label(c, 5.4,0.0, 'law of cosines on this triangle', {fs:12, color:DIMC, italic:true, anchor:'middle'});
+     }
+        },
+        { map:3, title:"Projection and the angle between vectors",
+          think:"B cos φ is the shadow of B on A. How do you get it from the dot product alone?",
+          model:"Proj = A·B / A; cos φ = A·B / (AB).",
+          pose:"point", solo:true,
+          say:"The dot product earns its keep in two derived formulas. First, the projection: the shadow that B casts along the direction of A is B cos phi. Divide the dot product by A and you get exactly that shadow, a signed length that is negative when the angle is obtuse. Second, the angle itself: divide the dot product by both magnitudes and you get cos phi, so you can find the angle between two vectors given only their components, no protractor required. And the special case every physicist uses daily: if the dot product is zero and neither vector is zero, then cos phi is zero and the vectors are perpendicular.",
+          board:[
+            {label:"Scalar projection of B on A", tex:"B_{\\parallel} = B\\cos\\phi = \\frac{\\vec A\\cdot\\vec B}{A}"},
+            {label:"Angle from components", tex:"\\cos\\phi = \\frac{\\vec A\\cdot\\vec B}{AB}", kind:"key"},
+            {label:"Perpendicular test", tex:"\\vec A\\cdot\\vec B = 0 \\;\\Rightarrow\\; \\phi = 90^\\circ", kind:"answer"}
+          ],
+          action(c){
+       arrow(c, 0.5,1.0, 10,1.0, {color:GOLD, w:3.5, label:'A', fs:16, side:-1});
+       arrow(c, 0.5,1.0, 6.2,6.0, {color:BLUE, w:3.5, label:'B', fs:16});
+       dashLine(c, 6.2,6.0, 6.2,1.0, {});
+       arrow(c, 0.5,0.2, 6.2,0.2, {color:GREEN, w:3, label:'B cos φ', fs:13, side:-1});
+       arc(c, 0.5,1.0, 1.4, 0, 41, {color:'#888', label:'φ'});
+       label(c, 7.2,4.6, 'shadow of B on A', {fs:12, color:GREEN, italic:true});
+     }
+        },
+        { map:4, title:"Cross product in components",
+          think:"Use î×ĵ = k̂, ĵ×k̂ = î, k̂×î = ĵ, and î×î = 0. What survives when you expand A×B?",
+          model:"Six surviving terms group into the determinant pattern.",
+          pose:"write", solo:true,
+          say:"The cross product's magnitude is A B sin phi, the area of the parallelogram the two vectors span, and its direction is given by the right-hand rule. To get components, expand A cross B term by term using the distributive law. Nine products of unit vectors appear. The three with a unit vector crossed into itself vanish, since the angle is zero. The other six follow the cyclic table: i cross j is k, j cross k is i, k cross i is j, and reversing the order flips the sign. Collect the k terms: A x B y minus A y B x. The i and j terms follow by cycling x to y to z. That is the determinant you may have memorised; now you know where it comes from.",
+          board:[
+            {label:"Unit-vector table", tex:"\\hat\\imath\\times\\hat\\jmath = \\hat k,\\;\\; \\hat\\jmath\\times\\hat k = \\hat\\imath,\\;\\; \\hat k\\times\\hat\\imath = \\hat\\jmath,\\;\\; \\hat\\imath\\times\\hat\\imath = 0"},
+            {label:"Expand and collect", tex:"\\vec A\\times\\vec B = (A_yB_z - A_zB_y)\\,\\hat\\imath + (A_zB_x - A_xB_z)\\,\\hat\\jmath + (A_xB_y - A_yB_x)\\,\\hat k", kind:"key"},
+            {label:"Magnitude", tex:"|\\vec A\\times\\vec B| = AB\\sin\\phi = \\text{parallelogram area}"}
+          ],
+          action(c){
+       dPoly(c, [[1,1],[6.5,1.8],[9,5],[3.5,4.2]], {fill:'rgba(232,172,86,.18)'});
+       arrow(c, 1,1, 6.5,1.8, {color:GOLD, w:3.5, label:'A', fs:16, side:-1});
+       arrow(c, 1,1, 3.5,4.2, {color:BLUE, w:3.5, label:'B', fs:16});
+       arrow(c, 1,1, 1,6.8, {color:GREEN, w:3.5, label:'A × B', fs:14, side:-1});
+       label(c, 5.0,3.0, 'area = AB sin φ', {fs:13, color:CHALKC, anchor:'middle', italic:true});
+       label(c, 6.0,6.6, 'right-hand rule: A into B', {fs:12, color:DIMC, italic:true});
+     }
+        },
+        { map:5, title:"Checks: perpendicularity and order",
+          think:"Dot A×B with A itself. What must you get, and why?",
+          model:"A·(A×B) = 0 identically; B×A = −A×B.",
+          pose:"think", solo:true,
+          say:"Now test the derived formula. The cross product is supposed to be perpendicular to both vectors. Dot it with A: A x times the i component, plus A y times the j component, plus A z times the k component. Multiply out and all six terms cancel in pairs, giving zero, exactly as geometry demands. Swap A and B in the formula and every component changes sign, confirming that B cross A is minus A cross B. Finally, if A and B are parallel, B is a multiple of A, every bracket becomes zero, and so does sine of zero. Three checks, three passes. The formulas are not magic; they are geometry written in components.",
+          board:[
+            {label:"Perpendicular to A", tex:"\\vec A\\cdot(\\vec A\\times\\vec B) = A_x(A_yB_z - A_zB_y) + \\dots = 0\\;\\checkmark"},
+            {label:"Order matters", tex:"\\vec B\\times\\vec A = -\\,\\vec A\\times\\vec B\\;\\checkmark"},
+            {label:"Parallel vectors", tex:"\\vec B = \\lambda\\vec A \\Rightarrow \\vec A\\times\\vec B = 0 = AB\\sin 0\\;\\checkmark", kind:"answer"}
+          ],
+          action(c){
+       dFlow(c, ['components: right triangle','3-D length: Pythagoras twice','dot product: law of cosines','projection & angle: divide','cross product: unit-vector table','checks: ⊥, order, parallel']);
+     }
+        },
+      ]
+    },
     {
       diff:'Basic',
       title:'Components of a displacement',
@@ -2145,8 +2297,9 @@
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2238,7 +2391,7 @@
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2247,7 +2400,7 @@
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];
