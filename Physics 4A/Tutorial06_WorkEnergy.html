@@ -1477,7 +1477,7 @@ diff:"Intermediate",
             {label:"The trap", text:"Trap: ½k(x₂−x₁)² = 1.00 J ≠ 3.00 J. Energies subtract; displacements do not square nicely.", kind:"warn"}
           ]
         },
-        { map:4, title:"Part (b): power at constant speed",
+        { map:4, title:"Part (b): power at constant speed", solo:true,
           think:"Constant v — what balances, and what does P = Fv give?",
           model:"Pull = 150 N resistance: P = 600 W.",
           pose:"write",
@@ -1488,9 +1488,12 @@ diff:"Intermediate",
             {"tex": "P = 600\\ \\mathrm{W}", "kind": "answer"}
           ],
           action(c){
-       boxAt(c, 0.05,37, 0.05,4.5, {});
-       arrow(c, 0.08,39.2, 0.14,39.2, {color:GREEN, w:2.5, label:'v = 4.00 m/s', fs:12, at:'mid', side:1});
-       arrow(c, 0.145,35.5, 0.085,35.5, {color:RED, w:2.5, label:'150 N drag', fs:12});
+       ground(c, 0, 0.26, 12);
+       el('rect',{x:c.M.X(0.09),y:c.M.Y(21),width:c.M.X(0.15)-c.M.X(0.09),height:c.M.Y(12)-c.M.Y(21),rx:3,fill:'#c98f52',stroke:'#8a5a24','stroke-width':2},c.svg);
+       el('line',{x1:c.M.X(0.15),y1:c.M.Y(16.5),x2:c.M.X(0.2),y2:c.M.Y(16.5),stroke:CHALKC,'stroke-width':2},c.svg);
+       arrow(c, 0.2,16.5, 0.25,16.5, {color:GREEN, w:3, label:'F = 150 N', fs:12});
+       arrow(c, 0.09,16.5, 0.03,16.5, {color:RED, w:3, label:'150 N drag', fs:12});
+       arrow(c, 0.1,30, 0.16,30, {color:BLUE, w:2.5, dash:'6,4', label:'v = 4.00 m/s', fs:12});
      }
         },
         { map:5, title:"Check: constant speed is not free",
@@ -1552,6 +1555,9 @@ diff:"Challenging",
          g.setAttribute('transform',`rotate(-30 ${bx} ${by})`);
        }, 2000, c.instant);
        arrow(c, 0.5,1.15, 1.6,1.79, {color:GOLD, label:'v₀', fs:14});
+       arrow(c, 2.886,1.845, 2.436,2.624, {color:BLUE, w:3, label:'n', fs:13, side:-1});
+       arrow(c, 2.886,1.845, 2.886,0.95, {color:RED, w:3, label:'mg', fs:13});
+       arrow(c, 2.73,1.755, 2.21,1.455, {color:PURPLE, w:3, label:'f_k', fs:13, side:-1});
      }
         },
         { map:2, title:"Solve for the distance",
@@ -1571,7 +1577,7 @@ diff:"Challenging",
        textAt(c, 1.35,1.45, 'd = 2.73 m', {fs:13, color:GREEN, italic:true});
      }
         },
-        { map:3, title:"Part (b): friction flips sides",
+        { map:3, title:"Part (b): friction flips sides", fresh:true,
           think:"On the way down, which force changes allegiance?",
           model:"Friction now opposes the DESCENT: sin θ − μk cos θ drives the return.",
           pose:"write",
@@ -1594,6 +1600,9 @@ diff:"Challenging",
          r.setAttribute('x',bx-17); r.setAttribute('y',by-30);
          g.setAttribute('transform',`rotate(-30 ${bx} ${by})`);
        }, 2000, c.instant);
+       arrow(c, 0.522,0.481, 0.072,1.26, {color:BLUE, w:3, label:'n', fs:13, side:-1});
+       arrow(c, 0.522,0.481, 0.522,-0.35, {color:RED, w:3, label:'mg', fs:13, side:-1});
+       arrow(c, 0.68,0.57, 1.2,0.87, {color:PURPLE, w:3, label:'f_k', fs:13, side:-1});
      }
         },
         { map:4, title:"Audit the missing energy",
@@ -1848,7 +1857,9 @@ diff:"Challenging",
           action(c){
        const b=boxAt(c, 2,0.05, 2.2,1.6, {fill:'rgba(46,109,164,.55)', stroke:'#1D4568'});
        tween(u=>{ b.setAttribute('x', c.M.X(2+7.5*(2*u-u*u)-1.1)); }, 1800, c.instant);
-       arrow(c, 4,2.6, 1,2.6, {color:RED, w:2.5, label:'f_k', fs:11, side:-1});
+       arrow(c, 8.4,0.8, 6.4,0.8, {color:PURPLE, w:3, label:'f_k', fs:12, side:-1});
+       arrow(c, 9.5,1.65, 9.5,3.8, {color:BLUE, w:3, label:'n', fs:12});
+       arrow(c, 10.1,0.85, 10.1,-1.4, {color:RED, w:3, label:'mg', fs:12, side:-1});
      }
         },
         { map:2, title:"Balance the energy books",
@@ -1880,7 +1891,7 @@ diff:"Challenging",
       title:"Work done by (and on) a spring",
       problem:"A spring with k = 800 N/m is compressed from its natural length by 0.150 m. (a) How much work does the spring do on the object compressing it? (b) How much additional work must you do to compress it from 0.100 m to 0.150 m?",
       goal:"Goal → W_spring, then the increment",
-      world:{"x0":-0.02,"x1":0.19,"y0":-15,"y1":140},
+      world:{"x0":-0.02,"x1":0.19,"y0":-15,"y1":140,"aniso":true},
       pathway:["Varying force","Integrate","Signs","Increments"],
       setup(ctx,w){
     axes2D(ctx, w, {xlab:'x (m)', ylab:'|F| (N)'});
@@ -1978,6 +1989,10 @@ diff:"Challenging",
      }
         },
         { map:2, title:"Friction's toll",
+          action(c){
+       arrow(c, 7.2,4.6, 6.3,6.16, {color:BLUE, w:2.5, label:'n (does no work)', fs:11, side:-1});
+       arrow(c, 7.9,4.62, 8.8,5.14, {color:PURPLE, w:3, label:'f_k', fs:12, side:-1});
+     },
           think:"n = mg cos30° here. Assemble friction's negative work.",
           model:"W_f = −μk(mg cos30°)s = −(0.150)(16.97)(4.00) = −10.2 J.",
           pose:"write",
@@ -2214,7 +2229,7 @@ diff:"Challenging",
       title:"Instantaneous versus average power in an accelerating elevator",
       problem:"A 1000 kg elevator starts from rest and accelerates upward at 1.00 m/s² for 3.00 s. Find (a) the cable tension, (b) the instantaneous power at t = 3.00 s, and (c) the average power over the 3.00 s.",
       goal:"Goal → T, P(3), P_avg",
-      world:{"x0":-0.4,"x1":3.6,"y0":-3,"y1":36},
+      world:{"x0":-0.4,"x1":3.6,"y0":-3,"y1":36,"aniso":true},
       pathway:["Tension","P = Tv","Average","Energy audit"],
       setup(ctx,w){
     axes2D(ctx, w, {xlab:'t (s)', ylab:'P (kW)'});

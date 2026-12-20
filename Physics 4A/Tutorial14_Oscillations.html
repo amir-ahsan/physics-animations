@@ -1596,7 +1596,7 @@ diff:"Challenging",
       title:"Maximum speed and acceleration",
       problem:"The block of the previous example oscillates with amplitude 5.00 cm. Find its maximum speed and maximum acceleration, and state where each occurs.",
       goal:"Goal → v_max, a_max, and where",
-      world:{"x0":-0.075,"x1":0.075,"y0":-1.4,"y1":1.4},
+      world:{"x0":-0.075,"x1":0.075,"y0":-1.4,"y1":1.4,"aniso":true},
       pathway:["From x(t)","v_max","a_max","Never together"],
       setup(ctx,w){
     axes2D(ctx, w, {xlab:'x (m)', ylab:''});
@@ -1625,7 +1625,7 @@ diff:"Challenging",
             {tex:"v_{\\max} = \\omega A = (20.0)(0.0500) = 1.00\\ \\mathrm{m/s}\\ \\text{at } x = 0", kind:"answer"}
           ],
           action(c){
-       circleAt(c, 0,-0.55, 0.006, {stroke:GOLD, w:4});
+       circleAt(c, 0,-0.55, 0.0012, {stroke:GOLD, w:4});
        arrow(c, 0.005,-0.55, 0.035,-0.55, {color:GREEN, w:3, label:'v_max here', fs:11});
      }
         },
@@ -1638,8 +1638,8 @@ diff:"Challenging",
             {tex:"a_{\\max} = \\omega^2A = (400)(0.0500) = 20.0\\ \\mathrm{m/s^2}\\ \\text{at } x = \\pm A", kind:"answer"}
           ],
           action(c){
-       circleAt(c, 0.05,-0.55, 0.006, {stroke:GOLD, w:4});
-       arrow(c, 0.044,-0.55, 0.014,-0.55, {color:RED, w:3, label:'a_max here', fs:11, at:'mid'});
+       circleAt(c, 0.05,-0.85, 0.0012, {stroke:GOLD, w:4});
+       arrow(c, 0.044,-0.85, 0.014,-0.85, {color:RED, w:3, label:'a_max here', fs:11, at:'mid'});
      }
         },
         { map:3, title:"Out of phase forever",
@@ -1714,7 +1714,7 @@ diff:"Challenging",
       title:"Energy bookkeeping in SHM",
       problem:"For the oscillator with k = 200 N/m, m = 0.500 kg, A = 5.00 cm: find (a) the total energy, (b) the speed at x = 3.00 cm, and (c) the displacement where kinetic and potential energies are equal.",
       goal:"Goal → E, v(3 cm), x at K = U",
-      world:{"x0":-0.065,"x1":0.065,"y0":-0.05,"y1":0.32},
+      world:{"x0":-0.065,"x1":0.065,"y0":-0.05,"y1":0.32,"aniso":true},
       pathway:["Total E","Speed anywhere","K = U","The 71%"],
       setup(ctx,w){
     axes2D(ctx, w, {xlab:'x (m)', ylab:'E (J)'});
@@ -1746,7 +1746,7 @@ diff:"Challenging",
             {"tex": "v = 20.0\\,(0.0400) = 0.800\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){
-       circleAt(c, 0.03,0.09, 0.0015, {stroke:GOLD, w:4});
+       circleAt(c, 0.03,0.09, 0.0008, {stroke:GOLD, w:4});
        dashLine(c, 0.03,0, 0.03,0.25, {});
        label(c, 0.033,0.05, 'K', {fs:11, color:GREEN, italic:true});
      }
@@ -1783,11 +1783,16 @@ diff:"Challenging",
       pathway:["k from statics","New equilibrium","T and v_max","The shortcut"],
       setup(ctx,w){
     el('line',{x1:ctx.M.X(1),y1:ctx.M.Y(7.5),x2:ctx.M.X(5),y2:ctx.M.Y(7.5),stroke:'#9fb4a3','stroke-width':4},ctx.svg);
-    el('path',{d:`M ${ctx.M.X(3)} ${ctx.M.Y(7.5)} q 5 -3 0 -5 q -5 -3 0 -5 q 5 -3 0 -5`,fill:'none',stroke:CHALKC,'stroke-width':2.5},ctx.svg);
+    { const P=[[3,7.5],[3,7.1]]; for(let i=0;i<12;i++) P.push([3+(i%2?-0.45:0.45), 7.1-(i+0.5)*(4.9/12)]); P.push([3,2.2],[3,1.8]);
+      el('polyline',{points:P.map(p=>ctx.M.X(p[0])+','+ctx.M.Y(p[1])).join(' '),fill:'none',stroke:CHALKC,'stroke-width':2.5,'stroke-linejoin':'round'},ctx.svg); }
     boxAt(ctx, 3,0.3, 1.6,1.5, {fill:'#8a4444', stroke:'#5a2424'});
   },
       steps:[
         { map:0, title:"Statics measures k",
+          action(c){
+       arrow(c, 3.9,1.8, 3.9,3.6, {color:GREEN, w:3, label:'kΔL = 19.6 N', fs:11, at:'mid', side:-1});
+       arrow(c, 3,0.3, 3,-1.3, {color:RED, w:3, label:'mg = 19.6 N', fs:11, at:'mid', side:-1});
+     },
           think:"At rest, kΔℓ = mg. Extract k.",
           model:"k = mg/Δℓ = 19.6/0.100 = 196 N/m.",
           pose:"talk",
@@ -1964,13 +1969,28 @@ diff:"Challenging",
             {"tex": "T = 2\\pi\\sqrt{\\frac{m}{k}} = 2\\pi\\sqrt{\\frac{1.00}{400}} = 2\\pi(0.0500) = 0.314\\ \\mathrm{s}", "kind": "answer"}
           ],
           action(c){
-       el('path',{d:`M ${c.M.X(0)} ${c.M.Y(4.6)} q 8 -8 16 0 q 8 -8 16 0 q 8 -8 16 0`,fill:'none',stroke:CHALKC,'stroke-width':2},c.svg);
-       el('path',{d:`M ${c.M.X(0)} ${c.M.Y(2.6)} q 8 -8 16 0 q 8 -8 16 0 q 8 -8 16 0`,fill:'none',stroke:GOLD,'stroke-width':2},c.svg);
-       boxAt(c, 5.4,2.2, 1.6,2.6, {fill:'#2E6DA4', stroke:'#1D4568'});
+       const zig=(x0,x1,y,n,a)=>{ const P=[[x0,y],[x0+0.25,y]]; const d=(x1-x0-0.5)/n; for(let i=0;i<n;i++) P.push([x0+0.25+(i+0.5)*d, y+(i%2?-a:a)]); P.push([x1-0.25,y],[x1,y]); return P.map(p=>c.M.X(p[0])+','+c.M.Y(p[1])).join(' '); };
+       el('line',{x1:c.M.X(0),y1:c.M.Y(0),x2:c.M.X(0),y2:c.M.Y(4.2),stroke:'#9fb4a3','stroke-width':4},c.svg);
+       el('polyline',{points:zig(0,4.6,2.0,10,0.3),fill:'none',stroke:CHALKC,'stroke-width':2},c.svg);
+       el('polyline',{points:zig(0,4.6,0.8,10,0.3),fill:'none',stroke:GOLD,'stroke-width':2},c.svg);
+       boxAt(c, 5.4,0, 1.6,2.6, {fill:'#2E6DA4', stroke:'#1D4568'});
+       label(c, 1.6,2.6, 'k₁', {fs:10, color:CHALKC});
+       label(c, 1.6,1.3, 'k₂', {fs:10, color:GOLD});
        label(c, 0.3,5.6, 'both stretch x: forces add', {fs:10, italic:true});
      }
         },
-        { map:1, title:"Series: stretches add",
+        { map:1, fresh:true, title:"Series: stretches add",
+          action(c){
+       const zig=(x0,x1,y,n,a)=>{ const P=[[x0,y],[x0+0.25,y]]; const d=(x1-x0-0.5)/n; for(let i=0;i<n;i++) P.push([x0+0.25+(i+0.5)*d, y+(i%2?-a:a)]); P.push([x1-0.25,y],[x1,y]); return P.map(p=>c.M.X(p[0])+','+c.M.Y(p[1])).join(' '); };
+       el('line',{x1:c.M.X(0),y1:c.M.Y(0),x2:c.M.X(0),y2:c.M.Y(4.2),stroke:'#9fb4a3','stroke-width':4},c.svg);
+       el('polyline',{points:zig(0,3.4,1.3,8,0.3),fill:'none',stroke:CHALKC,'stroke-width':2},c.svg);
+       circleAt(c, 3.4,1.3, 0.1, {stroke:DIMC, w:3});
+       el('polyline',{points:zig(3.4,7.4,1.3,8,0.3),fill:'none',stroke:GOLD,'stroke-width':2},c.svg);
+       boxAt(c, 8.2,0, 1.6,2.6, {fill:'#2E6DA4', stroke:'#1D4568'});
+       label(c, 1.4,1.9, 'k₁', {fs:10, color:CHALKC});
+       label(c, 5.1,1.9, 'k₂', {fs:10, color:GOLD});
+       label(c, 0.3,5.6, 'same force F through both: stretches add', {fs:10, italic:true});
+     },
           think:"End to end, both carry the same F. What adds now?",
           model:"1/k_eff = 1/k₁ + 1/k₂ → k_eff = 75.0 N/m → T = 0.726 s.",
           pose:"write",
@@ -2017,6 +2037,10 @@ diff:"Challenging",
   },
       steps:[
         { map:0, title:"What keeps them together",
+          action(c){
+       arrow(c, 6.5,3.6, 6.5,6.0, {color:GREEN, w:3, label:'n', fs:12, at:'mid', side:-1});
+       arrow(c, 5.5,4.3, 5.5,1.9, {color:RED, w:3, label:'mg', fs:12, at:'mid', side:-1});
+     },
           think:"The block can only be pushed UP by the platform, and pulled down by gravity at most g. When does it fail to follow?",
           model:"Contact requires n ≥ 0: platform's downward acceleration must never exceed g.",
           pose:"talk",
@@ -2066,6 +2090,11 @@ diff:"Challenging",
       pathway:["Displace","Restoring force","The ODE","Period","Recognize SHM"],
       setup(ctx,w){
     el('path',{d:`M ${ctx.M.X(2.5)} ${ctx.M.Y(7.5)} L ${ctx.M.X(2.5)} ${ctx.M.Y(1.5)} Q ${ctx.M.X(2.5)} ${ctx.M.Y(0.3)} ${ctx.M.X(3.7)} ${ctx.M.Y(0.3)} L ${ctx.M.X(6.3)} ${ctx.M.Y(0.3)} Q ${ctx.M.X(7.5)} ${ctx.M.Y(0.3)} ${ctx.M.X(7.5)} ${ctx.M.Y(1.5)} L ${ctx.M.X(7.5)} ${ctx.M.Y(7.5)}`,fill:'none',stroke:CHALKC,'stroke-width':2.5},ctx.svg);
+    { const X=ctx.M.X, Y=ctx.M.Y;
+      el('path',{d:`M ${X(2.5)} ${Y(5.8)} L ${X(2.5)} ${Y(1.5)} Q ${X(2.5)} ${Y(0.3)} ${X(3.7)} ${Y(0.3)} L ${X(6.3)} ${Y(0.3)} Q ${X(7.5)} ${Y(0.3)} ${X(7.5)} ${Y(1.5)} L ${X(7.5)} ${Y(4.2)} L ${X(6.7)} ${Y(4.2)} L ${X(6.7)} ${Y(1.5)} Q ${X(6.7)} ${Y(1.1)} ${X(6.3)} ${Y(1.1)} L ${X(3.7)} ${Y(1.1)} Q ${X(3.3)} ${Y(1.1)} ${X(3.3)} ${Y(1.5)} L ${X(3.3)} ${Y(5.8)} Z`,fill:'rgba(46,109,164,.4)',stroke:'none'},ctx.svg);
+      el('path',{d:`M ${X(3.3)} ${Y(7.5)} L ${X(3.3)} ${Y(1.5)} Q ${X(3.3)} ${Y(1.1)} ${X(3.7)} ${Y(1.1)} L ${X(6.3)} ${Y(1.1)} Q ${X(6.7)} ${Y(1.1)} ${X(6.7)} ${Y(1.5)} L ${X(6.7)} ${Y(7.5)}`,fill:'none',stroke:CHALKC,'stroke-width':2.5},ctx.svg);
+      dashLine(ctx, 1.8,5.0, 8.2,5.0, {});
+      label(ctx, 8.3,5.0, 'equilibrium', {fs:9, color:DIMC}); }
     el('line',{x1:ctx.M.X(2.5),y1:ctx.M.Y(5.8),x2:ctx.M.X(3.3),y2:ctx.M.Y(5.8),stroke:BLUE,'stroke-width':3},ctx.svg);
     el('line',{x1:ctx.M.X(6.7),y1:ctx.M.Y(4.2),x2:ctx.M.X(7.5),y2:ctx.M.Y(4.2),stroke:BLUE,'stroke-width':3},ctx.svg);
     label(ctx, 0.5,5.9, '+x', {fs:11, color:BLUE});

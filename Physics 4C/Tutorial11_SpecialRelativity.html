@@ -1176,7 +1176,7 @@ diff:"Basic",
        const {M}=c;
        dashLine(c, 5.6,10, 5.6,9.35, {color:RED});
        el('line',{x1:M.X(4.9),y1:M.Y(9.35),x2:M.X(6.3),y2:M.Y(9.35),stroke:RED,'stroke-width':2.5},c.svg);
-       textAt(c, 6.5,9.3, 'classical death: 647 m', {fs:12, italic:true, color:'#8A3324'});
+       textAt(c, 6.5,9.3, 'classical death: 647 m', {fs:12, italic:true, color:'#e86a5a'});
      }
         },
         { map:2, title:"Part (b): Earth's accounting",
@@ -1196,7 +1196,7 @@ diff:"Basic",
        const b=el('circle',{cx:M.X(5.6),cy:M.Y(10),r:7,fill:GREEN},c.svg);
        tween(u=>b.setAttribute('cy', M.Y(10-3.25*u)), 1400, c.instant);
        dashLine(c, 4.9,6.75, 6.3,6.75, {color:GREEN});
-       textAt(c, 6.5,6.9, 'one dilated lifetime:', {fs:12, italic:true, color:'#2E5C3F'}); textAt(c, 6.5,6.3, '3.25 km', {fs:12, italic:true, color:'#2E5C3F'});
+       textAt(c, 6.5,6.9, 'one dilated lifetime:', {fs:12, italic:true, color:'#8ed29b'}); textAt(c, 6.5,6.3, '3.25 km', {fs:12, italic:true, color:'#8ed29b'});
      }
         },
         { map:3, title:"Part (c): the muon's accounting",
@@ -1276,7 +1276,7 @@ diff:"Intermediate",
           ],
           action(c){
        dashLine(c, 5.5,1.6, 5.5,4.6, {color:GREEN});
-       textAt(c, 5.5,5.05, 'nose→tail past the buoy: 1.34 μs (buoy clock)', {fs:11.5, italic:true, anchor:'middle', color:'#2E5C3F'});
+       textAt(c, 5.5,5.05, 'nose→tail past the buoy: 1.34 μs (buoy clock)', {fs:11.5, italic:true, anchor:'middle', color:'#8ed29b'});
      }
         },
         { map:3, title:"Part (c): the ship's stopwatch",
@@ -1564,7 +1564,7 @@ diff:"Challenging",
     axes2D(ctx.svg, ctx.M, w, {xlab:'x (ly)', ylab:'Earth time (y)'});
     const {svg,M}=ctx; const c={svg,M,instant:true};
     el('line',{x1:M.X(0),y1:M.Y(0),x2:M.X(0),y2:M.Y(10),stroke:BLUE,'stroke-width':3.5},svg);
-    textAt(c, -0.15,10.4, 'Earth twin', {fs:12, italic:true, anchor:'end', color:'#1D4568'});
+    textAt(c, -0.15,10.4, 'Earth twin', {fs:12, italic:true, anchor:'end', color:'#7fb8e8'});
     dashLine(c, 3,0, 3,10, {color:'#B0A488', dash:'4,5'});
     textAt(c, 3.05,10.4, 'star: 3.00 ly', {fs:12, italic:true});
   },
@@ -1593,8 +1593,8 @@ diff:"Challenging",
           action(c){
        const {M}=c;
        plotCurve(c, t=>[t<0.5? 6*t : 6*(1-t), 10*t], 0, 1, {color:RED, w:3.5, dur:1400, N:60});
-       textAt(c, 4.85,3.5, 'out: 4 y (her clock)', {fs:10.5, italic:true, color:'#8A3324', anchor:'end'});
-       textAt(c, 1.75,8.0, 'back: 4 y', {fs:11.5, italic:true, color:'#8A3324'});
+       textAt(c, 4.85,3.5, 'out: 4 y (her clock)', {fs:10.5, italic:true, color:'#e86a5a', anchor:'end'});
+       textAt(c, 1.75,8.0, 'back: 4 y', {fs:11.5, italic:true, color:'#e86a5a'});
      }
         },
         { map:2, title:"The traveller's inbox",
@@ -1907,11 +1907,15 @@ diff:"Challenging",
   pathway:["K defines γ","Back out the speed","The classical absurdity","Audit: energy without speed"],
   setup(ctx, w){
     axes2D(ctx, w, {x0:0.9, y0:1.0, xLab:'v/c', yLab:'K'});
-    plotCurve(ctx, t => [t, 1.0 + 0.55*Math.pow(t-0.9,2)], 0.9, 6.2, {color:DIMC, w:2, dash:'5 4'});
-    plotCurve(ctx, t => [t, 1.0 + 15.5/((9.05-t)) - 15.5/8.15], 0.9, 8.6, {color:GOLD, w:2.5});
+    plotCurve(ctx, t => { const b=(t-0.9)/8.05; return [t, 1.0 + 0.75*b*b]; }, 0.9, 9.8, {color:DIMC, w:2, dash:'5 4'});
+    plotCurve(ctx, t => { const b=(t-0.9)/8.05; return [t, 1.0 + 1.5*(1/Math.sqrt(1-b*b) - 1)]; }, 0.9, 8.76, {color:GOLD, w:2.5});
+    dashLine(ctx, 0.9, 3.94, 8.48, 3.94, {color:GREEN});
+    circleAt(ctx, 8.48, 3.94, 0.08, {stroke:GREEN, w:2});
+    label(ctx, 1.1, 4.2, 'K = 1.00 MeV → v = 0.941c', {fs:10, color:GREEN});
+    label(ctx, 2.6, 6.0, 'relativistic', {fs:10, color:GOLD});
     dashLine(ctx, 8.95, 1.0, 8.95, 6.6, {color:RED});
     label(ctx, 8.85, 6.9, 'v = c', {fs:10, color:RED});
-    label(ctx, 3.3, 1.6, 'classical', {fs:10, color:DIMC});
+    label(ctx, 5.4, 2.0, 'classical ½mv²', {fs:10, color:DIMC});
   },
   steps:[
     { map:0, title:"Kinetic energy names gamma", pose:"write",
@@ -1963,7 +1967,7 @@ diff:"Challenging",
   setup(ctx, w){
     circleAt(ctx, 1.8, 3.5, 0.55, {stroke:PURPLE, w:2.5});
     label(ctx, 1.8, 2.4, 'galaxy', {fs:10, color:DIMC});
-    arrow(ctx, 1.8, 4.3, 1.8, 5.4, {color:PURPLE, w:2, label:'v', fs:10});
+    arrow(ctx, 1.15, 3.5, 0.15, 3.5, {color:PURPLE, w:2, label:'v (receding)', fs:10, side:-1});
     plotCurve(ctx, t => [2.5 + 5.8*t, 3.5 + 0.3*Math.sin(11*t*(1+0.5*t))], 0, 1, {color:RED, w:2});
     circleAt(ctx, 8.9, 3.5, 0.3, {stroke:CHALKC, w:2});
     label(ctx, 8.9, 2.7, 'us', {fs:10, color:DIMC});

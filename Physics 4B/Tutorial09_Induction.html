@@ -1558,7 +1558,7 @@ diff:"Challenging",
       title:"Switching on a field",
       problem:"A 200-turn coil of area 0.0100 m² sits perpendicular to a field rising uniformly from 0 to 0.500 T in 0.100 s. Find the induced emf. What when B stops changing?",
       goal:"Goal → ε during and after",
-      world:{"x0":-0.02,"x1":0.32,"y0":-0.1,"y1":0.65},
+      world:{"x0":-0.02,"x1":0.32,"y0":-0.1,"y1":0.65,"aniso":true},
       pathway:["Faraday","Evaluate","Then zero","Lenz's sign"],
       setup(ctx,w){
     axes2D(ctx, w, {xlab:'t (s)', ylab:'B (T)'});
@@ -1617,7 +1617,10 @@ diff:"Challenging",
     el('line',{x1:ctx.M.X(1),y1:ctx.M.Y(5.5),x2:ctx.M.X(10),y2:ctx.M.Y(5.5),stroke:CHALKC,'stroke-width':2.5},ctx.svg);
     el('line',{x1:ctx.M.X(1),y1:ctx.M.Y(1.5),x2:ctx.M.X(10),y2:ctx.M.Y(1.5),stroke:CHALKC,'stroke-width':2.5},ctx.svg);
     el('line',{x1:ctx.M.X(5),y1:ctx.M.Y(5.5),x2:ctx.M.X(5),y2:ctx.M.Y(1.5),stroke:GOLD,'stroke-width':4},ctx.svg);
-    boxAt(ctx, 1,2.8, 0.7,1.4, {fill:'none', stroke:'#5C4B30'}); label(ctx, 0.2,4.6, 'R', {fs:12, color:'#c9b98a'});
+    const zz=(x0,y0,x1,y1)=>{ const P=[[x0,y0]]; const n=8; for(let i=0;i<n;i++){ const t=(i+0.5)/n, sd=(i%2?-0.25:0.25); const dx=x1-x0, dy=y1-y0, L=Math.hypot(dx,dy); P.push([x0+dx*t - dy/L*sd, y0+dy*t + dx/L*sd]); } P.push([x1,y1]); el('polyline',{points:P.map(p=>ctx.M.X(p[0])+','+ctx.M.Y(p[1])).join(' '),fill:'none',stroke:'#c9b98a','stroke-width':2.5},ctx.svg); };
+    for(let x=1.8;x<10;x+=1.4) for(let y=2.2;y<5.2;y+=1.0) label(ctx, x,y, '×', {fs:11, color:DIMC, anchor:'middle'});
+    zz(1,5.5, 1,1.5); label(ctx, 0.0,3.4, 'R', {fs:12, color:'#c9b98a'});
+    label(ctx, 8.6,6.3, 'B into page', {fs:10, color:CHALKC});
     arrow(ctx, 5.6,3.5, 7.4,3.5, {color:GREEN, w:2.5, label:'v', fs:12, side:-1});
   },
       steps:[
@@ -1632,6 +1635,7 @@ diff:"Challenging",
           ]
         },
         { map:1, title:"The circuit responds",
+          action(c){ arrow(c, 5.35,2.2, 5.35,4.8, {color:RED, w:2.5, label:'I', fs:12, at:'mid', side:-1}); },
           think:"I = ε/R around the rail circuit.",
           model:"I = 0.400/2.00 = 0.200 A.",
           pose:"write",
@@ -1641,6 +1645,7 @@ diff:"Challenging",
           ]
         },
         { map:2, title:"Lenz sends the bill",
+          action(c){ arrow(c, 4.9,2.0, 2.6,2.0, {color:PURPLE, w:3, label:'F = BIL (drag)', fs:11, at:'mid', side:-1}); },
           think:"The current-carrying rod sits in B: which way does IℓB push?",
           model:"F = IℓB = 0.0200 N, OPPOSING v: free electricity is not on offer.",
           pose:"point",
@@ -1724,7 +1729,7 @@ diff:"Challenging",
       title:"A simple AC generator",
       problem:"A coil of 100 turns, area 0.0200 m², rotates at 60.0 Hz in a 0.300 T field. Find the peak and rms emf, and when in the cycle the emf peaks.",
       goal:"Goal → ε_max, ε_rms, timing",
-      world:{"x0":-0.002,"x1":0.037,"y0":-260,"y1":300},
+      world:{"x0":-0.002,"x1":0.037,"y0":-260,"y1":300,"aniso":true},
       pathway:["Rotating flux","Peak","rms","The timing paradox"],
       setup(ctx,w){
     axes2D(ctx, w, {xlab:'t (s)', ylab:'ε (V)'});
@@ -1835,7 +1840,7 @@ diff:"Challenging",
       title:"Exponentially decaying field: emf and total charge",
       problem:"A 50-turn coil, A = 4.00×10⁻³ m², R = 10.0 Ω, in B = B₀e^(−t/τ), B₀ = 0.200 T, τ = 0.0500 s. Find ε at t = 0 and 0.100 s, and the TOTAL charge through the coil.",
       goal:"Goal → ε(0), ε(2τ), Q_total",
-      world:{"x0":-0.01,"x1":0.26,"y0":-0.08,"y1":0.9},
+      world:{"x0":-0.01,"x1":0.26,"y0":-0.08,"y1":0.9,"aniso":true},
       pathway:["Differentiate","Evaluate","The charge trick","Ballistic galvanometer"],
       setup(ctx,w){
     axes2D(ctx, w, {xlab:'t (s)', ylab:'ε (V)'});
@@ -1898,6 +1903,11 @@ diff:"Challenging",
     el('line',{x1:ctx.M.X(8),y1:ctx.M.Y(6.5),x2:ctx.M.X(8),y2:ctx.M.Y(0.5),stroke:CHALKC,'stroke-width':2.5},ctx.svg);
     el('line',{x1:ctx.M.X(3),y1:ctx.M.Y(4.5),x2:ctx.M.X(8),y2:ctx.M.Y(4.5),stroke:GOLD,'stroke-width':4},ctx.svg);
     arrow(ctx, 5.5,4.1, 5.5,2.6, {color:GREEN, w:2.5, label:'falls', fs:11});
+    { const P=[[3,6.5]]; for(let i=0;i<8;i++) P.push([3.6+i*0.5, 6.5+(i%2?-0.25:0.25)]); P.push([8,6.5]);
+      el('polyline',{points:P.map(p=>ctx.M.X(p[0])+','+ctx.M.Y(p[1])).join(' '),fill:'none',stroke:'#c9b98a','stroke-width':2.5},ctx.svg); }
+    label(ctx, 5.2,6.95, 'R', {fs:12, color:'#c9b98a'});
+    for(let x=0.6;x<11;x+=1.6) if(x<2.6||x>8.4) for(let y=1;y<6.5;y+=1.2) label(ctx, x,y, '×', {fs:11, color:DIMC, anchor:'middle'});
+    label(ctx, 8.4,0.2, 'B into page', {fs:10, color:CHALKC});
   },
       steps:[
         { map:0, title:"A self-strengthening brake",
@@ -1912,6 +1922,11 @@ diff:"Challenging",
           ]
         },
         { map:1, title:"Set the balance",
+          action(c){
+       arrow(c, 3.8,4.5, 3.8,5.9, {color:PURPLE, w:3, label:'F = BIℓ', fs:11, at:'mid', side:-1});
+       arrow(c, 6.6,4.5, 6.6,3.0, {color:RED, w:3, label:'mg', fs:11});
+       arrow(c, 6.2,4.85, 7.6,4.85, {color:GOLD, w:2, label:'I', fs:11});
+     },
           think:"B²ℓ²v_t/R = mg: solve symbolically.",
           model:"v_t = mgR/B²ℓ² — every symbol's role visible.",
           pose:"write",

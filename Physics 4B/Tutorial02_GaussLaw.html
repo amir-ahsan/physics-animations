@@ -1601,6 +1601,10 @@ diff:"Challenging",
           ]
         },
         { map:1, title:"Flux through the cylinder",
+          action(c){
+       arrow(c, 5,3.1, 5,5.3, {color:GOLD, w:2.5, label:'E', fs:12});
+       arrow(c, 5,2.9, 5,0.7, {color:GOLD, w:2.5, label:'E', fs:12});
+     },
           think:"Caps: E ∥ surface. Side: E ⊥ surface, constant. Total flux?",
           model:"Φ = E·2πrL (side only); q_enc = λL.",
           pose:"write",
@@ -1872,13 +1876,13 @@ diff:"Challenging",
       title:"Field inside and outside a charged slab",
       problem:"An infinite slab of thickness d = 2.00 cm carries uniform ρ = 1.00 μC/m³. Find E as a function of distance x from the midplane, inside and outside.",
       goal:"Goal → E(x), both regimes",
-      world:{"x0":-0.045,"x1":0.045,"y0":-200,"y1":1500},
+      world:{"x0":-0.045,"x1":0.045,"y0":-200,"y1":1500,"aniso":true},
       pathway:["Symmetry","Inside","Outside","Match at the skin"],
       setup(ctx,w){
     axes2D(ctx, w, {xlab:'x (m)', ylab:'E (N/C)'});
     dashLine(ctx, -0.01,-100, -0.01,1350, {});
     dashLine(ctx, 0.01,-100, 0.01,1350, {});
-    label(ctx, -0.0085,1420, 'slab: −d/2 to d/2', {fs:10, color:DIMC});
+    label(ctx, 0.013,1420, 'slab: −d/2 to d/2', {fs:10, color:DIMC});
   },
       steps:[
         { map:0, title:"The midplane is sacred",
@@ -1936,7 +1940,7 @@ diff:"Challenging",
       title:"Cylinder with density increasing outward",
       problem:"A long cylinder of radius R = 5.00 cm has ρ(r) = ρ₀r/R with ρ₀ = 3.00 μC/m³. Find E(r) inside and outside; evaluate at r = 2.50 cm and at the surface.",
       goal:"Goal → E(r), two regimes",
-      world:{"x0":-0.01,"x1":0.11,"y0":-500,"y1":6500},
+      world:{"x0":-0.01,"x1":0.11,"y0":-500,"y1":6500,"aniso":true},
       pathway:["Enclose by shells","Inside","Outside","Numbers + seam"],
       setup(ctx,w){
     axes2D(ctx, w, {xlab:'r (m)', ylab:'E (N/C)'});
@@ -1965,7 +1969,7 @@ diff:"Challenging",
             {"tex": "E_{\\rm in} = \\frac{\\rho_0r^2}{3\\varepsilon_0R}", "kind": "answer"}
           ],
           action(c){
-       plotCurve(c, r=>r<0.05? 1.13e7*r*r/(0.05)*0.25*1e0 : NaN, 0.001, 0.0499, {color:GOLD, w:3, N:50});
+       plotCurve(c, r=>r<0.05? 5650*(r/0.05)*(r/0.05) : NaN, 0.001, 0.0499, {color:GOLD, w:3, N:50});
      }
         },
         { map:2, title:"Outside: total charge, 1/r",
@@ -2003,8 +2007,8 @@ diff:"Challenging",
       setup(ctx,w){
     circleAt(ctx, 0,0, 3.4, {stroke:GOLD, w:3});
     el('path',{d:`M ${ctx.M.X(-1.8)} ${ctx.M.Y(0.4)} q 30 -40 60 -6 q 26 30 -8 44 q -40 16 -52 -38`,fill:'none',stroke:DIMC,'stroke-width':2},ctx.svg);
-    circleAt(ctx, -0.3,0.6, 0.15, {stroke:RED, w:3});
-    label(ctx, 0.05,0.85, '+5 nC', {fs:10, color:RED});
+    circleAt(ctx, -0.95,0.35, 0.12, {stroke:RED, w:3});
+    label(ctx, -0.2,0.8, '+5 nC', {fs:10, color:RED});
   },
       steps:[
         { map:0, title:"Draw the surface where E is known",

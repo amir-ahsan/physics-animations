@@ -1546,7 +1546,7 @@ diff:"Challenging",
       title:"Peak versus rms",
       problem:"A European outlet supplies 240 V rms at 50 Hz to a 2.00 kW heater. Find the peak voltage, the rms current, and the peak current.",
       goal:"Goal → V₀, I_rms, I₀",
-      world:{"x0":-0.002,"x1":0.045,"y0":-400,"y1":420},
+      world:{"x0":-0.002,"x1":0.045,"y0":-400,"y1":420,"aniso":true},
       pathway:["√2","Currents","Instantaneous power","Why rms exists"],
       setup(ctx,w){
     axes2D(ctx, w, {xlab:'t (s)', ylab:'v (V)'});
@@ -1660,6 +1660,17 @@ diff:"Challenging",
       problem:"A 0.200 H inductor and 5.00 μF capacitor form a series circuit. Find the resonant frequency. To tune to twice that frequency, how must C change?",
       goal:"Goal → f₀ and the tuning law",
       world:{"x0":-1,"x1":11,"y0":-1,"y1":7},
+      setup(ctx,w){
+    const L=(x1,y1,x2,y2,col,wd)=>el('line',{x1:ctx.M.X(x1),y1:ctx.M.Y(y1),x2:ctx.M.X(x2),y2:ctx.M.Y(y2),stroke:col||CHALKC,'stroke-width':wd||2.5,'stroke-linecap':'round'},ctx.svg);
+    L(2,1,9,1); L(2,1,2,2.9); L(2,4.1,2,5.5); L(2,5.5,3.8,5.5); L(7.2,5.5,9,5.5); L(9,5.5,9,3.45); L(9,3.05,9,1);
+    for(let i=0;i<5;i++) el('path',{d:`M ${ctx.M.X(3.8+i*0.68)} ${ctx.M.Y(5.5)} a ${ctx.M.S(0.34)} ${ctx.M.S(0.34)} 0 0 1 ${ctx.M.S(0.68)} 0`,fill:'none',stroke:GOLD,'stroke-width':2.5},ctx.svg);
+    L(8.4,3.45,9.6,3.45,BLUE,3.5); L(8.4,3.05,9.6,3.05,BLUE,3.5);
+    circleAt(ctx, 2,3.5, 0.6, {stroke:CHALKC, w:2.5});
+    label(ctx, 1.72,3.3, '~', {fs:14, color:CHALKC});
+    label(ctx, 4.6,6.3, 'L = 0.200 H', {fs:11, color:GOLD});
+    label(ctx, 8.2,3.1, 'C = 5.00 μF', {fs:11, color:BLUE, anchor:'end'});
+    label(ctx, 3.2,2.0, 'series LC: X_L = X_C at f₀', {fs:10, color:DIMC});
+  },
       pathway:["Resonance","f₀","Retune","The radio dial"],
       steps:[
         { map:0, title:"Where the reactances collide",

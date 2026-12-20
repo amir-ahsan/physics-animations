@@ -1519,8 +1519,8 @@ diff:"Challenging",
             {label:"The trick", text:"Torques about the left end ⇒ F_L drops out. One equation, one unknown.", kind:"key"}
           ],
           action(c){
-       arrow(c, 0,1.35, 0,2.6, {color:GREEN, w:3, label:'F_L', fs:12, side:-1});
-       arrow(c, 4,1.35, 4,2.6, {color:BLUE, w:3, label:'F_R', fs:12});
+       arrow(c, 0,1.08, 0,2.6, {color:GREEN, w:3, label:'F_L', fs:12, side:-1});
+       arrow(c, 4,1.08, 4,2.6, {color:BLUE, w:3, label:'F_R', fs:12});
        arrow(c, 2,0.8, 2,-0.5, {color:RED, w:2.5, label:'196 N', fs:11});
        arrow(c, 1,0.8, 1,-0.8, {color:RED, w:2.5, label:'294 N', fs:11, side:-1});
      }
@@ -1752,6 +1752,8 @@ diff:"Challenging",
        arrow(c, 1.25,2.17, 1.25,1.1, {color:RED, w:2.5, label:'196', fs:10, side:-1});
        arrow(c, 1.67,2.89, 1.67,1.4, {color:RED, w:2.5, label:'686', fs:10});
        arrow(c, 2.5,4.33, 1.7,4.33, {color:BLUE, w:2.5, label:'n_w', fs:11, at:'mid'});
+       arrow(c, 0,0, 0,2.2, {color:GREEN, w:2.5, label:'n_f', fs:11, side:-1});
+       arrow(c, 0,0, 0.9,0, {color:PURPLE, w:2.5, label:'f_s', fs:11, at:'mid', side:-1});
      }
         },
         { map:1, title:"The vertical ledger",
@@ -1810,8 +1812,8 @@ diff:"Challenging",
     el('polygon',{points:`${ctx.M.X(1)},${ctx.M.Y(0.7)} ${ctx.M.X(0.8)},${ctx.M.Y(-0.1)} ${ctx.M.X(1.2)},${ctx.M.Y(-0.1)}`,fill:'#5a6b5e'},ctx.svg);
     circleAt(ctx, 0,0.8, 0.1, {stroke:DIMC, w:3});
     circleAt(ctx, 3,1.5, 0.28, {stroke:GREEN, w:3});
-    label(ctx, 0.0,0.15, 'A (bolts)', {fs:10, color:DIMC});
-    label(ctx, 1.05,-0.55, 'B (fulcrum)', {fs:10, color:DIMC});
+    label(ctx, -0.45,1.25, 'A (bolts)', {fs:10, color:DIMC});
+    label(ctx, 0.25,-0.55, 'B (fulcrum)', {fs:10, color:DIMC});
     label(ctx, 2.4,2.0, 'diver', {fs:10, color:GREEN});
   },
       steps:[
@@ -1825,6 +1827,10 @@ diff:"Challenging",
           ]
         },
         { map:1, title:"Torques about the fulcrum",
+          action(c){
+       arrow(c, 1.5,0.75, 1.5,-0.35, {color:RED, w:2.5, label:'392 N', fs:10, at:'mid', side:1});
+       arrow(c, 3,0.75, 3,-0.9, {color:RED, w:2.5, label:'686 N', fs:10});
+     },
           think:"About B: F_A at 1.00 m; board weight 0.50 m beyond B; diver 2.00 m beyond. Write it.",
           model:"−F_A(1.00) − 392(0.500) − 686(2.00) = 0.",
           pose:"write",
@@ -1893,10 +1899,13 @@ diff:"Challenging",
             {label:"Tip criterion", text:"Tipping begins when the vertical through the cg exits the base's downhill edge.", kind:"key"}
           ],
           action(c){
-       boxAt(c, 4,2.31, 1.7,3.4, {fill:'rgba(46,109,164,.35)', stroke:'#1D4568'});
-       dashLine(c, 4,4.0, 4,0.6, {});
-       circleAt(c, 4,4.0, 0.12, {stroke:GOLD, w:3});
-       label(c, 4.3,4.6, 'cg', {fs:11, color:GOLD});
+       el('polygon',{points:[[3.2163,1.3509],[4.7837,2.0091],[3.4672,5.1439],[1.8998,4.4857]].map(p=>c.M.X(p[0])+','+c.M.Y(p[1])).join(' '),
+         fill:'rgba(46,109,164,.35)', stroke:'#1D4568','stroke-width':2}, c.svg);
+       dashLine(c, 3.342,3.247, 3.342,1.404, {});
+       arrow(c, 3.342,3.247, 3.342,2.0, {color:RED, w:2.5, label:'mg', fs:11, at:'mid', side:-1});
+       circleAt(c, 3.342,3.247, 0.12, {stroke:GOLD, w:3});
+       label(c, 3.6,3.6, 'cg', {fs:11, color:GOLD});
+       label(c, 2.6,-0.6, 'tips once the cg passes the lower corner', {fs:9, color:DIMC});
      }
         },
         { map:1, title:"The tipping angle",
@@ -1911,6 +1920,10 @@ diff:"Challenging",
           ]
         },
         { map:2, title:"The sliding angle",
+          action(c){
+       arrow(c, 4,1.68, 3.148,3.708, {color:BLUE, w:2.5, label:'n', fs:11});
+       arrow(c, 4.78,2.01, 6.16,2.59, {color:PURPLE, w:2.5, label:'f_s', fs:11});
+     },
           think:"From Tutorial 5: sliding begins at tanθ = μs. Evaluate.",
           model:"tanθ_slide = 0.400 → θ_slide = 21.8°.",
           pose:"write",
@@ -1942,7 +1955,9 @@ diff:"Challenging",
       setup(ctx,w){
     ground(ctx, -0.8, 6.8, 0);
     el('line',{x1:ctx.M.X(0.5),y1:ctx.M.Y(0),x2:ctx.M.X(0.5+6*0.643),y2:ctx.M.Y(6*0.766),stroke:'#8a7d60','stroke-width':6,'stroke-linecap':'round'},ctx.svg);
-    el('line',{x1:ctx.M.X(0.5+6*0.643),y1:ctx.M.Y(6*0.766),x2:ctx.M.X(6.8),y2:ctx.M.Y(6*0.766),stroke:CHALKC,'stroke-width':2},ctx.svg);
+    el('line',{x1:ctx.M.X(-0.6),y1:ctx.M.Y(0),x2:ctx.M.X(-0.6),y2:ctx.M.Y(5.2),stroke:'#8a7d60','stroke-width':6},ctx.svg);
+    el('line',{x1:ctx.M.X(0.5+6*0.643),y1:ctx.M.Y(6*0.766),x2:ctx.M.X(-0.6),y2:ctx.M.Y(6*0.766),stroke:CHALKC,'stroke-width':2},ctx.svg);
+    label(ctx, 0.3,4.85, 'cable to mast', {fs:9, color:DIMC});
     el('line',{x1:ctx.M.X(0.5+6*0.643),y1:ctx.M.Y(6*0.766),x2:ctx.M.X(0.5+6*0.643),y2:ctx.M.Y(2.8),stroke:CHALKC,'stroke-width':2},ctx.svg);
     boxAt(ctx, 0.5+6*0.643,2.0, 0.8,0.8, {fill:'#8a4444', stroke:'#5a2424'});
     circleAt(ctx, 0.5,0, 0.12, {stroke:GOLD, w:3});
@@ -1969,7 +1984,9 @@ diff:"Challenging",
             {"tex": "T = \\frac{22\\,680}{4.596} = 4.93\\times10^{3}\\ \\mathrm{N}", "kind": "answer"}
           ],
           action(c){
-       arrow(c, 4.36,4.6, 6.3,4.6, {color:GOLD, w:3, label:'T', fs:13});
+       arrow(c, 4.36,4.6, 2.6,4.6, {color:GOLD, w:3, label:'T', fs:13, at:'mid', side:-1});
+       arrow(c, 2.43,2.3, 2.43,1.0, {color:RED, w:2.5, label:'1960 N', fs:10});
+       arrow(c, 4.36,1.95, 4.36,0.6, {color:RED, w:2.5, label:'4900 N', fs:10});
      }
         },
         { map:2, title:"The hinge force",
@@ -1983,7 +2000,7 @@ diff:"Challenging",
             {"tex": "H = \\sqrt{4.93^2 + 6.86^2} = 8.45\\ \\mathrm{kN},\\quad \\tan^{-1}\\frac{6.86}{4.93} = 54.3^{\\circ}", "kind": "answer"}
           ],
           action(c){
-       arrow(c, 0.5,0, 1.7,1.65, {color:GREEN, w:3, label:'H', fs:13, side:-1});
+       arrow(c, 0.5,0, 1.7,1.65, {color:GREEN, w:3, label:'H', fs:13, side:1});
      }
         },
         { map:3, title:"The hinge force is NOT along the boom",
