@@ -1036,11 +1036,11 @@
           think:"What audit closes every circuit problem?",
           model:"Junction + loop rules for everything, then the power audit.",
           pose:"excited", solo:true,
-          say:"And the professional reflex: AUDIT THE POWER. Battery watts must equal resistor watts plus whatever a charging battery or capacitor absorbs; every missing watt is an algebra error waving a flag. Strategy, every time: label the branch currents, junction rule, loop rule, solve, and for capacitors use the charge at the two ends of time. Then balance the books before you trust any answer. To the examples.",
-          board:[{"label": "The pathway", "text": "Strategy: label branch currents → junction rule → loop rules with sign discipline → solve → capacitor endpoints + τ → ALWAYS run the power audit.", "kind": "answer"}
+          say:"And the professional reflex: AUDIT THE POWER. Battery watts must equal resistor watts plus whatever a charging battery or capacitor absorbs; every missing watt is an algebra error waving a flag. Strategy: Kirchhoff's junction and loop rules are the foundation. Where resistors sit in series or in parallel, combine them with the rules we derived from Kirchhoff; otherwise label the branch currents and write the junction and loop equations directly. For capacitors use the charge at the two ends of time. Then balance the books before you trust any answer. To the examples.",
+          board:[{"label": "The pathway", "text": "Strategy: Kirchhoff’s rules underneath everything; combine series/parallel where the network allows (rules derived from Kirchhoff); otherwise junction + loop equations; capacitor endpoints + τ; ALWAYS run the power audit.", "kind": "answer"}
           ],
           action(c){
-       const flow=['label a current in every branch','junction rule at the nodes','loop rule around each loop, signs with care','capacitors: q fixed at t=0⁺, I_C = 0 at t→∞','power audit: every watt accounted for'];
+       const flow=['series/parallel where the network allows','else: label every branch current','junction + loop rules, signs with care','capacitors: q fixed at t=0⁺, I_C = 0 at t→∞','power audit: every watt accounted for'];
        flow.forEach((sq,i)=>{
          const y = 6.4 - i*1.5;
          label(c, 3.0, y, (i+1)+'. '+sq, {fs:14.5, color:'#7A5A28'});
@@ -1264,11 +1264,11 @@ diff:"Basic",
     },
     {
 diff:"Intermediate",
-      title:"A three-resistor network by Kirchhoff's rules",
-      problem:"An ideal 24 V battery drives R₁ = 4.0 Ω, after which the current divides between R₂ = 6.0 Ω and R₃ = 12.0 Ω, connected across the same two nodes. Using only Kirchhoff's junction and loop rules, find the current through and voltage across every resistor.",
+      title:"Series–parallel reduction",
+      problem:"An ideal 24 V battery drives R₁ = 4.0 Ω in series with the parallel pair R₂ = 6.0 Ω and R₃ = 12.0 Ω. Find the current through and voltage across every resistor.",
       goal:"Goal → all I's and V's",
       world:{"x0":-3.2,"x1":9.6,"y0":-1.6,"y1":5.2},
-      pathway:["Read","Junction","Loops","Solve","Audit"],
+      pathway:["Read","Collapse","Total I","Expand","Audit"],
       setup(ctx,w){
     const c={svg:ctx.svg, M:ctx.M, instant:true};
     wire(c, 0,0.8, 0,1.7); batSym(c, 0, 2.1, '24 V'); wire(c, 0,2.5, 0,3.6);
@@ -1280,33 +1280,33 @@ diff:"Intermediate",
     el('circle',{cx:ctx.M.X(4.9),cy:ctx.M.Y(0),r:4,fill:'#5C4B30'},ctx.svg);
   },
       steps:[
-        { map:0, title:"Read: label, junction, loops",
-          think:"How many unknown currents, and how many independent equations will we need?",
-          model:"Three branch currents ⇒ one junction equation + two loop equations.",
+        { map:0, title:"Read: collapse, solve, expand",
+          think:"Mirror image of which earlier grammar?",
+          model:"The capacitor rules, reversed.",
           pose:"talk",
-          say:"Our method for every DC circuit in this course: Kirchhoff's two rules, nothing else. First, label a current in every branch with a guessed direction: I one through R one, I two through R two, I three through R three. Three unknowns need three independent equations. The junction rule gives one, from charge conservation. The loop rule gives two, from energy conservation: one loop through the battery, and one around the inner loop formed by R two and R three.",
-          board:[{"label": "Given", "text": "24 V ideal battery; R₁ = 4.0 Ω, then a node where the current splits between R₂ = 6.0 Ω and R₃ = 12.0 Ω."},
-            {"label": "The two rules", "text": "Junction: ΣI_in = ΣI_out.  Loop: ΣΔV = 0 around any closed path.", "kind": "key"},
-            {"label": "Count", "text": "3 unknown currents ⇒ 1 junction + 2 loop equations.", "kind": "note"}
-          ],
+          say:"The workhorse skill of circuit analysis: collapse, solve, expand. The grammar, mirror image of the capacitor rules: SERIES resistors carry the same current and simply add. PARALLEL resistors share the same voltage and add by reciprocals — the current has a choice of doors, so the combination resists LESS.",
+          board:[
+            {label:"Given", text:"24 V ideal battery; R₁ = 4.0 Ω in series with (R₂ = 6.0 Ω ∥ R₃ = 12.0 Ω)."},
+            {label:"The grammar", tex:"\\text{Series: } R_{\\rm eq}=\\sum R_i \\qquad \\text{Parallel: } R_{\\rm eq} = \\Big(\\sum \\tfrac{1}{R_i}\\Big)^{-1}", kind:"key"}
+          ]
         },
-        { map:1, title:"The junction rule",
-          think:"At the top node, what flows in and what flows out?",
-          model:"I₁ in; I₂ and I₃ out: I₁ = I₂ + I₃.",
+        { map:1, title:"Collapse",
+          think:"Why must the parallel pair come out SMALLER than either?",
+          model:"More paths, less resistance: R₂₃ = 4 Ω; R_eq = 8 Ω.",
           pose:"write",
-          say:"The junction rule at the top node, where the current divides. I one arrives through R one; I two and I three leave down the two branches. Charge cannot pile up at a node, so in equals out: I one equals I two plus I three. The bottom node gives the same equation again, so it adds nothing new.",
-          board:[{"label": "Top node", "tex": "I_1 = I_2 + I_3", "kind": "key"},
-            {"label": "Bottom node", "text": "Gives the same equation: only one independent junction equation here.", "kind": "note"}
-          ],
+          say:"Collapse. The parallel pair: product over sum — 6 times 12 over 18 — 4 ohms. Note it is smaller than EITHER resistor, as parallel must be. Then series: 4 plus 4 — 8 ohms for the whole circuit. Parallel resistance below the smallest member surprises everyone once: adding a second path can only ease the traffic, never worsen it. Highways, checkout queues, and resistors agree on this.",
+          board:[
+            {label:"Parallel pair", tex:"R_{23} = \\frac{(6.0)(12.0)}{6.0+12.0} = 4.0\\ \\Omega\\quad(<6\\ \\Omega\\ \\checkmark)", kind:"key"},
+            {label:"Then series", tex:"R_{\\rm eq} = R_1 + R_{23} = 4.0 + 4.0 = 8.0\\ \\Omega"}
+          ]
         },
-        { map:2, title:"The loop rule, twice",
-          think:"Walk the outer loop through R₂, then the inner loop through R₂ and R₃. Signs?",
-          model:"24 − 4I₁ − 6I₂ = 0 and 6I₂ − 12I₃ = 0.",
+        { map:2, title:"The main-line current",
+          think:"Why does R₁ carry the full 3 A?",
+          model:"It sits in the single river before the fork.",
           pose:"point",
-          say:"Now the loop rule. Walk clockwise around the left loop: up through the battery, a rise of 24 volts; through R one with the current, a drop of 4 I one; down through R two with the current, a drop of 6 I two. The sum is zero: 24 minus 4 I one minus 6 I two equals zero. Then the inner loop: up through R two against its current, a rise of 6 I two; down through R three with its current, a drop of 12 I three. So 6 I two minus 12 I three equals zero, which gives I two equals 2 I three.",
-          board:[{"label": "Left loop", "tex": "24 - 4.0\\,I_1 - 6.0\\,I_2 = 0", "kind": "key"},
-            {"label": "Inner loop (R₂ and R₃)", "tex": "+6.0\\,I_2 - 12.0\\,I_3 = 0 \\;\\Rightarrow\\; I_2 = 2I_3", "kind": "key"},
-            {"label": "Sign rule", "text": "Through R along the arrow: −IR; against it: +IR; battery − to +: +ε.", "kind": "warn"}
+          say:"Total current: 24 over 8 — 3 amperes, and since R-one sits in the main line, that 3 amperes is R-one's current. Watch it flow: one river until the node, where it must split. At the node, the current divides in inverse proportion to resistance — more flow through the easier branch, in exact ratio. Electricity is water that can do arithmetic.",
+          board:[
+            {label:"Total current", tex:"I_1 = \\frac{\\varepsilon}{R_{\\rm eq}} = \\frac{24}{8.0} = 3.0\\ \\mathrm A", kind:"answer"}
           ],
           action(c){
        currentDots(c, [[0,3.6],[4.9,3.6]], 4, 3000);
@@ -1314,25 +1314,26 @@ diff:"Intermediate",
        currentDots(c, [[4.9,3.6],[7.6,3.6],[7.6,0],[4.9,0]], 2, 3000, PURPLE);
      }
         },
-        { map:3, title:"Solve the system",
-          think:"Substitute I₂ = 2I₃ into the junction equation, then into the left loop.",
-          model:"I₁ = 3I₃ ⇒ 24 = 24I₃ ⇒ I₃ = 1.0 A, I₂ = 2.0 A, I₁ = 3.0 A.",
+        { map:3, title:"Expand",
+          think:"The remaining 12 V: how do the parallel brothers share it?",
+          model:"Both get all of it: I₂ = 2 A, I₃ = 1 A.",
           pose:"write",
-          say:"Solve. With I two equal to 2 I three, the junction rule gives I one equals 3 I three. Put both into the left loop: 24 minus 4 times 3 I three, minus 6 times 2 I three, equals zero. That is 24 minus 24 I three equals zero, so I three is 1 ampere. Then I two is 2 amperes and I one is 3 amperes. All positive, so every guessed direction was right. The voltages follow from each drop: 12 volts across R one, and 12 volts across both R two and R three, as the inner loop demanded.",
-          board:[{"label": "Substitute", "tex": "I_1 = 3I_3:\\quad 24 - 4.0(3I_3) - 6.0(2I_3) = 24 - 24I_3 = 0", "kind": "key"},
-            {"label": "The currents", "tex": "I_3 = 1.0\\ \\mathrm A,\\quad I_2 = 2.0\\ \\mathrm A,\\quad I_1 = 3.0\\ \\mathrm A", "kind": "answer"},
-            {"label": "The voltages", "tex": "V_1 = I_1R_1 = 12\\ \\mathrm V,\\qquad V_2 = V_3 = 12\\ \\mathrm V", "kind": "answer"}
-          ],
+          say:"Expand. R-one drops I R: 3 times 4 — 12 volts, leaving 12 of the battery's 24 for the parallel pair — and parallel means BOTH feel the full 12. Their currents follow Ohm individually: 12 over 6 is 2 amperes through R-two; 12 over 12 is 1 ampere through R-three. The smaller resistor takes the larger share — current, like students, prefers the easier path.",
+          board:[
+            {label:"The voltages", tex:"V_1 = I_1R_1 = 12\\ \\mathrm V, \\qquad V_{23} = 24 - 12 = 12\\ \\mathrm V"},
+            {label:"The branch currents", tex:"I_2 = \\frac{12}{6.0} = 2.0\\ \\mathrm A, \\qquad I_3 = \\frac{12}{12.0} = 1.0\\ \\mathrm A", kind:"answer"}
+          ]
         },
         { map:4, title:"Double audit",
           think:"Junction and power — do both ledgers close?",
           model:"2+1 = 3 ✓; 72 W = 36+24+12 ✓.",
           pose:"excited",
-          say:"The double check. Junction: 2 plus 1 equals the 3 that arrived, so no charge is lost in transit. Power: the battery delivers 24 times 3, which is 72 watts; the resistors burn 36 plus 24 plus 12, which is also 72. Books balanced, twice. The two rules told us everything the circuit knows.",
-          board:[{"label": "Junction", "tex": "I_2 + I_3 = 3.0\\ \\mathrm A = I_1\\ \\checkmark", "kind": "key"},
-            {"label": "Power", "tex": "P: 24\\times3.0 = 72\\ \\mathrm W = 3^2(4)+2^2(6)+1^2(12) = 36+24+12\\ \\checkmark", "kind": "key"},
-            {"label": "Reusable method", "text": "label every branch current → junction rule → loop rule for each independent loop → solve → power audit", "kind": "answer"}
-          ],
+          say:"The double check. Junction: 2 plus 1 equals the 3 that arrived — no charge lost in transit. Power: the battery delivers 72 watts; the resistors burn 36 plus 24 plus 12 — 72. Books balanced, twice. The circuit has told us everything it knows.",
+          board:[
+            {label:"Junction", tex:"I_2 + I_3 = 3.0\\ \\mathrm A = I_1\\ \\checkmark", kind:"key"},
+            {label:"Power", tex:"P: 24\\times3.0 = 72\\ \\mathrm W = 3^2(4)+2^2(6)+1^2(12) = 36+24+12\\ \\checkmark", kind:"key"},
+            {label:"Reusable method", text:"collapse → total I → expand with sharing rules → junction + power audits", kind:"answer"}
+          ]
         },
       ]
     },
@@ -1645,51 +1646,53 @@ diff:"Challenging",
     {
       diff:"Basic",
       title:"Three resistors, two ways",
-      problem:"Resistors of 2.00, 3.00, and 6.00 Ω are connected to a battery of emf ε (a) one after another in a single loop and (b) each directly across the battery. Using Kirchhoff's rules, find the battery current in each case, and the single resistance that would draw the same current.",
+      problem:"Resistors of 2.00, 3.00, and 6.00 Ω are connected (a) in series and (b) in parallel. Find the equivalent resistance in each case.",
       goal:"Goal → R_eq twice",
       world:{"x0":-1,"x1":11,"y0":-1,"y1":8},
-      pathway:["One loop","Three branches","Brackets","Paths intuition"],
+      pathway:["Series","Parallel","Brackets","Paths intuition"],
       setup(ctx,w){
     resSym(ctx, 1.3,6, 2.7,6, ''); resSym(ctx, 4.3,6, 5.7,6, ''); resSym(ctx, 7.3,6, 8.7,6, '');
     resSym(ctx, 4.3,3.4, 5.7,3.4, ''); resSym(ctx, 4.3,2.4, 5.7,2.4, ''); resSym(ctx, 4.3,1.4, 5.7,1.4, '');
-    label(ctx, 0.6,6.9, '(a) one loop', {fs:10, color:DIMC});
-    label(ctx, 1.4,2.3, '(b) branches', {fs:10, color:DIMC});
+    label(ctx, 0.6,6.9, 'series', {fs:10, color:DIMC});
+    label(ctx, 1.4,2.3, 'parallel', {fs:10, color:DIMC});
   },
       steps:[
-        { map:0, title:"One loop: the loop rule",
-          think:"One loop, one current. Walk it: what does the loop rule give?",
-          model:"ε − 2I − 3I − 6I = 0 ⇒ I = ε/11, the same as one 11.0 Ω resistor.",
+        { map:0, title:"Series: one road, tolls add",
+          think:"Same current through all three: what adds?",
+          model:"R_eq = 2+3+6 = 11.0 Ω.",
           pose:"talk",
-          say:"Connect the three resistors one after another around a single loop. There are no junctions, so the junction rule says the same current flows through every one. Walk the loop: epsilon minus 2 I minus 3 I minus 6 I equals zero. So I equals epsilon over 11: the battery draws exactly what a single 11 ohm resistor would draw. We did not need a separate rule for this; it fell out of one loop equation.",
-          board:[{"label": "Loop rule", "tex": "\\varepsilon - 2.00I - 3.00I - 6.00I = 0 \\Rightarrow I = \\frac{\\varepsilon}{11.0\\ \\Omega}", "kind": "key"},
-            {"label": "Same current as", "tex": "R = \\frac{\\varepsilon}{I} = 11.0\\ \\Omega", "kind": "answer"}
-          ],
+          say:"In series the current has ONE road and pays every toll in turn: resistances add. Two plus three plus six — eleven ohms. Nothing subtle; the subtlety is reserved for parallel.",
+          board:[
+            {tex:"\\text{series: } R_{\\rm eq} = 2.00+3.00+6.00 = 11.0\\ \\Omega", kind:"answer"}
+          ]
         },
-        { map:1, title:"Three branches: loops, then the junction",
-          think:"Each resistor forms its own loop with the battery. Then add the branch currents at the junction.",
-          model:"Iₖ = ε/Rₖ; I = ε(1/2 + 1/3 + 1/6) = ε/1.00 Ω.",
+        { map:1, title:"Parallel: many roads, conductances add",
+          think:"Same V across all three: what adds now? Find the friendly common denominator.",
+          model:"1/R_eq = 1/2 + 1/3 + 1/6 = 1 → R_eq = 1.00 Ω.",
           pose:"write",
-          say:"Now connect each resistor directly across the battery. Each resistor forms its own loop with the battery, so the loop rule gives epsilon minus I one times 2 equals zero, and likewise for the others: the branch currents are epsilon over 2, epsilon over 3, and epsilon over 6. The junction rule at the top node adds them: one half plus one third plus one sixth, which is exactly one, times epsilon. So the battery draws epsilon over one ohm: the same as a single 1 ohm resistor.",
-          board:[{"label": "Loop rule, each branch", "tex": "\\varepsilon - I_kR_k = 0 \\Rightarrow I_k = \\frac{\\varepsilon}{R_k}", "kind": "key"},
-            {"label": "Junction rule", "tex": "I = I_1 + I_2 + I_3 = \\varepsilon\\left(\\frac12+\\frac13+\\frac16\\right) = \\frac{\\varepsilon}{1.00\\ \\Omega}", "kind": "answer"}
-          ],
+          say:"In parallel all three feel the same voltage and each conducts its own share: the RECIPROCALS add. One half plus one third plus one sixth — three sixths plus two plus one — exactly one. R equivalent: one ohm, a number so tidy the examiners could not resist it.",
+          board:[
+            {tex:"\\text{parallel: } \\frac{1}{R_{\\rm eq}} = \\frac12+\\frac13+\\frac16 = 1 \\Rightarrow R_{\\rm eq} = 1.00\\ \\Omega", kind:"answer"}
+          ]
         },
         { map:2, title:"The brackets",
           think:"11 vs the trio; 1 vs the trio: state the inequalities.",
-          model:"One loop: more than the largest (11 > 6). Three branches: less than the smallest (1 < 2).",
+          model:"Series > largest (11 > 6); parallel < smallest (1 < 2).",
           pose:"point",
-          say:"The sanity brackets: in one loop the battery sees more than the LARGEST member, eleven above six, because every drop adds to the loop sum. With three branches it sees less than the SMALLEST, one below two, because the junction adds the branch currents. An answer caught inside its own components' range is confessing an algebra slip.",
-          board:[{"label": "Brackets", "tex": "\\text{one loop: } \\frac{\\varepsilon}{I} > \\max(R_k); \\qquad \\text{three branches: } \\frac{\\varepsilon}{I} < \\min(R_k)", "kind": "key"}
-          ],
+          say:"The standing sanity brackets: series exceeds the LARGEST member — eleven above six — and parallel undercuts the SMALLEST — one below two. Any equivalent resistance caught inside its own components' range is confessing a wiring misread.",
+          board:[
+            {label:"Brackets", tex:"R_{\\rm series} > \\max(R_i); \\qquad R_{\\parallel} < \\min(R_i)", kind:"key"}
+          ]
         },
-        { map:3, title:"Why more branches draw more current",
-          think:"Adding another branch across the battery, even a huge resistor, always raises the battery current. Why?",
-          model:"Its own loop gives it a nonzero current, and the junction adds it in.",
+        { map:3, title:"Why parallel shrinks",
+          think:"Adding a parallel resistor — even a huge one — always lowers R_eq. Why, physically?",
+          model:"Every new path carries SOME current: more total flow at the same V. And note the capacitor mirror.",
           pose:"excited",
-          say:"The intuition that outlives the algebra: every extra branch across the battery forms its own loop, and its loop equation gives it some current, however small. The junction rule adds that current to the total. More current at the same emf means the battery sees less resistance, so adding even a megohm branch nudges it downward. Every result here came from the two rules; there is nothing else to memorise.",
-          board:[{"label": "The intuition", "text": "Each new branch: its own loop ⇒ its own current; the junction adds it in.", "kind": "key"},
-            {"label": "Reusable method", "text": "loop rule for each loop → junction rule at the node → compare ε/I with the parts", "kind": "answer"}
-          ],
+          say:"The intuition that outlives the formula: every parallel branch is an additional ROAD, and any road — however narrow — carries some traffic. More total current at the same voltage IS less resistance; adding even a megohm in parallel nudges R downward. And file the symmetry: these rules mirror the capacitor rules exactly, reversed — one measures difficulty, the other capacity. Two tables, one reflection.",
+          board:[
+            {label:"The intuition", text:"More paths, more flow, less R — always. (Capacitors: the same rules, mirrored.)", kind:"key"},
+            {label:"Reusable method", text:"series: add R → parallel: add 1/R → bracket check → think roads, not formulas", kind:"answer"}
+          ]
         },
       ]
     },
@@ -1751,11 +1754,11 @@ diff:"Challenging",
     },
     {
       diff:"Intermediate",
-      title:"A ladder network by Kirchhoff's rules",
-      problem:"A 12.0 V ideal battery drives a 4.00 Ω resistor, after which the current divides between a 6.00 Ω and a 3.00 Ω resistor connected across the same two nodes. Using Kirchhoff's rules, find each current and the battery's power.",
+      title:"Series–parallel ladder",
+      problem:"A 4.00 Ω resistor is in series with a parallel pair (6.00 Ω and 3.00 Ω), across a 12.0 V ideal battery. Find each current and the battery's power.",
       goal:"Goal → all I's and P",
       world:{"x0":-1,"x1":11,"y0":-1,"y1":8},
-      pathway:["Label","Loops","Solve","Power audit"],
+      pathway:["Reduce","Battery current","Expand","Power audit"],
       setup(ctx,w){
     resSym(ctx, 2.2,6, 3.8,6, '4Ω');
     resSym(ctx, 6.7,6.7, 8.3,6.7, '6Ω');
@@ -1763,40 +1766,42 @@ diff:"Challenging",
     batSym(ctx, 2,1.5, '12 V');
   },
       steps:[
-        { map:0, title:"Label the currents; the junction rule",
-          think:"Name the three branch currents. What does the node where the current divides say?",
-          model:"I through 4 Ω; I₆ and I₃ in the branches: I = I₆ + I₃.",
+        { map:0, title:"Reduce the network",
+          think:"Product-over-sum for the pair, then add the series 4 Ω.",
+          model:"Pair: 18/9 = 2.00 Ω; total 6.00 Ω.",
           pose:"talk",
-          say:"Label first, always: I through the 4 ohm trunk, I six through the 6 ohm branch, I three through the 3 ohm branch, all flowing away from the battery's positive terminal. At the node where the current divides, the junction rule says what flows in flows out: I equals I six plus I three.",
-          board:[{"label": "Junction rule", "tex": "I = I_6 + I_3", "kind": "key"}
-          ],
+          say:"Reduce first, always: the six and three in parallel give product over sum — eighteen over nine — two ohms; in series with the four, six ohms total. The circuit, folded flat for the battery's inspection.",
+          board:[
+            {tex:"R_{63} = \\frac{(6.00)(3.00)}{9.00} = 2.00\\ \\Omega; \\quad R_{\\rm tot} = 6.00\\ \\Omega", kind:"key"}
+          ]
         },
-        { map:1, title:"The loop rule, twice",
-          think:"Left loop through the 6 Ω; inner loop through the 6 Ω and 3 Ω.",
-          model:"12 − 4I − 6I₆ = 0 and 6I₆ − 3I₃ = 0 ⇒ I₃ = 2I₆.",
+        { map:1, title:"The trunk current",
+          think:"I = V/R_tot flows through which resistor undivided?",
+          model:"I = 2.00 A — all of it through the 4 Ω.",
           pose:"write",
-          say:"Two loops. Around the left loop, battery, 4 ohm, 6 ohm: 12 minus 4 I minus 6 I six equals zero. Around the inner loop through the two branches: up the 6 ohm against its current, plus 6 I six, then down the 3 ohm with its current, minus 3 I three, equals zero. So I three is twice I six.",
-          board:[{"label": "Left loop", "tex": "12.0 - 4.00\\,I - 6.00\\,I_6 = 0", "kind": "key"},
-            {"label": "Inner loop", "tex": "6.00\\,I_6 - 3.00\\,I_3 = 0 \\Rightarrow I_3 = 2I_6", "kind": "key"}
-          ],
+          say:"Twelve volts across six ohms: two amperes from the battery, ALL of it marching through the series four-ohm — the trunk of the ladder — before any parting of ways.",
+          board:[
+            {tex:"I = \\frac{12.0}{6.00} = 2.00\\ \\mathrm A\\ \\text{(the 4 Ω carries it all)}", kind:"answer"}
+          ]
         },
-        { map:2, title:"Solve the three equations",
-          think:"Substitute I₃ = 2I₆ into the junction rule, then the left loop.",
-          model:"I = 3I₆ ⇒ 12 = 18I₆ ⇒ I₆ = 0.667 A, I₃ = 1.33 A, I = 2.00 A.",
+        { map:2, title:"Expand: split at the fork",
+          think:"Voltage across the pair = 12 − IR₄. Then each branch current; check the sum.",
+          model:"V_pair = 4.00 V: I₆ = 0.667 A, I₃ = 1.33 A; sum 2.00 ✓.",
           pose:"write",
-          say:"Substitute. The junction rule gives I equals 3 I six. The left loop becomes 12 minus 12 I six minus 6 I six equals zero, so I six is two thirds of an ampere. Then I three is one and a third amperes, and I is two amperes, the full trunk current. The smaller resistor carries the larger share, exactly as the inner loop demanded.",
-          board:[{"label": "Substitute", "tex": "12.0 - 4.00(3I_6) - 6.00\\,I_6 = 0 \\Rightarrow I_6 = 0.667\\ \\mathrm A", "kind": "key"},
-            {"tex": "I_3 = 1.33\\ \\mathrm A,\\qquad I = 2.00\\ \\mathrm A\\ (= I_6 + I_3\\ \\checkmark)", "kind": "answer"}
-          ],
+          say:"Expanding: the four-ohm consumes eight volts, leaving four across the fork. The six-ohm branch takes two thirds of an amp; the three-ohm, one and a third — the SMALLER resistor claiming the LARGER share, as parallel etiquette dictates. Sum: two amperes, the trunk's full delivery, reconciled.",
+          board:[
+            {tex:"V_{\\rm pair} = 12.0-8.00 = 4.00\\ \\mathrm V; \\quad I_6 = 0.667, \\ I_3 = 1.33\\ \\mathrm A\\ (\\Sigma = 2.00\\checkmark)", kind:"answer"}
+          ]
         },
         { map:3, title:"Power: two ledgers, one total",
           think:"Battery IV vs Σ I²R over the three resistors: reconcile.",
           model:"P = 24.0 W = 16.0 + 2.67 + 5.33 ✓.",
           pose:"excited",
-          say:"Close with the power audit: the battery furnishes I times 12 volts, which is twenty four watts. The resistors' ledgers: sixteen in the trunk, two point six seven and five point three three in the branches, twenty four on the nose. Label, junction, loops, audit: the same routine for every network, and it never fails to catch an arithmetic sin before the grader does.",
-          board:[{"tex": "P = I\\varepsilon = 24.0\\ \\mathrm W = 16.0+2.67+5.33\\;\\checkmark", "kind": "key"},
-            {"label": "Reusable method", "text": "label branch currents → junction rule → loop rules → solve → power audit", "kind": "answer"}
-          ],
+          say:"Close with the power audit: the battery furnishes I V — twenty four watts. The resistors' ledgers: sixteen in the trunk, two point six seven and five point three three at the fork — twenty four on the nose. Reduce, expand, audit: the three-step liturgy of every network, and it never fails to catch an arithmetic sin before the grader does.",
+          board:[
+            {tex:"P = IV = 24.0\\ \\mathrm W = 16.0+2.67+5.33\\;\\checkmark", kind:"key"},
+            {label:"Reusable method", text:"reduce → trunk current → expand (series shares I, parallel shares V) → power audit", kind:"answer"}
+          ]
         },
       ]
     },
