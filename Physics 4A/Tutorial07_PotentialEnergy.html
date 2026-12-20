@@ -1557,8 +1557,8 @@ diff:"Challenging",
     ground(ctx, -1, 11, 0);
     el('line',{x1:ctx.M.X(1),y1:ctx.M.Y(0.8),x2:ctx.M.X(5),y2:ctx.M.Y(0.8),stroke:'#9fb4a3','stroke-width':3},ctx.svg);
     el('line',{x1:ctx.M.X(6.5),y1:ctx.M.Y(2.8),x2:ctx.M.X(10.5),y2:ctx.M.Y(2.8),stroke:'#9fb4a3','stroke-width':3},ctx.svg);
-    label(ctx, 1.1,0.95, 'desk, 0.800 m', {fs:11});
-    label(ctx, 6.6,2.95, 'shelf, 2.80 m', {fs:11});
+    label(ctx, 1.1,0.3, 'desk, 0.800 m', {fs:11});
+    label(ctx, 6.6,2.3, 'shelf, 2.80 m', {fs:11});
     boxAt(ctx, 2.5,0.82, 1.2,0.5, {fill:'#8a4444', stroke:'#5a2424'});
   },
       steps:[
@@ -1872,7 +1872,8 @@ diff:"Challenging",
       pathway:["States","The subtlety","Quadratic","Root","Two traps"],
       setup(ctx,w){
     ground(ctx, -2, 8, 0);
-    el('path',{d:`M ${ctx.M.X(3)} ${ctx.M.Y(0)} q 5 -3 0 -6 q -5 -3 0 -6 q 5 -3 0 -6 q -5 -3 0 -6`,fill:'none',stroke:CHALKC,'stroke-width':2.5,transform:''},ctx.svg);
+    const springPts = top => { const n = 12, p = [[3,0],[3,top*0.06]]; for(let i = 1; i < n; i++) p.push([3 + (i%2 ? 0.45 : -0.45), top*(0.06 + 0.88*i/n)]); p.push([3,top*0.94],[3,top]); return p.map(q => ctx.M.X(q[0]) + ',' + ctx.M.Y(q[1])).join(' '); };
+    el('polyline',{id:'spring12', points:springPts(3.4), fill:'none', stroke:CHALKC,'stroke-width':2.5,'stroke-linejoin':'round'},ctx.svg).springPts = springPts;
     boxAt(ctx, 3,6.0, 2.0,1.4, {fill:'#8a4444', stroke:'#5a2424'});
     label(ctx, 4.3,6.6, '2.00 kg', {fs:11, color:RED});
     label(ctx, 4.0,1.8, 'k = 1960 N/m', {fs:10, color:DIMC});
@@ -1923,7 +1924,9 @@ diff:"Challenging",
           ],
           action(c){
        const b=boxAt(c, 3,6.0, 2.0,1.4, {fill:'rgba(138,68,68,.6)', stroke:'#5a2424'});
-       tween(u=>{ b.setAttribute('y', c.M.Y(6.0-5.61*u+1.4)); }, 1500, c.instant);
+       const sp = c.svg.querySelector('#spring12');
+       tween(u=>{ b.setAttribute('y', c.M.Y(6.0-4.4*u+1.4));
+         const top = Math.min(3.4, 6.0-4.4*u); if(sp && sp.springPts) sp.setAttribute('points', sp.springPts(top)); }, 1500, c.instant);
      }
         },
         { map:4, title:"Two named traps",
@@ -2115,6 +2118,7 @@ diff:"Challenging",
             {"tex": "x = 24.8\\ \\mathrm{m},\\quad \\text{fall} = 20.0 + 24.8 = 44.8\\ \\mathrm{m}", "kind": "answer"}
           ],
           action(c){
+       el('line',{x1:c.M.X(2),y1:c.M.Y(0),x2:c.M.X(2),y2:c.M.Y(-43.6),stroke:GOLD,'stroke-width':2.5},c.svg);
        circleAt(c, 2,-44.8, 1.2, {stroke:GOLD, w:3});
        dashLine(c, -1,-44.8, 7,-44.8, {});
        label(c, 4.2,-43.4, 'lowest: 44.8 m', {fs:11, color:GOLD});
