@@ -1824,7 +1824,12 @@ diff:"Challenging",
   setup(ctx, w){
     axes2D(ctx, w, {x0:1.0, y0:1.0, xLab:'V', yLab:'p'});
     plotCurve(ctx, t => [t, 1.0 + 7.2/t], 1.8, 9.2, {color:BLUE, w:2.5});
-    arrow(ctx, 7.0, 2.03, 3.4, 3.1, {color:GOLD, w:2});
+    plotCurve(ctx, t => [t, 1.0 + 7.2/t], 1.8, 9.0, {color:GOLD, w:3});
+    arrow(ctx, 7.2, 2.75, 4.6, 3.55, {color:GOLD, w:2});
+    circleAt(ctx, 9.0, 1.8, 0.08, {stroke:GOLD, fill:GOLD});
+    circleAt(ctx, 1.8, 5.0, 0.08, {stroke:GOLD, fill:GOLD});
+    label(ctx, 9.0, 2.3, '5.00 L', {fs:11, color:GOLD});
+    label(ctx, 2.25, 5.25, '1.00 L', {fs:11, color:GOLD});
     label(ctx, 5.6, 4.0, 'compress at 350 K', {fs:11, color:GOLD});
   },
   steps:[
@@ -1877,8 +1882,8 @@ diff:"Challenging",
     circleAt(ctx, 6.45, 3.0, 0.17, {stroke:BLUE, w:2.5});
     circleAt(ctx, 7.3, 4.5, 0.17, {stroke:BLUE, w:2.5});
     circleAt(ctx, 7.75, 4.5, 0.17, {stroke:BLUE, w:2.5});
-    label(ctx, 3.3, 5.6, 'He (f=3)', {fs:11, color:GOLD});
-    label(ctx, 7.0, 5.6, 'N₂ (f=5)', {fs:11, color:BLUE});
+    label(ctx, 3.3, 6.2, 'He (f=3)', {fs:11, color:GOLD});
+    label(ctx, 7.0, 6.2, 'N₂ (f=5)', {fs:11, color:BLUE});
   },
   steps:[
     { map:0, title:"Internal energy is additive", pose:"talk",
@@ -2040,13 +2045,21 @@ diff:"Challenging",
     boxAt(ctx, 3.0, 3.6, 2.54, 0.5, {fill:'none', stroke:GOLD});
     label(ctx, 5.6, 3.9, 'piston 20 kg', {fs:11, color:GOLD});
     label(ctx, 3.0, 2.0, 'N₂, 0.100 mol', {fs:11, color:BLUE});
-    label(ctx, 3.0, 5.1, 'atmosphere', {fs:11, color:DIMC});
+    label(ctx, 3.0, 6.0, 'atmosphere', {fs:11, color:DIMC});
     plotCurve(ctx, t => [1.0 + 0.15*Math.sin(9*t), 0.8 + 0.9*t], 0, 1, {color:RED, w:2});
     label(ctx, 1.0, 0.3, 'heater', {fs:10, color:RED});
   },
   steps:[
     { map:0, title:"The load sets the pressure", pose:"talk",
       think:"The piston floats freely — what force balance fixes the gas pressure?",
+      action(c){
+        arrow(c, 2.4, 2.6, 2.4, 3.55, {color:BLUE, w:2.5});
+        arrow(c, 2.3, 5.3, 2.3, 4.15, {color:CHALKC, w:2.5});
+        arrow(c, 3.7, 5.3, 3.7, 4.15, {color:RED, w:2.5});
+        label(c, 1.3, 4.9, 'p₀A = 1000 N', {fs:11, color:CHALKC, anchor:'end'});
+        label(c, 1.3, 4.3, 'mg = 196 N', {fs:11, color:RED, anchor:'end'});
+        label(c, 1.3, 3.0, 'pA = 1196 N', {fs:11, color:BLUE, anchor:'end'});
+      },
       say:"A frictionless piston floats where forces balance: gas pressure from below equals atmosphere plus the piston's weight per area from above. That balance holds before, during, and after the heating — the load dictates the pressure, and heating cannot change it, only lift the load.",
       board:[
             {"label": "Weight over area", "tex": "\\frac{mg}{A} = \\frac{(20.0)(9.80)}{0.0100} = \\frac{196}{0.0100} = 1.96\\times10^{4}\\ \\text{Pa}"},
@@ -2062,7 +2075,7 @@ diff:"Challenging",
             {"label": "Warming", "tex": "\\Delta T = 172\\ \\text{K}", "kind": "answer"}
           ]
     },
-    { map:2, title:"The piston's journey", pose:"write",
+    { map:2, title:"The piston's journey", pose:"write", fresh:true,
       think:"ΔV from the gas law at fixed p; then h = ΔV/A.",
       say:"The gas law at fixed pressure turns the warming into swelling: about one point two litres of new volume. Spread over the piston's hundred square centimetres, that is a rise of twelve centimetres — visible, satisfying, real.",
       board:[
