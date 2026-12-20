@@ -190,9 +190,9 @@
     .equation-stack.wrap-ok .katex .base{white-space:normal;width:auto}
     .equation-line.show{opacity:1;transform:none}
     .equation-line small{
-      display:block;margin-bottom:1px;
+      display:inline-block;margin:0 .8em 0 0;vertical-align:middle;max-width:10.5em;line-height:1.15;
       color:#91aa9b;font-family:Inter,ui-sans-serif,system-ui,sans-serif;
-      font-size:.56em;font-weight:850;letter-spacing:.13em;text-transform:uppercase;
+      font-size:.6em;font-weight:850;letter-spacing:.04em;text-transform:none;
     }
     .equation-line.key{border-color:var(--amber);background:linear-gradient(90deg,rgba(232,172,86,.13),transparent 85%);color:#fff8df}
     .equation-line.answer{border:1px solid rgba(142,210,155,.55);border-radius:5px;background:rgba(142,210,155,.1);color:#dcffe4}
@@ -1046,9 +1046,11 @@
           pose:"write", solo:true,
           say:"Surround a point charge q with a sphere of radius r centred on it. Everywhere on the sphere the field is radial, parallel to the outward normal, with the same magnitude k q over r squared. So the flux is just the field times the area: k q over r squared times four pi r squared. The r squared cancels. With k equals one over four pi epsilon nought, the flux is q over epsilon nought, regardless of the radius. Now deform the surface into any shape: each small cone of field lines from the charge crosses the new surface with the same flux, because the area grows as r squared while the field falls as one over r squared. A charge outside contributes zero, since its lines enter and leave. Superpose: the total flux equals the enclosed charge over epsilon nought.",
           board:[
-            {label:"Sphere around q", tex:"\\Phi = \\frac{kq}{r^2}\\cdot 4\\pi r^2 = 4\\pi k q = \\frac{q}{\\varepsilon_0}"},
-            {label:"Key fact", text:"Area ∝ r² and E ∝ 1/r²: the radius cancels, any shape works.", kind:"note"},
-            {tex:"\\oint\\vec E\\cdot d\\vec A = \\frac{Q_{\\rm enc}}{\\varepsilon_0}", kind:"key"}
+            {"label": "Point charge, sphere of radius r", "tex": "E = \\frac{kq}{r^2}\\ \\text{radial, everywhere } \\parallel d\\vec A"},
+            {"label": "Flux", "tex": "\\Phi = \\oint E\\,dA = E\\oint dA = \\frac{kq}{r^2}\\cdot 4\\pi r^2"},
+            {"label": "k = 1/4πε₀", "tex": "\\Phi = 4\\pi k q = \\frac{q}{\\varepsilon_0}"},
+            {"label": "Key fact", "text": "Area ∝ r² and E ∝ 1/r²: the radius cancels, so any closed shape gives the same flux.", "kind": "note"},
+            {"tex": "\\oint\\vec E\\cdot d\\vec A = \\frac{Q_{\\rm enc}}{\\varepsilon_0}", "kind": "key"}
           ],
           action(c){
        circleAt(c, 4.0,3.3, 0.25, {fill:RED, stroke:RED});
@@ -1065,9 +1067,10 @@
           pose:"write", solo:true,
           say:"A solid sphere of radius R holds charge Q spread uniformly through its volume. By symmetry, the field is radial and depends only on r. Choose a Gaussian surface that respects the symmetry: a concentric sphere of radius r. Then the flux is simply E times four pi r squared. Outside the ball, the enclosed charge is all of Q, so E equals k Q over r squared, exactly as if all the charge sat at the centre. Inside, the enclosed charge is only the fraction of the volume inside radius r: Q times r cubed over R cubed. Then E times four pi r squared equals Q r cubed over epsilon nought R cubed, so E equals k Q r over R cubed. The field grows linearly from zero at the centre to its peak at the surface, where the two formulas agree.",
           board:[
-            {label:"Symmetry", tex:"\\oint\\vec E\\cdot d\\vec A = E\\cdot 4\\pi r^2"},
-            {label:"Outside, r ≥ R", tex:"E = \\frac{kQ}{r^2}", kind:"key"},
-            {label:"Inside, r < R", tex:"Q_{\\rm enc} = Q\\frac{r^3}{R^3} \\;\\Rightarrow\\; E = \\frac{kQ}{R^3}\\,r", kind:"key"}
+            {"label": "Symmetry: E radial, same on sphere r", "tex": "\\oint\\vec E\\cdot d\\vec A = E\\cdot 4\\pi r^2"},
+            {"label": "Outside, Q_enc = Q", "tex": "E\\cdot4\\pi r^2 = \\frac{Q}{\\varepsilon_0} \\Rightarrow E = \\frac{kQ}{r^2}", "kind": "key"},
+            {"label": "Inside, volume fraction", "tex": "Q_{\\rm enc} = Q\\,\\frac{\\tfrac43\\pi r^3}{\\tfrac43\\pi R^3} = Q\\frac{r^3}{R^3}"},
+            {"tex": "E\\cdot4\\pi r^2 = \\frac{Qr^3}{\\varepsilon_0R^3} \\Rightarrow E = \\frac{kQ}{R^3}\\,r", "kind": "key"}
           ],
           action(c){
        dAxes(c, 'r', 'E');
@@ -1085,9 +1088,10 @@
           pose:"write", solo:true,
           say:"Remember the integral we needed for the infinite line last tutorial? Gauss's law does it in a line. Surround the line with a cylinder of radius r and length L. The field is radial, so no flux passes through the flat end caps; through the curved side it is E times two pi r L. The enclosed charge is lambda L. So E equals lambda over two pi epsilon nought r: identical. For the infinite sheet, use a pillbox of face area A straddling the sheet. Field lines pierce both faces outward, and none cross the sides. Flux: two E A. Enclosed charge: sigma A. So E equals sigma over two epsilon nought, again matching the ring-by-ring integration, with a fraction of the effort.",
           board:[
-            {label:"Line: cylinder", tex:"E\\,(2\\pi r L) = \\frac{\\lambda L}{\\varepsilon_0} \\;\\Rightarrow\\; E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}", kind:"key"},
-            {label:"Sheet: pillbox", tex:"2EA = \\frac{\\sigma A}{\\varepsilon_0} \\;\\Rightarrow\\; E = \\frac{\\sigma}{2\\varepsilon_0}", kind:"key"},
-            {label:"Same answers as integration", text:"Symmetry + Gauss replaces the integral.", kind:"note"}
+            {"label": "Line: cylinder r, length L", "tex": "\\Phi = E\\,(2\\pi r L)\\ \\text{(ends: } \\vec E \\perp d\\vec A)"},
+            {"tex": "E\\,(2\\pi r L) = \\frac{\\lambda L}{\\varepsilon_0} \\;\\Rightarrow\\; E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}", "kind": "key"},
+            {"label": "Sheet: pillbox, two faces A", "tex": "\\Phi = EA + EA = 2EA"},
+            {"tex": "2EA = \\frac{\\sigma A}{\\varepsilon_0} \\;\\Rightarrow\\; E = \\frac{\\sigma}{2\\varepsilon_0}", "kind": "key"}
           ],
           action(c){
        dLine(c, [[2.2,0.2],[2.2,7.0]], {color:RED, w:4});
@@ -1107,9 +1111,10 @@
           pose:"point", solo:true,
           say:"In a conductor, free charges move whenever they feel a field. Once everything settles, they are at rest, so the field inside the conductor material must be zero. Apply Gauss's law to a surface drawn just inside the conductor: the flux is zero, so the enclosed charge is zero. Any excess charge must sit on the outer surface. Now draw a small pillbox through the surface, with one face inside the metal and one just outside. Inside, the field is zero. Outside, it must be perpendicular to the surface, otherwise charges would slide along it. The only flux is E A through the outer face, and the enclosed charge is sigma A. So E equals sigma over epsilon nought: twice the isolated sheet, because all the lines leave on one side.",
           board:[
-            {label:"Equilibrium", tex:"\\vec E_{\\rm inside} = 0 \\Rightarrow Q_{\\rm enc} = 0\\ \\text{(charge on surface)}"},
-            {label:"Pillbox, one face inside", tex:"EA = \\frac{\\sigma A}{\\varepsilon_0}"},
-            {tex:"E_{\\rm surface} = \\frac{\\sigma}{\\varepsilon_0},\\ \\perp\\text{ to the surface}", kind:"key"}
+            {"label": "Equilibrium", "tex": "\\vec E_{\\rm inside} = 0 \\Rightarrow \\oint\\vec E\\cdot d\\vec A = 0 \\Rightarrow Q_{\\rm enc} = 0"},
+            {"label": "So", "text": "Any excess charge sits on the surface.", "kind": "note"},
+            {"label": "Pillbox: inner face E = 0, sides E ∥", "tex": "\\Phi = EA + 0 + 0"},
+            {"tex": "EA = \\frac{\\sigma A}{\\varepsilon_0} \\Rightarrow E_{\\rm surface} = \\frac{\\sigma}{\\varepsilon_0},\\ \\perp\\text{ to the surface}", "kind": "key"}
           ],
           action(c){
        dPoly(c, [[0.4,0.4],[5.0,0.4],[5.0,6.6],[0.4,6.6]], {fill:'rgba(159,180,163,.3)', stroke:DIMC});
@@ -1236,8 +1241,10 @@ diff:"Intermediate",
           pose:"write",
           say:"Part a — INSIDE. Our Gaussian sphere at r encloses only the fraction of charge within it: with uniform density, that is Q times r-cubed over R-cubed — volume scales as the cube. Gauss then hands us E equals k Q r over R cubed: the field GROWS LINEARLY inside. At 2.5 centimetres: 3.6 times ten to the fourth newtons per coulomb.",
           board:[
-            {label:"Enclosed fraction → E", tex:"q_{\\rm enc} = Q\\frac{r^3}{R^3} \\;\\Rightarrow\\; E(4\\pi r^2) = \\frac{Qr^3}{\\varepsilon_0 R^3} \\;\\Rightarrow\\; E = \\frac{kQr}{R^3}", kind:"key"},
-            {label:"At 2.5 cm", tex:"E(0.025) = \\frac{(8.99\\times10^{9})(20\\times10^{-9})(0.025)}{(0.050)^3} = 3.6\\times10^{4}\\ \\mathrm{N/C}", kind:"answer"}
+            {"label": "Enclosed fraction", "tex": "q_{\\rm enc} = Q\\frac{r^3}{R^3}"},
+            {"label": "Gauss", "tex": "E(4\\pi r^2) = \\frac{Qr^3}{\\varepsilon_0 R^3} \\;\\Rightarrow\\; E = \\frac{kQr}{R^3}", "kind": "key"},
+            {"tex": "E(0.025) = \\frac{(8.99\\times10^{9})(20\\times10^{-9})(0.025)}{(0.050)^3} = \\frac{4.50}{1.25\\times10^{-4}}"},
+            {"tex": "E = 3.6\\times10^{4}\\ \\mathrm{N/C}", "kind": "answer"}
           ]
         },
         { map:2, title:"Part (b): outside",
@@ -1307,7 +1314,10 @@ diff:"Intermediate",
           pose:"write",
           say:"Part a — inside. The can of radius 2 centimetres encloses charge rho times pi r squared ell. Set it against Gauss and the ell's cancel — as they must for an infinite cylinder — leaving E equals rho r over 2 epsilon-nought: 2.3 times ten to the third newtons per coulomb.",
           board:[
-            {label:"Inside", tex:"q_{\\rm enc} = \\rho\\,\\pi r^2\\ell \\;\\Rightarrow\\; E = \\frac{\\rho r}{2\\varepsilon_0} = \\frac{(2.0\\times10^{-6})(0.020)}{2(8.85\\times10^{-12})} = 2.3\\times10^{3}\\ \\mathrm{N/C}", kind:"answer", move:"cancel ℓ"}
+            {"label": "Enclosed", "tex": "q_{\\rm enc} = \\rho\\,\\pi r^2\\ell"},
+            {"label": "Gauss", "tex": "E(2\\pi r\\ell) = \\frac{\\rho\\pi r^2\\ell}{\\varepsilon_0}"},
+            {"label": "Cancel 2πrℓ", "tex": "E = \\frac{\\rho r}{2\\varepsilon_0}"},
+            {"tex": "E = \\frac{(2.0\\times10^{-6})(0.020)}{2(8.85\\times10^{-12})} = \\frac{4.0\\times10^{-8}}{1.77\\times10^{-11}} = 2.3\\times10^{3}\\ \\mathrm{N/C}", "kind": "answer"}
           ],
           action(c){
        circleW(c, 0,0, 2, {stroke:'#7B4FA0', dash:'6,5', w:2.5});
@@ -1321,7 +1331,10 @@ diff:"Intermediate",
           pose:"write",
           say:"Part b — outside, at 8 centimetres. Now the can swallows the whole cross-section: rho pi R squared ell. E equals rho R squared over 2 epsilon-nought r — falling off as ONE over r, not r squared: lines spreading over a cylinder, not a sphere. Now we put in the numbers: also 2.3 times ten to the third.",
           board:[
-            {label:"Outside", tex:"q_{\\rm enc} = \\rho\\,\\pi R^2\\ell \\;\\Rightarrow\\; E = \\frac{\\rho R^2}{2\\varepsilon_0 r} = \\frac{(2.0\\times10^{-6})(0.040)^2}{2(8.85\\times10^{-12})(0.080)} = 2.3\\times10^{3}\\ \\mathrm{N/C}", kind:"answer"}
+            {"label": "Enclosed", "tex": "q_{\\rm enc} = \\rho\\,\\pi R^2\\ell"},
+            {"label": "Gauss", "tex": "E(2\\pi r\\ell) = \\frac{\\rho\\pi R^2\\ell}{\\varepsilon_0} \\Rightarrow E = \\frac{\\rho R^2}{2\\varepsilon_0 r}"},
+            {"tex": "E = \\frac{(2.0\\times10^{-6})(0.040)^2}{2(8.85\\times10^{-12})(0.080)} = \\frac{3.2\\times10^{-9}}{1.42\\times10^{-12}}"},
+            {"tex": "E = 2.3\\times10^{3}\\ \\mathrm{N/C}", "kind": "answer"}
           ],
           action(c){
        circleW(c, 0,0, 8, {stroke:'#2E7D4F', dash:'6,5', w:2.5});
@@ -1533,7 +1546,9 @@ diff:"Challenging",
           pose:"write",
           say:"Inside the surface: plus three and minus one — net plus two microcoulombs. Flux: two microcoulombs over epsilon nought — two point two six times ten to the five newton metre squared per coulomb. Done, before the outsider is even acknowledged.",
           board:[
-            {tex:"\\Phi_E = \\frac{2.00\\times10^{-6}}{8.854\\times10^{-12}} = 2.26\\times10^{5}\\ \\mathrm{N\\cdot m^2/C}", kind:"answer"}
+            {"label": "Enclosed only", "tex": "q_{\\rm enc} = +3.00 + (-1.00) = +2.00\\ \\mu\\mathrm{C}"},
+            {"tex": "\\Phi_E = \\frac{q_{\\rm enc}}{\\varepsilon_0} = \\frac{2.00\\times10^{-6}}{8.854\\times10^{-12}}"},
+            {"tex": "\\Phi_E = 2.26\\times10^{5}\\ \\mathrm{N\\cdot m^2/C}", "kind": "answer"}
           ]
         },
         { map:2, title:"The outsider's alibi",
@@ -1591,7 +1606,10 @@ diff:"Challenging",
           pose:"write",
           say:"Tally the flux: through the end caps, the radial field skims parallel — zero. Through the curved side, it punches straight out at constant strength: E times the side's area, two pi r L. Enclosed charge: lambda L. The law is ready to be solved.",
           board:[
-            {tex:"E(2\\pi rL) = \\frac{\\lambda L}{\\varepsilon_0}", kind:"key"}
+            {"label": "Side wall: E ⊥ surface, constant", "tex": "\\Phi_{\\rm side} = E(2\\pi rL)"},
+            {"label": "End caps: E ∥ surface", "tex": "\\Phi_{\\rm caps} = 0"},
+            {"label": "Enclosed", "tex": "q_{\\rm enc} = \\lambda L"},
+            {"label": "Gauss", "tex": "E(2\\pi rL) = \\frac{\\lambda L}{\\varepsilon_0}", "kind": "key"}
           ]
         },
         { map:2, title:"Solve and evaluate",
@@ -1600,7 +1618,9 @@ diff:"Challenging",
           pose:"write",
           say:"L cancels — as it must, since an infinite wire cannot care how long our imaginary cylinder is — leaving E equals lambda over two pi epsilon nought r, or two k lambda over r. At twenty centimetres: four point five times ten to the five newtons per coulomb.",
           board:[
-            {tex:"E = \\frac{2k\\lambda}{r} = \\frac{2(8.99\\times10^{9})(5.00\\times10^{-6})}{0.200} = 4.50\\times10^{5}\\ \\mathrm{N/C}", kind:"answer", move:"cancel L"}
+            {"label": "Cancel L", "tex": "E = \\frac{\\lambda}{2\\pi\\varepsilon_0r} = \\frac{2k\\lambda}{r}"},
+            {"tex": "E = \\frac{2(8.99\\times10^{9})(5.00\\times10^{-6})}{0.200} = \\frac{8.99\\times10^{4}}{0.200}"},
+            {"tex": "E = 4.50\\times10^{5}\\ \\mathrm{N/C}", "kind": "answer"}
           ]
         },
         { map:3, title:"Why 1/r, not 1/r²",
@@ -1635,7 +1655,9 @@ diff:"Challenging",
           pose:"talk",
           say:"For a sheet, the Gaussian surface of honour is a PILLBOX straddling it: the field, perpendicular to the sheet by symmetry, exits through BOTH end caps — flux two E A — while the box swallows sigma A of charge. E equals sigma over TWO epsilon nought, with no distance anywhere in it: the sheet's field simply does not fade.",
           board:[
-            {tex:"2EA = \\frac{\\sigma A}{\\varepsilon_0} \\;\\Rightarrow\\; E = \\frac{\\sigma}{2\\varepsilon_0} = 5.65\\times10^{4}\\ \\mathrm{N/C}", kind:"answer"}
+            {"label": "Pillbox through the sheet", "tex": "\\Phi = EA + EA = 2EA,\\qquad q_{\\rm enc} = \\sigma A"},
+            {"tex": "2EA = \\frac{\\sigma A}{\\varepsilon_0} \\;\\Rightarrow\\; E = \\frac{\\sigma}{2\\varepsilon_0}"},
+            {"tex": "E = \\frac{1.00\\times10^{-6}}{2(8.854\\times10^{-12})} = 5.65\\times10^{4}\\ \\mathrm{N/C}", "kind": "answer"}
           ]
         },
         { map:1, title:"Add the negative sheet: between",
@@ -1644,7 +1666,8 @@ diff:"Challenging",
           pose:"write",
           say:"Now the negative partner, and superposition earns its keep. BETWEEN the sheets: the positive sheet pushes away from itself, the negative pulls toward itself — the same direction. Two half-fields agree and add: sigma over epsilon nought, one point one three times ten to the five, uniform everywhere in the gap.",
           board:[
-            {tex:"\\text{between: } E = \\frac{\\sigma}{2\\varepsilon_0}+\\frac{\\sigma}{2\\varepsilon_0} = \\frac{\\sigma}{\\varepsilon_0} = 1.13\\times10^{5}\\ \\mathrm{N/C}", kind:"answer"}
+            {"label": "Between: both fields point + → −", "tex": "E = \\frac{\\sigma}{2\\varepsilon_0}+\\frac{\\sigma}{2\\varepsilon_0} = \\frac{\\sigma}{\\varepsilon_0}"},
+            {"tex": "E = 2(5.65\\times10^{4}) = 1.13\\times10^{5}\\ \\mathrm{N/C}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 4.4,3.5, 6.6,3.5, {color:GOLD, w:3, label:'E = σ/ε₀', fs:11});
@@ -1697,7 +1720,8 @@ diff:"Challenging",
           pose:"talk",
           say:"The cube as a whole is easy prey: total flux q over epsilon nought — two nanocoulombs over eight point eight five four ten to the minus twelve — two hundred twenty six units. Gauss neither knows nor cares that the surface has corners. The delicacy is dividing that total among the six faces.",
           board:[
-            {tex:"\\Phi_{\\rm cube} = \\frac{q}{\\varepsilon_0} = \\frac{2.00\\times10^{-9}}{8.854\\times10^{-12}} = 226\\ \\mathrm{N\\cdot m^2/C}", kind:"key"}
+            {"tex": "\\Phi_{\\rm cube} = \\frac{q}{\\varepsilon_0} = \\frac{2.00\\times10^{-9}}{8.854\\times10^{-12}}"},
+            {"tex": "\\Phi_{\\rm cube} = 226\\ \\mathrm{N\\cdot m^2/C}", "kind": "key"}
           ]
         },
         { map:1, title:"Center: symmetry divides by six",
@@ -1706,7 +1730,8 @@ diff:"Challenging",
           pose:"write",
           say:"With the charge at the CENTRE, no face can claim privilege — rotate the cube and they trade places without anything changing. Six identical claimants split the estate evenly: thirty seven point six per face. The direct integral over a square face, for comparison, is an afternoon of trigonometric grief; symmetry did it by division.",
           board:[
-            {tex:"\\Phi_{\\rm face} = \\frac{q}{6\\varepsilon_0} = 37.6\\ \\mathrm{N\\cdot m^2/C}", kind:"answer"}
+            {"label": "Six identical faces", "tex": "\\Phi_{\\rm face} = \\frac{\\Phi_{\\rm cube}}{6} = \\frac{226}{6}"},
+            {"tex": "\\Phi_{\\rm face} = 37.6\\ \\mathrm{N\\cdot m^2/C}", "kind": "answer"}
           ]
         },
         { map:2, title:"The corner: three faces starve",
@@ -1724,8 +1749,9 @@ diff:"Challenging",
           pose:"excited",
           say:"Now the beloved construction: surround the corner charge with EIGHT cubes, ours among them, making the charge interior to the cluster. Its full q over epsilon nought flows out through the cluster's twenty four far faces — three per cube — all equivalent by symmetry. Each carries a twenty-fourth: nine point four one units, for each of our cube's three far faces. When your surface lacks symmetry, BUILD a bigger one that has it — the physicist's version of solving a puzzle by embedding it in an easier puzzle.",
           board:[
-            {tex:"\\Phi_{\\rm far\\ face} = \\frac{q}{24\\varepsilon_0} = 9.41\\ \\mathrm{N\\cdot m^2/C}", kind:"answer"},
-            {label:"Reusable method", text:"total = q/ε₀ → symmetry divides (6 at center) → corner: 3 faces get 0; embed in 8 cubes → ÷24", kind:"answer"}
+            {"label": "8 cubes surround the corner", "tex": "\\Phi_{\\rm one\\ cube} = \\frac{q}{8\\varepsilon_0}"},
+            {"label": "Only 3 far faces carry it", "tex": "\\Phi_{\\rm far\\ face} = \\frac{1}{3}\\cdot\\frac{q}{8\\varepsilon_0} = \\frac{q}{24\\varepsilon_0}"},
+            {"tex": "\\Phi_{\\rm far\\ face} = \\frac{226}{24} = 9.41\\ \\mathrm{N\\cdot m^2/C}", "kind": "answer"}
           ]
         },
       ]
@@ -1767,7 +1793,9 @@ diff:"Challenging",
           pose:"write",
           say:"Outside, spherical symmetry hands the whole charge to Gauss at once: E equals k Q over r squared, exactly a point charge's field. Just outside the skin: thirty six hundred newtons per coulomb. At thirty centimetres: four hundred. From anywhere outside, the sphere is a point charge wearing a costume.",
           board:[
-            {tex:"E_{\\rm surface} = \\frac{kQ}{R^2} = 3.60\\times10^{3}\\ \\mathrm{N/C}; \\quad E(0.30) = 400\\ \\mathrm{N/C}", kind:"answer"}
+            {"label": "Gauss sphere r > R", "tex": "E(4\\pi r^2) = \\frac{Q}{\\varepsilon_0} \\Rightarrow E = \\frac{kQ}{r^2}"},
+            {"label": "Just outside, r = R", "tex": "E = \\frac{(8.99\\times10^{9})(4.00\\times10^{-9})}{(0.100)^2} = \\frac{36.0}{0.0100} = 3.60\\times10^{3}\\ \\mathrm{N/C}", "kind": "answer"},
+            {"label": "r = 0.30 m", "tex": "E = \\frac{36.0}{(0.300)^2} = \\frac{36.0}{0.0900} = 400\\ \\mathrm{N/C}", "kind": "answer"}
           ]
         },
         { map:3, title:"(d) σ, and the universal exit rule",
@@ -1776,8 +1804,9 @@ diff:"Challenging",
           pose:"excited",
           say:"The surface density: Q over four pi R squared — three point one eight times ten to the minus eight coulombs per square metre. And the elegant cross-check: sigma over epsilon nought gives thirty six hundred — precisely our surface field. That relation, E equals sigma over epsilon nought just outside the skin, holds for EVERY conductor of every shape: the local field reads the local charge density, an honest doorman announcing exactly who stands behind the door.",
           board:[
-            {tex:"\\sigma = \\frac{Q}{4\\pi R^2} = 3.18\\times10^{-8}\\ \\mathrm{C/m^2}; \\quad E_{\\rm just\\ outside} = \\frac{\\sigma}{\\varepsilon_0}\\;\\checkmark", kind:"answer"},
-            {label:"Reusable method", text:"metal ⇒ E = 0 inside, charge on the skin → outside = point charge → E = σ/ε₀ at any conductor's surface", kind:"answer"}
+            {"tex": "\\sigma = \\frac{Q}{4\\pi R^2} = \\frac{4.00\\times10^{-9}}{4\\pi(0.100)^2} = \\frac{4.00\\times10^{-9}}{0.1257}"},
+            {"tex": "\\sigma = 3.18\\times10^{-8}\\ \\mathrm{C/m^2}", "kind": "answer"},
+            {"label": "Check", "tex": "\\frac{\\sigma}{\\varepsilon_0} = \\frac{3.18\\times10^{-8}}{8.854\\times10^{-12}} = 3.60\\times10^{3}\\ \\mathrm{N/C}\\;\\checkmark"}
           ]
         },
       ]
@@ -1820,7 +1849,9 @@ diff:"Challenging",
           pose:"write",
           say:"At seven centimetres, between the shells: the inner plus two nanocoulombs is enclosed; the outer shell, not yet crossed, is invisible. E equals three point six seven times ten to the three, pointing OUTWARD. The minus five, waiting three centimetres away, might as well not exist.",
           board:[
-            {tex:"r = 7.00\\ \\mathrm{cm}: \\ E = \\frac{k(2.00\\times10^{-9})}{(0.0700)^2} = 3.67\\times10^{3}\\ \\mathrm{N/C\\ (outward)}", kind:"answer"}
+            {"label": "Encloses the inner shell", "tex": "q_{\\rm enc} = +2.00\\ \\mathrm{nC}"},
+            {"tex": "E = \\frac{(8.99\\times10^{9})(2.00\\times10^{-9})}{(0.0700)^2} = \\frac{18.0}{0.00490}"},
+            {"tex": "E = 3.67\\times10^{3}\\ \\mathrm{N/C\\ (outward)}", "kind": "answer"}
           ]
         },
         { map:3, title:"r = 15 cm: outside the pair",
@@ -1829,8 +1860,9 @@ diff:"Challenging",
           pose:"excited",
           say:"At fifteen centimetres, outside all: the census reads plus two minus five — net MINUS three nanocoulombs. E is one point two times ten to the three, pointing INWARD, toward the negative net. From outside, the whole elaborate onion collapses to a single minus-three point charge. Walk inward through any nested system and watch the field flip and vanish as each shell drops off the census — Gauss as a radial passport control.",
           board:[
-            {tex:"r = 15.0\\ \\mathrm{cm}: \\ q_{\\rm enc} = -3.00\\ \\mathrm{nC}, \\ E = 1.20\\times10^{3}\\ \\mathrm{N/C\\ (inward)}", kind:"answer"},
-            {label:"Reusable method", text:"E = kq_enc/r² per region → recount the census at each radius → sign of q_enc sets the direction", kind:"answer"}
+            {"label": "Encloses both", "tex": "q_{\\rm enc} = 2.00 + (-5.00) = -3.00\\ \\mathrm{nC}"},
+            {"tex": "E = \\frac{(8.99\\times10^{9})(3.00\\times10^{-9})}{(0.150)^2} = \\frac{27.0}{0.0225}"},
+            {"tex": "E = 1.20\\times10^{3}\\ \\mathrm{N/C\\ (inward)}", "kind": "answer"}
           ]
         },
       ]
@@ -1864,7 +1896,9 @@ diff:"Challenging",
           pose:"write",
           say:"While the pillbox stays inside the slab, deeper means more charge: rho A times two x enclosed. Two E A equals that over epsilon nought: E equals rho x over epsilon nought — a linear ramp, zero at the centre, climbing to the skin. Every layer you cross adds its push.",
           board:[
-            {tex:"|x|<\\tfrac d2: \\ 2EA = \\frac{\\rho A(2x)}{\\varepsilon_0} \\Rightarrow E = \\frac{\\rho x}{\\varepsilon_0}", kind:"answer"}
+            {"label": "Pillbox from −x to +x", "tex": "q_{\\rm enc} = \\rho A(2x)"},
+            {"label": "Gauss", "tex": "2EA = \\frac{\\rho A(2x)}{\\varepsilon_0}"},
+            {"tex": "E = \\frac{\\rho x}{\\varepsilon_0}\\quad(|x| < d/2)", "kind": "answer"}
           ],
           action(c){
        plotCurve(c, x=>x>-0.01&&x<0.01? Math.abs(x)*1.13e5 : NaN, -0.0099, 0.0099, {color:GOLD, w:3, N:40});
@@ -1876,7 +1910,9 @@ diff:"Challenging",
           pose:"write",
           say:"Once the caps clear the slab, pushing farther adds vacuum, not charge: the enclosed rho A d is final. E freezes at rho d over two epsilon nought — constant forever, exactly the field of a thin sheet carrying sigma equals rho d. From outside, thickness is invisible; only the total per area speaks.",
           board:[
-            {tex:"|x|>\\tfrac d2: \\ E = \\frac{\\rho d}{2\\varepsilon_0} = 1.13\\times10^{3}\\ \\mathrm{N/C\\ (constant)}", kind:"answer"}
+            {"label": "Pillbox spans the slab", "tex": "q_{\\rm enc} = \\rho A d"},
+            {"tex": "2EA = \\frac{\\rho Ad}{\\varepsilon_0} \\Rightarrow E = \\frac{\\rho d}{2\\varepsilon_0}"},
+            {"tex": "E = \\frac{(1.00\\times10^{-6})(0.0200)}{2(8.854\\times10^{-12})} = 1.13\\times10^{3}\\ \\mathrm{N/C\\ (constant)}", "kind": "answer"}
           ],
           action(c){
        plotCurve(c, x=>1130, 0.0101, 0.042, {color:GREEN, w:3, N:10});
@@ -1914,7 +1950,9 @@ diff:"Challenging",
           pose:"talk",
           say:"The symmetry is still cylindrical — E radial, Gaussian cylinder as before — but the census is no longer multiplication, for the density thickens toward the rim. We must integrate over cylindrical shells: each of radius r prime contributes rho of r prime times two pi r prime L d r prime. Gauss survives nonuniformity; only the counting grows up.",
           board:[
-            {tex:"q_{\\rm enc} = \\int_0^r\\rho_0\\frac{r'}{R}\\,2\\pi r'L\\,dr' = \\frac{2\\pi\\rho_0Lr^3}{3R}", kind:"key"}
+            {"label": "Shell of radius r′", "tex": "dq = \\rho\\,dV = \\rho_0\\frac{r'}{R}\\,(2\\pi r'L\\,dr')"},
+            {"tex": "q_{\\rm enc} = \\frac{2\\pi\\rho_0L}{R}\\int_0^r r'^2\\,dr' = \\frac{2\\pi\\rho_0L}{R}\\cdot\\frac{r^3}{3}"},
+            {"tex": "q_{\\rm enc} = \\frac{2\\pi\\rho_0Lr^3}{3R}", "kind": "key"}
           ]
         },
         { map:1, title:"Inside: quadratic, not linear",
@@ -1923,7 +1961,8 @@ diff:"Challenging",
           pose:"write",
           say:"Apply the law: E times two pi r L equals that census over epsilon nought. E inside equals rho nought r SQUARED over three epsilon nought R. Quadratic — where a uniform cylinder gives linear — because the outer layers, carrying the most charge, only join the census late. The density profile is legible in the exponent.",
           board:[
-            {tex:"E_{\\rm in} = \\frac{\\rho_0r^2}{3\\varepsilon_0R}", kind:"answer"}
+            {"label": "Gauss", "tex": "E(2\\pi rL) = \\frac{2\\pi\\rho_0Lr^3}{3\\varepsilon_0R}"},
+            {"tex": "E_{\\rm in} = \\frac{\\rho_0r^2}{3\\varepsilon_0R}", "kind": "answer"}
           ],
           action(c){
        plotCurve(c, r=>r<0.05? 1.13e7*r*r/(0.05)*0.25*1e0 : NaN, 0.001, 0.0499, {color:GOLD, w:3, N:50});
@@ -1935,7 +1974,8 @@ diff:"Challenging",
           pose:"write",
           say:"Outside, the census closes at r equals R — the cylinder's full charge per unit length — and E becomes rho nought R squared over three epsilon nought r: the one-over-r of an equivalent line charge. Whatever the internal decoration, from outside a cylinder is a wire with the same total per metre.",
           board:[
-            {tex:"E_{\\rm out} = \\frac{\\rho_0R^2}{3\\varepsilon_0r}\\ \\text{— a line charge with the same } \\lambda", kind:"answer"}
+            {"label": "All charge", "tex": "q_{\\rm enc}(R) = \\frac{2\\pi\\rho_0LR^2}{3}"},
+            {"tex": "E(2\\pi rL) = \\frac{2\\pi\\rho_0LR^2}{3\\varepsilon_0} \\Rightarrow E_{\\rm out} = \\frac{\\rho_0R^2}{3\\varepsilon_0r}", "kind": "answer"}
           ],
           action(c){
        plotCurve(c, r=>r>0.05? 5650*0.05/r : NaN, 0.0501, 0.105, {color:GREEN, w:3, N:40});
@@ -1947,8 +1987,8 @@ diff:"Challenging",
           pose:"excited",
           say:"Numbers: at two and a half centimetres, one point four one times ten to the three. At the surface, both formulas — the inside quadratic and the outside hyperbola — deliver the same five point six five times ten to the three: the seam holds, and with it our confidence. Nonuniform densities frighten only the census-taker; the law, and its seam test, are unchanged.",
           board:[
-            {tex:"E(0.025) = 1.41\\times10^{3}; \\quad E(R) = \\frac{\\rho_0R}{3\\varepsilon_0} = 5.65\\times10^{3}\\ \\mathrm{N/C}\\;\\checkmark", kind:"answer"},
-            {label:"Reusable method", text:"integrate shells for q_enc(r) → Gauss inside and out → exponent reveals the density profile → seam test", kind:"answer"}
+            {"tex": "E(0.025) = \\frac{(3.00\\times10^{-6})(0.025)^2}{3(8.854\\times10^{-12})(0.050)} = 1.41\\times10^{3}\\ \\mathrm{N/C}", "kind": "answer"},
+            {"tex": "E(R) = \\frac{\\rho_0R}{3\\varepsilon_0} = \\frac{(3.00\\times10^{-6})(0.050)}{3(8.854\\times10^{-12})} = 5.65\\times10^{3}\\ \\mathrm{N/C}", "kind": "answer"}
           ]
         },
       ]
@@ -2000,8 +2040,9 @@ diff:"Challenging",
           pose:"excited",
           say:"Outside, at twenty centimetres: the world sees plus eight nanocoulombs, uniformly dressed — E equals one point eight times ten to the three, radially out. And the theorem worth the whole example: wiggle that cavity charge anywhere you please, and the exterior field never flickers — the wall's diplomats redeploy instantly, the outer surface stays serene. The conductor is a one-way censor: the outside learns the interior's TOTAL and nothing more. Every shielded cable and Faraday cage bills this page.",
           board:[
-            {tex:"E(0.200) = \\frac{k(8.00\\times10^{-9})}{(0.200)^2} = 1.80\\times10^{3}\\ \\mathrm{N/C}", kind:"answer"},
-            {label:"Reusable method", text:"Gaussian in the metal ⇒ wall = −q_cavity → conservation sets the outer skin → exterior sees only totals (shielding)", kind:"answer"}
+            {"label": "Exterior sees total outer charge", "tex": "E = \\frac{k(8.00\\times10^{-9})}{r^2}"},
+            {"tex": "E(0.200) = \\frac{(8.99\\times10^{9})(8.00\\times10^{-9})}{(0.200)^2} = \\frac{71.9}{0.0400}"},
+            {"tex": "E = 1.80\\times10^{3}\\ \\mathrm{N/C}", "kind": "answer"}
           ]
         },
       ]
@@ -2026,7 +2067,9 @@ diff:"Challenging",
           pose:"talk",
           say:"Thomson's atom: a diffuse pudding of positive charge with an electron swimming inside. Gauss, inside a uniform sphere: the enclosed fraction is r over R cubed, and dividing by r squared leaves a field LINEAR in r — k e over R cubed, times r, pointing outward. The same peeled-onion logic as the tunnel through the Earth, recast in charge.",
           board:[
-            {tex:"E(r) = \\frac{ke(r/R)^3}{r^2} = \\frac{ke}{R^3}\\,r \\quad (r<R)", kind:"key"}
+            {"label": "Enclosed fraction", "tex": "q_{\\rm enc} = e\\frac{r^3}{R^3}"},
+            {"label": "Gauss", "tex": "E(4\\pi r^2) = \\frac{er^3}{\\varepsilon_0R^3}"},
+            {"tex": "E(r) = \\frac{ke}{R^3}\\,r \\quad (r<R)", "kind": "key"}
           ]
         },
         { map:1, title:"The force is Hooke's law",
@@ -2035,7 +2078,8 @@ diff:"Challenging",
           pose:"write",
           say:"The electron, negative, feels minus e times that outward field: a force pointing back toward the centre, proportional to displacement. Hooke's law, with spring constant k e squared over R cubed. Displace the electron anywhere in the pudding and it oscillates about the centre in perfect simple harmony.",
           board:[
-            {tex:"F = -eE = -\\frac{ke^2}{R^3}\\,r\\ \\text{— Hooke's law: SHM guaranteed}", kind:"answer"}
+            {"label": "Electron charge −e", "tex": "F = -eE = -\\frac{ke^2}{R^3}\\,r"},
+            {"label": "Compare F = −Kr", "tex": "K = \\frac{ke^2}{R^3}\\ \\text{— Hooke's law: SHM}", "kind": "answer"}
           ]
         },
         { map:2, title:"The frequency",
@@ -2044,7 +2088,10 @@ diff:"Challenging",
           pose:"write",
           say:"Omega: root of k e squared over m e R cubed — one point five nine times ten to the SIXTEEN radians per second; f, two and a half times ten to the fifteen hertz. Ultraviolet light — squarely the order of magnitude at which real atoms are seen to radiate. The model sings in nearly the right key.",
           board:[
-            {tex:"\\omega = \\sqrt{\\frac{ke^2}{m_eR^3}} = 1.59\\times10^{16}\\ \\mathrm{rad/s}; \\quad f = 2.5\\times10^{15}\\ \\mathrm{Hz\\ (UV)}", kind:"answer"}
+            {"tex": "\\omega = \\sqrt{\\frac{K}{m_e}} = \\sqrt{\\frac{(8.99\\times10^{9})(1.602\\times10^{-19})^2}{(9.11\\times10^{-31})(1.00\\times10^{-10})^3}}"},
+            {"tex": "= \\sqrt{\\frac{2.307\\times10^{-28}}{9.11\\times10^{-61}}} = \\sqrt{2.53\\times10^{32}}"},
+            {"tex": "\\omega = 1.59\\times10^{16}\\ \\mathrm{rad/s}", "kind": "answer"},
+            {"tex": "f = \\frac{\\omega}{2\\pi} = 2.5\\times10^{15}\\ \\mathrm{Hz\\ (UV)}", "kind": "answer"}
           ],
           action(c){
        const b=circleAt(c, 0.9,0.4, 0.12, {stroke:BLUE, w:3});
@@ -2390,7 +2437,7 @@ diff:"Challenging",
       const rows = [...stack.children];
       const spills = () => stack.scrollHeight > stack.clientHeight + 1 || rows.some(r => r.scrollWidth > stack.clientWidth + 1);
       const run = () => { let sc = 1.5; stack.style.setProperty('--boardScale', sc);
-        while(sc > 1.0 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
+        while(sc > 0.8 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
       /* pass 1: formulas unbroken; if that forces a small font, pass 2 lets long formulas wrap at operators */
       stack.classList.remove('wrap-ok');
       const tight = run();

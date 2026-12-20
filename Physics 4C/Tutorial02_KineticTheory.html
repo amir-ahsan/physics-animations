@@ -190,9 +190,9 @@
     .equation-stack.wrap-ok .katex .base{white-space:normal;width:auto}
     .equation-line.show{opacity:1;transform:none}
     .equation-line small{
-      display:block;margin-bottom:1px;
+      display:inline-block;margin:0 .8em 0 0;vertical-align:middle;max-width:10.5em;line-height:1.15;
       color:#91aa9b;font-family:Inter,ui-sans-serif,system-ui,sans-serif;
-      font-size:.56em;font-weight:850;letter-spacing:.13em;text-transform:uppercase;
+      font-size:.6em;font-weight:850;letter-spacing:.04em;text-transform:none;
     }
     .equation-line.key{border-color:var(--amber);background:linear-gradient(90deg,rgba(232,172,86,.13),transparent 85%);color:#fff8df}
     .equation-line.answer{border:1px solid rgba(142,210,155,.55);border-radius:5px;background:rgba(142,210,155,.1);color:#dcffe4}
@@ -1028,9 +1028,10 @@
           pose:"write", solo:true,
           say:"Picture a gas of N identical molecules of mass m in a cube of side L. Follow one molecule. When it hits the right wall elastically, its x velocity reverses, from v x to minus v x, so the wall receives momentum two m v x. Before it can hit that wall again, it must cross to the left wall and back, a distance two L, which takes two L over v x. So the average force it exerts on the wall is the momentum per hit divided by the time between hits: two m v x divided by two L over v x, which is m v x squared over L. Fast molecules hit harder and more often; that is why the speed appears squared.",
           board:[
-            {label:"Momentum per hit", tex:"\\Delta p_x = 2mv_x"},
-            {label:"Time between hits", tex:"\\Delta t = \\frac{2L}{v_x}"},
-            {tex:"\\bar F_1 = \\frac{2mv_x}{2L/v_x} = \\frac{mv_x^2}{L}", kind:"key"}
+            {"label": "Before and after a hit", "tex": "p_x = +mv_x \\to -mv_x"},
+            {"label": "Momentum to the wall", "tex": "\\Delta p_x = mv_x - (-mv_x) = 2mv_x"},
+            {"label": "Round trip across L", "tex": "\\Delta t = \\frac{2L}{v_x}"},
+            {"label": "Average force", "tex": "\\bar F_1 = \\frac{\\Delta p_x}{\\Delta t} = \\frac{2mv_x}{2L/v_x} = \\frac{mv_x^2}{L}", "kind": "key"}
           ],
           action(c){
        dPoly(c, [[1.0,0.6],[8.0,0.6],[8.0,6.4],[1.0,6.4]], {stroke:DIMC, w:3});
@@ -1047,9 +1048,11 @@
           pose:"write", solo:true,
           say:"Now add up the average forces of all N molecules: the sum of m v x squared over L, which is N m times the average of v x squared, over L. Divide by the wall's area L squared to get the pressure: N m times the average of v x squared, over L cubed, and L cubed is the volume V. One more step. Each molecule's speed squared is v x squared plus v y squared plus v z squared, and in a gas with no preferred direction the three averages are equal. So the average of v x squared is one third of the average of v squared. Therefore p equals one third, times N over V, times m times the average of v squared. Pressure, a large-scale quantity, has been expressed entirely through molecular motion.",
           board:[
-            {label:"Sum over molecules", tex:"p = \\frac{\\sum F}{L^2} = \\frac{Nm\\langle v_x^2\\rangle}{L^3}"},
-            {label:"No preferred direction", tex:"\\langle v_x^2\\rangle = \\langle v_y^2\\rangle = \\langle v_z^2\\rangle = \\tfrac13\\langle v^2\\rangle"},
-            {tex:"pV = \\tfrac13 Nm\\langle v^2\\rangle = \\tfrac23 N\\langle K\\rangle", kind:"key"}
+            {"label": "Add N molecules", "tex": "F = \\sum_i\\frac{mv_{x,i}^2}{L} = \\frac mL\\sum_i v_{x,i}^2 = \\frac{Nm\\langle v_x^2\\rangle}{L}"},
+            {"label": "Wall area L²", "tex": "p = \\frac{F}{L^2} = \\frac{Nm\\langle v_x^2\\rangle}{L^3} = \\frac{Nm\\langle v_x^2\\rangle}{V}"},
+            {"label": "No preferred direction", "tex": "\\langle v^2\\rangle = \\langle v_x^2\\rangle + \\langle v_y^2\\rangle + \\langle v_z^2\\rangle = 3\\langle v_x^2\\rangle"},
+            {"label": "Substitute", "tex": "pV = Nm\\cdot\\tfrac13\\langle v^2\\rangle"},
+            {"label": "Result", "tex": "pV = \\tfrac13 Nm\\langle v^2\\rangle = \\tfrac23 N\\big(\\tfrac12m\\langle v^2\\rangle\\big) = \\tfrac23 N\\langle K\\rangle", "kind": "key"}
           ],
           action(c){
        dPoly(c, [[1.0,0.6],[9.0,0.6],[9.0,6.4],[1.0,6.4]], {stroke:DIMC, w:3});
@@ -1063,9 +1066,11 @@
           pose:"excited", solo:true,
           say:"Now compare our result with the ideal-gas law, found by experiment: p V equals N k T, where k is Boltzmann's constant. Our molecular model says p V equals two thirds N times the average kinetic energy. Both describe the same gas, so they must be equal: two thirds of the average kinetic energy equals k T. So the average translational kinetic energy of a molecule is three halves k T. This is a profound result: temperature is a measure of the average kinetic energy of molecular motion. It does not depend on the gas: at the same temperature, a helium atom and a heavy xenon atom carry the same average kinetic energy. And absolute zero is where that motion, classically, would cease.",
           board:[
-            {label:"Two descriptions", tex:"\\tfrac23 N\\langle K\\rangle = pV = NkT"},
-            {tex:"\\langle K\\rangle = \\tfrac12 m\\langle v^2\\rangle = \\tfrac32 kT", kind:"key"},
-            {label:"Meaning", text:"T measures average translational KE, the same for every gas.", kind:"note"}
+            {"label": "Kinetic theory", "tex": "pV = \\tfrac23 N\\langle K\\rangle"},
+            {"label": "Experiment", "tex": "pV = NkT"},
+            {"label": "Equate", "tex": "\\tfrac23 N\\langle K\\rangle = NkT"},
+            {"label": "Solve", "tex": "\\langle K\\rangle = \\tfrac12 m\\langle v^2\\rangle = \\tfrac32 kT", "kind": "key"},
+            {"label": "Meaning", "text": "T measures average translational KE, the same for every gas.", "kind": "note"}
           ],
           action(c){
        dAxes(c, 'T', '⟨K⟩');
@@ -1080,9 +1085,11 @@
           pose:"write", solo:true,
           say:"Solve for the typical speed. One half m times the average of v squared equals three halves k T, so the average of v squared is three k T over m, and its square root, the root mean square speed, is the square root of three k T over m. Multiplying top and bottom by Avogadro's number turns this into the square root of three R T over M, where M is the molar mass in kilograms per mole. For nitrogen at room temperature, M is zero point zero two eight, and v r m s comes out near five hundred metres per second, faster than sound, which makes sense, because sound is carried by these very molecules. Lighter molecules move faster: hydrogen at the same temperature, nearly four times faster.",
           board:[
-            {label:"Solve", tex:"\\langle v^2\\rangle = \\frac{3kT}{m}"},
-            {tex:"v_{\\rm rms} = \\sqrt{\\frac{3kT}{m}} = \\sqrt{\\frac{3RT}{M}}", kind:"key"},
-            {label:"N₂ at 300 K", text:"≈ 517 m/s. H₂ is √14 ≈ 3.7 times faster.", kind:"note"}
+            {"label": "From ⟨K⟩", "tex": "\\tfrac12m\\langle v^2\\rangle = \\tfrac32kT \\Rightarrow \\langle v^2\\rangle = \\frac{3kT}{m}"},
+            {"label": "Multiply by N_A", "tex": "\\frac{k}{m} = \\frac{N_Ak}{N_Am} = \\frac RM"},
+            {"label": "Result", "tex": "v_{\\rm rms} = \\sqrt{\\frac{3kT}{m}} = \\sqrt{\\frac{3RT}{M}}", "kind": "key"},
+            {"label": "N₂ at 300 K", "tex": "v_{\\rm rms} = \\sqrt{\\frac{3(8.314)(300)}{0.0280}} = 517\\ \\mathrm{m/s}", "kind": "note"},
+            {"label": "H₂", "text": "M is 14× smaller → √14 ≈ 3.7 times faster.", "kind": "note"}
           ],
           action(c){
        dAxes(c, 'v', 'f(v)');
@@ -1098,9 +1105,11 @@
           pose:"write", solo:true,
           say:"For a monatomic gas like helium, the internal energy is just the translational kinetic energy: three halves k T per atom, so three halves n R T for n moles. Heating at constant volume, all the heat goes into U, so the molar heat capacity C V is d U d T per mole: three halves R. This is an example of equipartition: each independent quadratic term in the energy, here one half m v x squared and its y and z partners, carries one half k T on average. A diatomic molecule can also rotate about two axes, adding two more terms: five halves R. And at constant pressure the gas also does work p d V, which is n R d T, so C p is C V plus R. All three predictions match experiment for common gases at room temperature.",
           board:[
-            {label:"Monatomic", tex:"U = \\tfrac32 nRT \\;\\Rightarrow\\; C_V = \\tfrac32 R", kind:"key"},
-            {label:"Equipartition", text:"½kT per quadratic energy term. Diatomic: 3 translations + 2 rotations ⇒ C_V = (5/2)R.", kind:"note"},
-            {label:"Constant pressure", tex:"C_p = C_V + R,\\qquad \\gamma = \\frac{C_p}{C_V} = \\tfrac53\\ \\text{or}\\ \\tfrac75", kind:"answer"}
+            {"label": "Monatomic: only KE", "tex": "U = N\\langle K\\rangle = N\\cdot\\tfrac32kT = \\tfrac32 nRT"},
+            {"label": "Constant V: Q = ΔU", "tex": "C_V = \\frac{1}{n}\\frac{dU}{dT} = \\tfrac32 R", "kind": "key"},
+            {"label": "Equipartition", "text": "½kT per quadratic energy term. Diatomic: 3 translations + 2 rotations ⇒ C_V = (5/2)R.", "kind": "note"},
+            {"label": "Constant p", "tex": "Q = \\Delta U + p\\Delta V = nC_V\\Delta T + nR\\Delta T"},
+            {"label": "So", "tex": "C_p = C_V + R,\\qquad \\gamma = \\frac{C_p}{C_V} = \\frac{5/2}{3/2} = \\tfrac53\\ \\text{or}\\ \\frac{7/2}{5/2} = \\tfrac75", "kind": "answer"}
           ],
           action(c){
        circleAt(c, 2.0,3.4, 0.5, {fill:GOLD, stroke:GOLD});
@@ -1118,9 +1127,12 @@
           pose:"write", solo:true,
           say:"Molecules are not points; they collide with each other. A molecule of radius r hits any other whose centre comes within two r of its own centre. So as it moves a distance d, it sweeps out a cylinder of cross-section pi times two r squared, four pi r squared, and volume four pi r squared d. The number of molecules whose centres lie in that cylinder is that volume times the number density N over V. The average distance between collisions, the mean free path lambda, is the d for which this number is one: lambda equals one over four pi r squared N over V. A more careful treatment, allowing the other molecules to move too, adds a factor of root two in the denominator. For air at room conditions, lambda is about a tenth of a micrometre.",
           board:[
-            {label:"Swept volume", tex:"V_{\\rm swept} = \\pi(2r)^2\\,d"},
-            {label:"One collision", tex:"4\\pi r^2\\lambda\\,\\frac NV = 1"},
-            {tex:"\\lambda = \\frac{1}{4\\sqrt2\\,\\pi r^2 (N/V)}", kind:"key"}
+            {"label": "Collision if centres within d = 2r", "tex": "\\text{target area } \\pi d^2 = \\pi(2r)^2 = 4\\pi r^2"},
+            {"label": "Travel distance ℓ", "tex": "V_{\\rm swept} = 4\\pi r^2\\,\\ell"},
+            {"label": "Hits along ℓ", "tex": "N_{\\rm hits} = 4\\pi r^2\\,\\ell\\,\\frac NV"},
+            {"label": "One hit per λ", "tex": "4\\pi r^2\\lambda\\,\\frac NV = 1 \\Rightarrow \\lambda = \\frac{1}{4\\pi r^2(N/V)}"},
+            {"label": "Others move too", "tex": "v_{\\rm rel} = \\sqrt2\\,\\bar v\\ \\Rightarrow\\ \\text{divide by } \\sqrt2"},
+            {"label": "Result", "tex": "\\lambda = \\frac{1}{4\\sqrt2\\,\\pi r^2 (N/V)}", "kind": "key"}
           ],
           action(c){
        dPoly(c, [[1.0,2.4],[9.0,2.4],[9.0,4.4],[1.0,4.4]], {fill:'rgba(232,172,86,.18)', stroke:GOLD, dash:'6,4'});
@@ -1136,9 +1148,10 @@
           pose:"think", solo:true,
           say:"Checks. Units: k T is in joules, divided by kilograms, is metres squared per second squared, and the square root is metres per second. For helium, the predicted C V of three halves R, twelve point five joules per mole kelvin, matches measurement almost exactly. For nitrogen, the predicted twenty point eight also matches at room temperature. The difference C p minus C V is measured at eight point three for every ideal-ish gas, equal to R. Where the theory fails is instructive: at very low temperatures, the rotations of hydrogen freeze out, and C V drops to three halves R. Classical equipartition cannot explain that; quantum mechanics, in Tutorial 13, does.",
           board:[
-            {label:"Units", tex:"\\sqrt{\\frac{kT}{m}} = \\sqrt{\\frac{\\mathrm J}{\\mathrm{kg}}} = \\mathrm{m/s}\\;\\checkmark"},
-            {label:"Data", text:"He: C_V = 12.5 J/mol·K = (3/2)R ✓. C_p − C_V = 8.3 J/mol·K = R ✓.", kind:"answer"},
-            {label:"Where it fails", text:"Cold H₂: rotations freeze out — a quantum effect.", kind:"warn"}
+            {"label": "Units", "tex": "\\sqrt{\\frac{kT}{m}} = \\sqrt{\\frac{\\mathrm J}{\\mathrm{kg}}} = \\sqrt{\\frac{\\mathrm{kg\\,m^2/s^2}}{\\mathrm{kg}}} = \\mathrm{m/s}\\;\\checkmark"},
+            {"label": "Helium", "tex": "C_V = \\tfrac32(8.314) = 12.5\\ \\mathrm{J/mol\\,K}\\ \\text{(measured: 12.5)}\\;\\checkmark"},
+            {"label": "Difference", "tex": "C_p - C_V = 8.3\\ \\mathrm{J/mol\\,K} = R\\;\\checkmark", "kind": "answer"},
+            {"label": "Where it fails", "text": "Cold H₂: rotations freeze out — a quantum effect.", "kind": "warn"}
           ],
           action(c){
        dFlow(c, ['one hit: 2mvₓ every 2L/vₓ','pV = ⅓Nm⟨v²⟩','compare pV = NkT: ⟨K⟩ = (3/2)kT','v_rms = √(3kT/m)','equipartition: C_V = (3/2)R, (5/2)R','mean free path: 1/(4√2πr²N/V)']);
@@ -1176,7 +1189,8 @@ diff:"Basic",
           pose:"point",
           say:"The conversions, then. Absolute pressure: 220 plus 101.3 — 321.3 kilopascals. Temperatures: 278.15 and 308.15 kelvin. Watch the bars on the stage: the gauge part is only the portion ABOVE the atmospheric line; the gas itself feels the whole column.",
           board:[
-            {label:"Converted", tex:"p_1 = 220 + 101.3 = 321.3\\ \\mathrm{kPa}, \\qquad T_1 = 278.15\\ \\mathrm K, \\quad T_2 = 308.15\\ \\mathrm K", kind:"key"}
+            {"label": "Absolute pressure", "tex": "p_1 = 220 + 101.3 = 321.3\\ \\mathrm{kPa}"},
+            {"label": "Kelvin", "tex": "T_1 = 5.0 + 273.15 = 278.15\\ \\mathrm K,\\quad T_2 = 35.0 + 273.15 = 308.15\\ \\mathrm K", "kind": "key"}
           ],
           action(c){
        vBar2(c, 2, 321.3, 46, GOLD, 'p₁ = 321.3');
@@ -1189,7 +1203,9 @@ diff:"Basic",
           pose:"write",
           say:"Sealed sample, fixed volume — so the ratio form sheds V as well: p over T is constant. The new absolute pressure is 321.3 times the temperature ratio, 308.15 over 278.15 — a rise of 10.8 per cent — giving 356.0 kilopascals. Do use ABSOLUTE temperatures and absolute pressures in the ratio — celsius and gauge readings are human conveniences, and the gas law does not read our conveniences.",
           board:[
-            {label:"p/T constant", tex:"\\frac{p_1}{T_1} = \\frac{p_2}{T_2} \\;\\Rightarrow\\; p_2 = p_1\\frac{T_2}{T_1} = 321.3\\times\\frac{308.15}{278.15} = 356.0\\ \\mathrm{kPa}", kind:"answer"}
+            {"label": "V, n fixed", "tex": "\\frac{p_1}{T_1} = \\frac{p_2}{T_2} \\;\\Rightarrow\\; p_2 = p_1\\frac{T_2}{T_1}"},
+            {"label": "Ratio", "tex": "\\frac{308.15}{278.15} = 1.108"},
+            {"label": "Absolute", "tex": "p_2 = (321.3)(1.108) = 356.0\\ \\mathrm{kPa}", "kind": "answer"}
           ],
           action(c){
        vBar2(c, 6.5, 356, 46, RED, 'p₂ = 356.0');
@@ -1250,7 +1266,8 @@ diff:"Intermediate",
           pose:"write",
           say:"Part a: three halves, times Boltzmann's constant 1.381 ten-to-the-minus-23, times 300 kelvin — 6.21 ten-to-the-minus-21 joules per molecule. Tiny, but multiplied by the ten-to-the-25 molecules around you it becomes the pressure holding this room's windows in.",
           board:[
-            {label:"The energy", tex:"\\overline{KE} = \\tfrac32(1.381\\times10^{-23})(300) = 6.21\\times10^{-21}\\ \\mathrm J", kind:"answer"}
+            {"label": "Substitute", "tex": "\\overline{KE} = \\tfrac32k_BT = \\tfrac32(1.381\\times10^{-23})(300)"},
+            {"label": "Value", "tex": "\\overline{KE} = 1.5(4.143\\times10^{-21}) = 6.21\\times10^{-21}\\ \\mathrm J", "kind": "answer"}
           ]
         },
         { map:2, title:"Part (b): nitrogen's speed",
@@ -1259,7 +1276,10 @@ diff:"Intermediate",
           pose:"point",
           say:"For part b, the speed. Use the molar form, and mind the unit that fails more students than any other in this chapter: M must be in KILOGRAMS per mole — 0.0280, not 28. Three R T over M: root of 2.672 ten-to-the-fifth — 517 metres per second. Faster than sound, at 343 — and it MUST be, since sound is nothing but organised molecular motion; the messengers cannot outrun their own legs.",
           board:[
-            {label:"N₂ speed", tex:"v_{\\rm rms} = \\sqrt{\\frac{3RT}{M}} = \\sqrt{\\frac{3(8.314)(300)}{0.0280}} = \\sqrt{2.672\\times10^{5}} = 517\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "M in kg/mol", "tex": "M = 28.0\\ \\mathrm{g/mol} = 0.0280\\ \\mathrm{kg/mol}"},
+            {"label": "Numerator", "tex": "3RT = 3(8.314)(300) = 7483\\ \\mathrm{J/mol}"},
+            {"label": "Divide", "tex": "\\frac{7483}{0.0280} = 2.672\\times10^{5}\\ \\mathrm{m^2/s^2}"},
+            {"label": "N₂ speed", "tex": "v_{\\rm rms} = \\sqrt{2.672\\times10^{5}} = 517\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){
        vBar2(c, 3, 517, 44, BLUE, 'N₂: 517');
@@ -1272,7 +1292,8 @@ diff:"Intermediate",
           pose:"write",
           say:"For part c, hydrogen at the same temperature. Same T means the same average kinetic energy — so the lighter molecule must simply move faster, with speed scaling as one over root M. Multiply 517 by root of 28 over 2.02 — a factor of 3.72 — and hydrogen streaks along at 1.92 kilometres per second.",
           board:[
-            {label:"H₂ speed", tex:"v_{\\rm rms} \\propto \\frac{1}{\\sqrt M}:\\quad v_{\\rm H_2} = 517\\sqrt{\\frac{28.0}{2.02}} = 517(3.72) = 1.92\\times10^{3}\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "Same T: ratio", "tex": "\\frac{v_{\\rm H_2}}{v_{\\rm N_2}} = \\sqrt{\\frac{M_{\\rm N_2}}{M_{\\rm H_2}}} = \\sqrt{\\frac{28.0}{2.02}} = \\sqrt{13.9} = 3.72"},
+            {"label": "H₂ speed", "tex": "v_{\\rm H_2} = 517(3.72) = 1.92\\times10^{3}\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){ vBar2(c, 13, 1920, 44, RED, 'H₂: 1920'); }
         },
@@ -1324,7 +1345,10 @@ diff:"Intermediate",
           pose:"write",
           say:"For part a, symbol then numbers. Numerator: k-B T, 4.14 ten-to-the-minus-21. Denominator: root two, times pi, times the diameter squared — 9 ten-to-the-minus-20 — times atmospheric pressure: 4.05 ten-to-the-minus-14. Divide: one ten-to-the-minus-7 metres. A tenth of a micron — a thousand times smaller than the width of a hair.",
           board:[
-            {label:"The path", tex:"\\lambda = \\frac{(1.381\\times10^{-23})(300)}{\\sqrt2\\,\\pi(3.0\\times10^{-10})^2(1.013\\times10^{5})} = \\frac{4.14\\times10^{-21}}{4.05\\times10^{-14}} = 1.0\\times10^{-7}\\ \\mathrm m", kind:"answer"}
+            {"label": "Numerator", "tex": "k_BT = (1.381\\times10^{-23})(300) = 4.14\\times10^{-21}\\ \\mathrm J"},
+            {"label": "d²", "tex": "d^2 = (3.0\\times10^{-10})^2 = 9.0\\times10^{-20}\\ \\mathrm{m^2}"},
+            {"label": "Denominator", "tex": "\\sqrt2\\,\\pi d^2p = (1.414)(3.1416)(9.0\\times10^{-20})(1.013\\times10^{5}) = 4.05\\times10^{-14}"},
+            {"label": "The path", "tex": "\\lambda = \\frac{4.14\\times10^{-21}}{4.05\\times10^{-14}} = 1.0\\times10^{-7}\\ \\mathrm m", "kind": "answer"}
           ],
           action(c){
        const {M}=c; const path=[[1,1],[2.6,2.2],[1.9,3.8],[3.6,4.6],[5.1,3.4],[6.2,5.2],[7.8,4.4],[8.7,5.9]];
@@ -1340,8 +1364,9 @@ diff:"Intermediate",
           pose:"point",
           say:"On we go to part b. Collisions are paced by the MEAN speed — 476 metres per second for nitrogen, slightly under the rms, as the distribution ordains. Time between collisions: lambda over v-bar — 2.1 ten-to-the-minus-10 seconds. Five BILLION collisions every second, for every molecule — every kink in the red path on the stage is one of them. Hence the perfume's leisurely stroll: fast feet, no sense of direction.",
           board:[
-            {label:"The mean speed", tex:"\\bar v = \\sqrt{\\frac{8RT}{\\pi M}} = 476\\ \\mathrm{m/s}"},
-            {label:"The clock", tex:"\\tau = \\frac{\\lambda}{\\bar v} = \\frac{1.0\\times10^{-7}}{476} = 2.1\\times10^{-10}\\ \\mathrm s\\ \\ (\\sim5\\times10^{9}\\ \\text{collisions/s})", kind:"answer"}
+            {"label": "The mean speed", "tex": "\\bar v = \\sqrt{\\frac{8RT}{\\pi M}} = \\sqrt{\\frac{8(8.314)(300)}{\\pi(0.0280)}} = \\sqrt{2.27\\times10^5} = 476\\ \\mathrm{m/s}"},
+            {"label": "The clock", "tex": "\\tau = \\frac{\\lambda}{\\bar v} = \\frac{1.0\\times10^{-7}}{476} = 2.1\\times10^{-10}\\ \\mathrm s", "kind": "answer"},
+            {"label": "Rate", "tex": "\\frac1\\tau = \\frac{1}{2.1\\times10^{-10}} \\approx 5\\times10^{9}\\ \\text{collisions/s}"}
           ],
           action(c){
        const {M}=c;
@@ -1493,8 +1518,10 @@ diff:"Challenging",
           pose:"write",
           say:"The MEAN speed is the integral of v times f of v — which contains the workhorse Gaussian integral of v-cubed e to the minus a v-squared, equal to one over 2 a-squared. Carry the constants through and out comes root 8 k-B T over pi m — a shade faster than the peak, dragged upward by the distribution's long right tail.",
           board:[
-            {label:"The workhorse integral", tex:"\\bar v = \\int_0^\\infty vf(v)dv\\quad\\text{with}\\quad\\int_0^\\infty v^3e^{-av^2}dv = \\frac{1}{2a^2}"},
-            {label:"The mean", tex:"\\bar v = \\sqrt{\\frac{8k_BT}{\\pi m}}", kind:"answer"}
+            {"label": "Mean", "tex": "\\bar v = \\int_0^\\infty vf(v)dv = 4\\pi\\Big(\\frac{m}{2\\pi k_BT}\\Big)^{3/2}\\int_0^\\infty v^3e^{-av^2}dv,\\quad a = \\frac{m}{2k_BT}"},
+            {"label": "Workhorse integral", "tex": "\\int_0^\\infty v^3e^{-av^2}dv = \\frac{1}{2a^2} = \\frac{2k_B^2T^2}{m^2}"},
+            {"label": "Assemble", "tex": "\\bar v = 4\\pi\\Big(\\frac{m}{2\\pi k_BT}\\Big)^{3/2}\\frac{2k_B^2T^2}{m^2}"},
+            {"label": "Simplify", "tex": "\\bar v = \\sqrt{\\frac{8k_BT}{\\pi m}}", "kind": "answer"}
           ]
         },
         { map:3, title:"The rms speed",
@@ -1518,9 +1545,11 @@ diff:"Challenging",
           pose:"excited",
           say:"Numbers for nitrogen at 300 kelvin, marked on the stage: 422, 476, and 517 metres per second — peak, mean, rms, in strict single file. Now comes the check: 422 times 1.128 is 476, and times 1.225 is 517, to the metre. And the deeper lesson: 'the' speed of a molecule is a fiction — a gas at one temperature is a whole population, and every physical question selects its own representative. Collisions poll the mean; pressure and energy poll the rms; only the peak wins the popularity contest.",
           board:[
-            {label:"For N₂ at 300 K", tex:"\\mathrm{N_2,\\ 300\\ K}:\\ v_p = 422, \\quad \\bar v = 476, \\quad v_{\\rm rms} = 517\\ \\mathrm{m/s}", kind:"answer"},
-            {label:"The check", text:"Check: 422×1.128 = 476, 422×1.225 = 517 ✓. Each question picks its own average.", kind:"key"},
-            {label:"Reusable method", text:"peak by differentiation → mean by ∫vf → rms by ∫v²f → keep the strict order straight", kind:"answer"}
+            {"label": "Peak, N₂", "tex": "v_p = \\sqrt{\\frac{2RT}{M}} = \\sqrt{\\frac{2(8.314)(300)}{0.0280}} = 422\\ \\mathrm{m/s}"},
+            {"label": "Mean", "tex": "\\bar v = 1.128\\,v_p = 476\\ \\mathrm{m/s}"},
+            {"label": "rms", "tex": "v_{\\rm rms} = 1.225\\,v_p = 517\\ \\mathrm{m/s}", "kind": "answer"},
+            {"label": "The check", "text": "Check: matches √(8RT/πM) = 476 and √(3RT/M) = 517 ✓. Each question picks its own average.", "kind": "key"},
+            {"label": "Reusable method", "text": "peak by differentiation → mean by ∫vf → rms by ∫v²f → keep the strict order straight", "kind": "answer"}
           ]
         },
       ]
@@ -1555,16 +1584,21 @@ diff:"Challenging",
       think:"Watch the units: litres → m³, °C → K.",
       say:"Convert first — twenty-two point four litres is zero point zero two two four cubic metres, and zero Celsius is two seventy-three kelvin. Solve for n: exactly one mole. So twenty-two point four litres at STP holds Avogadro's number of molecules — the famous molar volume, a bucketful containing six hundred thousand billion billion particles.",
       board:[
-        {label:"Moles", tex:"n = \\frac{pV}{RT} = \\frac{(1.013\\times10^{5})(0.0224)}{(8.314)(273)} = 1.00\\ \\text{mol}", kind:"answer"},
-        {label:"Molecules", tex:"N = nN_A = 6.02\\times10^{23}", kind:"answer"}
-      ]
+            {"label": "SI units", "tex": "p = 1.013\\times10^{5}\\ \\text{Pa},\\ V = 0.0224\\ \\text{m}^3,\\ T = 273\\ \\text{K}"},
+            {"label": "Numerator", "tex": "pV = (1.013\\times10^{5})(0.0224) = 2269\\ \\text{J}"},
+            {"label": "Denominator", "tex": "RT = (8.314)(273) = 2270\\ \\text{J/mol}"},
+            {"label": "Moles", "tex": "n = \\frac{pV}{RT} = \\frac{2269}{2270} = 1.00\\ \\text{mol}", "kind": "answer"},
+            {"label": "Molecules", "tex": "N = nN_A = (1.00)(6.02\\times10^{23}) = 6.02\\times10^{23}", "kind": "answer"}
+          ]
     },
     { map:2, title:"(b) Now run it forwards", pose:"write",
       think:"Same law, solved for p this time — estimate before computing.",
       say:"Part b runs the law the other way. Two moles crammed into ten litres at three hundred kelvin: five hundred kilopascals, call it five atmospheres. Sensible — double the molecules of part a in less than half the volume, slightly warmer.",
       board:[
-        {label:"Pressure", tex:"p = \\frac{nRT}{V} = \\frac{(2.00)(8.314)(300)}{0.0100} = 4.99\\times10^{5}\\ \\text{Pa} \\approx 4.9\\ \\text{atm}", kind:"answer"}
-      ],
+            {"label": "Solve for p", "tex": "p = \\frac{nRT}{V}"},
+            {"label": "Numerator", "tex": "nRT = (2.00)(8.314)(300) = 4988\\ \\text{J}"},
+            {"label": "Pressure", "tex": "p = \\frac{4988}{0.0100} = 4.99\\times10^{5}\\ \\text{Pa} = \\frac{4.99\\times10^5}{1.013\\times10^5}\\ \\text{atm} \\approx 4.9\\ \\text{atm}", "kind": "answer"}
+          ],
       action(c){
         boxAt(c, 7.3, 1.5, 2.0, 2.4, {fill:'none', stroke:GOLD});
         label(c, 7.3, 0.8, '10.0 L, 2 mol, 300 K', {fs:10, color:DIMC});
@@ -1610,9 +1644,10 @@ diff:"Challenging",
       think:"k_B is tiny — expect a very small number of joules.",
       say:"Three halves times Boltzmann's constant times three hundred: six point two times ten to the minus twenty-one joules. In the chemist's unit, about four hundredths of an electron-volt. And the gas never entered the calculation — helium, nitrogen, mercury vapour at the same temperature all carry exactly this energy per molecule. Heavier ones simply move more slowly.",
       board:[
-        {label:"In joules", tex:"\\overline{K} = \\tfrac{3}{2}(1.381\\times10^{-23})(300) = 6.21\\times10^{-21}\\ \\text{J}", kind:"answer"},
-        {label:"In eV", tex:"\\overline{K} = 0.0388\\ \\text{eV} \\approx \\tfrac{1}{25}\\ \\text{eV}", kind:"answer"}
-      ]
+            {"label": "k_BT", "tex": "k_BT = (1.381\\times10^{-23})(300) = 4.14\\times10^{-21}\\ \\text{J}"},
+            {"label": "In joules", "tex": "\\overline{K} = \\tfrac{3}{2}(4.14\\times10^{-21}) = 6.21\\times10^{-21}\\ \\text{J}", "kind": "answer"},
+            {"label": "1 eV = 1.602×10⁻¹⁹ J", "tex": "\\overline{K} = \\frac{6.21\\times10^{-21}}{1.602\\times10^{-19}} = 0.0388\\ \\text{eV} \\approx \\tfrac{1}{25}\\ \\text{eV}", "kind": "answer"}
+          ]
     },
     { map:2, title:"Audit: why the world holds together", pose:"think",
       think:"Chemical bonds cost ~1 eV. What does 1/25 eV per collision imply?",
@@ -1650,9 +1685,11 @@ diff:"Challenging",
       think:"Units: M must be kg/mol to sit with R in J/(mol·K).",
       say:"Mind the units — molar mass in kilograms per mole, so nitrogen is zero point zero two eight. Nitrogen: five hundred seventeen metres per second. Helium, seven times lighter: root seven faster, thirteen hundred seventy. Both are supersonic bullets, and this is the air sitting calmly in front of you.",
       board:[
-        {label:"Nitrogen", tex:"v_{\\text{rms}} = \\sqrt{\\frac{3(8.314)(300)}{0.0280}} = 517\\ \\text{m/s}", kind:"answer"},
-        {label:"Helium", tex:"v_{\\text{rms}} = \\sqrt{\\frac{3(8.314)(300)}{0.00400}} = 1370\\ \\text{m/s}", kind:"answer", move:"√7 ≈ 2.65× faster"}
-      ],
+            {"label": "Common numerator", "tex": "3RT = 3(8.314)(300) = 7483\\ \\text{J/mol}"},
+            {"label": "Nitrogen", "tex": "v_{\\text{rms}} = \\sqrt{\\frac{7483}{0.0280}} = \\sqrt{2.67\\times10^{5}} = 517\\ \\text{m/s}", "kind": "answer"},
+            {"label": "Helium", "tex": "v_{\\text{rms}} = \\sqrt{\\frac{7483}{0.00400}} = \\sqrt{1.87\\times10^{6}} = 1370\\ \\text{m/s}", "kind": "answer"},
+            {"label": "Ratio", "tex": "\\sqrt{\\frac{28.0}{4.00}} = \\sqrt7 = 2.65\\ \\text{— helium is } 2.65\\times\\ \\text{faster}"}
+          ],
       action(c){
         arrow(c, 3.0, 4.6, 5.4, 4.6, {color:BLUE, w:2.5, label:'517 m/s', fs:11});
         arrow(c, 2.9, 1.9, 9.2, 1.9, {color:GOLD, w:2.5, label:'1370 m/s', fs:11});
@@ -1750,9 +1787,10 @@ diff:"Challenging",
       think:"A structureless ball can move in how many independent directions?",
       say:"Helium is a featureless ball: it can translate along x, y, z, and that is all — a point has no axis worth spinning. Three freedoms. Internal energy: seven and a half kilojoules for our two moles; C V is three halves R.",
       board:[
-        {label:"(a) Monatomic, f = 3", tex:"U = \\tfrac{3}{2}nRT = \\tfrac{3}{2}(2.00)(8.314)(300) = 7.48\\ \\text{kJ}", kind:"answer"},
-        {label:"Heat capacity", tex:"C_V = \\tfrac{3}{2}R = 12.5\\ \\text{J/mol·K}", kind:"answer"}
-      ],
+            {"label": "Monatomic, f = 3", "tex": "U = \\tfrac{3}{2}nRT = \\tfrac{3}{2}(2.00)(8.314)(300)"},
+            {"label": "Value", "tex": "U = 1.5(4988) = 7.48\\times10^{3}\\ \\text{J} = 7.48\\ \\text{kJ}", "kind": "answer"},
+            {"label": "Heat capacity", "tex": "C_V = \\tfrac{3}{2}R = \\tfrac32(8.314) = 12.5\\ \\text{J/mol·K}", "kind": "answer"}
+          ],
       action(c){
         arrow(c, 2.6, 4.9, 3.9, 4.9, {color:GOLD, w:1.5});
         arrow(c, 2.6, 4.9, 2.6, 3.9, {color:GOLD, w:1.5});
@@ -1763,9 +1801,10 @@ diff:"Challenging",
       think:"A dumbbell can tumble — about how many useful axes?",
       say:"Nitrogen is a dumbbell: three translations plus two tumbling rotations, end over end about either transverse axis. Spinning about the bond line itself stores nothing measurable. Five freedoms: twelve and a half kilojoules, C V five halves R — sixty-seven per cent more storage at the same temperature.",
       board:[
-        {label:"(b) Diatomic, f = 5", tex:"U = \\tfrac{5}{2}nRT = 12.5\\ \\text{kJ}", kind:"answer"},
-        {label:"Heat capacity", tex:"C_V = \\tfrac{5}{2}R = 20.8\\ \\text{J/mol·K}", kind:"answer"}
-      ],
+            {"label": "Diatomic, f = 5", "tex": "U = \\tfrac{5}{2}nRT = 2.5(4988)"},
+            {"label": "Value", "tex": "U = 1.25\\times10^{4}\\ \\text{J} = 12.5\\ \\text{kJ}", "kind": "answer"},
+            {"label": "Heat capacity", "tex": "C_V = \\tfrac{5}{2}R = \\tfrac52(8.314) = 20.8\\ \\text{J/mol·K}", "kind": "answer"}
+          ],
       action(c){
         arc(c, 2.65, 1.9, 0.85, -50, 200, {color:GREEN, w:1.5});
         label(c, 4.4, 2.6, 'rotation ×2', {fs:11, color:GREEN});
@@ -1807,15 +1846,20 @@ diff:"Challenging",
       think:"Guess the order of magnitude before computing: mm? μm? nm?",
       say:"At atmospheric pressure: sixty-seven nanometres. Two hundred molecular diameters — the molecule does fly free for a while — yet ten thousand times shorter than a millimetre. Air at one atmosphere is a dense mosh pit: a molecule suffers several billion collisions every second.",
       board:[
-        {label:"(a) 1 atm", tex:"\\lambda = \\frac{(1.381\\times10^{-23})(300)}{\\sqrt{2}\\,\\pi(3.7\\times10^{-10})^2(1.013\\times10^{5})} = 6.7\\times10^{-8}\\ \\text{m} = 67\\ \\text{nm}", kind:"answer"}
-      ]
+            {"label": "Numerator", "tex": "k_BT = (1.381\\times10^{-23})(300) = 4.14\\times10^{-21}\\ \\text{J}"},
+            {"label": "d²", "tex": "d^2 = (3.7\\times10^{-10})^2 = 1.37\\times10^{-19}\\ \\text{m}^2"},
+            {"label": "Denominator", "tex": "\\sqrt2\\,\\pi d^2 p = (1.414)(3.1416)(1.37\\times10^{-19})(1.013\\times10^{5}) = 6.16\\times10^{-14}"},
+            {"label": "(a) 1 atm", "tex": "\\lambda = \\frac{4.14\\times10^{-21}}{6.16\\times10^{-14}} = 6.7\\times10^{-8}\\ \\text{m} = 67\\ \\text{nm}", "kind": "answer"}
+          ]
     },
     { map:2, title:"(b) Pump down: λ scales as 1/p", pose:"write",
       think:"Pressure falls by 10⁵ — no need to recompute from scratch.",
       say:"Drop to one pascal and do not recompute — scale. Everything upstairs is unchanged; pressure fell by ten to the five, so lambda grows by ten to the five: six point eight millimetres. Now visible on a ruler, but still smaller than our ten-centimetre chamber.",
       board:[
-        {label:"(b) 1 Pa", tex:"\\lambda \\propto \\frac{1}{p}:\\ \\lambda = (6.7\\times10^{-8})(1.013\\times10^{5}) = 6.8\\ \\text{mm}", kind:"answer", move:"scale by 1/p"}
-      ],
+            {"label": "λ ∝ 1/p", "tex": "\\lambda_2 = \\lambda_1\\frac{p_1}{p_2} = (6.7\\times10^{-8})\\frac{1.013\\times10^{5}}{1.00}"},
+            {"label": "(b) 1 Pa", "tex": "\\lambda = 6.8\\times10^{-3}\\ \\text{m} = 6.8\\ \\text{mm}", "kind": "answer"},
+            {"label": "Compare", "tex": "6.8\\ \\text{mm} < 10\\ \\text{cm}:\\ \\text{still collisional}"}
+          ],
       action(c){
         circleAt(c, 6.2, 2.6, 0.12, {stroke:GOLD, w:2});
         plotCurve(c, t => [6.2 + 1.9*t, 2.6 + 0.3*t], 0, 1, {color:GOLD, w:1.5, dash:'4 4'});
@@ -1859,16 +1903,20 @@ diff:"Challenging",
       think:"All at 300 K — only 1/√M distinguishes them.",
       say:"At three hundred kelvin: hydrogen, nineteen hundred thirty metres per second; helium, thirteen seventy; oxygen, a sluggish four eighty-four. All far below eleven thousand two hundred — so naively, nothing escapes and every planet keeps everything. Naively.",
       board:[
-        {label:"Speeds", tex:"v_{\\text{rms}}:\\ \\text{H}_2\\ 1930,\\quad \\text{He}\\ 1370,\\quad \\text{O}_2\\ 484\\ \\text{m/s}", kind:"answer"}
-      ]
+            {"label": "Common numerator", "tex": "3RT = 3(8.314)(300) = 7483\\ \\text{J/mol}"},
+            {"label": "H₂", "tex": "\\sqrt{\\frac{7483}{0.002}} = 1930\\ \\text{m/s}"},
+            {"label": "He", "tex": "\\sqrt{\\frac{7483}{0.004}} = 1370\\ \\text{m/s}"},
+            {"label": "O₂", "tex": "\\sqrt{\\frac{7483}{0.032}} = 484\\ \\text{m/s}", "kind": "answer"}
+          ]
     },
     { map:2, title:"The factor-six rule", pose:"write",
       think:"Form v_esc/v_rms for each gas and compare with 6.",
       say:"The working rule says trouble begins when escape speed is less than six times v rms. Form the ratios: hydrogen five point eight — below six, it leaks away. Helium eight point two — marginal, and indeed Earth's helium, born of radioactive decay underground, seeps to space over megayears; we mine it from natural gas because the sky loses it. Oxygen twenty-three — locked in tight.",
       board:[
-        {label:"Ratios", tex:"\\frac{v_{\\text{esc}}}{v_{\\text{rms}}}:\\ \\text{H}_2\\ 5.8,\\quad \\text{He}\\ 8.2,\\quad \\text{O}_2\\ 23", kind:"answer"},
-        {label:"Verdict", tex:"\\text{H}_2\\ \\text{lost},\\ \\text{He marginal},\\ \\text{O}_2,\\text{N}_2\\ \\text{retained}", kind:"answer"}
-      ]
+            {"label": "Ratios", "tex": "\\frac{11\\,200}{1930} = 5.8,\\quad \\frac{11\\,200}{1370} = 8.2,\\quad \\frac{11\\,200}{484} = 23", "kind": "answer"},
+            {"label": "Rule: lost if < 6", "tex": "5.8 < 6\\ \\text{(H}_2\\text{ lost)};\\ \\ 8.2\\ \\text{(He marginal)};\\ \\ 23\\ \\text{(O}_2\\text{ safe)}"},
+            {"label": "Verdict", "tex": "\\text{H}_2\\ \\text{lost},\\ \\text{He marginal},\\ \\text{O}_2,\\text{N}_2\\ \\text{retained}", "kind": "answer"}
+          ]
     },
     { map:3, title:"Audit: the tail tells the tale", pose:"think",
       think:"If v_rms is 6× below escape, why does the gas still leak?",
@@ -1903,8 +1951,9 @@ diff:"Challenging",
       think:"One mole in one litre — is that dilute? Compare with 22.4 L at STP.",
       say:"Start with the ideal gas, which believes molecules are sizeless points that ignore one another. One mole squeezed into a single litre — twenty-two times denser than STP — at three hundred kelvin: two point four nine megapascals, about twenty-five atmospheres. Now let us ask whether the molecules agree.",
       board:[
-        {label:"Ideal", tex:"p = \\frac{RT}{V} = \\frac{(8.314)(300)}{10^{-3}} = 2.49\\times10^{6}\\ \\text{Pa}", kind:"answer"}
-      ]
+            {"label": "Ideal", "tex": "p = \\frac{RT}{V} = \\frac{(8.314)(300)}{1.00\\times10^{-3}} = \\frac{2494}{10^{-3}}"},
+            {"label": "Value", "tex": "p = 2.49\\times10^{6}\\ \\text{Pa}", "kind": "answer"}
+          ]
     },
     { map:1, title:"Two confessions of a real gas", pose:"talk",
       think:"Molecules have size, and they attract — which correction does each force?",
@@ -1918,9 +1967,12 @@ diff:"Challenging",
       think:"Which correction wins for CO₂ at this density?",
       say:"Numbers. The b term lifts the ideal answer four per cent, to two point six one megapascals. The a term then subtracts three hundred sixty-four kilopascals — a fifteen per cent bite. Net: two point two four megapascals, ten per cent below ideal. For carbon dioxide, attraction wins — no surprise for a molecule so eager to condense that it makes dry ice.",
       board:[
-        {label:"Compute", tex:"p = \\frac{2494}{10^{-3} - 4.27\\times10^{-5}} - \\frac{0.364}{(10^{-3})^2}", kind:"key"},
-        {label:"Result", tex:"p = 2.61\\times10^{6} - 3.64\\times10^{5} = 2.24\\times10^{6}\\ \\text{Pa}\\ (-10\\%)", kind:"answer"}
-      ]
+            {"label": "Van der Waals", "tex": "p = \\frac{RT}{V - b} - \\frac{a}{V^2}"},
+            {"label": "Repulsion term", "tex": "\\frac{2494}{10^{-3} - 4.27\\times10^{-5}} = \\frac{2494}{9.57\\times10^{-4}} = 2.61\\times10^{6}\\ \\text{Pa}"},
+            {"label": "Attraction term", "tex": "\\frac{0.364}{(10^{-3})^2} = \\frac{0.364}{10^{-6}} = 3.64\\times10^{5}\\ \\text{Pa}"},
+            {"label": "Result", "tex": "p = 2.61\\times10^{6} - 0.364\\times10^{6} = 2.24\\times10^{6}\\ \\text{Pa}", "kind": "answer"},
+            {"label": "Change", "tex": "\\frac{2.24 - 2.49}{2.49} = -10\\%", "kind": "answer"}
+          ]
     },
     { map:3, title:"Audit: ideality is a limit, not a law", pose:"think",
       think:"Redo the comparison at 1 atm — how big would the corrections be?",
@@ -1957,10 +2009,11 @@ diff:"Challenging",
       think:"Same ΔT = 100 K — the difference should be exactly RΔT.",
       say:"Constant volume: five halves R times one hundred — two point zero eight kilojoules. Constant pressure: seven halves R — two point nine one. The gap, zero point eight three kilojoules, is precisely R delta T: the work of pushing back the sky. Nothing is lost; it is just spent outside the gas.",
       board:[
-        {label:"(a) Fixed V", tex:"Q = nC_V\\Delta T = (1.00)\\tfrac{5}{2}(8.314)(100) = 2.08\\ \\text{kJ}", kind:"answer"},
-        {label:"(b) Fixed p", tex:"Q = nC_p\\Delta T = 2.91\\ \\text{kJ}", kind:"answer"},
-        {label:"The gap", tex:"\\Delta Q = R\\,\\Delta T = 0.83\\ \\text{kJ} = W_{\\text{expansion}}", kind:"key"}
-      ]
+            {"label": "(a) Fixed V", "tex": "Q = nC_V\\Delta T = (1.00)\\tfrac{5}{2}(8.314)(100) = (20.8)(100)"},
+            {"label": "Value", "tex": "Q = 2.08\\times10^{3}\\ \\text{J} = 2.08\\ \\text{kJ}", "kind": "answer"},
+            {"label": "(b) Fixed p", "tex": "Q = nC_p\\Delta T = (1.00)\\tfrac72(8.314)(100) = (29.1)(100) = 2.91\\ \\text{kJ}", "kind": "answer"},
+            {"label": "The gap", "tex": "\\Delta Q = 2.91 - 2.08 = 0.83\\ \\text{kJ} = nR\\,\\Delta T = W_{\\text{expansion}}", "kind": "key"}
+          ]
     },
     { map:2, title:"(c) When vibration wakes", pose:"write",
       think:"A vibrating bond stores energy in how many quadratic terms?",
@@ -2016,24 +2069,29 @@ diff:"Challenging",
       think:"pV = Nk_BT rearranges directly to n = N/V — no gas identity needed.",
       say:"First, how crowded is air? From p V equals N k B T, the number density is p over k B T: two point four five times ten to the twenty-five molecules in every cubic metre. Twenty-five million billion billion — and between them, mostly empty space.",
       board:[
-        {label:"(a) Number density", tex:"n = \\frac{p}{k_BT} = \\frac{1.013\\times10^{5}}{(1.381\\times10^{-23})(300)} = 2.45\\times10^{25}\\ \\text{m}^{-3}", kind:"answer"}
-      ]
+            {"label": "pV = Nk_BT", "tex": "n = \\frac{N}{V} = \\frac{p}{k_BT}"},
+            {"label": "Denominator", "tex": "k_BT = (1.381\\times10^{-23})(300) = 4.14\\times10^{-21}\\ \\text{J}"},
+            {"label": "(a) Number density", "tex": "n = \\frac{1.013\\times10^{5}}{4.14\\times10^{-21}} = 2.45\\times10^{25}\\ \\text{m}^{-3}", "kind": "answer"}
+          ]
     },
     { map:1, title:"(b) The hail on one square metre", pose:"write",
       think:"Why ¼ n v̄ and not n v̄ — what does the geometry average do?",
       say:"For the wall flux we need the mean speed — four hundred seventy-six metres per second, slightly below rms since the average of v weights the slow ones more kindly. The quarter is geometry: only half the molecules head toward the wall at all, and their approach angles average the perpendicular speed down by another half. Multiply out: three times ten to the twenty-seven impacts per square metre per second. Every square centimetre of your skin takes ten to the twenty-three hits a second — you are being sandblasted into equilibrium, permanently.",
       board:[
-        {label:"Mean speed", tex:"\\bar{v} = \\sqrt{\\frac{8RT}{\\pi M}} = \\sqrt{\\frac{8(8.314)(300)}{\\pi(0.0280)}} = 476\\ \\text{m/s}", kind:"key"},
-        {label:"(b) Flux", tex:"\\Phi = \\tfrac{1}{4}n\\bar{v} = \\tfrac{1}{4}(2.45\\times10^{25})(476) = 2.9\\times10^{27}\\ \\text{m}^{-2}\\text{s}^{-1}", kind:"answer"}
-      ]
+            {"label": "Mean speed", "tex": "\\bar{v} = \\sqrt{\\frac{8RT}{\\pi M}} = \\sqrt{\\frac{8(8.314)(300)}{\\pi(0.0280)}} = \\sqrt{\\frac{19\\,950}{0.0880}} = 476\\ \\text{m/s}", "kind": "key"},
+            {"label": "(b) Flux", "tex": "\\Phi = \\tfrac{1}{4}n\\bar{v} = \\tfrac{1}{4}(2.45\\times10^{25})(476)"},
+            {"label": "Value", "tex": "\\Phi = \\tfrac14(1.17\\times10^{28}) = 2.9\\times10^{27}\\ \\text{m}^{-2}\\text{s}^{-1}", "kind": "answer"}
+          ]
     },
     { map:2, title:"(c) Pressure from pure mechanics", pose:"write",
       think:"Each impact delivers momentum; a rate of momentum per area is a pressure.",
       say:"Now the main event. Kinetic theory claims pressure is nothing but momentum delivered by these impacts: one third n m v-bar-squared. The mass of one nitrogen molecule is its molar mass over Avogadro — four point six five times ten to the minus twenty-six kilograms. With v rms of five hundred seventeen: one point zero one times ten to the five pascals.",
       board:[
-        {label:"Molecular mass", tex:"m = \\frac{0.0280}{6.022\\times10^{23}} = 4.65\\times10^{-26}\\ \\text{kg}", kind:"note"},
-        {label:"(c) Pressure", tex:"p = \\tfrac{1}{3}nm\\overline{v^2} = \\tfrac{1}{3}(2.45\\times10^{25})(4.65\\times10^{-26})(517)^2 = 1.01\\times10^{5}\\ \\text{Pa}", kind:"answer"}
-      ],
+            {"label": "Molecular mass", "tex": "m = \\frac{M}{N_A} = \\frac{0.0280}{6.022\\times10^{23}} = 4.65\\times10^{-26}\\ \\text{kg}", "kind": "note"},
+            {"label": "nm", "tex": "nm = (2.45\\times10^{25})(4.65\\times10^{-26}) = 1.14\\ \\text{kg/m}^3"},
+            {"label": "v_rms²", "tex": "\\overline{v^2} = (517)^2 = 2.67\\times10^{5}\\ \\text{m}^2/\\text{s}^2"},
+            {"label": "(c) Pressure", "tex": "p = \\tfrac{1}{3}(1.14)(2.67\\times10^{5}) = 1.01\\times10^{5}\\ \\text{Pa}", "kind": "answer"}
+          ],
       action(c){
         arrow(c, 7.4, 3.6, 8.4, 3.6, {color:RED, w:2.5});
         arrow(c, 7.4, 2.6, 8.4, 2.8, {color:RED, w:2});
@@ -2378,7 +2436,7 @@ diff:"Challenging",
       const rows = [...stack.children];
       const spills = () => stack.scrollHeight > stack.clientHeight + 1 || rows.some(r => r.scrollWidth > stack.clientWidth + 1);
       const run = () => { let sc = 1.5; stack.style.setProperty('--boardScale', sc);
-        while(sc > 1.0 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
+        while(sc > 0.8 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
       /* pass 1: formulas unbroken; if that forces a small font, pass 2 lets long formulas wrap at operators */
       stack.classList.remove('wrap-ok');
       const tight = run();

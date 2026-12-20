@@ -190,9 +190,9 @@
     .equation-stack.wrap-ok .katex .base{white-space:normal;width:auto}
     .equation-line.show{opacity:1;transform:none}
     .equation-line small{
-      display:block;margin-bottom:1px;
+      display:inline-block;margin:0 .8em 0 0;vertical-align:middle;max-width:10.5em;line-height:1.15;
       color:#91aa9b;font-family:Inter,ui-sans-serif,system-ui,sans-serif;
-      font-size:.56em;font-weight:850;letter-spacing:.13em;text-transform:uppercase;
+      font-size:.6em;font-weight:850;letter-spacing:.04em;text-transform:none;
     }
     .equation-line.key{border-color:var(--amber);background:linear-gradient(90deg,rgba(232,172,86,.13),transparent 85%);color:#fff8df}
     .equation-line.answer{border:1px solid rgba(142,210,155,.55);border-radius:5px;background:rgba(142,210,155,.1);color:#dcffe4}
@@ -1040,10 +1040,11 @@
           pose:"write", solo:true,
           say:"To explain blackbody radiation, Planck proposed that light of frequency f exchanges energy in lumps of h f. Einstein took this literally: light consists of photons, each carrying E equals h f. A photon has no mass, so from the relativity lecture, its energy and momentum are related by E equals p c. Therefore p equals h f over c. Since f lambda equals c, p equals h over lambda. Light pushes: shorter wavelengths deliver bigger kicks. A useful number: h c is about twelve hundred and forty electron-volt nanometres, so a five-hundred-nanometre green photon carries about two point five electron-volts.",
           board:[
-            {label:"Planck–Einstein", tex:"E = hf"},
-            {label:"Massless particle", tex:"E = pc"},
-            {tex:"p = \\frac{hf}{c} = \\frac{h}{\\lambda}", kind:"key"},
-            {label:"Handy", tex:"hc \\approx 1240\\ \\text{eV·nm}", kind:"note"}
+            {"label": "Planck–Einstein", "tex": "E = hf"},
+            {"label": "Massless particle", "tex": "E^2 = (pc)^2 + 0 \\Rightarrow E = pc"},
+            {"label": "Equate", "tex": "pc = hf \\Rightarrow p = \\frac{hf}{c}"},
+            {"label": "Use c = fλ", "tex": "p = \\frac{hf}{f\\lambda} = \\frac{h}{\\lambda}", "kind": "key"},
+            {"label": "Handy", "tex": "hc = (4.136\\times10^{-15}\\ \\mathrm{eV\\,s})(2.998\\times10^{17}\\ \\mathrm{nm/s}) \\approx 1240\\ \\text{eV·nm}", "kind": "note"}
           ],
           action(c){
        plotCurve(c, x => 3.6 + 0.8*Math.sin(2*Math.PI*(x-1)/1.1), 1, 7.6, {color:GOLD, w:3, N:300});
@@ -1057,10 +1058,12 @@
           pose:"write", solo:true,
           say:"Light shining on a metal ejects electrons. The wave picture predicts that brighter light should give faster electrons, and that any frequency should work given time. Experiment says otherwise: below a threshold frequency, nothing, no matter how bright; above it, electrons emerge immediately, and their maximum energy depends only on frequency. Einstein's explanation: one photon gives all its energy, h f, to one electron. The electron must spend at least the work function phi to escape. The least-bound electrons leave with K max equals h f minus phi. Measure it by applying a reverse voltage until the current stops: e V nought equals K max. So the stopping potential is linear in f, with slope h over e, and the threshold is f nought equals phi over h. Brightness adds more photons, more electrons, not faster ones.",
           board:[
-            {label:"Energy of one photon → one electron", tex:"hf = \\phi + K_{\\max}"},
-            {tex:"eV_0 = K_{\\max} = hf - \\phi", kind:"key"},
-            {label:"Threshold", tex:"f_0 = \\frac{\\phi}{h}"},
-            {label:"Slope", text:"V₀ vs f has slope h/e: Millikan measured h this way.", kind:"note"}
+            {"label": "One photon → one electron", "tex": "hf = \\phi + K_{\\max}"},
+            {"label": "Stopping potential", "tex": "eV_0 = K_{\\max}"},
+            {"label": "Combine", "tex": "eV_0 = hf - \\phi", "kind": "key"},
+            {"label": "Solve for V₀", "tex": "V_0 = \\frac{h}{e}f - \\frac{\\phi}{e}"},
+            {"label": "Threshold, V₀ = 0", "tex": "f_0 = \\frac{\\phi}{h}"},
+            {"label": "Slope", "text": "V₀ vs f is a line of slope h/e: Millikan measured h this way.", "kind": "note"}
           ],
           action(c){
        dAxes(c, 'f', 'eV₀');
@@ -1076,10 +1079,13 @@
           pose:"write", solo:true,
           say:"Compton scattered X-rays off nearly free electrons and found the scattered rays had longer wavelengths, depending on angle. Treat it as a billiard collision. Momentum: the incoming photon momentum p equals the scattered photon momentum p prime plus the electron momentum p e, as vectors. So p e squared equals p squared plus p prime squared minus two p p prime cos theta. Energy: p c plus m c squared equals p prime c plus the electron's energy E e. Now use E e squared equals p e c squared plus m c squared, all squared. Substitute and simplify: the squares cancel, leaving m c times p minus p prime equals p p prime times one minus cos theta. Divide by m c p p prime and use p equals h over lambda: lambda prime minus lambda equals h over m c, times one minus cos theta.",
           board:[
-            {label:"Momentum (law of cosines)", tex:"p_e^2 = p^2 + p'^2 - 2pp'\\cos\\theta"},
-            {label:"Energy", tex:"pc + mc^2 = p'c + \\sqrt{(p_ec)^2 + (mc^2)^2}"},
-            {label:"Eliminate p_e", tex:"mc(p - p') = pp'(1 - \\cos\\theta)"},
-            {tex:"\\lambda' - \\lambda = \\frac{h}{mc}(1 - \\cos\\theta)", kind:"key"}
+            {"label": "Momentum (cosines)", "tex": "p_e^2 = p^2 + p'^2 - 2pp'\\cos\\theta"},
+            {"label": "Energy", "tex": "E_e = (p - p')c + mc^2"},
+            {"label": "Square; use E_e² = (p_ec)² + (mc²)²", "tex": "(p - p')^2 + 2mc(p - p') = p_e^2"},
+            {"label": "Insert p_e², cancel p² + p′²", "tex": "-2pp' + 2mc(p - p') = -2pp'\\cos\\theta"},
+            {"label": "Rearrange", "tex": "mc(p - p') = pp'(1 - \\cos\\theta)"},
+            {"label": "Divide by pp′mc", "tex": "\\frac{1}{p'} - \\frac{1}{p} = \\frac{1 - \\cos\\theta}{mc}"},
+            {"label": "Multiply by h", "tex": "\\lambda' - \\lambda = \\frac{h}{mc}(1 - \\cos\\theta)", "kind": "key"}
           ],
           action(c){
        plotCurve(c, x => 3.4 + 0.4*Math.sin(2*Math.PI*x/0.6), 0, 4.2, {color:GOLD, w:2.5, N:200});
@@ -1096,9 +1102,10 @@
           pose:"talk", solo:true,
           say:"Louis de Broglie turned the photon relation around. If waves can behave like particles with momentum h over lambda, perhaps particles behave like waves with wavelength lambda equals h over p. For an electron accelerated through a potential difference V, its kinetic energy e V equals p squared over two m, so p equals the square root of two m e V, and lambda equals h over the square root of two m e V. At a hundred volts, that is about point one two nanometres, comparable to atomic spacings. So electrons should diffract from crystals, and Davisson and Germer found exactly that in nineteen twenty-seven, using Bragg's law from the diffraction lecture. A baseball's wavelength, by contrast, is absurdly small, which is why we never notice it.",
           board:[
-            {tex:"\\lambda = \\frac{h}{p}", kind:"key"},
-            {label:"Electron through V", tex:"\\lambda = \\frac{h}{\\sqrt{2meV}}"},
-            {label:"V = 100 V", tex:"\\lambda \\approx 0.12\\ \\text{nm}", kind:"answer"}
+            {"label": "Same rule as photons", "tex": "\\lambda = \\frac{h}{p}", "kind": "key"},
+            {"label": "Electron through V", "tex": "eV = \\frac{p^2}{2m} \\Rightarrow p = \\sqrt{2meV}"},
+            {"label": "So", "tex": "\\lambda = \\frac{h}{\\sqrt{2meV}} = \\frac{1.226\\ \\mathrm{nm}}{\\sqrt{V}}"},
+            {"label": "V = 100 V", "tex": "\\lambda = \\frac{1.226}{\\sqrt{100}} = 0.123\\ \\text{nm}", "kind": "answer"}
           ],
           action(c){
        circleAt(c, 1.0,3.4, 0.3, {fill:BLUE});
@@ -1112,9 +1119,11 @@
           pose:"write", solo:true,
           say:"Why does hydrogen emit only certain colours? Picture the electron as a wave circling the proton. For the wave not to cancel itself, the circumference must hold a whole number of wavelengths: two pi r equals n lambda, which is n h over m v. Rearranged: m v r equals n h over two pi, n h-bar. Angular momentum is quantised. Now Newton: the Coulomb attraction k e squared over r squared provides the centripetal force m v squared over r. Eliminate v between the two: r n equals n squared times a nought, with the Bohr radius a nought about point zero five three nanometres. The energy, kinetic plus potential, is minus k e squared over two r, so E n equals minus thirteen point six electron-volts over n squared. Jumps between levels emit photons with h f equal to the difference.",
           board:[
-            {label:"Standing wave", tex:"2\\pi r = n\\lambda = \\frac{nh}{mv} \\Rightarrow mvr = n\\hbar"},
-            {label:"Coulomb = centripetal", tex:"\\frac{ke^2}{r^2} = \\frac{mv^2}{r}"},
-            {tex:"r_n = n^2 a_0,\\qquad E_n = -\\frac{ke^2}{2r_n} = -\\frac{13.6\\ \\text{eV}}{n^2}", kind:"key"}
+            {"label": "Standing wave", "tex": "2\\pi r = n\\lambda = \\frac{nh}{mv} \\Rightarrow mvr = n\\hbar"},
+            {"label": "Coulomb = centripetal", "tex": "\\frac{ke^2}{r^2} = \\frac{mv^2}{r} \\Rightarrow mv^2 = \\frac{ke^2}{r}"},
+            {"label": "Insert v = nħ/mr", "tex": "\\frac{n^2\\hbar^2}{mr^2} = \\frac{ke^2}{r} \\Rightarrow r_n = n^2\\frac{\\hbar^2}{mke^2} = n^2a_0"},
+            {"label": "Energy", "tex": "E = \\tfrac12mv^2 - \\frac{ke^2}{r} = \\frac{ke^2}{2r} - \\frac{ke^2}{r} = -\\frac{ke^2}{2r}"},
+            {"label": "Levels", "tex": "E_n = -\\frac{ke^2}{2a_0}\\cdot\\frac{1}{n^2} = -\\frac{13.6\\ \\text{eV}}{n^2}", "kind": "key"}
           ],
           action(c){
        circleAt(c, 3.4,3.4, 0.25, {fill:RED});
@@ -1133,9 +1142,10 @@
           pose:"write", solo:true,
           say:"A pure sine wave has an exact wavelength, hence an exact momentum, but it extends forever: we have no idea where the particle is. To localise a particle, add waves of many wavelengths so they reinforce in one region and cancel elsewhere: a wave packet. Fourier analysis shows that a packet of width delta x needs a spread of wave numbers delta k of roughly one over delta x. With p equals h over lambda, which is h-bar k, the momentum spread is h-bar delta k. So delta x times delta p is at least of order h-bar; the precise minimum, achieved by a Gaussian packet, is h-bar over two. This is not a flaw of instruments. It is built into the wave nature of matter. The same reasoning for time and frequency gives delta E delta t of order h-bar.",
           board:[
-            {label:"Fourier", tex:"\\Delta x\\,\\Delta k \\gtrsim 1"},
-            {label:"de Broglie", tex:"p = \\hbar k \\Rightarrow \\Delta p = \\hbar\\,\\Delta k"},
-            {tex:"\\Delta x\\,\\Delta p \\ge \\frac{\\hbar}{2}", kind:"key"}
+            {"label": "Wave packet (Fourier)", "tex": "\\Delta x\\,\\Delta k \\gtrsim 1"},
+            {"label": "de Broglie", "tex": "p = \\frac{h}{\\lambda} = \\hbar k \\Rightarrow \\Delta p = \\hbar\\,\\Delta k"},
+            {"label": "Multiply by ħ", "tex": "\\Delta x\\,(\\hbar\\,\\Delta k) \\gtrsim \\hbar"},
+            {"label": "Gaussian packet, the minimum", "tex": "\\Delta x\\,\\Delta p \\ge \\frac{\\hbar}{2}", "kind": "key"}
           ],
           action(c){
        plotCurve(c, x => 5.4 + 0.7*Math.sin(2*Math.PI*x/0.9), 0, 10, {color:DIMC, w:2, N:300});
@@ -1150,9 +1160,11 @@
           pose:"think", solo:true,
           say:"Checks. A photon that goes straight on, theta equals zero, has no Compton shift, sensible since nothing was hit. Backscattering, theta equals one eighty degrees, gives the maximum shift, two h over m c, about point zero zero five nanometres for electrons. That is invisible for visible light but large for X-rays, which is why Compton needed X-rays. The photoelectric equation with f below threshold gives negative K: no emission, as observed. The Bohr energies, put into h f equals E sub three minus E sub two, give a wavelength of six hundred fifty-six nanometres: the red Balmer line. And a dust grain of a microgram, located to a micron, has a velocity uncertainty of about ten to the minus nineteen metres per second. Quantum effects hide at everyday scales.",
           board:[
-            {label:"Compton limits", tex:"\\theta = 0:\\ \\Delta\\lambda = 0;\\quad \\theta = 180^\\circ:\\ \\Delta\\lambda = \\frac{2h}{mc}"},
-            {label:"Balmer red line", tex:"E_3 - E_2 = 1.89\\ \\text{eV} \\Rightarrow \\lambda = 656\\ \\text{nm}\\;\\checkmark"},
-            {label:"Dust grain", text:"Δv ~ 10⁻¹⁹ m/s: quantum effects hide at large scales.", kind:"answer"}
+            {"label": "Compton, θ = 0", "tex": "1 - \\cos 0 = 0 \\Rightarrow \\Delta\\lambda = 0"},
+            {"label": "Compton, θ = 180°", "tex": "1 - \\cos 180^\\circ = 2 \\Rightarrow \\Delta\\lambda = \\frac{2h}{mc}"},
+            {"label": "Balmer red line", "tex": "E_3 - E_2 = 13.6\\Big(\\frac14 - \\frac19\\Big) = 1.89\\ \\text{eV}"},
+            {"label": "Wavelength", "tex": "\\lambda = \\frac{1240}{1.89} = 656\\ \\text{nm}\\;\\checkmark"},
+            {"label": "Dust grain", "text": "Δv ~ 10⁻¹⁹ m/s: quantum effects hide at large scales.", "kind": "answer"}
           ],
           action(c){
        dFlow(c, ['E = hf & E = pc ⇒ p = h/λ','one photon, one electron: K = hf − φ','collision: Δλ = (h/mc)(1 − cos θ)','particles too: λ = h/p','standing waves ⇒ Eₙ = −13.6/n² eV','wave packets ⇒ ΔxΔp ≥ ħ/2']);
@@ -1179,8 +1191,8 @@ diff:"Basic",
           pose:"talk",
           say:"We begin with the smallest possible purchase of green light: one photon at five hundred and thirty-two nanometres. Its energy, its momentum, how many of them a laser pointer spends per second — and how a photon’s budget compares with the thermal jostling of a warm room.",
           board:[
-            {label:"Given", text:"λ = 532 nm; P = 5.00 mW; T = 293 K."},
-            {label:"The tools", tex:"E = \\frac{hc}{\\lambda}, \\qquad p = \\frac{E}{c} = \\frac{h}{\\lambda}", kind:"key"}
+            {"label": "Given", "text": "λ = 532 nm; P = 5.00 mW; T = 293 K."},
+            {"label": "The tools", "tex": "E = \\frac{hc}{\\lambda}, \\qquad p = \\frac{E}{c} = \\frac{h}{\\lambda}", "kind": "key"}
           ]
         },
         { map:1, title:"Part (a): energy and momentum",
@@ -1189,8 +1201,9 @@ diff:"Basic",
           pose:"write",
           say:"For part a, in the civilised units: h c is 1240 e-V nanometres, so E equals 1240 over 532 — two point three three electron-volts, or 3.73 ten-to-the-minus-19 joules. The momentum is E over c: 1.25 ten-to-the-minus-27 kilogram metres per second. Tiny — but as Compton will show, enough to shove an electron.",
           board:[
-            {label:"Energy", tex:"E = \\frac{1240\\ \\mathrm{eV\\,nm}}{532\\ \\mathrm{nm}} = 2.33\\ \\mathrm{eV} = 3.73\\times10^{-19}\\ \\mathrm J", kind:"answer"},
-            {label:"Momentum", tex:"p = \\frac{E}{c} = \\frac{3.73\\times10^{-19}}{3.00\\times10^{8}} = 1.25\\times10^{-27}\\ \\mathrm{kg\\,m/s}", kind:"answer"}
+            {"label": "Energy in eV", "tex": "E = \\frac{1240\\ \\mathrm{eV\\,nm}}{532\\ \\mathrm{nm}} = 2.33\\ \\mathrm{eV}"},
+            {"label": "In joules", "tex": "E = (2.33)(1.602\\times10^{-19}) = 3.73\\times10^{-19}\\ \\mathrm J", "kind": "answer"},
+            {"label": "Momentum", "tex": "p = \\frac{E}{c} = \\frac{3.73\\times10^{-19}}{3.00\\times10^{8}} = 1.25\\times10^{-27}\\ \\mathrm{kg\\,m/s}", "kind": "answer"}
           ],
           action(c){
        photon(c, 2.3,5.9, 5.8,5.9, {color:GREEN, n:7, amp:0.12, label:'one photon: 2.33 eV', fs:11.5, side:-1});
@@ -1202,7 +1215,8 @@ diff:"Basic",
           pose:"point",
           say:"Part b: the laser delivers five milliwatts — five millijoules each second — and each photon carries 3.73 ten-to-the-minus-19 joules. Divide: 1.34 ten-to-the-16 photons per second. Ten million billion grains a second — no wonder light feels continuous. The graininess surfaces only in faint light and delicate detectors; your own retina, remarkably, can register a handful.",
           board:[
-            {label:"The rate", tex:"\\frac{P}{E} = \\frac{5.00\\times10^{-3}}{3.73\\times10^{-19}} = 1.34\\times10^{16}\\ \\text{photons/s}", kind:"answer"}
+            {"label": "Rate = power / energy", "tex": "N = \\frac{P}{E} = \\frac{5.00\\times10^{-3}\\ \\mathrm{J/s}}{3.73\\times10^{-19}\\ \\mathrm J}"},
+            {"label": "Result", "tex": "N = 1.34\\times10^{16}\\ \\text{photons/s}", "kind": "answer"}
           ],
           action(c){
        for(let i=0;i<5;i++){
@@ -1217,8 +1231,9 @@ diff:"Basic",
           pose:"write",
           say:"For part c, the comparison that explains photochemistry: thermal energy k-B T at two hundred and ninety-three kelvin is about 0.025 electron-volts. Our green photon carries roughly a HUNDRED times that. This is why light can drive chemistry that heat cannot — photosynthesis runs on single-photon purchases that no amount of gentle warming could afford.",
           board:[
-            {label:"The comparison", tex:"k_BT \\approx 0.025\\ \\mathrm{eV}\\ \\ \\text{vs}\\ \\ E_{\\rm photon} = 2.33\\ \\mathrm{eV} \\approx 100\\,k_BT", kind:"key"},
-            {label:"Photochemistry", text:"One photon can pay for chemistry that thermal jostling never could."}
+            {"label": "Thermal energy", "tex": "k_BT = (1.381\\times10^{-23})(293) = 4.05\\times10^{-21}\\ \\mathrm J = 0.025\\ \\mathrm{eV}"},
+            {"label": "Ratio", "tex": "\\frac{2.33}{0.025} \\approx 100", "kind": "key"},
+            {"label": "Photochemistry", "text": "One photon can pay for chemistry that thermal jostling never could."}
           ],
           action(c){
        const {M}=c;                                   /* to-scale energy bars: 1 eV = 1.5 units */
@@ -1235,8 +1250,8 @@ diff:"Basic",
           pose:"excited",
           say:"The audit: energy times rate should return the power — 3.73 ten-to-the-minus-19 times 1.34 ten-to-the-16 is 5.0 milliwatts. Check. Photons are bookkeeping you can trust. When a calculation closes its own loop — energy per photon times photons per second returning exactly the advertised power — you have not proved the theory, but you have certainly earned your lunch.",
           board:[
-            {label:"The check", tex:"E \\times \\text{rate} = (3.73\\times10^{-19})(1.34\\times10^{16}) = 5.0\\ \\mathrm{mW}\\ \\checkmark", kind:"key"},
-            {label:"Reusable method", text:"hc/λ in eV·nm → p = E/c → rate = P/E → audit by multiplication", kind:"answer"}
+            {"label": "The check", "tex": "E \\times N = (3.73\\times10^{-19})(1.34\\times10^{16}) = 5.0\\times10^{-3}\\ \\mathrm W\\ \\checkmark", "kind": "key"},
+            {"label": "Reusable method", "text": "hc/λ in eV·nm → p = E/c → rate = P/E → audit by multiplication", "kind": "answer"}
           ]
         },
       ]
@@ -1260,8 +1275,8 @@ diff:"Intermediate",
           pose:"talk",
           say:"Sodium under violet light — the experiment that won Einstein his Nobel prize, on our bench. Work function two point two eight electron-volts, light at four hundred nanometres. We want the fastest electron, the stopping voltage, the threshold wavelength, and two what-ifs that classical physics fails.",
           board:[
-            {label:"Given", text:"φ = 2.28 eV, λ = 400 nm."},
-            {label:"The transaction", tex:"K_{\\max} = \\frac{hc}{\\lambda} - \\phi, \\qquad eV_{\\rm stop} = K_{\\max}", kind:"key"}
+            {"label": "Given", "text": "φ = 2.28 eV, λ = 400 nm."},
+            {"label": "The transaction", "tex": "K_{\\max} = \\frac{hc}{\\lambda} - \\phi, \\qquad eV_{\\rm stop} = K_{\\max}", "kind": "key"}
           ]
         },
         { map:1, title:"Part (a): the change",
@@ -1270,8 +1285,9 @@ diff:"Intermediate",
           pose:"write",
           say:"Let us take part a. The photon arrives with 1240 over 400 — three point one nought electron-volts. The exit fee is two point two eight, so the fastest electron keeps the change: nought point eight two e-V. To stop it takes exactly nought point eight two volts of opposing hill — the stopping potential IS K-max, read in volts.",
           board:[
-            {label:"The photon", tex:"E_{\\rm photon} = \\frac{1240}{400} = 3.10\\ \\mathrm{eV}"},
-            {label:"The change", tex:"K_{\\max} = 3.10 - 2.28 = 0.82\\ \\mathrm{eV}\\ \\Rightarrow\\ V_{\\rm stop} = 0.82\\ \\mathrm V", kind:"answer"}
+            {"label": "The photon", "tex": "E_{\\rm photon} = \\frac{1240\\ \\mathrm{eV\\,nm}}{400\\ \\mathrm{nm}} = 3.10\\ \\mathrm{eV}"},
+            {"label": "Subtract the fee", "tex": "K_{\\max} = 3.10 - 2.28 = 0.82\\ \\mathrm{eV}", "kind": "answer"},
+            {"label": "Stopping potential", "tex": "V_{\\rm stop} = \\frac{K_{\\max}}{e} = \\frac{0.82\\ \\mathrm{eV}}{e} = 0.82\\ \\mathrm V", "kind": "answer"}
           ],
           action(c){
        photon(c, 5.2,5.6, 2.1,4.6, {color:PURPLE, n:7, amp:0.12});
@@ -1284,7 +1300,9 @@ diff:"Intermediate",
           pose:"point",
           say:"For part b, the threshold: the photon that can JUST pay the fee, h f equals phi. Lambda-nought equals 1240 over 2.28 — five hundred and forty-four nanometres, green. Sodium ignores everything redder, which is precisely why darkroom safelights were red.",
           board:[
-            {label:"The threshold", tex:"\\lambda_0 = \\frac{hc}{\\phi} = \\frac{1240}{2.28} = 544\\ \\mathrm{nm}\\ \\ (\\text{green; redder light: no electrons})", kind:"answer"}
+            {"label": "Threshold: K_max = 0", "tex": "\\frac{hc}{\\lambda_0} = \\phi \\Rightarrow \\lambda_0 = \\frac{hc}{\\phi}"},
+            {"label": "Substitute", "tex": "\\lambda_0 = \\frac{1240}{2.28} = 544\\ \\mathrm{nm}", "kind": "answer"},
+            {"label": "Meaning", "text": "Green; redder light ejects no electrons."}
           ],
           action(c){
        photon(c, 5.4,3.0, 2.1,2.8, {color:GREEN, n:6, amp:0.12});
@@ -1297,7 +1315,8 @@ diff:"Intermediate",
           pose:"write",
           say:"Part c: triple the intensity. Classically, more intense light should make FASTER electrons. Reality: three times the photons, so three times the CURRENT — but K-max and the stopping potential do not move a millivolt. Each electron is bought by ONE photon; photons do not pool their money.",
           board:[
-            {label:"The signature", text:"3× intensity → 3× photons → 3× current. K_max, V_stop: unchanged. (The anti-classical signature.)", kind:"key"}
+            {"label": "The signature", "text": "3× intensity → 3× photons → 3× current.", "kind": "key"},
+            {"label": "Unchanged", "text": "K_max and V_stop stay the same. (The anti-classical signature.)"}
           ],
           action(c){
        photon(c, 5.7,6.3, 2.5,5.3, {color:PURPLE, n:7, amp:0.12});
@@ -1313,9 +1332,10 @@ diff:"Intermediate",
           pose:"excited",
           say:"Part d: seven hundred nanometre light carries 1240 over 700 — one point seven seven e-V — less than the two point two eight fee. Result: zero electrons, at ANY intensity, forever. One photon cannot make change with another. A negative K-max is not an answer; it is the equation telling you the electron never left.",
           board:[
-            {label:"The refusal", tex:"\\frac{1240}{700} = 1.77\\ \\mathrm{eV} < \\phi = 2.28\\ \\mathrm{eV}\\ \\Rightarrow\\ \\text{no emission, at any intensity}", kind:"answer"},
-            {label:"The moral", text:"Below threshold, brightness buys nothing: one photon, one transaction.", kind:"warn"},
-            {label:"Reusable method", text:"photon energy − φ = K_max → threshold at hc/φ → intensity scales current, never K_max", kind:"answer"}
+            {"label": "700 nm photon", "tex": "E = \\frac{1240}{700} = 1.77\\ \\mathrm{eV}"},
+            {"label": "Compare", "tex": "1.77\\ \\mathrm{eV} < \\phi = 2.28\\ \\mathrm{eV} \\Rightarrow \\text{no emission}", "kind": "answer"},
+            {"label": "The moral", "text": "Below threshold, brightness buys nothing: one photon, one transaction.", "kind": "warn"},
+            {"label": "Reusable method", "text": "photon energy − φ = K_max → threshold at hc/φ → intensity scales current, never K_max", "kind": "answer"}
           ],
           action(c){
        photon(c, 5.2,1.6, 2.1,1.4, {color:RED, n:5, amp:0.12});
@@ -1341,8 +1361,9 @@ diff:"Intermediate",
           pose:"talk",
           say:"Now we do what Millikan did — extract Planck’s constant from a photoelectric dataset — with a student’s two points: one point four eight volts of stopping potential at three hundred nanometres, nought point three three volts at four hundred. Two unknowns, h and phi; two equations. The trick is to make phi disappear.",
           board:[
-            {label:"Given", text:"V₁ = 1.48 V at λ₁ = 300 nm; V₂ = 0.33 V at λ₂ = 400 nm."},
-            {label:"The system", tex:"eV_{\\rm stop} = \\frac{hc}{\\lambda} - \\phi\\ \\ (\\text{two equations, two unknowns})", kind:"key"}
+            {"label": "Given", "text": "V₁ = 1.48 V at λ₁ = 300 nm; V₂ = 0.33 V at λ₂ = 400 nm."},
+            {"label": "Equation 1", "tex": "eV_1 = \\frac{hc}{\\lambda_1} - \\phi"},
+            {"label": "Equation 2", "tex": "eV_2 = \\frac{hc}{\\lambda_2} - \\phi", "kind": "key"}
           ]
         },
         { map:1, title:"Subtract — φ exits",
@@ -1351,8 +1372,9 @@ diff:"Intermediate",
           pose:"write",
           say:"Write Einstein’s equation at each wavelength and SUBTRACT — the work function, identical in both, cancels cleanly. The left side is e times one point one five volts; the right is h c times the difference of inverse wavelengths: one over three hundred minus one over four hundred, which is 8.333 ten-to-the-minus-4 per nanometre.",
           board:[
-            {label:"The subtraction", tex:"e(V_1 - V_2) = hc\\Big(\\frac{1}{\\lambda_1} - \\frac{1}{\\lambda_2}\\Big)", kind:"key", move:"subtract"},
-            {label:"The 1/λ difference", tex:"\\frac{1}{300} - \\frac{1}{400} = \\frac{400-300}{120000} = 8.333\\times10^{-4}\\ \\mathrm{nm^{-1}}"}
+            {"label": "Subtract; φ cancels", "tex": "e(V_1 - V_2) = hc\\Big(\\frac{1}{\\lambda_1} - \\frac{1}{\\lambda_2}\\Big)", "kind": "key"},
+            {"label": "Voltage difference", "tex": "V_1 - V_2 = 1.48 - 0.33 = 1.15\\ \\mathrm V"},
+            {"label": "1/λ difference", "tex": "\\frac{1}{300} - \\frac{1}{400} = \\frac{400 - 300}{120\\,000} = 8.333\\times10^{-4}\\ \\mathrm{nm^{-1}}"}
           ]
         },
         { map:2, title:"Extract h",
@@ -1361,8 +1383,10 @@ diff:"Intermediate",
           pose:"point",
           say:"We solve: h c equals one point one five e-V over 8.333 ten-to-the-minus-4 per nanometre — one thousand three hundred and eighty e-V nanometres. Divide by c — three ten-to-the-17 nanometres per second — and h comes out at 4.6 ten-to-the-minus-15 e-V seconds. True value: 4.14. Eleven per cent high — honest work for two data points.",
           board:[
-            {label:"hc", tex:"hc = \\frac{1.15\\ \\mathrm{eV}}{8.333\\times10^{-4}\\ \\mathrm{nm^{-1}}} = 1380\\ \\mathrm{eV\\,nm}", kind:"answer"},
-            {label:"h", tex:"h = \\frac{1380}{3.00\\times10^{17}\\ \\mathrm{nm/s}} = 4.6\\times10^{-15}\\ \\mathrm{eV\\,s}\\ \\ (\\text{true: } 4.14;\\ +11\\%)", kind:"answer"}
+            {"label": "Solve for hc", "tex": "hc = \\frac{e(V_1 - V_2)}{1/\\lambda_1 - 1/\\lambda_2} = \\frac{1.15\\ \\mathrm{eV}}{8.333\\times10^{-4}\\ \\mathrm{nm^{-1}}}"},
+            {"label": "Result", "tex": "hc = 1380\\ \\mathrm{eV\\,nm}", "kind": "answer"},
+            {"label": "Divide by c", "tex": "h = \\frac{1380\\ \\mathrm{eV\\,nm}}{3.00\\times10^{17}\\ \\mathrm{nm/s}} = 4.6\\times10^{-15}\\ \\mathrm{eV\\,s}", "kind": "answer"},
+            {"label": "Compare", "tex": "\\frac{4.6}{4.14} = 1.11\\ \\ (\\text{11\\% high})", "kind": "note"}
           ],
           action(c){
        el('circle',{cx:c.M.X(400/300),cy:c.M.Y(1.48),r:6,fill:RED},c.svg);
@@ -1377,7 +1401,10 @@ diff:"Intermediate",
           pose:"write",
           say:"With h c in hand, the work function returns from either point: 1380 over 300 minus one point four eight — three point one two electron-volts. The intercept of the line, wearing units. Slope and intercept, the two coefficients of a straight line, here carry two constants of nature between them — h on the slope, phi on the intercept. Rarely has y equals m x plus b held such distinguished cargo.",
           board:[
-            {label:"φ", tex:"\\phi = \\frac{hc}{\\lambda_1} - eV_1 = \\frac{1380}{300} - 1.48 = 3.12\\ \\mathrm{eV}", kind:"answer"}
+            {"label": "From equation 1", "tex": "\\phi = \\frac{hc}{\\lambda_1} - eV_1"},
+            {"label": "Substitute", "tex": "\\phi = \\frac{1380}{300} - 1.48 = 4.60 - 1.48"},
+            {"label": "Result", "tex": "\\phi = 3.12\\ \\mathrm{eV}", "kind": "answer"},
+            {"label": "Check with 2", "tex": "\\frac{1380}{400} - 3.12 = 3.45 - 3.12 = 0.33\\ \\mathrm V\\ \\checkmark", "kind": "key"}
           ],
           action(c){
        el('circle',{cx:c.M.X(0.904),cy:c.M.Y(0),r:5.5,fill:GREEN},c.svg);
@@ -1390,8 +1417,8 @@ diff:"Intermediate",
           pose:"excited",
           say:"The history is delicious: Millikan ran precisely this analysis — more points, a decade of care, metal surfaces shaved in vacuum — hoping to REFUTE Einstein’s photon. He confirmed the slope h to better than one per cent, and the Nobel committee thanked them both. Data outvotes preference; that is rather the point of physics.",
           board:[
-            {label:"The verdict", text:"Millikan set out to refute the photon; his own slope said otherwise. Data outvotes preference.", kind:"key"},
-            {label:"Reusable method", text:"two stopping potentials → subtract to kill φ → slope gives h → back-substitute for φ", kind:"answer"}
+            {"label": "The verdict", "text": "Millikan set out to refute the photon; his own slope said otherwise. Data outvotes preference.", "kind": "key"},
+            {"label": "Reusable method", "text": "two stopping potentials → subtract to kill φ → slope gives h → back-substitute for φ", "kind": "answer"}
           ]
         },
       ]
@@ -1415,8 +1442,8 @@ diff:"Challenging",
           pose:"talk",
           say:"The billiards of light, derived honestly. A photon of wavelength lambda strikes a stationary electron; the photon leaves at angle theta with new wavelength lambda-prime; the electron recoils. Conservation of relativistic energy AND momentum — the photon carrying E equals h c over lambda and p equals h over lambda — will hand us the shift.",
           board:[
-            {label:"Energy ledger", tex:"\\text{energy: } \\frac{hc}{\\lambda} + m_ec^2 = \\frac{hc}{\\lambda^{\\prime}} + E_e", kind:"key"},
-            {label:"Momentum ledger", tex:"\\text{momentum: } \\vec p_\\gamma = \\vec p_\\gamma{}^{\\prime} + \\vec p_e", kind:"key"}
+            {"label": "Energy ledger", "tex": "\\frac{hc}{\\lambda} + m_ec^2 = \\frac{hc}{\\lambda'} + E_e", "kind": "key"},
+            {"label": "Momentum ledger", "tex": "\\vec p_\\gamma = \\vec p_\\gamma{}' + \\vec p_e", "kind": "key"}
           ],
           action(c){
        photon(c, 0.4,0, 4.7,0, {color:GOLD, n:8, amp:0.20, label:'λ', fs:13});
@@ -1431,8 +1458,9 @@ diff:"Challenging",
           pose:"write",
           say:"Step one: isolate the electron’s momentum. From the vector equation, p-e is p-gamma minus p-gamma-prime; dot it with itself. Out comes the law of cosines: p-e squared equals h squared over lambda squared, plus h squared over lambda-prime squared, minus two h squared cosine theta over lambda lambda-prime. Note the angle arriving through the dot product — the geometry is doing the physics.",
           board:[
-            {label:"The triangle", tex:"p_e^2 = p_\\gamma^2 + p_\\gamma^{\\prime 2} - 2p_\\gamma p_\\gamma^{\\prime}\\cos\\theta", kind:"key"},
-            {label:"In wavelengths", tex:"p_e^2 = \\frac{h^2}{\\lambda^2} + \\frac{h^2}{\\lambda^{\\prime 2}} - \\frac{2h^2\\cos\\theta}{\\lambda\\lambda^{\\prime}}"}
+            {"label": "Solve for p_e", "tex": "\\vec p_e = \\vec p_\\gamma - \\vec p_\\gamma{}'"},
+            {"label": "Square (cosines)", "tex": "p_e^2 = p_\\gamma^2 + p_\\gamma'^2 - 2p_\\gamma p_\\gamma'\\cos\\theta"},
+            {"label": "Use p = h/λ", "tex": "p_e^2 = \\frac{h^2}{\\lambda^2} + \\frac{h^2}{\\lambda'^2} - \\frac{2h^2\\cos\\theta}{\\lambda\\lambda'}", "kind": "key"}
           ]
         },
         { map:2, title:"Step 2: the energy route",
@@ -1441,8 +1469,11 @@ diff:"Challenging",
           pose:"point",
           say:"Step two: the electron’s energy. From energy conservation, E-e is m-e c squared plus h c times one over lambda minus one over lambda-prime. Feed that into the invariant triangle — E-e squared equals p-e c squared plus m-e c squared, squared. Expand the left side; the rest-energy squares cancel on sight, leaving the cross term and the h-squared term equal to c squared p-e squared.",
           board:[
-            {label:"The energy side", tex:"E_e = m_ec^2 + hc\\Big(\\tfrac{1}{\\lambda} - \\tfrac{1}{\\lambda^{\\prime}}\\Big), \\qquad E_e^2 = (p_ec)^2 + (m_ec^2)^2"},
-            {label:"Expanded", tex:"2m_ec^3h\\Big(\\tfrac{1}{\\lambda}-\\tfrac{1}{\\lambda^{\\prime}}\\Big) + h^2c^2\\Big(\\tfrac{1}{\\lambda}-\\tfrac{1}{\\lambda^{\\prime}}\\Big)^2 = c^2p_e^2"}
+            {"label": "Shorthand", "tex": "D = \\frac{1}{\\lambda} - \\frac{1}{\\lambda'}"},
+            {"label": "Electron energy", "tex": "E_e = m_ec^2 + hcD"},
+            {"label": "Square", "tex": "E_e^2 = m_e^2c^4 + 2m_ec^3hD + h^2c^2D^2"},
+            {"label": "Use E_e² = (p_ec)² + (m_ec²)²", "tex": "c^2p_e^2 = 2m_ec^3hD + h^2c^2D^2"},
+            {"label": "Expand D²", "tex": "h^2D^2 = \\frac{h^2}{\\lambda^2} + \\frac{h^2}{\\lambda'^2} - \\frac{2h^2}{\\lambda\\lambda'}"}
           ]
         },
         { map:3, title:"Step 3: set them against each other",
@@ -1451,8 +1482,10 @@ diff:"Challenging",
           pose:"write",
           say:"Step three: set the two expressions for p-e squared against each other, expanding the squared bracket as one over lambda squared plus one over lambda-prime squared minus two over lambda lambda-prime. The pure squares cancel identically — watch them go — leaving the cross terms alone: two m-e c cubed h times lambda-prime minus lambda over lambda lambda-prime, equals two h squared c squared over lambda lambda-prime, times one minus cosine theta. Cancel the common factor of two c squared over lambda lambda-prime, and the Compton formula stands.",
           board:[
-            {label:"The collision of expressions", tex:"2m_ec^3h\\,\\frac{\\lambda^{\\prime}-\\lambda}{\\lambda\\lambda^{\\prime}} = \\frac{2h^2c^2}{\\lambda\\lambda^{\\prime}}(1-\\cos\\theta)"},
-            {label:"The boxed law", tex:"\\boxed{\\ \\lambda^{\\prime} - \\lambda = \\frac{h}{m_ec}(1-\\cos\\theta)\\ }", kind:"answer"}
+            {"label": "Equate p_e²; squares cancel", "tex": "2m_echD - \\frac{2h^2}{\\lambda\\lambda'} = -\\frac{2h^2\\cos\\theta}{\\lambda\\lambda'}"},
+            {"label": "Write D", "tex": "D = \\frac{\\lambda' - \\lambda}{\\lambda\\lambda'}"},
+            {"label": "Multiply by λλ′/2", "tex": "m_ech(\\lambda' - \\lambda) = h^2(1 - \\cos\\theta)"},
+            {"label": "The boxed law", "tex": "\\lambda' - \\lambda = \\frac{h}{m_ec}(1 - \\cos\\theta)", "kind": "answer"}
           ]
         },
         { map:4, title:"Compton's own numbers",
@@ -1461,9 +1494,11 @@ diff:"Challenging",
           pose:"excited",
           say:"The numbers Compton measured in 1923: molybdenum X-rays, lambda 0.0711 nanometres, detector at ninety degrees, where one minus cosine theta is exactly one. The shift equals the Compton wavelength itself: 2.43 ten-to-the-minus-3 nanometres, so lambda-prime is 0.0735 — a three point four per cent shift, plainly visible in his spectrometer. Note what the formula insists: the shift is an ABSOLUTE length, independent of lambda — on visible light the same shift would be one part in a million, invisible. Light carries momentum in packets, and the packets play billiards.",
           board:[
-            {label:"At ninety degrees", tex:"\\theta = 90^\\circ:\\ \\Delta\\lambda = \\frac{h}{m_ec} = 2.43\\times10^{-3}\\ \\mathrm{nm}", kind:"answer"},
-            {label:"History confirms", tex:"\\lambda^{\\prime} = 0.0711 + 0.0024 = 0.0735\\ \\mathrm{nm}\\ \\ (3.4\\%\\ \\text{shift})\\ \\checkmark", kind:"key"},
-            {label:"Reusable method", text:"cosines for momentum → invariant for energy → equate p_e² twice → the shift falls out", kind:"answer"}
+            {"label": "Compton wavelength", "tex": "\\frac{h}{m_ec} = \\frac{6.626\\times10^{-34}}{(9.11\\times10^{-31})(3.00\\times10^{8})} = 2.43\\times10^{-12}\\ \\mathrm m"},
+            {"label": "At 90°, cos θ = 0", "tex": "\\Delta\\lambda = \\frac{h}{m_ec}(1 - 0) = 2.43\\times10^{-3}\\ \\mathrm{nm}", "kind": "answer"},
+            {"label": "New wavelength", "tex": "\\lambda' = 0.0711 + 0.0024 = 0.0735\\ \\mathrm{nm}", "kind": "key"},
+            {"label": "Fraction", "tex": "\\frac{0.00243}{0.0711} = 3.4\\%\\ \\text{shift}\\ \\checkmark"},
+            {"label": "Reusable method", "text": "cosines for momentum → invariant for energy → equate p_e² twice → the shift falls out", "kind": "answer"}
           ]
         },
       ]
@@ -1483,8 +1518,8 @@ diff:"Intermediate",
           pose:"talk",
           say:"De Broglie’s equation is thirty orders of magnitude wide, and we shall walk its full span: a laboratory electron, a thermal neutron, and a baseball in flight. The recipe never changes — find the momentum first, then divide it into h. Thirty orders of magnitude under one formula — no other equation in this course stretches so far without alteration, and it will not so much as change its punctuation along the way.",
           board:[
-            {label:"The law", tex:"\\lambda = \\frac{h}{p}", kind:"key"},
-            {label:"The three clients", text:"(a) e⁻ through 100 V. (b) neutron, K = 0.0253 eV, mc² = 940 MeV. (c) baseball, 0.145 kg at 40 m/s."}
+            {"label": "The law", "tex": "\\lambda = \\frac{h}{p}", "kind": "key"},
+            {"label": "The three clients", "text": "(a) e⁻ through 100 V. (b) neutron, K = 0.0253 eV, mc² = 940 MeV. (c) baseball, 0.145 kg at 40 m/s."}
           ]
         },
         { map:1, title:"Part (a): the electron",
@@ -1493,7 +1528,10 @@ diff:"Intermediate",
           pose:"write",
           say:"For part a, the electron: the shortcut formula gives lambda equals 1.226 over root one hundred — nought point one two three nanometres. That is ATOMIC spacing — which is why electron beams diffract off crystals as if they were gratings, and why electron microscopes outresolve light a thousandfold. The accident that lab voltages give atomic wavelengths built modern materials science.",
           board:[
-            {label:"The electron", tex:"\\lambda = \\frac{1.226\\ \\mathrm{nm}}{\\sqrt{100}} = 0.123\\ \\mathrm{nm}\\ \\ (\\text{atomic spacing!})", kind:"answer"}
+            {"label": "Momentum", "tex": "p = \\sqrt{2meV}"},
+            {"label": "Shortcut", "tex": "\\lambda = \\frac{h}{\\sqrt{2meV}} = \\frac{1.226\\ \\mathrm{nm}}{\\sqrt V}"},
+            {"label": "Substitute", "tex": "\\lambda = \\frac{1.226}{\\sqrt{100}} = \\frac{1.226}{10} = 0.123\\ \\mathrm{nm}", "kind": "answer"},
+            {"label": "Meaning", "text": "Atomic spacing!"}
           ],
           action(c){
        const {M}=c;
@@ -1509,8 +1547,9 @@ diff:"Intermediate",
           pose:"point",
           say:"For part b, the neutron — nonrelativistic, so use p c equals root of two m c squared K: root of two times nine hundred and forty million times 0.0253 — six thousand nine hundred electron-volts. Then lambda is h c over p c: 1240 over 6900 — nought point one eight nanometres. Also crystal-sized! Thermal neutrons are premier probes of matter — and unlike X-rays, they see nuclei and magnetic order.",
           board:[
-            {label:"The momentum", tex:"pc = \\sqrt{2(mc^2)K} = \\sqrt{2(940\\times10^{6})(0.0253)} = 6.90\\times10^{3}\\ \\mathrm{eV}"},
-            {label:"The neutron", tex:"\\lambda = \\frac{hc}{pc} = \\frac{1240}{6900} = 0.180\\ \\mathrm{nm}", kind:"answer"}
+            {"label": "Momentum in eV", "tex": "pc = \\sqrt{2(mc^2)K}"},
+            {"label": "Substitute", "tex": "pc = \\sqrt{2(940\\times10^{6})(0.0253)} = \\sqrt{4.76\\times10^{7}} = 6.90\\times10^{3}\\ \\mathrm{eV}"},
+            {"label": "The neutron", "tex": "\\lambda = \\frac{hc}{pc} = \\frac{1240\\ \\mathrm{eV\\,nm}}{6900\\ \\mathrm{eV}} = 0.180\\ \\mathrm{nm}", "kind": "answer"}
           ]
         },
         { map:3, title:"Part (c): the baseball",
@@ -1519,8 +1558,9 @@ diff:"Intermediate",
           pose:"write",
           say:"For part c, the baseball: p equals 0.145 times forty — five point eight kilogram metres per second, honest classical momentum. Lambda: h over p — 1.14 ten-to-the-minus-34 metres. Ten-to-the-19 times SMALLER than a proton. A baseball diffracting through a doorway would require the universe’s patience many times over.",
           board:[
-            {label:"The momentum", tex:"p = (0.145)(40.0) = 5.80\\ \\mathrm{kg\\,m/s}"},
-            {label:"The baseball", tex:"\\lambda = \\frac{6.626\\times10^{-34}}{5.80} = 1.14\\times10^{-34}\\ \\mathrm m\\ \\ (10^{19}\\times\\text{ smaller than a proton})", kind:"answer"}
+            {"label": "Momentum", "tex": "p = mv = (0.145)(40.0) = 5.80\\ \\mathrm{kg\\,m/s}"},
+            {"label": "The baseball", "tex": "\\lambda = \\frac{6.626\\times10^{-34}}{5.80} = 1.14\\times10^{-34}\\ \\mathrm m", "kind": "answer"},
+            {"label": "Vs a proton", "tex": "\\frac{10^{-15}}{10^{-34}} \\sim 10^{19}\\ \\text{times smaller}", "kind": "note"}
           ]
         },
         { map:4, title:"The engraved moral",
@@ -1529,8 +1569,8 @@ diff:"Intermediate",
           pose:"excited",
           say:"The moral, worth engraving: quantum waves rule where h over p RIVALS the geometry. For electrons and neutrons in crystals, the match is perfect and diffraction blazes. For baseballs and doorways, the mismatch is thirty-four orders of magnitude, and Newtonian mechanics reigns undisturbed. The quantum never switched off; it simply became invisible at our scale.",
           board:[
-            {label:"The moral", text:"Quantum where λ = h/p ~ the geometry; classical where λ is absurdly small. Same law throughout.", kind:"key"},
-            {label:"Reusable method", text:"λ = h/p for everything → compare λ with the geometry → that ratio IS the quantum/classical border", kind:"answer"}
+            {"label": "The moral", "text": "Quantum where λ = h/p ~ the geometry; classical where λ is absurdly small. Same law throughout.", "kind": "key"},
+            {"label": "Reusable method", "text": "λ = h/p for everything → compare λ with the geometry → that ratio IS the quantum/classical border", "kind": "answer"}
           ]
         },
       ]
@@ -1554,8 +1594,8 @@ diff:"Challenging",
           pose:"talk",
           say:"A piece of history, settled by the uncertainty principle used as a weapon. Before the neutron’s discovery in 1932, nuclei were imagined to CONTAIN electrons — beta decay spits them out, so surely they lived inside? Let us cage an electron in a nucleus, ten-to-the-minus-14 metres across, and see what quantum mechanics charges for the accommodation.",
           board:[
-            {label:"The hypothesis", text:"Hypothesis: an electron confined to Δx = 1.0×10⁻¹⁴ m. What must its energy be?"},
-            {label:"The weapon", tex:"\\Delta x\\,\\Delta p \\ge \\frac{\\hbar}{2}", kind:"key"}
+            {"label": "The hypothesis", "text": "Hypothesis: an electron confined to Δx = 1.0×10⁻¹⁴ m. What must its energy be?"},
+            {"label": "The weapon", "tex": "\\Delta x\\,\\Delta p \\ge \\frac{\\hbar}{2}", "kind": "key"}
           ]
         },
         { map:1, title:"Confinement builds momentum",
@@ -1564,7 +1604,9 @@ diff:"Challenging",
           pose:"write",
           say:"Confinement BUILDS momentum: delta-p is at least h-bar over two delta-x — 1.055 ten-to-the-minus-34 over two times ten-to-the-minus-14 — five point three ten-to-the-minus-21 kilogram metres per second. This is not measurement clumsiness; a wave squeezed into a small box is BUILT from a wide spread of momenta. Fourier, not fumbling.",
           board:[
-            {label:"The minimum momentum", tex:"\\Delta p \\ge \\frac{\\hbar}{2\\Delta x} = \\frac{1.055\\times10^{-34}}{2(1.0\\times10^{-14})} = 5.3\\times10^{-21}\\ \\mathrm{kg\\,m/s}", kind:"key"}
+            {"label": "Solve for Δp", "tex": "\\Delta p \\ge \\frac{\\hbar}{2\\Delta x}"},
+            {"label": "Substitute", "tex": "\\Delta p \\ge \\frac{1.055\\times10^{-34}}{2(1.0\\times10^{-14})}"},
+            {"label": "Result", "tex": "\\Delta p \\ge 5.3\\times10^{-21}\\ \\mathrm{kg\\,m/s}", "kind": "key"}
           ],
           action(c){
        plotCurve(c, t=>[1.5+2.2*t, 4.0+0.9*Math.sin(Math.PI*t)*Math.sin(2*Math.PI*6*t)], 0, 1, {color:PURPLE, w:2.5, dur:900});
@@ -1577,7 +1619,9 @@ diff:"Challenging",
           pose:"point",
           say:"Convert to energy currency: p c equals 5.3 ten-to-the-minus-21 times three ten-to-the-8 — 1.6 ten-to-the-minus-12 joules, which is nine point nine M-e-V. Compare the electron’s rest energy: barely half an M-e-V. The caged electron is violently relativistic, so we must use the full invariant triangle, not one half m v squared.",
           board:[
-            {label:"The comparison", tex:"pc = (5.3\\times10^{-21})(3.0\\times10^{8}) = 1.6\\times10^{-12}\\ \\mathrm J = 9.9\\ \\mathrm{MeV} \\gg m_ec^2 = 0.511\\ \\mathrm{MeV}", kind:"key"}
+            {"label": "Times c", "tex": "pc = (5.3\\times10^{-21})(3.0\\times10^{8}) = 1.6\\times10^{-12}\\ \\mathrm J"},
+            {"label": "To MeV", "tex": "pc = \\frac{1.6\\times10^{-12}}{1.602\\times10^{-13}} = 9.9\\ \\mathrm{MeV}"},
+            {"label": "Compare", "tex": "9.9\\ \\mathrm{MeV} \\gg m_ec^2 = 0.511\\ \\mathrm{MeV}:\\ \\text{relativistic}", "kind": "key"}
           ],
           action(c){
        const {M}=c;                              /* to-scale bars: 1 MeV = 0.5 units */
@@ -1595,8 +1639,9 @@ diff:"Challenging",
           pose:"write",
           say:"The triangle: E equals root of nine point nine squared plus 0.511 squared — essentially nine point nine M-e-V, nearly all of it kinetic: about nine point four M-e-V of rattling. Now the confrontation with data: beta electrons emerge with only a FEW M-e-V, and no known nuclear force could restrain a ten-M-e-V electron in the first place.",
           board:[
-            {label:"The energy", tex:"E = \\sqrt{(9.9)^2 + (0.511)^2} \\approx 9.9\\ \\mathrm{MeV}\\ \\Rightarrow\\ K \\approx 9.4\\ \\mathrm{MeV}", kind:"answer"},
-            {label:"The contradiction", text:"Beta electrons: a few MeV. Nothing could cage a 10 MeV electron. Contradiction.", kind:"warn"}
+            {"label": "Energy triangle", "tex": "E = \\sqrt{(9.9)^2 + (0.511)^2} = \\sqrt{98.0 + 0.26} = 9.9\\ \\mathrm{MeV}"},
+            {"label": "Kinetic", "tex": "K = E - m_ec^2 = 9.9 - 0.5 = 9.4\\ \\mathrm{MeV}", "kind": "answer"},
+            {"label": "The contradiction", "text": "Beta electrons: a few MeV. Nothing could cage a 10 MeV electron. Contradiction.", "kind": "warn"}
           ]
         },
         { map:4, title:"The historically decisive verdict",
@@ -1605,9 +1650,9 @@ diff:"Challenging",
           pose:"excited",
           say:"Verdict, historically decisive: nuclei contain NO electrons. The beta electron is CREATED at the instant of decay — a story Tutorial 14 completes. Savour the style of argument: the uncertainty principle used not as a lament about measurement, but as a VETO on a proposed model. Quantum mechanics does not merely describe nature; it legislates what nature may contain.",
           board:[
-            {text:"Conclusion: the electron is born in beta decay, not stored beforehand. Uncertainty as a veto."},
-            {tex:"\\text{The estimate that emptied the nucleus of electrons}\\ \\checkmark"},
-            {label:"Reusable method", text:"Δp from confinement → pc in MeV → triangle for K → compare with experiment → hypotheses die by arithmetic", kind:"answer"}
+            {"label": "Conclusion", "text": "The electron is born in beta decay, not stored beforehand. Uncertainty as a veto."},
+            {"label": "Verdict", "tex": "\\text{The estimate that emptied the nucleus of electrons}\\ \\checkmark"},
+            {"label": "Reusable method", "text": "Δp from confinement → pc in MeV → triangle for K → compare with experiment → hypotheses die by arithmetic", "kind": "answer"}
           ],
           action(c){
        arrow(c, 3.6,4.7, 6.6,6.2, {color:RED, w:2.5});
@@ -1636,30 +1681,33 @@ diff:"Challenging",
       think:"E = hf = hc/λ — what tidy value does hc take in eV·nm?",
       say:"Quantum optics begins with a currency change: light arrives in indivisible coins of energy h f — equivalently h c over lambda. Memorise the exchange rate in the working units: h c is twelve hundred forty electron-volt nanometres. One division then prices any photon in the spectrum, and we shall use it a dozen times before this tutorial ends.",
       board:[
-        {label:"The shortcut", tex:"E = \\frac{hc}{\\lambda} = \\frac{1240\\ \\text{eV·nm}}{\\lambda\\ \\text{(nm)}}", kind:"key"}
-      ]
+            {"label": "Photon energy", "tex": "E = hf = \\frac{hc}{\\lambda}"},
+            {"label": "The shortcut", "tex": "E = \\frac{1240\\ \\text{eV·nm}}{\\lambda\\ \\text{(nm)}}", "kind": "key"}
+          ]
     },
     { map:1, title:"(a) A green coin", pose:"write",
       think:"1240/500 — compare with a chemical bond.",
       say:"Green light: twelve forty over five hundred — two point four eight electron-volts. Set that beside chemistry: typical bonds cost one to five e V. Visible photons are exactly the right coin to pay for molecular transactions — which is why light runs photosynthesis, triggers your retina, and slowly bleaches the curtains.",
       board:[
-        {label:"(a) Green", tex:"E = \\frac{1240}{500} = 2.48\\ \\text{eV — the chemistry scale}", kind:"answer"}
-      ]
+            {"label": "Substitute", "tex": "E = \\frac{1240}{500} = 2.48\\ \\text{eV}", "kind": "answer"},
+            {"label": "Scale", "text": "The chemistry scale."}
+          ]
     },
     { map:2, title:"(b) An X-ray coin", pose:"write",
       think:"1240/0.100 — three orders of magnitude up.",
       say:"X-rays at a tenth of a nanometre: twelve thousand four hundred e V. One such coin outbids any chemical bond five-thousandfold — it rips inner electrons from atoms and shatters whatever molecule it meets. Same equation, same light, utterly different physics, purely because lambda shrank.",
       board:[
-        {label:"(b) X-ray", tex:"E = \\frac{1240}{0.100} = 12.4\\ \\text{keV — ionizing}", kind:"answer"}
-      ]
+            {"label": "Substitute", "tex": "E = \\frac{1240}{0.100} = 12\\,400\\ \\text{eV} = 12.4\\ \\text{keV}", "kind": "answer"},
+            {"label": "Scale", "text": "Ionizing."}
+          ]
     },
     { map:3, title:"Audit: the burn is in the coin, not the beam", pose:"think",
       think:"A bright red laser vs a dim X-ray source — which damages DNA, and why?",
       say:"The audit explains a safety poster. A powerful red laser delivers torrents of two-e V coins — it can heat you, but no single coin can ionize a molecule. A feeble X-ray source delivers few coins, each worth kilovolts — every single one can break DNA. Damage of the ionizing kind is priced per photon, not per watt: the difference between a suntan and a radiation burn is denomination, not amount. Reusable method: twelve forty over lambda in nanometres gives e V instantly; compare the coin to the bond it must pay for, and you know the photochemistry before any further calculation.",
       board:[
-        {label:"The rule", tex:"\\text{ionization: per-photon energy decides, not intensity}", kind:"warn"},
-        {label:"Reusable method", text:"E(eV) = 1240/λ(nm). Benchmark: bonds ~ eV, ionization ≳ 10 eV, X-rays ~ keV.", kind:"answer"}
-      ]
+            {"label": "The rule", "tex": "\\text{ionization: per-photon energy decides, not intensity}", "kind": "warn"},
+            {"label": "Reusable method", "text": "E(eV) = 1240/λ(nm). Benchmark: bonds ~ eV, ionization ≳ 10 eV, X-rays ~ keV.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -1684,23 +1732,25 @@ diff:"Challenging",
       think:"1240/633 in eV, then joules for the division ahead.",
       say:"First, one photon's worth: twelve forty over six thirty-three — one point nine six e V, or three point one four times ten to the minus nineteen joules. A pitiful sum per coin; the laser's trick is volume.",
       board:[
-        {label:"Per photon", tex:"E = \\frac{1240}{633} = 1.96\\ \\text{eV} = 3.14\\times10^{-19}\\ \\text{J}", kind:"answer"}
-      ]
+            {"label": "In eV", "tex": "E = \\frac{1240}{633} = 1.96\\ \\text{eV}"},
+            {"label": "In joules", "tex": "E = (1.96)(1.602\\times10^{-19}) = 3.14\\times10^{-19}\\ \\text{J}", "kind": "answer"}
+          ]
     },
     { map:1, title:"Divide the payroll", pose:"write",
       think:"10 mW = 10⁻² J/s over 3.14×10⁻¹⁹ J each.",
       say:"The laser disburses ten millijoules per second. Divide by the coin: three point two times ten to the sixteen photons per second — thirty-two quadrillion, from a keychain toy. At such counts the stream is indistinguishable from a smooth classical wave, as a river is indistinguishable from its molecules.",
       board:[
-        {label:"Rate", tex:"N = \\frac{P}{E} = \\frac{10.0\\times10^{-3}}{3.14\\times10^{-19}} = 3.2\\times10^{16}\\ \\text{s}^{-1}", kind:"answer"}
-      ]
+            {"label": "Rate", "tex": "N = \\frac{P}{E} = \\frac{10.0\\times10^{-3}\\ \\mathrm{J/s}}{3.14\\times10^{-19}\\ \\mathrm J}"},
+            {"label": "Result", "tex": "N = 3.2\\times10^{16}\\ \\text{s}^{-1}", "kind": "answer"}
+          ]
     },
     { map:2, title:"Audit: where the graininess surfaces", pose:"think",
       think:"Cut the power until clicks separate — and how close is your own eye?",
       say:"The audit asks when the smoothness breaks. Attenuate to nanowatts and the rate falls to billions — still a blur; to attogales near single-photon detectors, and individual clicks separate, each an indivisible quantum arriving whole or not at all. Astonishingly, your own dark-adapted eye sits near this frontier: rod cells respond to single photons, and a few dozen together cross the threshold of conscious sight — you have nearly seen quanta all your life. Reusable method: rate equals power over h c by lambda; enormous counts justify the classical wave, and the quantum ledger reopens whenever the count per detector per response time approaches one.",
       board:[
-        {label:"The frontier", tex:"\\text{quantum graininess when } N\\,\\tau_{\\text{detector}} \\sim 1", kind:"key"},
-        {label:"Reusable method", text:"N = P λ/hc. Classical wave = shorthand for 10¹⁶ coins/s; the eye clicks at dozens.", kind:"answer"}
-      ]
+            {"label": "The frontier", "tex": "\\text{quantum graininess when } N\\,\\tau_{\\text{detector}} \\sim 1", "kind": "key"},
+            {"label": "Reusable method", "text": "N = P λ/hc. Classical wave = shorthand for 10¹⁶ coins/s; the eye clicks at dozens.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -1724,30 +1774,33 @@ diff:"Challenging",
       think:"If light waves carry momentum h/λ, what should things with momentum carry?",
       say:"De Broglie's 1924 thesis ran one syllogism with outrageous nerve: light waves turned out to carry particle momentum h over lambda — so matter particles should carry wave wavelength h over p. Every object that moves, waves. The formula draws no line between electrons and baseballs; only the numbers will.",
       board:[
-        {label:"Matter waves", tex:"\\lambda = \\frac{h}{p} = \\frac{h}{mv}", kind:"key"}
-      ]
+            {"label": "Matter waves", "tex": "\\lambda = \\frac{h}{p} = \\frac{h}{mv}", "kind": "key"}
+          ]
     },
     { map:1, title:"(a) The electron", pose:"write",
       think:"h over (9.11×10⁻³¹ × 10⁶) — compare with atomic spacing.",
       say:"The electron: Planck's constant over its tiny momentum — zero point seven three nanometres. Hold that against the spacing of atoms in a crystal, a few tenths of a nanometre: comparable! Send such electrons at a crystal lattice and they must diffract like X-rays — a prediction so clean it begged for the experiment, which is coming two examples hence.",
       board:[
-        {label:"(a) Electron", tex:"\\lambda = \\frac{6.626\\times10^{-34}}{(9.11\\times10^{-31})(10^{6})} = 0.727\\ \\text{nm — atomic scale}", kind:"answer"}
-      ]
+            {"label": "Momentum", "tex": "p = (9.11\\times10^{-31})(1.00\\times10^{6}) = 9.11\\times10^{-25}\\ \\mathrm{kg\\,m/s}"},
+            {"label": "Wavelength", "tex": "\\lambda = \\frac{6.626\\times10^{-34}}{9.11\\times10^{-25}} = 7.27\\times10^{-10}\\ \\mathrm m"},
+            {"label": "Result", "tex": "\\lambda = 0.727\\ \\text{nm — atomic scale}", "kind": "answer"}
+          ]
     },
     { map:2, title:"(b) The baseball", pose:"write",
       think:"h over (0.145 × 40) — prepare for an absurd exponent.",
       say:"The baseball: same formula, macroscopic momentum — ten to the minus thirty-four metres. Twenty orders of magnitude below a nucleus; no slit, no crystal, no instrument in physical possibility could reveal it. The wave exists in the formalism and vanishes in practice: h is simply too small a constant for kilograms to notice.",
       board:[
-        {label:"(b) Baseball", tex:"\\lambda = \\frac{6.626\\times10^{-34}}{(0.145)(40.0)} = 1.1\\times10^{-34}\\ \\text{m}", kind:"answer"}
-      ]
+            {"label": "Momentum", "tex": "p = (0.145)(40.0) = 5.80\\ \\mathrm{kg\\,m/s}"},
+            {"label": "Wavelength", "tex": "\\lambda = \\frac{6.626\\times10^{-34}}{5.80} = 1.1\\times10^{-34}\\ \\text{m}", "kind": "answer"}
+          ]
     },
     { map:3, title:"Audit: the doorway argument, replayed", pose:"think",
       think:"Recall λ/a from diffraction — apply it to the pitch.",
       say:"The audit closes a loop across two tutorials. Recall the doorway: waves spread when lambda rivals the aperture, and travel as rays when lambda over a is negligible. The baseball's lambda over any aperture is ten to the minus thirty-four-ish — the most ray-like ray in the universe; pitches fly straight for precisely the reason light crosses a room straight. Classical mechanics is matter-wave optics in the lambda-to-zero limit, just as ray optics was light-wave optics in the same limit. One principle, now governing everything that exists. Reusable method: lambda equals h over m v; compare it with the obstacle scale — comparable means quantum interference ahead, negligible means Newton is safe.",
       board:[
-        {label:"The limit", tex:"\\frac{\\lambda}{a} \\to 0:\\ \\text{classical mechanics = geometric optics of matter}", kind:"key"},
-        {label:"Reusable method", text:"λ = h/p, then the λ/a test from diffraction decides quantum vs classical. h's smallness hides the waves.", kind:"answer"}
-      ]
+            {"label": "The limit", "tex": "\\frac{\\lambda}{a} \\to 0:\\ \\text{classical mechanics = geometric optics of matter}", "kind": "key"},
+            {"label": "Reusable method", "text": "λ = h/p, then the λ/a test from diffraction decides quantum vs classical. h's smallness hides the waves.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -1770,31 +1823,33 @@ diff:"Challenging",
       think:"One photon spends itself on one electron: entry fee φ, change K_max.",
       say:"Einstein read the photoelectric effect as a strictly private transaction: one photon delivers its whole energy to one electron. The metal charges an exit fee — the work function phi — and whatever remains leaves as the electron's kinetic energy. No pooling of photons, no installment plans: each coin pays alone or not at all.",
       board:[
-        {label:"Photoelectric equation", tex:"K_{\\max} = \\frac{hc}{\\lambda} - \\phi", kind:"key"}
-      ]
+            {"label": "Photoelectric equation", "tex": "K_{\\max} = \\frac{hc}{\\lambda} - \\phi", "kind": "key"}
+          ]
     },
     { map:1, title:"Pay the fee, pocket the change", pose:"write",
       think:"1240/250 = 4.96 eV against φ = 4.30 — then V_s from K_max.",
       say:"Our ultraviolet coin: twelve forty over two fifty — four point nine six e V. Minus zinc's fee of four point three zero: sixty-six hundredths of an e V of change. The stopping potential — the counter-voltage that just halts the fastest electrons — is numerically the same: zero point six six volts. Electron-volts and volts pair off through the electron's own charge.",
       board:[
-        {label:"Kinetic energy", tex:"K_{\\max} = 4.96 - 4.30 = 0.66\\ \\text{eV}", kind:"answer"},
-        {label:"Stopping potential", tex:"V_s = \\frac{K_{\\max}}{e} = 0.66\\ \\text{V}", kind:"answer"}
-      ]
+            {"label": "Photon energy", "tex": "\\frac{hc}{\\lambda} = \\frac{1240}{250} = 4.96\\ \\text{eV}"},
+            {"label": "Kinetic energy", "tex": "K_{\\max} = 4.96 - 4.30 = 0.66\\ \\text{eV}", "kind": "answer"},
+            {"label": "Stopping potential", "tex": "V_s = \\frac{K_{\\max}}{e} = \\frac{0.66\\ \\text{eV}}{e} = 0.66\\ \\text{V}", "kind": "answer"}
+          ]
     },
     { map:2, title:"The threshold", pose:"write",
       think:"The longest workable wavelength has E = φ exactly.",
       say:"The threshold is where the coin exactly covers the fee and nothing more: lambda nought equals twelve forty over four point three zero — two hundred eighty-eight nanometres, ultraviolet. The entire visible spectrum, however blinding its intensity, ejects not one electron from zinc: a floodlight of undersized coins buys nothing.",
       board:[
-        {label:"Threshold", tex:"\\lambda_0 = \\frac{1240}{\\phi} = \\frac{1240}{4.30} = 288\\ \\text{nm (UV)}", kind:"answer"}
-      ]
+            {"label": "Set K_max = 0", "tex": "\\frac{hc}{\\lambda_0} = \\phi \\Rightarrow \\lambda_0 = \\frac{hc}{\\phi}"},
+            {"label": "Substitute", "tex": "\\lambda_0 = \\frac{1240}{4.30} = 288\\ \\text{nm (UV)}", "kind": "answer"}
+          ]
     },
     { map:3, title:"Audit: the observations that broke the wave", pose:"think",
       think:"Double the intensity at 250 nm — what changes, what stubbornly doesn't?",
       say:"The audit lists what classical waves could never explain, and what won Einstein his Nobel. Double the intensity: twice the electrons per second — but K max and the stopping potential do not budge, for the coins are merely more numerous, not larger. A wave picture predicts the opposite on both counts: energy should grow with intensity and accumulate below threshold given time. It does neither — emission is instant above threshold and absent below, forever. Reusable method: photon energy minus work function gives K max; V s equals K max over e; threshold at twelve forty over phi — and remember intensity buys current, never energy per electron.",
       board:[
-        {label:"Intensity's role", tex:"I\\uparrow:\\ \\text{more electrons, same } K_{\\max}\\ \\text{— waves can't explain this}", kind:"key"},
-        {label:"Reusable method", text:"Per-photon bookkeeping: E − φ = K_max. Frequency sets energy; intensity sets only the count.", kind:"answer"}
-      ]
+            {"label": "Intensity's role", "tex": "I\\uparrow:\\ \\text{more electrons, same } K_{\\max}\\ \\text{— waves can't explain this}", "kind": "key"},
+            {"label": "Reusable method", "text": "Per-photon bookkeeping: E − φ = K_max. Frequency sets energy; intensity sets only the count.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -1818,31 +1873,35 @@ diff:"Challenging",
       think:"If a photon carries p = h/λ, a collision with an electron must do what to λ?",
       say:"Compton aimed X-rays at electrons and treated the encounter as pure billiards: the photon arrives with momentum h over lambda, strikes, recoils at an angle, and — having surrendered momentum and energy — leaves with less of both. Less energy means longer wavelength. Conservation of energy and momentum, worked through, delivers the shift formula, with a universal yardstick out front: h over m e c, the Compton wavelength.",
       board:[
-        {label:"Compton shift", tex:"\\Delta\\lambda = \\frac{h}{m_ec}(1 - \\cos\\theta),\\qquad \\frac{h}{m_ec} = 0.00243\\ \\text{nm}", kind:"key"}
-      ]
+            {"label": "Compton shift", "tex": "\\Delta\\lambda = \\frac{h}{m_ec}(1 - \\cos\\theta)", "kind": "key"},
+            {"label": "Compton wavelength", "tex": "\\frac{h}{m_ec} = 0.00243\\ \\text{nm}"}
+          ]
     },
     { map:1, title:"Ninety degrees: the clean case", pose:"write",
       think:"cos 90° = 0 — the shift is exactly one Compton wavelength.",
       say:"At ninety degrees the cosine dies and the shift is exactly one Compton wavelength: zero point zero zero two four three nanometres. Added to the incident zero point zero seven one zero: zero point zero seven three four. Note what the formula omits: the target material, the incident wavelength — the shift is the same for carbon or lead, X-ray or gamma. Pure kinematics of photon and electron.",
       board:[
-        {label:"Shift", tex:"\\Delta\\lambda = 0.00243\\ \\text{nm} \\Rightarrow \\lambda' = 0.0734\\ \\text{nm}", kind:"answer"}
-      ]
+            {"label": "cos 90° = 0", "tex": "\\Delta\\lambda = 0.00243(1 - 0) = 0.00243\\ \\text{nm}"},
+            {"label": "New wavelength", "tex": "\\lambda' = 0.0710 + 0.00243 = 0.0734\\ \\text{nm}", "kind": "answer"}
+          ]
     },
     { map:2, title:"Balance the energy books", pose:"write",
       think:"Price both photons with 1240; the electron pockets the difference.",
       say:"Now the ledger. Before: twelve forty over zero point zero seven one zero — seventeen point four six k e V. After: sixteen point eight nine. The five hundred eighty e V difference rides off with the electron — enough to send it careering through the target at over a hundredth of light speed. Every quantity checks against conservation; billiards indeed.",
       board:[
-        {label:"Photon energies", tex:"E = 17.46\\ \\text{keV} \\to E' = 16.89\\ \\text{keV}", kind:"answer"},
-        {label:"Electron", tex:"K_e = E - E' = 0.58\\ \\text{keV}", kind:"answer"}
-      ]
+            {"label": "Incident photon", "tex": "E = \\frac{1240}{0.0710} = 17\\,460\\ \\text{eV} = 17.46\\ \\text{keV}"},
+            {"label": "Scattered photon", "tex": "E' = \\frac{1240}{0.0734} = 16\\,890\\ \\text{eV} = 16.89\\ \\text{keV}", "kind": "answer"},
+            {"label": "Electron (energy conserved)", "tex": "K_e = E - E' = 17.46 - 16.89 = 0.58\\ \\text{keV}", "kind": "answer"}
+          ]
     },
     { map:3, title:"Audit: the yardstick chose the experiment", pose:"think",
       think:"The same 0.0024 nm shift on 500 nm light — what fraction? On 0.07 nm X-rays?",
       say:"The audit explains why this discovery waited for X-ray machines. The shift is always the same absolute morsel, zero point zero zero two four nanometres. Against visible light's five hundred: five parts in a million — invisible in any spectrometer of the age, and why the wave theory survived so long. Against our X-ray's zero point zero seven: over three per cent — unmistakable. Compton chose the one probe whose own wavelength was small enough to feel the recoil. Reusable method: shift from one minus cosine theta times the Compton yardstick; energies via twelve forty; electron takes the difference — and choose probes whose scale matches the effect hunted.",
       board:[
-        {label:"Visibility", tex:"\\frac{0.0024}{500} \\sim 10^{-6}\\ \\text{(invisible)};\\quad \\frac{0.0024}{0.071} = 3.4\\%\\ \\text{(obvious)}", kind:"key"},
-        {label:"Reusable method", text:"Δλ is absolute, not fractional — X-rays or harder probes required. Kinematics only: target-independent.", kind:"answer"}
-      ]
+            {"label": "Visible light", "tex": "\\frac{0.0024}{500} \\sim 10^{-6}\\ \\text{(invisible)}"},
+            {"label": "X-rays", "tex": "\\frac{0.0024}{0.071} = 3.4\\%\\ \\text{(obvious)}", "kind": "key"},
+            {"label": "Reusable method", "text": "Δλ is absolute, not fractional — X-rays or harder probes required. Kinematics only: target-independent.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -1865,30 +1924,34 @@ diff:"Challenging",
       think:"K = eV gives momentum via p = √(2mK) — then λ = h/p.",
       say:"An electron microscope is a wavelength factory with a voltage dial: e V of kinetic energy becomes momentum root two m K, becomes lambda h over p. Crank the volts, shrink the wave. Before computing, an honest physicist checks whether the nonrelativistic momentum formula is still on its jurisdiction.",
       board:[
-        {label:"Chain", tex:"K = eV \\to p = \\sqrt{2m_eK} \\to \\lambda = \\frac{h}{p}", kind:"key"}
-      ]
+            {"label": "Chain", "tex": "K = eV \\to p = \\sqrt{2m_eK} \\to \\lambda = \\frac{h}{p}", "kind": "key"},
+            {"label": "Energy", "tex": "K = e(10.0\\ \\mathrm{kV}) = 10.0\\ \\mathrm{keV}"}
+          ]
     },
     { map:1, title:"Jurisdiction check", pose:"write",
       think:"K = 10 keV against m_ec² = 511 keV — the ratio rules.",
       say:"Ten k e V against the electron's rest energy of five hundred eleven: gamma is one point zero two. Two per cent into relativistic territory — the classical momentum errs by about one per cent, acceptable today. At the hundred-kilovolt dials of research instruments, gamma reaches one point two and the correction becomes mandatory. Check first, always; the border creeps up on you.",
       board:[
-        {label:"Check", tex:"\\gamma = 1 + \\frac{10.0}{511} = 1.02\\ \\text{— nonrelativistic OK to} \\sim 1\\%", kind:"key"}
-      ]
+            {"label": "γ from K", "tex": "\\gamma = 1 + \\frac{K}{m_ec^2} = 1 + \\frac{10.0}{511} = 1.02"},
+            {"label": "Verdict", "text": "Nonrelativistic is OK to about 1%.", "kind": "key"}
+          ]
     },
     { map:2, title:"The wavelength", pose:"write",
       think:"Or the shortcut: λ = 1.226 nm/√V.",
       say:"Compute — or use the packaged form, one point two two six nanometres over root volts: over root ten thousand — zero point zero one two three nanometres. Twelve picometres: smaller than a hydrogen atom, forty thousand times shorter than green light.",
       board:[
-        {label:"Wavelength", tex:"\\lambda = \\frac{1.226\\ \\text{nm}}{\\sqrt{V}} = \\frac{1.226}{100} = 0.0123\\ \\text{nm}", kind:"answer"}
-      ]
+            {"label": "Shortcut", "tex": "\\lambda = \\frac{h}{\\sqrt{2m_eeV}} = \\frac{1.226\\ \\text{nm}}{\\sqrt V}"},
+            {"label": "Root", "tex": "\\sqrt{10\\,000} = 100"},
+            {"label": "Wavelength", "tex": "\\lambda = \\frac{1.226}{100} = 0.0123\\ \\text{nm}", "kind": "answer"}
+          ]
     },
     { map:3, title:"Audit: what the short wave buys", pose:"think",
       think:"Diffraction limits resolution to ~λ — who actually sets the limit here?",
       say:"The audit banks the prize. Diffraction chains every microscope to features of order its wavelength: light stalls near two hundred nanometres, hopeless for viruses, proteins, atoms. Our electron wave is forty thousand times finer — atomic resolution in principle. In practice magnetic lenses are mediocre optics, aberration-bound to a few times lambda — yet still a thousandfold beyond light, which is why cell biology's interior world and the atomic lattices of materials science are electron portraits. De Broglie's thesis became an industry. Reusable method: lambda is one point two two six over root V nanometres after a gamma check; resolution follows the wavelength, then the lenses.",
       board:[
-        {label:"The prize", tex:"\\frac{500\\ \\text{nm}}{0.0123\\ \\text{nm}} \\approx 4\\times10^{4}:\\ \\text{atoms come into view}", kind:"answer"},
-        {label:"Reusable method", text:"λ = 1.226/√V nm (check γ first). Microscopy's floor is λ; electrons buy 10³–10⁴ over light.", kind:"answer"}
-      ]
+            {"label": "The prize", "tex": "\\frac{500\\ \\text{nm}}{0.0123\\ \\text{nm}} \\approx 4\\times10^{4}:\\ \\text{atoms come into view}", "kind": "answer"},
+            {"label": "Reusable method", "text": "λ = 1.226/√V nm (check γ first). Microscopy's floor is λ; electrons buy 10³–10⁴ over light.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -1910,31 +1973,35 @@ diff:"Challenging",
       think:"Δx small forces Δp large — and a momentum spread implies what minimum K?",
       say:"Heisenberg's principle is usually quoted as a limit on knowledge; used well, it is an engine of estimates. Confine a particle to a region delta x and its momentum must spread by at least h-bar over two delta x — and a particle whose momentum rattles by delta p carries kinetic energy at least of order delta p squared over two m. Squeezing costs energy. Let us price the two great confinements of nature.",
       board:[
-        {label:"The estimator", tex:"\\Delta p \\geq \\frac{\\hbar}{2\\Delta x},\\qquad K \\sim \\frac{(\\Delta p)^2}{2m}", kind:"key"}
-      ]
+            {"label": "The estimator", "tex": "\\Delta p \\geq \\frac{\\hbar}{2\\Delta x},\\qquad K \\sim \\frac{(\\Delta p)^2}{2m}", "kind": "key"}
+          ]
     },
     { map:1, title:"(a) An electron in an atom", pose:"write",
       think:"ħ/2(10⁻¹⁰) then square over 2m_e — expect the chemistry scale.",
       say:"Electron in a tenth of a nanometre: delta p is five point three times ten to the minus twenty-five; the confinement energy, about one point five times ten to the minus nineteen joules — one electron-volt. The atomic energy scale, derived from nothing but a size and two constants! And here is why atoms do not collapse: squeeze the electron closer to the nucleus and this confinement energy climbs as one over delta x squared, faster than the Coulomb attraction's one over delta x can pay. The atom's size is the truce line.",
       board:[
-        {label:"(a) Atom", tex:"\\Delta p = 5.3\\times10^{-25}\\ \\text{kg·m/s} \\Rightarrow K \\sim 1\\ \\text{eV}", kind:"answer"},
-        {label:"Stability", tex:"K_{\\text{conf}} \\propto \\frac{1}{(\\Delta x)^2}\\ \\text{beats Coulomb } \\frac{1}{\\Delta x}", kind:"key"}
-      ]
+            {"label": "Δp", "tex": "\\Delta p = \\frac{1.055\\times10^{-34}}{2(1.00\\times10^{-10})} = 5.3\\times10^{-25}\\ \\text{kg·m/s}"},
+            {"label": "K", "tex": "K = \\frac{(5.3\\times10^{-25})^2}{2(9.11\\times10^{-31})} = 1.5\\times10^{-19}\\ \\mathrm J"},
+            {"label": "In eV", "tex": "K = \\frac{1.5\\times10^{-19}}{1.602\\times10^{-19}} \\sim 1\\ \\text{eV}", "kind": "answer"},
+            {"label": "Stability", "tex": "K_{\\text{conf}} \\propto \\frac{1}{(\\Delta x)^2}\\ \\text{beats Coulomb } \\frac{1}{\\Delta x}", "kind": "key"}
+          ]
     },
     { map:2, title:"(b) A proton in a nucleus", pose:"write",
       think:"Δx shrinks 20 000× — K grows by what factor, tempered by the mass?",
       say:"Proton in a nucleus, twenty thousand times smaller: delta p is ten to the minus twenty; the energy, a fifth of an M e V. Again the estimator lands on the measured scale — nuclear binding energies run to M e V. Two constants, one size, and the ladder of physics assembles itself: e V for atoms, M e V for nuclei, purely from how tightly each is packed.",
       board:[
-        {label:"(b) Nucleus", tex:"\\Delta p = 1.05\\times10^{-20}\\ \\text{kg·m/s} \\Rightarrow K \\sim 0.2\\ \\text{MeV}", kind:"answer"}
-      ]
+            {"label": "Δp", "tex": "\\Delta p = \\frac{1.055\\times10^{-34}}{2(5.0\\times10^{-15})} = 1.05\\times10^{-20}\\ \\text{kg·m/s}"},
+            {"label": "K", "tex": "K = \\frac{(1.05\\times10^{-20})^2}{2(1.673\\times10^{-27})} = 3.3\\times10^{-14}\\ \\mathrm J"},
+            {"label": "In MeV", "tex": "K = \\frac{3.3\\times10^{-14}}{1.602\\times10^{-13}} \\sim 0.2\\ \\text{MeV}", "kind": "answer"}
+          ]
     },
     { map:3, title:"Audit: the electron that cannot live there", pose:"think",
       think:"Run the nuclear estimate for an ELECTRON — remember its tiny mass and relativity.",
       say:"The audit runs a historic eviction. Early nuclear theory supposed electrons lived inside nuclei — beta decay spits them out, after all. Confine an electron to five femtometres: its delta p matches the proton's, but its mass is eighteen hundred times smaller, and relativistically the energy comes to tens of M e V. No nuclear force on offer could chain so frantic a tenant: therefore nuclei contain no electrons — the beta electron is created at the moment of decay. A wrong theory, executed by an inequality. Reusable method: h-bar over two delta x, then delta p squared over two m — switching to p c when the energies go relativistic — and trust the estimate to reveal which particles can inhabit which prisons.",
       board:[
-        {label:"Eviction", tex:"e^-\\ \\text{in nucleus} \\Rightarrow K \\sim \\text{tens of MeV — no force can hold it}", kind:"key"},
-        {label:"Reusable method", text:"Confinement energy from Δx alone sets every scale: eV (atoms), MeV (nuclei). Light particles pay dearest.", kind:"answer"}
-      ]
+            {"label": "Eviction", "tex": "e^-\\ \\text{in nucleus} \\Rightarrow K \\sim \\text{tens of MeV — no force can hold it}", "kind": "key"},
+            {"label": "Reusable method", "text": "Confinement energy from Δx alone sets every scale: eV (atoms), MeV (nuclei). Light particles pay dearest.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -1957,30 +2024,32 @@ diff:"Challenging",
       think:"λ_max T = constant — what does doubling T do to the peak?",
       say:"Everything warm broadcasts a thermal spectrum, and Wien's law pins its summit: lambda max times T is a constant, two point eight nine eight millikelvin-metres. Hotter bodies peak at shorter waves — the smith reads the forge by its colour, from sullen red toward white, by this law alone.",
       board:[
-        {label:"Wien", tex:"\\lambda_{\\max}T = 2.898\\times10^{-3}\\ \\text{m·K}", kind:"key"}
-      ]
+            {"label": "Wien", "tex": "\\lambda_{\\max}T = 2.898\\times10^{-3}\\ \\text{m·K}", "kind": "key"}
+          ]
     },
     { map:1, title:"(a) The Sun peaks green", pose:"write",
       think:"2.898×10⁻³/5800 — and price the photon.",
       say:"The solar surface, fifty-eight hundred kelvin: peak at five hundred nanometres — green, dead centre of what we call the visible band. The photon there: two point four eight e V, the chemistry coin. That is no coincidence twice over — our eyes evolved under this lamp, and vision's photochemistry runs on exactly such coins.",
       board:[
-        {label:"(a) Sun", tex:"\\lambda_{\\max} = \\frac{2.898\\times10^{-3}}{5800} = 500\\ \\text{nm},\\ E = 2.48\\ \\text{eV}", kind:"answer"}
-      ]
+            {"label": "Peak", "tex": "\\lambda_{\\max} = \\frac{2.898\\times10^{-3}}{5800} = 5.00\\times10^{-7}\\ \\text{m} = 500\\ \\text{nm}"},
+            {"label": "Photon energy", "tex": "E = \\frac{1240}{500} = 2.48\\ \\text{eV}", "kind": "answer"}
+          ]
     },
     { map:2, title:"(b) The body glows far infrared", pose:"write",
       think:"310 K — nineteen times cooler, so the peak sits where?",
       say:"A human, three hundred ten kelvin: peak at nine point three five microns, deep infrared, with photons of an eighth of an electron-volt. You are glowing right now — about a hundred watts, as the radiation examples of Tutorial One computed — but in coins fourteen times too small for the eye's photochemistry to bank.",
       board:[
-        {label:"(b) Body", tex:"\\lambda_{\\max} = \\frac{2.898\\times10^{-3}}{310} = 9.35\\ \\mu\\text{m},\\ E = 0.133\\ \\text{eV}", kind:"answer"}
-      ]
+            {"label": "Peak", "tex": "\\lambda_{\\max} = \\frac{2.898\\times10^{-3}}{310} = 9.35\\times10^{-6}\\ \\text{m} = 9.35\\ \\mu\\text{m}"},
+            {"label": "Photon energy", "tex": "E = \\frac{1240}{9350} = 0.133\\ \\text{eV}", "kind": "answer"}
+          ]
     },
     { map:3, title:"Audit: the darkness explained", pose:"think",
       think:"Vision needs ~1.8 eV per photon — compare both peaks. And what do thermal cameras do differently?",
       say:"The audit answers the title question with a threshold. Triggering a retinal photoreceptor costs about one point eight e V per photon — an all-or-nothing quantum transaction, as the photoelectric effect taught us. Sunlight's two and a half e V coins pay easily; body-glow's zero point one three e V coins cannot, in any quantity — a whole crowd of small coins still fails a quantum toll. So the night hides us from each other. Thermal cameras simply carry different detectors, tuned to the eight-to-fourteen-micron band, and see everyone glowing plainly. And note Wien's silent partner: while peaks shift as one over T, total output climbs as T to the fourth — the Sun is not just bluer than you but a hundred thousand times brighter per square metre. Reusable method: Wien for where the spectrum peaks, twelve forty for the coin at the peak, and compare that coin against the detector's threshold — eye or instrument alike.",
       board:[
-        {label:"The threshold", tex:"0.133\\ \\text{eV} \\ll 1.8\\ \\text{eV}_{\\text{vision}}:\\ \\text{we are invisible to ourselves}", kind:"key"},
-        {label:"Reusable method", text:"λ_max = b/T, then E = 1240/λ_max vs detector threshold. Peaks ∝ 1/T; total power ∝ T⁴.", kind:"answer"}
-      ]
+            {"label": "The threshold", "tex": "0.133\\ \\text{eV} \\ll 1.8\\ \\text{eV}_{\\text{vision}}:\\ \\text{we are invisible to ourselves}", "kind": "key"},
+            {"label": "Reusable method", "text": "λ_max = b/T, then E = 1240/λ_max vs detector threshold. Peaks ∝ 1/T; total power ∝ T⁴.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -2005,22 +2074,24 @@ diff:"Challenging",
       think:"Why did the experiment suddenly show sharp peaks after the vacuum flask burst?",
       say:"Nineteen twenty-five, Bell Labs: Davisson and Germer are bouncing slow electrons off nickel when a burst flask oxidises their target. Baking it clean, they inadvertently anneal the powder into large single crystals — and the scattered electrons, formerly a smooth haze, suddenly spike at sharp angles. The accident had built a diffraction grating with atomic rulings, and the electrons were waving through it. Let us predict their peak.",
       board:[
-        {label:"Grating condition", tex:"d\\sin\\phi = \\lambda", kind:"key"}
-      ]
+            {"label": "Grating condition", "tex": "d\\sin\\phi = \\lambda", "kind": "key"}
+          ]
     },
     { map:1, title:"The electron's wavelength", pose:"write",
       think:"λ = 1.226/√54 nm — the packaged nonrelativistic form.",
       say:"Fifty-four e V electrons: one point two two six over root fifty-four — zero point one six seven nanometres. Sized within twenty-five per cent of the atomic spacing itself: the perfect match of wave to ruling, exactly as the de Broglie example promised.",
       board:[
-        {label:"Wavelength", tex:"\\lambda = \\frac{1.226}{\\sqrt{54.0}} = 0.167\\ \\text{nm}", kind:"answer"}
-      ]
+            {"label": "Shortcut", "tex": "\\lambda = \\frac{1.226\\ \\text{nm}}{\\sqrt V}"},
+            {"label": "Substitute", "tex": "\\lambda = \\frac{1.226}{\\sqrt{54.0}} = \\frac{1.226}{7.35} = 0.167\\ \\text{nm}", "kind": "answer"}
+          ]
     },
     { map:2, title:"Predict the peak", pose:"write",
       think:"sin φ = 0.167/0.215 — then face the data.",
       say:"The grating condition: sine phi is zero point seven seven seven — fifty-one degrees. The measured peak: fifty. Agreement to a degree, the shortfall traceable to the electrons' slight change of wavelength on entering the metal's potential. Crank the voltage and the peak migrates precisely as lambda proportional to one over root V demands. De Broglie's audacious thesis, three years old, confirmed by a broken flask.",
       board:[
-        {label:"Prediction", tex:"\\sin\\phi = \\frac{0.167}{0.215} = 0.777 \\Rightarrow \\phi = 51^\\circ\\ \\text{(observed: } 50^\\circ)", kind:"answer"}
-      ],
+            {"label": "Solve for sin φ", "tex": "\\sin\\phi = \\frac{\\lambda}{d} = \\frac{0.167}{0.215} = 0.777"},
+            {"label": "Angle", "tex": "\\phi = \\sin^{-1}(0.777) = 51^\\circ\\ \\text{(observed: } 50^\\circ)", "kind": "answer"}
+          ],
       action(c){
         arrow(c, 4.9, 2.0, 8.3, 5.0, {color:BLUE, w:2, label:'peak ~51°', fs:10});
       }
@@ -2029,9 +2100,9 @@ diff:"Challenging",
       think:"If electrons diffract, what else must? Where has the experiment been pushed since?",
       say:"The audit follows the precedent down a century. The same experiment has since been run with neutrons — now a standard crystallography probe — with whole atoms, and with molecules of thousands of atomic mass units, buckyballs and beyond: every one diffracts, at exactly h over p. Matter waves are not an electron's eccentricity but a property of existence; the quantum-classical border is set only by lambda shrinking beyond detection, never by any object being excused from the rule. Reusable method: lambda from one point two two six over root V, grating condition for the peaks, voltage-scaling as the signature test — and expect interference from anything, if only you can make its lambda resolvable.",
       board:[
-        {label:"The parade", tex:"e^-, n, \\text{atoms, } 10^4\\text{-u molecules — all diffract at } \\lambda = \\frac{h}{p}", kind:"key"},
-        {label:"Reusable method", text:"Matter diffraction = grating optics with λ = h/p. The V^(−1/2) peak shift is the fingerprint of a matter wave.", kind:"answer"}
-      ]
+            {"label": "The parade", "tex": "e^-, n, \\text{atoms, } 10^4\\text{-u molecules — all diffract at } \\lambda = \\frac{h}{p}", "kind": "key"},
+            {"label": "Reusable method", "text": "Matter diffraction = grating optics with λ = h/p. The V^(−1/2) peak shift is the fingerprint of a matter wave.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -2055,32 +2126,35 @@ diff:"Challenging",
       think:"E = mc² read right to left — light buying matter. What is the minimum bill?",
       say:"We have watched mass become energy; now the ledger runs backward — a photon of pure light materialises into an electron and its antimatter twin, the positron. E equals m c squared, read right to left. The minimum bill is the pair's combined rest energy; charge conservation demands the twins be born together.",
       board:[
-        {label:"The reaction", tex:"\\gamma \\to e^- + e^+", kind:"key"}
-      ]
+            {"label": "The reaction", "tex": "\\gamma \\to e^- + e^+", "kind": "key"}
+          ]
     },
     { map:1, title:"(a) Price the pair", pose:"write",
       think:"2 × 0.511 MeV — then 1240 over it for λ.",
       say:"Two electron masses: one point zero two two M e V — and the corresponding maximum wavelength, twelve forty over a million and twenty-two thousand: one point two one times ten to the minus three nanometres. Gamma rays, a thousandth the wavelength of X-rays. Any surplus above threshold becomes the newborn pair's kinetic energy: the universe gives change.",
       board:[
-        {label:"(a) Threshold", tex:"E_{\\min} = 2m_ec^2 = 1.022\\ \\text{MeV}", kind:"answer"},
-        {label:"Max wavelength", tex:"\\lambda_{\\max} = \\frac{1240}{1.022\\times10^{6}} = 1.21\\times10^{-3}\\ \\text{nm}", kind:"answer"}
-      ]
+            {"label": "Two rest energies", "tex": "E_{\\min} = 2m_ec^2 = 2(0.511) = 1.022\\ \\text{MeV}", "kind": "answer"},
+            {"label": "Max wavelength", "tex": "\\lambda_{\\max} = \\frac{hc}{E_{\\min}} = \\frac{1240\\ \\text{eV·nm}}{1.022\\times10^{6}\\ \\text{eV}}"},
+            {"label": "Result", "tex": "\\lambda_{\\max} = 1.21\\times10^{-3}\\ \\text{nm}", "kind": "answer"}
+          ]
     },
     { map:2, title:"(b) The vacuum says no", pose:"write",
       think:"View the process from the pair's centre-of-momentum frame — what must the photon's p be there?",
       say:"Now the elegant prohibition. Try the reaction in empty space and view it from the pair's centre-of-momentum frame — the frame where the twins' momenta cancel to zero. Conservation demands the incoming photon also carry zero momentum there. But a photon's energy is p c: zero momentum means zero energy, and zero cannot pay one point zero two two M e V. Contradiction — in every frame at once, since the argument used only invariants. However energetic the photon, alone in vacuum it can never become matter: energy and momentum refuse to balance simultaneously, for light spends E equals p c while massive pairs bank E greater than p c.",
       board:[
-        {label:"(b) Forbidden", tex:"\\text{CM frame: } p_\\gamma = 0 \\Rightarrow E_\\gamma = 0\\ \\text{✗ — no pair in vacuum}", kind:"answer", move:"frame argument"},
-        {label:"Root cause", tex:"\\gamma:\\ E = pc;\\quad \\text{pair}:\\ E > pc\\ \\text{— never both balanced}", kind:"key"}
-      ]
+            {"label": "Pair's CM frame", "tex": "p_{\\rm total} = 0"},
+            {"label": "Photon there", "tex": "p_\\gamma = 0 \\Rightarrow E_\\gamma = p_\\gamma c = 0\\ \\text{✗ — no pair in vacuum}", "kind": "answer"},
+            {"label": "Root cause", "tex": "\\gamma:\\ E = pc;\\quad \\text{pair}:\\ E > pc\\ \\text{— never both balanced}", "kind": "key"}
+          ]
     },
     { map:3, title:"Audit: the chaperone and the shielding", pose:"think",
       think:"What third party fixes the books — and why does it take energy so cheaply?",
       say:"The audit hires the chaperone. Near a nucleus the impasse dissolves: the heavy nucleus absorbs the surplus momentum while — being thousands of electron masses — pocketing negligible energy, its share going as p squared over two capital M. Books balanced, pair born. Hence pair production happens only in matter, more eagerly near heavier nuclei — the cross-section climbs as Z squared — and this is precisely how gamma rays above a few M e V die in lead shielding: not absorbed but transmuted into electron–positron pairs. Matter from light, daily routine in every radiotherapy vault. Reusable method: threshold from summed rest energies; then test conservation in the smartest frame — a process forbidden by kinematics needs a third body, and the heaviest bystander takes momentum cheapest.",
       board:[
-        {label:"Chaperone", tex:"\\text{nucleus takes } p\\ \\text{at cost } \\frac{p^2}{2M} \\approx 0:\\ \\text{pair production in matter, } \\sigma \\propto Z^2", kind:"key"},
-        {label:"Reusable method", text:"Rest energies set thresholds; CM-frame checks legality; heavy spectators launder momentum nearly free.", kind:"answer"}
-      ]
+            {"label": "Chaperone", "tex": "\\text{nucleus takes } p\\ \\text{at cost } \\frac{p^2}{2M} \\approx 0", "kind": "key"},
+            {"label": "In matter", "tex": "\\text{pair production rate } \\sigma \\propto Z^2"},
+            {"label": "Reusable method", "text": "Rest energies set thresholds; CM-frame checks legality; heavy spectators launder momentum nearly free.", "kind": "answer"}
+          ]
     }
   ]
 }
@@ -2411,7 +2485,7 @@ diff:"Challenging",
       const rows = [...stack.children];
       const spills = () => stack.scrollHeight > stack.clientHeight + 1 || rows.some(r => r.scrollWidth > stack.clientWidth + 1);
       const run = () => { let sc = 1.5; stack.style.setProperty('--boardScale', sc);
-        while(sc > 1.0 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
+        while(sc > 0.8 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
       /* pass 1: formulas unbroken; if that forces a small font, pass 2 lets long formulas wrap at operators */
       stack.classList.remove('wrap-ok');
       const tight = run();

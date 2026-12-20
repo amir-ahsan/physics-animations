@@ -190,9 +190,9 @@
     .equation-stack.wrap-ok .katex .base{white-space:normal;width:auto}
     .equation-line.show{opacity:1;transform:none}
     .equation-line small{
-      display:block;margin-bottom:1px;
+      display:inline-block;margin:0 .8em 0 0;vertical-align:middle;max-width:10.5em;line-height:1.15;
       color:#91aa9b;font-family:Inter,ui-sans-serif,system-ui,sans-serif;
-      font-size:.56em;font-weight:850;letter-spacing:.13em;text-transform:uppercase;
+      font-size:.6em;font-weight:850;letter-spacing:.04em;text-transform:none;
     }
     .equation-line.key{border-color:var(--amber);background:linear-gradient(90deg,rgba(232,172,86,.13),transparent 85%);color:#fff8df}
     .equation-line.answer{border:1px solid rgba(142,210,155,.55);border-radius:5px;background:rgba(142,210,155,.1);color:#dcffe4}
@@ -1058,9 +1058,11 @@
           pose:"talk", solo:true,
           say:"A coil carrying current I creates a magnetic field, and that field threads the coil's own turns. The total flux linkage, N times the flux through one turn, is proportional to the current, because B is proportional to I. Call the proportionality constant the self-inductance L: N Phi equals L I. Now let the current change. By Faraday's law the coil develops an EMF equal to minus d by d t of N Phi, which is minus L d I d t. This back EMF opposes the change in current, as Lenz requires: an inductor resists sudden changes in current, the way mass resists sudden changes in velocity. The unit is the henry, a volt second per amp.",
           board:[
-            {label:"Definition", tex:"N\\Phi_B = LI"},
-            {tex:"\\mathcal E_L = -\\frac{d(N\\Phi_B)}{dt} = -L\\frac{dI}{dt}", kind:"key"},
-            {label:"Analogy", text:"L resists changes in I, as mass resists changes in v.", kind:"note"}
+            {"label": "Flux linkage ∝ current", "tex": "N\\Phi_B \\propto I \\Rightarrow N\\Phi_B = LI", "kind": "key"},
+            {"label": "Faraday", "tex": "\\mathcal E_L = -\\frac{d(N\\Phi_B)}{dt}"},
+            {"label": "L constant", "tex": "\\frac{d(N\\Phi_B)}{dt} = \\frac{d(LI)}{dt} = L\\frac{dI}{dt}"},
+            {"label": "Back EMF", "tex": "\\mathcal E_L = -L\\frac{dI}{dt}", "kind": "key"},
+            {"label": "Analogy", "text": "L resists changes in I, as mass resists changes in v.", "kind": "note"}
           ],
           action(c){
        for(let i=0;i<7;i++){ el('ellipse',{cx:c.M.X(2.0 + i*1.0), cy:c.M.Y(3.3), rx:c.M.S(0.45), ry:c.M.S(1.6), fill:'none', stroke:GOLD,'stroke-width':2.5}, c.svg); }
@@ -1075,9 +1077,11 @@
           pose:"write", solo:true,
           say:"Compute L for a long solenoid of N turns, length l, and cross-sectional area A. From Ampère's law, the field inside is mu nought n I, with n equal to N over l. The flux through one turn is that field times A: mu nought N I A over l. Multiply by N for all the turns: mu nought N squared I A over l. Divide by I: L equals mu nought N squared A over l. The current cancelled, so L depends only on geometry, like capacitance. Notice the N squared: doubling the turns doubles the field and doubles the number of turns it links. Filling the core with iron multiplies L by the iron's relative permeability, often by thousands.",
           board:[
-            {label:"Field and flux", tex:"B = \\mu_0\\frac Nl I,\\qquad N\\Phi_B = N\\cdot\\mu_0\\frac Nl I\\cdot A"},
-            {tex:"L = \\frac{N\\Phi_B}{I} = \\frac{\\mu_0 N^2 A}{l}", kind:"key"},
-            {label:"Why N²", text:"N turns make the field; N turns link it.", kind:"note"}
+            {"label": "Field inside", "tex": "B = \\mu_0 nI = \\mu_0\\frac Nl I"},
+            {"label": "Flux per turn", "tex": "\\Phi_B = BA = \\mu_0\\frac Nl IA"},
+            {"label": "Linkage", "tex": "N\\Phi_B = N\\cdot\\mu_0\\frac Nl IA = \\frac{\\mu_0N^2A}{l}I"},
+            {"label": "Divide by I", "tex": "L = \\frac{N\\Phi_B}{I} = \\frac{\\mu_0 N^2 A}{l}", "kind": "key"},
+            {"label": "Why N²", "text": "N turns make the field; N turns link it.", "kind": "note"}
           ],
           action(c){
        for(let i=0;i<7;i++){ el('ellipse',{cx:c.M.X(2.0 + i*1.0), cy:c.M.Y(3.3), rx:c.M.S(0.45), ry:c.M.S(1.6), fill:'none', stroke:GOLD,'stroke-width':2.5}, c.svg); }
@@ -1092,9 +1096,12 @@
           pose:"write", solo:true,
           say:"Connect a battery of EMF epsilon, a resistor R and an inductor L in series and close the switch. Around the loop: epsilon minus I R minus L d I d t equals zero. Rearrange: d I d t equals, epsilon over R minus I, times R over L. Separate variables: d I over epsilon over R minus I equals R over L d t. Integrate from zero current at time zero: minus the natural log of one minus I R over epsilon equals R t over L. Exponentiate: I equals epsilon over R, times one minus e to the minus R t over L. The current rises smoothly to its final value epsilon over R, with time constant L over R. Unlike a capacitor, an inductor starts as an open circuit and ends as a plain wire.",
           board:[
-            {label:"Loop rule", tex:"\\mathcal E - IR - L\\frac{dI}{dt} = 0"},
-            {label:"Separate", tex:"\\int_0^I\\frac{dI'}{\\mathcal E/R - I'} = \\int_0^t\\frac RL\\,dt'"},
-            {tex:"I(t) = \\frac{\\mathcal E}{R}\\left(1 - e^{-t/\\tau}\\right),\\qquad \\tau = \\frac LR", kind:"key"}
+            {"label": "Loop rule", "tex": "\\mathcal E - IR - L\\frac{dI}{dt} = 0"},
+            {"label": "Rearrange", "tex": "\\frac{dI}{dt} = \\frac RL\\Big(\\frac{\\mathcal E}{R} - I\\Big)"},
+            {"label": "Separate", "tex": "\\int_0^I\\frac{dI'}{\\mathcal E/R - I'} = \\int_0^t\\frac RL\\,dt'"},
+            {"label": "Integrate", "tex": "-\\ln\\frac{\\mathcal E/R - I}{\\mathcal E/R} = \\frac RL t"},
+            {"label": "Exponentiate", "tex": "\\frac{\\mathcal E}{R} - I = \\frac{\\mathcal E}{R}e^{-Rt/L}"},
+            {"label": "Result", "tex": "I(t) = \\frac{\\mathcal E}{R}\\left(1 - e^{-t/\\tau}\\right),\\qquad \\tau = \\frac LR", "kind": "key"}
           ],
           action(c){
        dAxes(c, 't', 'I');
@@ -1111,9 +1118,11 @@
           pose:"write", solo:true,
           say:"While the current grows, the battery pushes charge through the inductor against its back EMF, which takes power: the current times L d I d t. Over a short time, the energy delivered is L I d I. Integrate from zero current up to the final current I: the stored energy is one half L I squared. Compare one half C V squared for a capacitor, and one half m v squared for a mass: inductance plays the role of mass, current the role of velocity. When the circuit is switched off, this energy must go somewhere. With no path, the inductor drives the voltage as high as it takes to keep current flowing for a moment, which is why switches spark when breaking inductive circuits.",
           board:[
-            {label:"Power into L", tex:"P = I\\cdot L\\frac{dI}{dt} \\;\\Rightarrow\\; dU = LI\\,dI"},
-            {tex:"U = \\int_0^I LI'\\,dI' = \\tfrac12 LI^2", kind:"key"},
-            {label:"Twins", text:"½LI² ↔ ½mv² ↔ ½CV²", kind:"note"}
+            {"label": "Voltage across L", "tex": "V_L = L\\frac{dI}{dt}"},
+            {"label": "Power into L", "tex": "P = IV_L = LI\\frac{dI}{dt}"},
+            {"label": "In time dt", "tex": "dU = P\\,dt = LI\\,dI"},
+            {"label": "Integrate", "tex": "U = \\int_0^I LI'\\,dI' = L\\Big[\\frac{I'^2}{2}\\Big]_0^I = \\tfrac12 LI^2", "kind": "key"},
+            {"label": "Twins", "text": "½LI² ↔ ½mv² ↔ ½CV²", "kind": "note"}
           ],
           action(c){
        dAxes(c, 'I', 'LI');
@@ -1128,9 +1137,11 @@
           pose:"write", solo:true,
           say:"Just as for the capacitor, ask where the energy is. Put the solenoid's inductance, mu nought N squared A over l, into one half L I squared. Then replace I using B equals mu nought N I over l, so I equals B l over mu nought N. The N's and most of the l's cancel, leaving B squared over two mu nought, times A l. A l is the volume inside the solenoid, where the field lives. So the magnetic energy density is B squared over two mu nought. Put it beside the electric energy density, one half epsilon nought E squared: every field stores energy in the space it occupies. In an electromagnetic wave, we will find these two densities are exactly equal.",
           board:[
-            {label:"Substitute", tex:"U = \\tfrac12\\cdot\\frac{\\mu_0N^2A}{l}\\left(\\frac{Bl}{\\mu_0 N}\\right)^2 = \\frac{B^2}{2\\mu_0}\\,(Al)"},
-            {tex:"u_B = \\frac{B^2}{2\\mu_0}", kind:"key"},
-            {label:"Companion", tex:"u_E = \\tfrac12\\varepsilon_0E^2"}
+            {"label": "Solenoid", "tex": "L = \\frac{\\mu_0N^2A}{l},\\qquad B = \\frac{\\mu_0NI}{l} \\Rightarrow I = \\frac{Bl}{\\mu_0 N}"},
+            {"label": "Substitute", "tex": "U = \\tfrac12\\cdot\\frac{\\mu_0N^2A}{l}\\cdot\\frac{B^2l^2}{\\mu_0^2N^2}"},
+            {"label": "Cancel", "tex": "U = \\frac{B^2}{2\\mu_0}\\,(Al)"},
+            {"label": "Al = volume", "tex": "u_B = \\frac{U}{Al} = \\frac{B^2}{2\\mu_0}", "kind": "key"},
+            {"label": "Companion", "tex": "u_E = \\tfrac12\\varepsilon_0E^2"}
           ],
           action(c){
        for(let i=0;i<7;i++){ el('ellipse',{cx:c.M.X(2.0 + i*1.0), cy:c.M.Y(3.3), rx:c.M.S(0.45), ry:c.M.S(1.6), fill:'none', stroke:GOLD,'stroke-width':2}, c.svg); }
@@ -1145,9 +1156,11 @@
           pose:"write", solo:true,
           say:"Connect a charged capacitor directly across an inductor. The loop rule: minus L d I d t minus q over C equals zero, with I equals d q d t. So L times the second derivative of q equals minus q over C, or q double-dot equals minus one over L C times q. That is exactly the simple harmonic oscillator equation, with q in place of x. The solution is q equals Q cos omega t, with omega equals one over the square root of L C. Energy sloshes back and forth: one half q squared over C in the capacitor's electric field, one half L I squared in the inductor's magnetic field, the total constant. It is a mass on a spring, made of fields: L is the mass, one over C the spring constant.",
           board:[
-            {label:"Loop rule", tex:"L\\ddot q + \\frac qC = 0 \\;\\Rightarrow\\; \\ddot q = -\\frac{1}{LC}q"},
-            {tex:"q = Q\\cos\\omega t,\\qquad \\omega = \\frac{1}{\\sqrt{LC}}", kind:"key"},
-            {label:"Energy", tex:"\\frac{q^2}{2C} + \\tfrac12LI^2 = \\frac{Q^2}{2C} = \\text{const}", kind:"answer"}
+            {"label": "Loop rule", "tex": "\\frac qC - L\\frac{dI}{dt} = 0\\ \\ \\text{with } I = -\\frac{dq}{dt}"},
+            {"label": "So", "tex": "L\\ddot q + \\frac qC = 0 \\;\\Rightarrow\\; \\ddot q = -\\frac{1}{LC}q"},
+            {"label": "Same as SHM", "tex": "\\ddot x = -\\frac km x \\Rightarrow \\omega^2 = \\frac{1}{LC}"},
+            {"label": "Solution", "tex": "q = Q\\cos\\omega t,\\qquad \\omega = \\frac{1}{\\sqrt{LC}}", "kind": "key"},
+            {"label": "Energy", "tex": "\\frac{q^2}{2C} + \\tfrac12LI^2 = \\frac{Q^2}{2C}\\cos^2\\omega t + \\frac{Q^2}{2C}\\sin^2\\omega t = \\frac{Q^2}{2C}", "kind": "answer"}
           ],
           action(c){
        el('line',{x1:c.M.X(-0.5),y1:c.M.Y(3.3),x2:c.M.X(10.6),y2:c.M.Y(3.3),stroke:DIMC,'stroke-width':2},c.svg);
@@ -1163,9 +1176,9 @@
           pose:"think", solo:true,
           say:"Checks. A henry is a volt second per amp; an ohm is a volt per amp; so L over R is seconds. A henry times a farad is volt seconds per amp times coulombs per volt, which is seconds squared; so one over root L C is per second. In the RL solution, at time zero the current is zero, because the inductor refuses a sudden change; after a long time it is epsilon over R, the inductor having become a plain wire. Both correct. And the LC solution matches the mass on a spring exactly, under the dictionary q to x, L to m, one over C to k. Every formula in this chapter came from Faraday's law applied to a circuit's own field.",
           board:[
-            {label:"Units", tex:"\\left[\\frac LR\\right] = \\frac{\\mathrm{V\\,s/A}}{\\mathrm{V/A}} = \\mathrm s\\;\\checkmark\\qquad [LC] = \\mathrm{s^2}\\;\\checkmark"},
-            {label:"RL limits", tex:"I(0) = 0,\\quad I(\\infty) = \\frac{\\mathcal E}{R}\\;\\checkmark"},
-            {label:"Dictionary", text:"q ↔ x, L ↔ m, 1/C ↔ k, I ↔ v.", kind:"key"}
+            {"label": "Units", "tex": "\\left[\\frac LR\\right] = \\frac{\\mathrm{V\\,s/A}}{\\mathrm{V/A}} = \\mathrm s\\;\\checkmark\\qquad [LC] = \\frac{\\mathrm{V\\,s}}{\\mathrm A}\\cdot\\frac{\\mathrm{A\\,s}}{\\mathrm V} = \\mathrm{s^2}\\;\\checkmark"},
+            {"label": "RL limits", "tex": "I(0) = \\frac{\\mathcal E}{R}(1-1) = 0,\\quad I(\\infty) = \\frac{\\mathcal E}{R}(1-0) = \\frac{\\mathcal E}{R}\\;\\checkmark"},
+            {"label": "Dictionary", "text": "q ↔ x, L ↔ m, 1/C ↔ k, I ↔ v.", "kind": "key"}
           ],
           action(c){
        dFlow(c, ['NΦ = LI ⇒ ℰ = −L dI/dt','solenoid: μ₀N²A/l','RL: (ℰ/R)(1 − e^(−Rt/L))','U = ½LI²','u_B = B²/2μ₀','LC: ω = 1/√(LC)']);
@@ -1213,7 +1226,9 @@ diff:"Basic",
           pose:"write",
           say:"Part a: the back-emf — L times the ramp rate: 0.05 henries times 15 — 0.75 volts, polarised against the rise. The inductor cannot STOP the battery; it can only tax the change, and 0.75 volts is this term's tax rate. Against a twelve-volt battery, 0.75 volts of protest is a losing argument — which is the whole point: inductors delay currents; they never veto them.",
           board:[
-            {label:"The back-emf", tex:"|\\varepsilon| = L\\frac{\\Delta I}{\\Delta t} = (0.050)(15) = 0.75\\ \\mathrm V\\quad(\\text{opposing the rise — Lenz’s law})", kind:"answer"}
+            {"label": "Back-emf", "tex": "|\\varepsilon| = L\\frac{\\Delta I}{\\Delta t}"},
+            {"label": "Substitute", "tex": "|\\varepsilon| = (0.050\\ \\mathrm H)(15\\ \\mathrm{A/s})"},
+            {"label": "Result", "tex": "|\\varepsilon| = 0.75\\ \\mathrm V\\quad(\\text{opposing the rise — Lenz’s law})", "kind": "answer"}
           ]
         },
         { map:3, title:"Part (b): flux linkage",
@@ -1222,7 +1237,8 @@ diff:"Basic",
           pose:"write",
           say:"Part b: the flux linkage at full current — N phi equals L I: 0.05 times 3 — 0.15 webers. That is the total flux, counted once per turn, that the coil has threaded through itself. Flux linkage is the inductor's memory in physical form — the very quantity whose change Faraday's law bills by the volt.",
           board:[
-            {label:"The linkage", tex:"N\\Phi_B = LI = (0.050)(3.0) = 0.15\\ \\mathrm{Wb}", kind:"answer"}
+            {"label": "Linkage", "tex": "N\\Phi_B = LI"},
+            {"label": "Substitute", "tex": "N\\Phi_B = (0.050\\ \\mathrm H)(3.0\\ \\mathrm A) = 0.15\\ \\mathrm{Wb}", "kind": "answer"}
           ]
         },
         { map:4, title:"Check: a unit meditation",
@@ -1274,7 +1290,11 @@ diff:"Intermediate",
           pose:"write",
           say:"Note the N SQUARED — the aristocratic scaling of coils. Each turn makes field AND each turn catches flux: the turns count twice. Now we put in the numbers: mu-nought, times 500 squared, times 4 ten-to-the-minus-4, over a quarter metre — 0.50 millihenries. N squared scaling is why transformer coils carry thousands of turns and why winding wire remains a respectable industrial art: doubling the turns quadruples the inductance, an offer engineering rarely refuses.",
           board:[
-            {label:"The inductance", tex:"L = \\frac{(4\\pi\\times10^{-7})(500)^2(4.0\\times10^{-4})}{0.25} = 5.0\\times10^{-4}\\ \\mathrm H = 0.50\\ \\mathrm{mH}", kind:"answer"}
+            {"label": "Units in SI", "tex": "\\ell = 0.25\\ \\mathrm m,\\quad A = 4.0\\times10^{-4}\\ \\mathrm{m^2}"},
+            {"label": "N²", "tex": "N^2 = (500)^2 = 2.5\\times10^{5}"},
+            {"label": "Substitute", "tex": "L = \\frac{(4\\pi\\times10^{-7})(2.5\\times10^{5})(4.0\\times10^{-4})}{0.25}"},
+            {"label": "Numerator", "tex": "(1.257\\times10^{-6})(100) = 1.257\\times10^{-4}"},
+            {"label": "The inductance", "tex": "L = \\frac{1.257\\times10^{-4}}{0.25} = 5.0\\times10^{-4}\\ \\mathrm H = 0.50\\ \\mathrm{mH}", "kind": "answer"}
           ]
         },
         { map:2, title:"Part (b): the stored energy",
@@ -1283,7 +1303,8 @@ diff:"Intermediate",
           pose:"write",
           say:"For part b, the energy — the inductor's half L I squared, sibling of the capacitor's half C V squared and the mass's half m v squared. Half, times 5 ten-to-the-minus-4, times 4 — one millijoule stored in the running current. A millijoule seems trifling until the circuit is interrupted and the inductor insists on spending it — across whatever gap or component happens to be standing nearest the exit.",
           board:[
-            {label:"The energy", tex:"U = \\tfrac12 LI^2 = \\tfrac12(5.03\\times10^{-4})(2.0)^2 = 1.0\\times10^{-3}\\ \\mathrm J", kind:"answer"}
+            {"label": "Substitute", "tex": "U = \\tfrac12 LI^2 = \\tfrac12(5.03\\times10^{-4})(2.0)^2"},
+            {"label": "Arithmetic", "tex": "U = \\tfrac12(5.03\\times10^{-4})(4.0) = 1.0\\times10^{-3}\\ \\mathrm J", "kind": "answer"}
           ]
         },
         { map:3, title:"Part (c): stored WHERE?",
@@ -1292,8 +1313,11 @@ diff:"Intermediate",
           pose:"point",
           say:"Part c — the beautiful question: stored WHERE? In the FIELD. Compute B inside: mu-nought times 2000 turns per metre times 2 amps — 5 millitesla. The energy density, B squared over 2 mu-nought: about 10 joules per cubic metre. Multiply by the interior volume, one ten-thousandth of a cubic metre —",
           board:[
-            {label:"The field", tex:"B = \\mu_0\\frac{N}{\\ell}I = (4\\pi\\times10^{-7})(2000)(2.0) = 5.03\\times10^{-3}\\ \\mathrm T"},
-            {label:"Density × volume", tex:"u_B = \\frac{B^2}{2\\mu_0} = 10.05\\ \\mathrm{J/m^3}, \\qquad V = A\\ell = 1.0\\times10^{-4}\\ \\mathrm{m^3}", kind:"key"}
+            {"label": "Turns per metre", "tex": "n = \\frac{N}{\\ell} = \\frac{500}{0.25} = 2000\\ \\mathrm{m^{-1}}"},
+            {"label": "The field", "tex": "B = \\mu_0 nI = (4\\pi\\times10^{-7})(2000)(2.0) = 5.03\\times10^{-3}\\ \\mathrm T"},
+            {"label": "Energy density", "tex": "u_B = \\frac{B^2}{2\\mu_0} = \\frac{(5.03\\times10^{-3})^2}{2(1.257\\times10^{-6})} = \\frac{2.53\\times10^{-5}}{2.51\\times10^{-6}}"},
+            {"label": "Value", "tex": "u_B = 10.05\\ \\mathrm{J/m^3}", "kind": "key"},
+            {"label": "Volume", "tex": "V = A\\ell = (4.0\\times10^{-4})(0.25) = 1.0\\times10^{-4}\\ \\mathrm{m^3}"}
           ],
           action(c){
        const {M}=c;
@@ -1356,8 +1380,11 @@ diff:"Challenging",
           pose:"write",
           say:"Separate: d I over epsilon minus I R on the left, d t over L on the right, and integrate both from the start — current zero at time zero. The left side, with the substitution u equals epsilon minus I-prime R, becomes minus one over R, log of epsilon minus I R over epsilon. Every step is on the board; check each against your own pen.",
           board:[
-            {label:"Separated", tex:"\\int_0^I\\frac{dI^{\\prime}}{\\varepsilon - I^{\\prime} R} = \\int_0^t\\frac{dt^{\\prime}}{L}", kind:"key", move:"separate"},
-            {label:"Integrated", tex:"-\\frac1R\\ln\\!\\frac{\\varepsilon - IR}{\\varepsilon} = \\frac{t}{L}"}
+            {"label": "From the loop law", "tex": "L\\frac{dI}{dt} = \\varepsilon - IR"},
+            {"label": "Separate", "tex": "\\frac{dI}{\\varepsilon - IR} = \\frac{dt}{L}"},
+            {"label": "Separated", "tex": "\\int_0^I\\frac{dI'}{\\varepsilon - I'R} = \\int_0^t\\frac{dt'}{L}", "kind": "key"},
+            {"label": "Left side (u = ε − I′R)", "tex": "\\int\\frac{dI'}{\\varepsilon - I'R} = -\\frac1R\\ln(\\varepsilon - I'R)"},
+            {"label": "Integrated", "tex": "-\\frac1R\\ln\\!\\frac{\\varepsilon - IR}{\\varepsilon} = \\frac{t}{L}"}
           ]
         },
         { map:2, title:"Exponentiate",
@@ -1366,8 +1393,10 @@ diff:"Challenging",
           pose:"write",
           say:"Exponentiate and solve: epsilon minus I R equals epsilon e to the minus t over tau, with tau equal to L over R. Rearranged: I equals epsilon over R, times one minus e to the minus t over tau. The same saturating curve as the charging capacitor — nature owns exactly one transient and rents it to everybody.",
           board:[
-            {label:"Unwrapped", tex:"\\varepsilon - IR = \\varepsilon\\,e^{-Rt/L}"},
-            {label:"The solution", tex:"I(t) = \\frac{\\varepsilon}{R}\\Big(1 - e^{-t/\\tau}\\Big), \\qquad \\tau = \\frac{L}{R}", kind:"answer"}
+            {"label": "Multiply by −R", "tex": "\\ln\\!\\frac{\\varepsilon - IR}{\\varepsilon} = -\\frac{Rt}{L}"},
+            {"label": "Exponentiate", "tex": "\\varepsilon - IR = \\varepsilon\\,e^{-Rt/L}"},
+            {"label": "Solve for I", "tex": "IR = \\varepsilon\\big(1 - e^{-Rt/L}\\big)"},
+            {"label": "The solution", "tex": "I(t) = \\frac{\\varepsilon}{R}\\Big(1 - e^{-t/\\tau}\\Big), \\qquad \\tau = \\frac{L}{R}", "kind": "answer"}
           ]
         },
         { map:3, title:"Part (b): the numbers",
@@ -1376,7 +1405,10 @@ diff:"Challenging",
           pose:"point",
           say:"For part b, numbers. Tau: 30 millihenries over 6 ohms — 5 milliseconds. The final current: 12 over 6 — 2 amperes, set by the resistor alone once the inductor stops objecting. At one tau: 63 percent of the way — 1.3 amperes. Watch the curve climb and surrender.",
           board:[
-            {label:"The trio", tex:"\\tau = \\frac{0.030}{6.0} = 5.0\\ \\mathrm{ms}, \\qquad I_\\infty = \\frac{\\varepsilon}{R} = 2.0\\ \\mathrm A, \\qquad I(\\tau) = 2.0(1-e^{-1}) = 1.3\\ \\mathrm A", kind:"answer"}
+            {"label": "Time constant", "tex": "\\tau = \\frac{L}{R} = \\frac{0.030}{6.0} = 5.0\\times10^{-3}\\ \\mathrm s = 5.0\\ \\mathrm{ms}", "kind": "answer"},
+            {"label": "Final current", "tex": "I_\\infty = \\frac{\\varepsilon}{R} = \\frac{12}{6.0} = 2.0\\ \\mathrm A", "kind": "answer"},
+            {"label": "At t = τ", "tex": "I(\\tau) = 2.0(1-e^{-1}) = 2.0(1-0.368) = 2.0(0.632)"},
+            {"label": "Value", "tex": "I(\\tau) = 1.3\\ \\mathrm A", "kind": "answer"}
           ],
           action(c){
        plotCurve(c, t=>[t, 2*(1-Math.exp(-t/5))], 0, 25, {color:GOLD, w:3.5, dur:2000});
@@ -1393,9 +1425,10 @@ diff:"Challenging",
           pose:"excited",
           say:"For part c, the inductor's voltage at the endpoints. At t zero: the current is still zero, the resistor drops nothing, so the inductor must hold ALL twelve volts — it acts, briefly, as an open switch. At infinity: d I d t is zero, so V-L is zero — a plain wire. The inductor: open at birth, wire at maturity — precisely OPPOSITE to the capacitor. And the running check: V-R plus V-L equals 12 at EVERY instant in between; Kirchhoff never blinks.",
           board:[
-            {label:"The endpoint voltages", tex:"t=0:\\ I=0 \\Rightarrow V_L = \\varepsilon = 12\\ \\mathrm V\\ (\\text{open}); \\qquad t\\to\\infty:\\ \\frac{dI}{dt}=0 \\Rightarrow V_L = 0\\ (\\text{wire})", kind:"answer"},
-            {label:"The audit", text:"Check: V_R + V_L = 12 V at every instant ✓. Inductor rules are the capacitor rules, swapped.", kind:"key"},
-            {label:"Reusable method", text:"loop law → separate → integrate → exponentiate → endpoints as the check", kind:"answer"}
+            {"label": "t = 0: I = 0", "tex": "V_L = \\varepsilon - IR = 12 - 0 = 12\\ \\mathrm V\\ (\\text{acts open})", "kind": "answer"},
+            {"label": "t → ∞: dI/dt = 0", "tex": "V_L = L\\frac{dI}{dt} = 0\\ (\\text{acts as a wire})", "kind": "answer"},
+            {"label": "The audit", "text": "Check: V_R + V_L = 12 V at every instant ✓. Inductor rules are the capacitor rules, swapped.", "kind": "key"},
+            {"label": "Reusable method", "text": "loop law → separate → integrate → exponentiate → endpoints as the check", "kind": "answer"}
           ]
         },
       ]
@@ -1475,7 +1508,11 @@ diff:"Challenging",
           model:"Scales with it: kilovolts from 12 V. τ = 5 ms decay; exact dual of T6 Ex5 ✓.",
           pose:"excited",
           say:"That spike is why switch contacts arc and why every relay coil wears a protective diode: make R two large and the spike scales with it, kilovolts from a torch battery. The decay comes from the loop rule on the remaining loop: L d I by d t plus I R two equals zero, so tau equals L over R two, 5 milliseconds, and the 3 amperes dies exponentially through the resistor. The check is the duality itself: set this beside Tutorial 6's capacitor network and every sentence maps: V C to I L, charge to current. Two components, one theory, mirrored.",
-          board:[{"label": "The decay (loop rule)", "tex": "L\\frac{dI_L}{dt} + I_LR_2 = 0 \\Rightarrow \\tau = \\frac{L}{R_2} = 5.0\\ \\mathrm{ms},\\quad I_L(t) = 3.0\\,e^{-t/\\tau}\\ \\mathrm A", "kind": "answer"},
+          board:[
+            {"label": "Loop (L, R₂) after opening", "tex": "L\\frac{dI_L}{dt} + I_LR_2 = 0"},
+            {"label": "Separate", "tex": "\\frac{dI_L}{I_L} = -\\frac{R_2}{L}dt \\Rightarrow I_L = I_0e^{-R_2t/L}"},
+            {"label": "Time constant", "tex": "\\tau = \\frac{L}{R_2} = \\frac{0.040}{8.0} = 5.0\\ \\mathrm{ms}"},
+            {"label": "The decay", "tex": "I_L(t) = 3.0\\,e^{-t/\\tau}\\ \\mathrm A", "kind": "answer"},
             {"label": "The engineering moral", "text": "Check: the dual of Tutorial 6's capacitor network (capacitor ↔ inductor, V ↔ I) ✓. Relay diodes exist because of part (c).", "kind": "key"},
             {"label": "Reusable method", "text": "I_L fixed at switching → junction + loop rules at each moment → τ from the remaining loop's equation", "kind": "answer"}
           ],
@@ -1507,8 +1544,10 @@ diff:"Challenging",
           pose:"write",
           say:"Look at the loop equation: L q-double-dot plus q over C equals zero — EXACTLY the mass-on-spring equation with L playing mass and one-over-C playing stiffness. Inductance is electrical inertia; capacitance, electrical compliance. Part a: omega-nought is one over root L C — 816 radians per second — 130 hertz.",
           board:[
-            {label:"ω₀", tex:"\\omega_0 = \\frac{1}{\\sqrt{(0.060)(25\\times10^{-6})}} = 8.2\\times10^{2}\\ \\mathrm{rad/s}", kind:"answer"},
-            {label:"f", tex:"f = \\frac{\\omega_0}{2\\pi} = 1.3\\times10^{2}\\ \\mathrm{Hz}", kind:"answer"}
+            {"label": "LC", "tex": "LC = (0.060)(25\\times10^{-6}) = 1.5\\times10^{-6}\\ \\mathrm{s^2}"},
+            {"label": "Root", "tex": "\\sqrt{LC} = \\sqrt{1.5\\times10^{-6}} = 1.22\\times10^{-3}\\ \\mathrm s"},
+            {"label": "ω₀", "tex": "\\omega_0 = \\frac{1}{1.22\\times10^{-3}} = 816\\ \\mathrm{rad/s} = 8.2\\times10^{2}\\ \\mathrm{rad/s}", "kind": "answer"},
+            {"label": "f", "tex": "f = \\frac{\\omega_0}{2\\pi} = \\frac{816}{6.283} = 1.3\\times10^{2}\\ \\mathrm{Hz}", "kind": "answer"}
           ]
         },
         { map:2, title:"Part (b): peak current by energy",
@@ -1517,7 +1556,10 @@ diff:"Challenging",
           pose:"write",
           say:"For part b, the peak current — by energy, the cleanest road: ALL the capacitor's initial half C V-nought squared periodically lives as half L I-max squared. We solve: I-max is V-nought root C over L — 12 times root of 25 micro over 60 milli — 0.24 amperes.",
           board:[
-            {label:"The cleanest road", tex:"\\tfrac12 CV_0^2 = \\tfrac12 LI_{\\max}^2 \\;\\Rightarrow\\; I_{\\max} = V_0\\sqrt{\\frac{C}{L}} = 12\\sqrt{\\frac{25\\times10^{-6}}{0.060}} = 0.24\\ \\mathrm A", kind:"answer", move:"energy"}
+            {"label": "All of U_C becomes U_L", "tex": "\\tfrac12 CV_0^2 = \\tfrac12 LI_{\\max}^2"},
+            {"label": "Solve", "tex": "I_{\\max}^2 = \\frac{C}{L}V_0^2 \\Rightarrow I_{\\max} = V_0\\sqrt{\\frac{C}{L}}"},
+            {"label": "Ratio", "tex": "\\frac CL = \\frac{25\\times10^{-6}}{0.060} = 4.17\\times10^{-4}"},
+            {"label": "Peak current", "tex": "I_{\\max} = 12\\sqrt{4.17\\times10^{-4}} = 12(0.0204) = 0.24\\ \\mathrm A", "kind": "answer"}
           ]
         },
         { map:3, title:"Part (c): the motion",
@@ -1526,8 +1568,10 @@ diff:"Challenging",
           pose:"point",
           say:"And now, part c. Starting the clock at maximum charge: q of t is Q-nought cosine omega t, with Q-nought equal to C V-nought — 300 microcoulombs — and the discharge current, minus d-q d-t, is a sine. Watch them chase each other, a quarter cycle apart: charge maximal when current rests, current maximal as the charge sweeps through zero. Position and velocity, in electrical dress.",
           board:[
-            {label:"The charge", tex:"q(t) = Q_0\\cos\\omega_0 t = (3.0\\times10^{-4})\\cos(816\\,t)\\ \\mathrm C", kind:"answer"},
-            {label:"The current", tex:"I(t) = -\\frac{dq}{dt} = \\omega_0 Q_0\\sin\\omega_0 t"}
+            {"label": "Initial charge", "tex": "Q_0 = CV_0 = (25\\times10^{-6})(12) = 3.0\\times10^{-4}\\ \\mathrm C"},
+            {"label": "The charge", "tex": "q(t) = Q_0\\cos\\omega_0 t = (3.0\\times10^{-4})\\cos(816\\,t)\\ \\mathrm C", "kind": "answer"},
+            {"label": "The current", "tex": "I(t) = -\\frac{dq}{dt} = \\omega_0 Q_0\\sin\\omega_0 t"},
+            {"label": "Peak check", "tex": "\\omega_0Q_0 = (816)(3.0\\times10^{-4}) = 0.245\\ \\mathrm A\\;\\checkmark"}
           ],
           action(c){
        plotCurve(c, t=>[t, 3.0e-4*Math.cos(816*t)], 0, 0.0165, {color:GOLD, w:3.5, dur:2400});
@@ -1542,9 +1586,11 @@ diff:"Challenging",
           pose:"excited",
           say:"Part d, the audit. Initially, all electric: half times 25 micro times 144 — 1.8 millijoules in the capacitor. At the current peak, all magnetic: half times 0.06 times 0.245 squared — 1.8 millijoules in the coil. Equal, to the digit. With no resistance the total simply commutes between basins forever; add resistance and the oscillation rings down as R bleeds it into heat — which is next term's RLC story. The pendulum swings; the charge sloshes; the mathematics never notices the difference.",
           board:[
-            {label:"The slosh balances", tex:"U_C(0) = \\tfrac12(25\\times10^{-6})(144) = 1.8\\times10^{-3}\\ \\mathrm J = U_L^{\\rm peak} = \\tfrac12(0.060)(0.245)^2\\ \\checkmark", kind:"key"},
-            {label:"With resistance", text:"Energy sloshes E-field ↔ B-field, total constant. With R: damped ringing (RLC)."},
-            {label:"Reusable method", text:"loop → SHM analogy → ω₀ = 1/√LC → energy for peaks → audit the slosh", kind:"answer"}
+            {"label": "Start", "tex": "U_C(0) = \\tfrac12(25\\times10^{-6})(12)^2 = \\tfrac12(25\\times10^{-6})(144) = 1.8\\times10^{-3}\\ \\mathrm J"},
+            {"label": "Quarter cycle later", "tex": "U_L^{\\rm peak} = \\tfrac12(0.060)(0.245)^2 = \\tfrac12(0.060)(0.0600) = 1.8\\times10^{-3}\\ \\mathrm J"},
+            {"label": "The slosh balances", "tex": "U_C(0) = U_L^{\\rm peak}\\ \\checkmark", "kind": "key"},
+            {"label": "With resistance", "text": "Energy sloshes E-field ↔ B-field, total constant. With R: damped ringing (RLC)."},
+            {"label": "Reusable method", "text": "loop → SHM analogy → ω₀ = 1/√LC → energy for peaks → audit the slosh", "kind": "answer"}
           ]
         },
       ]
@@ -1568,7 +1614,8 @@ diff:"Challenging",
           pose:"talk",
           say:"An inductor's protest is proportional to how fast its current is asked to change: L d i d t. Fifty millihenries times twenty amperes per second — one volt of back-emf, sustained as long as the current keeps climbing at that rate.",
           board:[
-            {tex:"|\\mathcal{E}| = L\\frac{di}{dt} = (0.0500)(20.0) = 1.00\\ \\mathrm V", kind:"answer"}
+            {"label": "Self-induced emf", "tex": "|\\mathcal{E}| = L\\frac{di}{dt}"},
+            {"label": "Substitute", "tex": "|\\mathcal{E}| = (0.0500\\ \\mathrm H)(20.0\\ \\mathrm{A/s}) = 1.00\\ \\mathrm V", "kind": "answer"}
           ]
         },
         { map:1, title:"Which way does it push?",
@@ -1618,7 +1665,8 @@ diff:"Challenging",
           pose:"talk",
           say:"An inductor carrying current is a loaded flywheel: one half L i squared — nine joules here — banked not in the wire but in the MAGNETIC FIELD threading and surrounding the coil. Space itself holds the deposit, at B squared over two mu nought per cubic metre.",
           board:[
-            {tex:"U = \\tfrac12Li^2 = \\tfrac12(2.00)(3.00)^2 = 9.00\\ \\mathrm J", kind:"answer"}
+            {"label": "Stored energy", "tex": "U = \\tfrac12Li^2"},
+            {"label": "Substitute", "tex": "U = \\tfrac12(2.00)(3.00)^2 = \\tfrac12(2.00)(9.00) = 9.00\\ \\mathrm J", "kind": "answer"}
           ]
         },
         { map:1, title:"Now open the switch",
@@ -1677,7 +1725,8 @@ diff:"Challenging",
           pose:"write",
           say:"Four hundred turns, each threaded by two ten-thousandths of a weber, at half an ampere: one hundred sixty millihenries. A healthy laboratory choke.",
           board:[
-            {tex:"L = \\frac{(400)(2.00\\times10^{-4})}{0.500} = 0.160\\ \\mathrm H", kind:"answer"}
+            {"label": "Linkage", "tex": "N\\Phi = (400)(2.00\\times10^{-4}) = 0.0800\\ \\mathrm{Wb}"},
+            {"label": "Divide by i", "tex": "L = \\frac{0.0800}{0.500} = 0.160\\ \\mathrm H", "kind": "answer"}
           ]
         },
         { map:2, title:"A property of the hardware",
@@ -1720,7 +1769,8 @@ diff:"Challenging",
           pose:"talk",
           say:"Close the switch and the inductor rations the growth: the clock is tau equals L over R — four milliseconds — and the destination is the inductor-free current, emf over R, two hundred forty milliamps, once the coil has become, asymptotically, a mere wire. Henries over ohms give seconds; verify it once and trust it forever.",
           board:[
-            {tex:"\\tau = \\frac{L}{R} = 4.00\\ \\mathrm{ms}; \\qquad I_{\\infty} = \\frac{\\mathcal{E}}{R} = 0.240\\ \\mathrm A", kind:"answer"}
+            {"label": "Time constant", "tex": "\\tau = \\frac{L}{R} = \\frac{0.200}{50.0} = 4.00\\times10^{-3}\\ \\mathrm s = 4.00\\ \\mathrm{ms}", "kind": "answer"},
+            {"label": "Final current", "tex": "I_{\\infty} = \\frac{\\mathcal{E}}{R} = \\frac{12.0}{50.0} = 0.240\\ \\mathrm A", "kind": "answer"}
           ]
         },
         { map:1, title:"At one time constant",
@@ -1729,7 +1779,8 @@ diff:"Challenging",
           pose:"write",
           say:"At four milliseconds — one tau — the current has covered its sixty three percent: one hundred fifty two milliamps. The same saturating exponential as the charging capacitor, with the roles of current and voltage exchanged — the duality, reporting for duty.",
           board:[
-            {tex:"i(\\tau) = 0.240(1-e^{-1}) = 0.152\\ \\mathrm A", kind:"answer"}
+            {"label": "4.00 ms = τ", "tex": "i(\\tau) = I_\\infty(1-e^{-1}) = 0.240(1-0.368)"},
+            {"label": "Value", "tex": "i(\\tau) = 0.240(0.632) = 0.152\\ \\mathrm A", "kind": "answer"}
           ]
         },
         { map:2, title:"The initial slope",
@@ -1738,7 +1789,9 @@ diff:"Challenging",
           pose:"write",
           say:"At the first instant the current is still zero, the resistor drops nothing, and the ENTIRE twelve volts lands on the inductor: d i d t equals emf over L — sixty amperes per second, the curve's steepest moment. And a pleasing geometry: hold that initial slope and you would arrive at the final current in exactly one time constant — the tangent line's promise, which the exponential forever approaches and never keeps.",
           board:[
-            {tex:"\\left.\\frac{di}{dt}\\right|_0 = \\frac{\\mathcal{E}}{L} = 60.0\\ \\mathrm{A/s}\\ \\text{— tangent hits } I_{\\infty}\\ \\text{at } t = \\tau", kind:"answer"}
+            {"label": "At t = 0, i = 0", "tex": "\\mathcal E - 0\\cdot R - L\\frac{di}{dt} = 0"},
+            {"label": "So", "tex": "\\left.\\frac{di}{dt}\\right|_0 = \\frac{\\mathcal{E}}{L} = \\frac{12.0}{0.200} = 60.0\\ \\mathrm{A/s}", "kind": "answer"},
+            {"label": "Tangent", "tex": "(60.0)(4.00\\times10^{-3}) = 0.240\\ \\mathrm A = I_\\infty\\ \\text{at } t = \\tau"}
           ],
           action(c){
        plotCurve(c, t=>0.06*t, 0, 4, {color:GOLD, w:2, dash:'6,5', N:10});
@@ -1784,7 +1837,11 @@ diff:"Challenging",
           pose:"write",
           say:"The flux per secondary turn is mu nought n i times A; linkage multiplies by one hundred; divide by i and M stands free of the current, as a good hardware constant must: mu nought n N two A — seventy five microhenries.",
           board:[
-            {tex:"M = \\mu_0nN_2A = (4\\pi\\times10^{-7})(2000)(100)(3.00\\times10^{-4}) = 7.54\\times10^{-5}\\ \\mathrm H", kind:"answer"}
+            {"label": "Solenoid field", "tex": "B_1 = \\mu_0 n i_1"},
+            {"label": "Flux through each turn", "tex": "\\Phi_{21} = B_1A = \\mu_0 n i_1 A"},
+            {"label": "M", "tex": "M = \\frac{N_2\\Phi_{21}}{i_1} = \\mu_0nN_2A"},
+            {"label": "Substitute", "tex": "M = (4\\pi\\times10^{-7})(2000)(100)(3.00\\times10^{-4})"},
+            {"label": "Value", "tex": "M = (1.257\\times10^{-6})(60.0) = 7.54\\times10^{-5}\\ \\mathrm H", "kind": "answer"}
           ]
         },
         { map:2, title:"The secondary speaks",
@@ -1793,7 +1850,8 @@ diff:"Challenging",
           pose:"write",
           say:"Wiggle the primary at five amperes per second and the untouched secondary answers: M d i d t — three hundred seventy seven microvolts. Energy and information, ferried across empty space by a changing field: the whole idea of the transformer, in miniature.",
           board:[
-            {tex:"|\\mathcal{E}_2| = M\\frac{di_1}{dt} = (7.54\\times10^{-5})(5.00) = 3.77\\times10^{-4}\\ \\mathrm V", kind:"answer"}
+            {"label": "Secondary emf", "tex": "|\\mathcal{E}_2| = M\\frac{di_1}{dt} = (7.54\\times10^{-5})(5.00)"},
+            {"label": "Value", "tex": "|\\mathcal{E}_2| = 3.77\\times10^{-4}\\ \\mathrm V", "kind": "answer"}
           ]
         },
         { map:3, title:"The reciprocity theorem",
@@ -1827,7 +1885,8 @@ diff:"Challenging",
           pose:"talk",
           say:"Magnetic fields bank energy in space at B squared over two mu nought per cubic metre. At one and a half tesla: eight point nine five times ten to the FIVE joules per cubic metre — call it a megajoule — stored in what a casual observer would swear is an empty tube.",
           board:[
-            {tex:"u_B = \\frac{B^2}{2\\mu_0} = \\frac{(1.50)^2}{2(4\\pi\\times10^{-7})} = 8.95\\times10^{5}\\ \\mathrm{J/m^3}", kind:"answer"}
+            {"label": "Energy density", "tex": "u_B = \\frac{B^2}{2\\mu_0} = \\frac{(1.50)^2}{2(4\\pi\\times10^{-7})}"},
+            {"label": "Arithmetic", "tex": "u_B = \\frac{2.25}{2.51\\times10^{-6}} = 8.95\\times10^{5}\\ \\mathrm{J/m^3}", "kind": "answer"}
           ]
         },
         { map:1, title:"The total estate",
@@ -1836,7 +1895,7 @@ diff:"Challenging",
           pose:"write",
           say:"Across the half cubic metre of bore: four and a half hundred thousand joules — the kinetic energy of a family car at highway speed, sitting silently in the machine's throat while patients slide through. Hospitals post the warnings for good reason.",
           board:[
-            {tex:"U = u_BV = (8.95\\times10^{5})(0.500) = 4.5\\times10^{5}\\ \\mathrm J", kind:"answer"}
+            {"label": "Times volume", "tex": "U = u_BV = (8.95\\times10^{5})(0.500) = 4.5\\times10^{5}\\ \\mathrm J", "kind": "answer"}
           ]
         },
         { map:2, title:"The electric rival, humbled",
@@ -1845,7 +1904,9 @@ diff:"Challenging",
           pose:"write",
           say:"Now the comparison that decides technologies: crank an electric field to air's absolute limit — three million volts per metre, the spark threshold — and its energy density is a paltry FORTY joules per cubic metre: twenty thousand times poorer than our magnet. In air, magnetic storage wins by four orders of magnitude; capacitor banks fight back only with exotic dielectrics and thin films.",
           board:[
-            {tex:"u_E^{\\max} = \\tfrac12\\varepsilon_0(3\\times10^{6})^2 = 40\\ \\mathrm{J/m^3}\\ \\text{— } 2\\times10^4\\ \\text{times smaller}", kind:"key"}
+            {"label": "Breakdown field", "tex": "E_{\\max} = 3\\times10^{6}\\ \\mathrm{V/m}"},
+            {"label": "Electric density", "tex": "u_E^{\\max} = \\tfrac12(8.85\\times10^{-12})(9\\times10^{12}) = 40\\ \\mathrm{J/m^3}"},
+            {"label": "Ratio", "tex": "\\frac{u_B}{u_E} = \\frac{8.95\\times10^5}{40} = 2\\times10^4", "kind": "key"}
           ]
         },
         { map:3, title:"When the field must move out",
@@ -1890,7 +1951,9 @@ diff:"Challenging",
           pose:"write",
           say:"The tempo: one over root L C — five thousand radians per second, seven hundred ninety six hertz. An audible G, more or less, hummed by ten millihenries and four microfarads. Every radio dial ever turned was choosing this omega.",
           board:[
-            {tex:"\\omega = \\frac{1}{\\sqrt{LC}} = 5.00\\times10^{3}\\ \\mathrm{rad/s}; \\quad f = 796\\ \\mathrm{Hz}", kind:"answer"}
+            {"label": "LC", "tex": "LC = (0.0100)(4.00\\times10^{-6}) = 4.00\\times10^{-8}\\ \\mathrm{s^2}"},
+            {"label": "ω", "tex": "\\omega = \\frac{1}{\\sqrt{4.00\\times10^{-8}}} = \\frac{1}{2.00\\times10^{-4}} = 5.00\\times10^{3}\\ \\mathrm{rad/s}", "kind": "answer"},
+            {"label": "f", "tex": "f = \\frac{\\omega}{2\\pi} = \\frac{5000}{6.283} = 796\\ \\mathrm{Hz}", "kind": "answer"}
           ]
         },
         { map:2, title:"The peak current",
@@ -1899,7 +1962,8 @@ diff:"Challenging",
           pose:"write",
           say:"Differentiate the cosine of charge and the current peaks at omega Q nought — one hundred milliamps — precisely when the capacitor stands EMPTY: all the energy then rides in the coil. Charge and current, a quarter period out of phase, each maximal at the other's zero — position and velocity, in electrical dress.",
           board:[
-            {tex:"I_{\\max} = \\omega Q_0 = (5000)(20.0\\times10^{-6}) = 0.100\\ \\mathrm A", kind:"answer"}
+            {"label": "q = Q₀cos ωt", "tex": "i = -\\frac{dq}{dt} = \\omega Q_0\\sin\\omega t"},
+            {"label": "Peak current", "tex": "I_{\\max} = \\omega Q_0 = (5000)(20.0\\times10^{-6}) = 0.100\\ \\mathrm A", "kind": "answer"}
           ]
         },
         { map:3, title:"Audit the estate",
@@ -1908,7 +1972,9 @@ diff:"Challenging",
           pose:"write",
           say:"The audit: the opening electric fortune, Q nought squared over two C — fifty microjoules — against the magnetic peak, half L I max squared — fifty microjoules. Identical, as a lossless slosh demands. Real coils harbour resistance, and the oscillation rings down like a struck bell; but the ideal case sets the pitch.",
           board:[
-            {tex:"\\frac{Q_0^2}{2C} = \\tfrac12LI_{\\max}^2 = 5.00\\times10^{-5}\\ \\mathrm J\\;\\checkmark", kind:"key"}
+            {"label": "Electric, start", "tex": "\\frac{Q_0^2}{2C} = \\frac{(20.0\\times10^{-6})^2}{2(4.00\\times10^{-6})} = \\frac{4.00\\times10^{-10}}{8.00\\times10^{-6}} = 5.00\\times10^{-5}\\ \\mathrm J"},
+            {"label": "Magnetic, peak", "tex": "\\tfrac12LI_{\\max}^2 = \\tfrac12(0.0100)(0.100)^2 = 5.00\\times10^{-5}\\ \\mathrm J"},
+            {"label": "Audit", "tex": "\\frac{Q_0^2}{2C} = \\tfrac12LI_{\\max}^2\\;\\checkmark", "kind": "key"}
           ]
         },
         { map:4, title:"The grand analogy",
@@ -1941,7 +2007,9 @@ diff:"Challenging",
           pose:"talk",
           say:"Switched across the resistor — carefully, without ever breaking the path — the inductor's two amperes freewheel and decay: i equals two e to the minus t over tau, with tau equal to L over R, fifty milliseconds. The flywheel spins down against a brake.",
           board:[
-            {tex:"\\tau = \\frac{L}{R} = 0.0500\\ \\mathrm s; \\qquad i = 2.00e^{-t/\\tau}", kind:"key"}
+            {"label": "Loop (L, R)", "tex": "L\\frac{di}{dt} + iR = 0 \\Rightarrow i = I_0e^{-t/\\tau}"},
+            {"label": "Time constant", "tex": "\\tau = \\frac{L}{R} = \\frac{0.500}{10.0} = 0.0500\\ \\mathrm s", "kind": "key"},
+            {"label": "Current", "tex": "i = 2.00e^{-t/\\tau}\\ \\mathrm A"}
           ]
         },
         { map:1, title:"The total heat",
@@ -1950,7 +2018,9 @@ diff:"Challenging",
           pose:"write",
           say:"The estate: half L I nought squared — one joule — and the resistor is the sole heir. The integral concurs: I nought squared R tau over two, precisely one joule. As with the discharging capacitor, R sets the tempo, never the total.",
           board:[
-            {tex:"W = \\tfrac12LI_0^2 = 1.00\\ \\mathrm J = \\int_0^{\\infty}i^2R\\,dt\\;\\checkmark", kind:"answer"}
+            {"label": "Heat", "tex": "W = \\int_0^{\\infty}i^2R\\,dt = I_0^2R\\int_0^\\infty e^{-2t/\\tau}dt = I_0^2R\\frac{\\tau}{2}"},
+            {"label": "τ = L/R", "tex": "W = I_0^2R\\cdot\\frac{L}{2R} = \\tfrac12LI_0^2"},
+            {"label": "Value", "tex": "W = \\tfrac12(0.500)(2.00)^2 = 1.00\\ \\mathrm J\\;\\checkmark", "kind": "answer"}
           ]
         },
         { map:2, title:"Energy decays twice as fast",
@@ -1959,7 +2029,8 @@ diff:"Challenging",
           pose:"point",
           say:"Now the subtlety: the REMAINING energy is half L i squared, and squaring the exponential DOUBLES its decay rate — energy fades with time constant tau over two, twice as fast as the current that carries it. Squares always compress exponential clocks; we saw the same in the charging resistor's heat.",
           board:[
-            {tex:"U(t) = \\tfrac12LI_0^2e^{-2t/\\tau}\\ \\text{— energy's clock is } \\tau/2", kind:"key"}
+            {"label": "Square the current", "tex": "U = \\tfrac12Li^2 = \\tfrac12L(I_0e^{-t/\\tau})^2"},
+            {"label": "So", "tex": "U(t) = \\tfrac12LI_0^2e^{-2t/\\tau}\\ \\text{— energy's clock is } \\tau/2", "kind": "key"}
           ]
         },
         { map:3, title:"When is 90% gone?",
@@ -1968,8 +2039,10 @@ diff:"Challenging",
           pose:"excited",
           say:"Ninety percent of the energy is spent when e to the minus two t over tau reaches one tenth: t equals tau over two, log ten — fifty seven point six milliseconds, barely more than one current-time-constant. And the trap, set and sprung: at that instant the CURRENT still reads a healthy thirty one point six percent. Ninety percent of the energy is emphatically NOT ninety percent of the current — the square guarantees the divergence. Whenever two decaying quantities share a circuit, ask each for its own clock.",
           board:[
-            {tex:"t_{90\\%} = \\frac{\\tau}{2}\\ln10 = 0.0576\\ \\mathrm s; \\ \\ i(t_{90\\%}) = 31.6\\%\\ \\text{of } I_0", kind:"answer"},
-            {label:"Reusable method", text:"i decays with τ; U with τ/2 → total heat = ½LI₀² regardless of R → never conflate %energy with %current", kind:"answer"}
+            {"label": "10% remains", "tex": "e^{-2t/\\tau} = 0.10 \\Rightarrow \\frac{2t}{\\tau} = \\ln10"},
+            {"label": "Solve", "tex": "t_{90\\%} = \\frac{\\tau}{2}\\ln10 = (0.0250)(2.303) = 0.0576\\ \\mathrm s", "kind": "answer"},
+            {"label": "Current then", "tex": "\\frac{i}{I_0} = e^{-\\ln10/2} = \\frac{1}{\\sqrt{10}} = 0.316 = 31.6\\%", "kind": "answer"},
+            {"label": "Reusable method", "text": "i decays with τ; U with τ/2 → total heat = ½LI₀² regardless of R → never conflate %energy with %current", "kind": "answer"}
           ]
         },
       ]
@@ -1993,7 +2066,9 @@ diff:"Challenging",
           pose:"talk",
           say:"From Tutorial eight we own the toroid's field: mu nought N i over two pi r — falling as one over r across the core's width. The flux through a turn is therefore NOT field-times-area; slice the rectangular window into vertical strips of height h and width d r, each drinking its own local B.",
           board:[
-            {tex:"\\Phi = \\int_a^b\\frac{\\mu_0Ni}{2\\pi r}h\\,dr", kind:"key"}
+            {"label": "Ampère in the core", "tex": "B(2\\pi r) = \\mu_0Ni \\Rightarrow B = \\frac{\\mu_0Ni}{2\\pi r}"},
+            {"label": "Strip h × dr", "tex": "d\\Phi = B\\,h\\,dr = \\frac{\\mu_0Ni}{2\\pi r}h\\,dr"},
+            {"label": "Add strips", "tex": "\\Phi = \\int_a^b\\frac{\\mu_0Ni}{2\\pi r}h\\,dr", "kind": "key"}
           ]
         },
         { map:1, title:"The logarithm returns",
@@ -2002,7 +2077,8 @@ diff:"Challenging",
           pose:"write",
           say:"The one-over-r integral yields its inevitable logarithm: mu nought N i h over two pi, times log of b over a. The third appearance of this log in our course — cylindrical geometry signs its work consistently.",
           board:[
-            {tex:"\\Phi = \\frac{\\mu_0Nih}{2\\pi}\\ln\\frac{b}{a}", kind:"answer"}
+            {"label": "Pull out constants", "tex": "\\Phi = \\frac{\\mu_0Nih}{2\\pi}\\int_a^b\\frac{dr}{r}"},
+            {"label": "Log", "tex": "\\Phi = \\frac{\\mu_0Nih}{2\\pi}\\ln\\frac{b}{a}", "kind": "answer"}
           ]
         },
         { map:2, title:"From flux to inductance",
@@ -2011,7 +2087,10 @@ diff:"Challenging",
           pose:"write",
           say:"Multiply by N for the linkage, divide by i, and the current departs, leaving the promised N squared: L equals mu nought N squared h over two pi, log b over a. Numbers: four hundred five microhenries, from five hundred turns on a modest ring.",
           board:[
-            {tex:"L = \\frac{\\mu_0N^2h}{2\\pi}\\ln\\frac{b}{a} = \\frac{(4\\pi\\times10^{-7})(500)^2(0.0200)}{2\\pi}\\ln1.5 = 4.05\\times10^{-4}\\ \\mathrm H", kind:"answer"}
+            {"label": "Linkage per amp", "tex": "L = \\frac{N\\Phi}{i} = \\frac{\\mu_0N^2h}{2\\pi}\\ln\\frac{b}{a}"},
+            {"label": "Substitute", "tex": "L = (2\\times10^{-7})(500)^2(0.0200)\\ln\\frac{15.0}{10.0}"},
+            {"label": "Arithmetic", "tex": "L = (2\\times10^{-7})(2.5\\times10^5)(0.0200)(0.405) = (1.00\\times10^{-3})(0.405)"},
+            {"label": "Value", "tex": "L = 4.05\\times10^{-4}\\ \\mathrm H", "kind": "answer"}
           ]
         },
         { map:3, title:"How wrong is the lazy estimate?",
@@ -2020,8 +2099,10 @@ diff:"Challenging",
           pose:"excited",
           say:"And the honest comparison with the shortcut everyone is tempted by: take B at the mean radius, multiply by the window's area — four hundred microhenries, one percent shy. Affordable, because our core is THIN — b over a only one and a half; fatten the ring and the discrepancy swells, for the true flux always favours the crowded inner wall that the average politely ignores. Thin cores may average; fat ones must integrate; and knowing WHICH is yours is the whole art of approximation.",
           board:[
-            {tex:"\\text{mean-radius estimate: } 4.00\\times10^{-4}\\ \\mathrm H\\ (1\\%\\ \\text{low; error grows with } b/a)", kind:"key"},
-            {label:"Reusable method", text:"1/r field → strip-integrate the flux (log) → L = NΦ/i ∝ N² → gauge the mean-field error by b/a", kind:"answer"}
+            {"label": "Mean radius", "tex": "\\bar r = 0.125\\ \\mathrm m,\\quad A = (0.0500)(0.0200) = 1.00\\times10^{-3}\\ \\mathrm{m^2}"},
+            {"label": "Estimate", "tex": "L \\approx \\frac{\\mu_0N^2A}{2\\pi\\bar r} = \\frac{(1.257\\times10^{-6})(2.5\\times10^5)(10^{-3})}{0.785} = 4.00\\times10^{-4}\\ \\mathrm H"},
+            {"label": "Compare", "tex": "\\text{1\\% low; error grows with } b/a", "kind": "key"},
+            {"label": "Reusable method", "text": "1/r field → strip-integrate the flux (log) → L = NΦ/i ∝ N² → gauge the mean-field error by b/a", "kind": "answer"}
           ]
         },
       ]
@@ -2045,7 +2126,9 @@ diff:"Challenging",
           pose:"talk",
           say:"A coaxial cable is our cylindrical geometry, sold by the metre. The magnetic side: field mu nought i over two pi r between the conductors, flux per metre integrating — that logarithm again — to L prime equals mu nought over two pi, log b over a: three hundred fifty eight nanohenries per metre.",
           board:[
-            {tex:"L' = \\frac{\\mu_0}{2\\pi}\\ln\\frac{b}{a} = (2\\times10^{-7})\\ln6 = 3.58\\times10^{-7}\\ \\mathrm{H/m}", kind:"answer"}
+            {"label": "Flux per metre, a to b", "tex": "\\Phi' = \\int_a^b\\frac{\\mu_0 I}{2\\pi r}dr = \\frac{\\mu_0 I}{2\\pi}\\ln\\frac ba"},
+            {"label": "L′ = Φ′/I", "tex": "L' = \\frac{\\mu_0}{2\\pi}\\ln\\frac{b}{a} = (2\\times10^{-7})\\ln\\frac{3.00}{0.500}"},
+            {"label": "Value", "tex": "L' = (2\\times10^{-7})(1.792) = 3.58\\times10^{-7}\\ \\mathrm{H/m}", "kind": "answer"}
           ]
         },
         { map:1, title:"Capacitance per metre",
@@ -2054,7 +2137,9 @@ diff:"Challenging",
           pose:"write",
           say:"The electric side arrives prefabricated from Tutorial four: the cylindrical capacitor, two pi kappa epsilon nought over the same log — seventy one picofarads per metre. Note the log's position: numerator for C, denominator for L. That placement is about to work a small miracle.",
           board:[
-            {tex:"C' = \\frac{2\\pi\\kappa\\varepsilon_0}{\\ln(b/a)} = 7.14\\times10^{-11}\\ \\mathrm{F/m}", kind:"answer"}
+            {"label": "Gauss, then V", "tex": "V = \\frac{\\lambda}{2\\pi\\kappa\\varepsilon_0}\\ln\\frac ba \\Rightarrow C' = \\frac{\\lambda}{V} = \\frac{2\\pi\\kappa\\varepsilon_0}{\\ln(b/a)}"},
+            {"label": "Substitute", "tex": "C' = \\frac{2\\pi(2.30)(8.85\\times10^{-12})}{1.792} = \\frac{1.279\\times10^{-10}}{1.792}"},
+            {"label": "Value", "tex": "C' = 7.14\\times10^{-11}\\ \\mathrm{F/m}", "kind": "answer"}
           ]
         },
         { map:2, title:"The product forgets the geometry",
@@ -2063,7 +2148,9 @@ diff:"Challenging",
           pose:"write",
           say:"Multiply them: the logarithms — one up, one down — annihilate, the radii vanish, and L prime C prime equals kappa mu nought epsilon nought: kappa over c SQUARED. The signal speed, one over root L prime C prime, is c over root kappa — one point nine eight times ten to the eight metres per second, sixty six percent of light. Any coax, any radii, same dielectric: same speed. Cable catalogues print this as the velocity factor, and now you know it is mu nought epsilon nought keeping the appointment.",
           board:[
-            {tex:"L'C' = \\frac{\\kappa}{c^2} \\Rightarrow v = \\frac{c}{\\sqrt\\kappa} = 1.98\\times10^{8}\\ \\mathrm{m/s} = 0.66c", kind:"answer", move:"logs cancel"}
+            {"label": "Multiply", "tex": "L'C' = \\frac{\\mu_0}{2\\pi}\\ln\\frac ba\\cdot\\frac{2\\pi\\kappa\\varepsilon_0}{\\ln(b/a)} = \\kappa\\mu_0\\varepsilon_0"},
+            {"label": "μ₀ε₀ = 1/c²", "tex": "L'C' = \\frac{\\kappa}{c^2} \\Rightarrow v = \\frac{1}{\\sqrt{L'C'}} = \\frac{c}{\\sqrt\\kappa}"},
+            {"label": "Value", "tex": "v = \\frac{3.00\\times10^8}{\\sqrt{2.30}} = \\frac{3.00\\times10^8}{1.517} = 1.98\\times10^{8}\\ \\mathrm{m/s} = 0.66c", "kind": "answer"}
           ]
         },
         { map:3, title:"The characteristic impedance",
@@ -2072,7 +2159,8 @@ diff:"Challenging",
           pose:"write",
           say:"The ratio, root L prime over C prime, is the cable's characteristic impedance: seventy point eight ohms — recognisably the seventy five ohm television standard, set by nothing more than these radii and this plastic. Signals launched into the line meet this impedance as if it were a resistor; match it at the far end and no echo returns.",
           board:[
-            {tex:"Z_0 = \\sqrt{\\frac{L'}{C'}} = 70.8\\ \\Omega\\ \\text{— the TV-cable standard, from geometry}", kind:"answer"}
+            {"label": "Ratio", "tex": "\\frac{L'}{C'} = \\frac{3.58\\times10^{-7}}{7.14\\times10^{-11}} = 5.01\\times10^{3}\\ \\Omega^2"},
+            {"label": "Root", "tex": "Z_0 = \\sqrt{5.01\\times10^3} = 70.8\\ \\Omega\\ \\text{— the TV-cable standard, from geometry}", "kind": "answer"}
           ]
         },
         { map:4, title:"An LC oscillator, stretched thin",
@@ -2414,7 +2502,7 @@ diff:"Challenging",
       const rows = [...stack.children];
       const spills = () => stack.scrollHeight > stack.clientHeight + 1 || rows.some(r => r.scrollWidth > stack.clientWidth + 1);
       const run = () => { let sc = 1.5; stack.style.setProperty('--boardScale', sc);
-        while(sc > 1.0 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
+        while(sc > 0.8 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
       /* pass 1: formulas unbroken; if that forces a small font, pass 2 lets long formulas wrap at operators */
       stack.classList.remove('wrap-ok');
       const tight = run();

@@ -190,9 +190,9 @@
     .equation-stack.wrap-ok .katex .base{white-space:normal;width:auto}
     .equation-line.show{opacity:1;transform:none}
     .equation-line small{
-      display:block;margin-bottom:1px;
+      display:inline-block;margin:0 .8em 0 0;vertical-align:middle;max-width:10.5em;line-height:1.15;
       color:#91aa9b;font-family:Inter,ui-sans-serif,system-ui,sans-serif;
-      font-size:.56em;font-weight:850;letter-spacing:.13em;text-transform:uppercase;
+      font-size:.6em;font-weight:850;letter-spacing:.04em;text-transform:none;
     }
     .equation-line.key{border-color:var(--amber);background:linear-gradient(90deg,rgba(232,172,86,.13),transparent 85%);color:#fff8df}
     .equation-line.answer{border:1px solid rgba(142,210,155,.55);border-radius:5px;background:rgba(142,210,155,.1);color:#dcffe4}
@@ -1015,9 +1015,11 @@
           pose:"write", solo:true,
           say:"A gas in a cylinder pushes on a piston of area A with force p A. If the piston moves out a small distance d x, the gas does work p A d x. But A d x is the change in volume, d V. So d W equals p d V, and over a whole process, W is the integral of p d V from the initial to the final volume: the area under the curve on a p V diagram. Two consequences follow immediately. Compression gives negative work by the gas. And the work depends on the path: going from the same initial state to the same final state along different curves encloses different areas. Work is not a property of a state; it is a property of a process.",
           board:[
-            {label:"Piston", tex:"dW = F\\,dx = pA\\,dx = p\\,dV"},
-            {tex:"W = \\int_{V_1}^{V_2} p\\,dV = \\text{area under the } pV \\text{ curve}", kind:"key"},
-            {label:"Path dependent", text:"Different paths, different areas, different W.", kind:"warn"}
+            {"label": "Force on the piston", "tex": "F = pA"},
+            {"label": "Piston moves dx", "tex": "dW = F\\,dx = pA\\,dx"},
+            {"label": "A dx = dV", "tex": "dW = p\\,dV"},
+            {"label": "Add the steps", "tex": "W = \\int_{V_1}^{V_2} p\\,dV = \\text{area under the } pV \\text{ curve}", "kind": "key"},
+            {"label": "Path dependent", "text": "Different paths, different areas, different W.", "kind": "warn"}
           ],
           action(c){
        dAxes(c, 'V', 'p');
@@ -1034,9 +1036,11 @@
           pose:"talk", solo:true,
           say:"Energy conservation for a system that exchanges heat and work with its surroundings: the heat Q added, minus the work W done by the system, equals the change in its internal energy, U. Q and W both depend on the path, but experiments show their difference does not: delta U is the same for every path between two states. That makes U a state function, like height on a mountain, while Q and W are like the distance walked. For an ideal gas, the kinetic theory told us more: U is the total kinetic energy of the molecules, which depends only on the temperature. So for an ideal gas, delta U equals n C V delta T, for any process at all, not just constant-volume ones.",
           board:[
-            {tex:"\\Delta U = Q - W", kind:"key"},
-            {label:"State function", text:"Q and W depend on the path; ΔU does not.", kind:"note"},
-            {label:"Ideal gas", tex:"U = U(T) \\;\\Rightarrow\\; \\Delta U = nC_V\\,\\Delta T\\ \\text{for any process}", kind:"answer"}
+            {"label": "Energy in", "tex": "Q\\ \\text{(heat into the gas)}"},
+            {"label": "Energy out", "tex": "W\\ \\text{(work done by the gas)}"},
+            {"label": "Conservation", "tex": "\\Delta U = Q - W", "kind": "key"},
+            {"label": "State function", "text": "Q and W depend on the path; ΔU does not.", "kind": "note"},
+            {"label": "Ideal gas", "tex": "U = \\tfrac f2 nRT = U(T) \\;\\Rightarrow\\; \\Delta U = nC_V\\,\\Delta T\\ \\text{for any process}", "kind": "answer"}
           ],
           action(c){
        dPoly(c, [[3.0,1.4],[7.0,1.4],[7.0,5.4],[3.0,5.4]], {fill:'rgba(127,184,232,.25)', stroke:BLUE});
@@ -1051,9 +1055,11 @@
           pose:"write", solo:true,
           say:"An ideal gas expands slowly at constant temperature, in contact with a heat reservoir. The pressure follows the ideal gas law, p equals n R T over V, which on the p V diagram is a hyperbola, the isotherm. Integrate: W equals n R T times the integral of d V over V, from V one to V two, which is n R T times the natural log of V two over V one. Since T is constant, U does not change, so the first law gives Q equals W: all the heat absorbed comes straight out as work. Doubling the volume isothermally takes n R T ln two of work. Compress it back and you must remove the same amount of heat.",
           board:[
-            {label:"Isotherm", tex:"p = \\frac{nRT}{V}"},
-            {tex:"W = \\int_{V_1}^{V_2}\\frac{nRT}{V}\\,dV = nRT\\ln\\frac{V_2}{V_1}", kind:"key"},
-            {label:"ΔU = 0", tex:"Q = W", kind:"answer"}
+            {"label": "Isotherm", "tex": "p = \\frac{nRT}{V},\\quad T\\ \\text{fixed}"},
+            {"label": "Substitute", "tex": "W = \\int_{V_1}^{V_2}\\frac{nRT}{V}\\,dV = nRT\\int_{V_1}^{V_2}\\frac{dV}{V}"},
+            {"label": "Integrate", "tex": "W = nRT\\big[\\ln V\\big]_{V_1}^{V_2} = nRT\\ln\\frac{V_2}{V_1}", "kind": "key"},
+            {"label": "T fixed", "tex": "\\Delta U = nC_V\\cdot0 = 0"},
+            {"label": "First law", "tex": "0 = Q - W \\Rightarrow Q = W", "kind": "answer"}
           ],
           action(c){
        dAxes(c, 'V', 'p');
@@ -1069,9 +1075,12 @@
           pose:"write", solo:true,
           say:"Heat n moles of ideal gas by d T at constant volume: no work is done, so the heat is n C V d T, by definition of C V. Now heat it by the same d T at constant pressure. The internal energy changes by the same n C V d T, because U depends only on T. But the gas also expands and does work p d V. From p V equals n R T at constant p, p d V equals n R d T. So the heat needed is n C V d T plus n R d T. That heat is n C p d T, by definition of C p. Cancel n d T: C p equals C V plus R. The extra R per mole is exactly the work of pushing back the surroundings. The kinetic theory predicted this too; now we see it as pure first law.",
           board:[
-            {label:"Constant pressure", tex:"dQ = dU + p\\,dV = nC_V\\,dT + nR\\,dT"},
-            {tex:"C_p = C_V + R", kind:"key"},
-            {label:"Ratio", tex:"\\gamma \\equiv \\frac{C_p}{C_V} > 1"}
+            {"label": "First law", "tex": "dQ = dU + p\\,dV"},
+            {"label": "Any process", "tex": "dU = nC_V\\,dT"},
+            {"label": "Constant p", "tex": "pV = nRT \\Rightarrow p\\,dV = nR\\,dT"},
+            {"label": "So", "tex": "dQ = nC_V\\,dT + nR\\,dT = n(C_V + R)\\,dT"},
+            {"label": "Define dQ = nC_p dT", "tex": "C_p = C_V + R", "kind": "key"},
+            {"label": "Ratio", "tex": "\\gamma \\equiv \\frac{C_p}{C_V} = 1 + \\frac{R}{C_V} > 1"}
           ],
           action(c){
        dAxes(c, 'V', 'p');
@@ -1088,9 +1097,13 @@
           pose:"write", solo:true,
           say:"In an adiabatic process no heat flows, so the first law gives n C V d T equals minus p d V. Differentiate the ideal gas law: p d V plus V d p equals n R d T. Use it to replace n d T: C V over R times, p d V plus V d p, equals minus p d V. Multiply through by R and gather terms: C V V d p plus, C V plus R, p d V equals zero. But C V plus R is C p. Divide by C V p V: d p over p plus gamma d V over V equals zero. Integrate: the natural log of p plus gamma times the natural log of V is constant, so p V to the gamma is constant. Adiabats are steeper than isotherms, because a compressed gas also heats up.",
           board:[
-            {label:"No heat", tex:"nC_V\\,dT = -p\\,dV,\\qquad nR\\,dT = p\\,dV + V\\,dp"},
-            {label:"Eliminate dT", tex:"C_V V\\,dp + (C_V + R)\\,p\\,dV = 0 \\Rightarrow \\frac{dp}{p} + \\gamma\\frac{dV}{V} = 0"},
-            {tex:"pV^{\\gamma} = \\text{const},\\qquad TV^{\\gamma - 1} = \\text{const}", kind:"key"}
+            {"label": "No heat", "tex": "dQ = 0 \\Rightarrow nC_V\\,dT = -p\\,dV"},
+            {"label": "Gas law, differentiated", "tex": "pV = nRT \\Rightarrow p\\,dV + V\\,dp = nR\\,dT"},
+            {"label": "Eliminate n dT", "tex": "\\frac{C_V}{R}(p\\,dV + V\\,dp) = -p\\,dV"},
+            {"label": "Multiply by R", "tex": "C_V V\\,dp + (C_V + R)\\,p\\,dV = 0"},
+            {"label": "Divide by C_V pV", "tex": "\\frac{dp}{p} + \\gamma\\frac{dV}{V} = 0"},
+            {"label": "Integrate", "tex": "\\ln p + \\gamma\\ln V = \\text{const}"},
+            {"label": "Result", "tex": "pV^{\\gamma} = \\text{const},\\qquad TV^{\\gamma - 1} = \\text{const}", "kind": "key"}
           ],
           action(c){
        dAxes(c, 'V', 'p');
@@ -1105,9 +1118,10 @@
           pose:"write", solo:true,
           say:"With no heat flow, the first law says the work done by the gas comes entirely from its internal energy: W equals minus delta U, which is n C V times T one minus T two. An expanding gas cools as it works, which is why air rushing out of a tyre valve feels cold. Rewrite using n R T equals p V: n T equals p V over R, so W equals C V over R times, p one V one minus p two V two. And C V over R is one over gamma minus one, since gamma minus one equals R over C V. So the adiabatic work is p one V one minus p two V two, over gamma minus one. The same answer comes from integrating p d V along p V to the gamma equals constant directly.",
           board:[
-            {label:"Q = 0", tex:"W = -\\Delta U = nC_V(T_1 - T_2)"},
-            {label:"Use pV = nRT", tex:"W = \\frac{C_V}{R}\\left(p_1V_1 - p_2V_2\\right)"},
-            {tex:"W = \\frac{p_1V_1 - p_2V_2}{\\gamma - 1}", kind:"key"}
+            {"label": "Q = 0", "tex": "W = -\\Delta U = -nC_V(T_2 - T_1) = nC_V(T_1 - T_2)"},
+            {"label": "nT = pV/R", "tex": "W = \\frac{C_V}{R}\\left(p_1V_1 - p_2V_2\\right)"},
+            {"label": "C_V/R", "tex": "\\frac{C_V}{R} = \\frac{C_V}{C_p - C_V} = \\frac{1}{\\gamma - 1}"},
+            {"label": "Result", "tex": "W = \\frac{p_1V_1 - p_2V_2}{\\gamma - 1}", "kind": "key"}
           ],
           action(c){
        dAxes(c, 'V', 'p');
@@ -1123,9 +1137,9 @@
           pose:"think", solo:true,
           say:"Checks. If gamma were one, the adiabat p V to the gamma would become p V equals constant, the isotherm. That makes sense: gamma close to one means an enormous heat capacity, so the gas barely changes temperature. The adiabatic work formula looks like zero over zero in that limit, but expanding carefully, it tends to n R T ln of V two over V one, the isothermal result. Units of n R T ln of a ratio: moles times joules per mole kelvin times kelvin: joules. And the first law's bookkeeping always closes: for a cycle, delta U is zero, so the net heat in equals the net work out, the area enclosed by the cycle. That is the starting point of the next tutorial.",
           board:[
-            {label:"γ → 1", tex:"pV^{\\gamma}\\to pV = \\text{const}\\;\\checkmark"},
-            {label:"Units", tex:"[nRT] = \\mathrm{mol}\\cdot\\frac{\\mathrm J}{\\mathrm{mol\\,K}}\\cdot\\mathrm K = \\mathrm J\\;\\checkmark"},
-            {label:"For a cycle", tex:"\\Delta U = 0 \\Rightarrow Q_{\\rm net} = W_{\\rm net} = \\text{enclosed area}", kind:"answer"}
+            {"label": "γ → 1", "tex": "pV^{\\gamma}\\to pV = \\text{const}\\ \\text{(the isotherm)}\\;\\checkmark"},
+            {"label": "Units", "tex": "[nRT] = \\mathrm{mol}\\cdot\\frac{\\mathrm J}{\\mathrm{mol\\,K}}\\cdot\\mathrm K = \\mathrm J\\;\\checkmark"},
+            {"label": "For a cycle", "tex": "\\Delta U = 0 \\Rightarrow Q_{\\rm net} = W_{\\rm net} = \\text{enclosed area}", "kind": "answer"}
           ],
           action(c){
        dFlow(c, ['W = ∫p dV','ΔU = Q − W','isothermal: nRT ln(V₂/V₁)','C_p = C_V + R','adiabatic: pV^γ = const','W_ad = (p₁V₁ − p₂V₂)/(γ − 1)']);
@@ -1250,7 +1264,9 @@ diff:"Intermediate",
           pose:"write",
           say:"Now we put in the numbers: three moles, times 8.314, times 350 kelvin, times 0.6931 — six thousand and fifty joules of work delivered to the surroundings. Six kilojoules from three moles and a doubling of volume — and note the logarithm's restraint: doubling the volume again would buy only the SAME work again. Isothermal expansion pays in equal instalments per doubling, like a cautious pension.",
           board:[
-            {label:"The work", tex:"W = (3.00)(8.314)(350)(0.6931) = 6.05\\times10^{3}\\ \\mathrm J", kind:"answer"}
+            {"label": "nRT", "tex": "nRT = (3.00)(8.314)(350) = 8730\\ \\mathrm J"},
+            {"label": "ln 2", "tex": "\\ln 2 = 0.6931"},
+            {"label": "The work", "tex": "W = (8730)(0.6931) = 6.05\\times10^{3}\\ \\mathrm J", "kind": "answer"}
           ]
         },
         { map:3, title:"ΔE = 0, so Q = W",
@@ -1414,8 +1430,11 @@ diff:"Challenging",
           pose:"point",
           say:"For part b, the diesel. Compress air fifteen-fold: T-f equals 300 times fifteen to the power 0.40 — fifteen to the 0.4 is 2.954 — eight hundred and eighty-six kelvin, some six hundred and thirteen celsius. Diesel fuel self-ignites near two hundred and ten. The compression stroke IS the spark plug; Rudolf Diesel's entire patent is the exponent gamma minus one.",
           board:[
-            {label:"The temperature", tex:"T_f = T_i\\Big(\\frac{V_i}{V_f}\\Big)^{\\gamma-1} = 300\\,(15)^{0.40} = 300\\,(2.954) = 886\\ \\mathrm K \\approx 613^{\\circ}\\mathrm C", kind:"answer"},
-            {label:"The engineering", text:"Diesel autoignition ≈ 210 °C — no spark plug required."}
+            {"label": "Exponent", "tex": "\\gamma - 1 = 0.40"},
+            {"label": "Power", "tex": "(15)^{0.40} = e^{0.40\\ln15} = e^{0.40(2.708)} = e^{1.083} = 2.954"},
+            {"label": "The temperature", "tex": "T_f = T_i\\Big(\\frac{V_i}{V_f}\\Big)^{\\gamma-1} = 300\\,(2.954) = 886\\ \\mathrm K"},
+            {"label": "In Celsius", "tex": "886 - 273 = 613^{\\circ}\\mathrm C", "kind": "answer"},
+            {"label": "The engineering", "text": "Diesel autoignition ≈ 210 °C — no spark plug required."}
           ],
           action(c){
        el('circle',{cx:c.M.X(4.6),cy:c.M.Y(380/Math.pow(4.6,1.4)),r:5,fill:'#5C4B30'},c.svg);
@@ -1431,9 +1450,12 @@ diff:"Challenging",
           pose:"excited",
           say:"The work, from the first law with Q dead: W equals minus delta E-int — minus n C-V delta T. Air is diatomic, C-V five halves R; per mole, minus five halves times 8.314 times the 586-kelvin climb: minus twelve point two kilojoules. Negative, as compression must be — the piston does twelve kilojoules of work ON each mole, every joule of it banked as the heat of ignition. Now comes the check: T rose as V fell with Q strictly zero — the signature of an adiabat, and the whole point of the diesel.",
           board:[
-            {label:"The work", tex:"W = -\\Delta E_{\\rm int} = -nC_V\\Delta T = -(1.00)\\big(\\tfrac52\\times8.314\\big)(886-300) = -1.22\\times10^{4}\\ \\mathrm J", kind:"answer"},
-            {label:"The audit", text:"Check: Q = 0, so ALL the piston’s work became E_int — 12.2 kJ/mol of ignition heat ✓", kind:"key"},
-            {label:"Reusable method", text:"Q = 0 → first law + gas law → separate and integrate → TV^{γ−1} for temperatures → W = −ΔE", kind:"answer"}
+            {"label": "Diatomic C_V", "tex": "C_V = \\tfrac52R = \\tfrac52(8.314) = 20.8\\ \\mathrm{J/mol\\,K}"},
+            {"label": "Temperature rise", "tex": "\\Delta T = 886 - 300 = 586\\ \\mathrm K"},
+            {"label": "ΔE", "tex": "\\Delta E_{\\rm int} = nC_V\\Delta T = (1.00)(20.8)(586) = 1.22\\times10^{4}\\ \\mathrm J"},
+            {"label": "Q = 0", "tex": "W = -\\Delta E_{\\rm int} = -1.22\\times10^{4}\\ \\mathrm J", "kind": "answer"},
+            {"label": "The audit", "text": "Check: Q = 0, so ALL the piston’s work became E_int — 12.2 kJ/mol of ignition heat ✓", "kind": "key"},
+            {"label": "Reusable method", "text": "Q = 0 → first law + gas law → separate and integrate → TV^{γ−1} for temperatures → W = −ΔE", "kind": "answer"}
           ]
         },
       ]
@@ -1598,17 +1620,20 @@ diff:"Challenging",
       think:"Ten litres is how many cubic metres?",
       say:"Convert before multiplying: ten litres is ten to the minus two cubic metres. One atmosphere times that: one thousand and thirteen joules. Keep the conversion handy — one litre-atmosphere is one hundred one point three joules, a number that catches the unwary every year.",
       board:[
-        {label:"Work", tex:"W = (1.013\\times10^{5})(0.0100) = 1.01\\times10^{3}\\ \\text{J}", kind:"answer"},
-        {label:"Unit trap", tex:"1\\ \\text{L·atm} = 101.3\\ \\text{J}", kind:"warn"}
-      ]
+            {"label": "ΔV in m³", "tex": "\\Delta V = 30.0 - 20.0 = 10.0\\ \\text{L} = 0.0100\\ \\text{m}^3"},
+            {"label": "p in Pa", "tex": "p = 1.00\\ \\text{atm} = 1.013\\times10^{5}\\ \\text{Pa}"},
+            {"label": "Work", "tex": "W = p\\,\\Delta V = (1.013\\times10^{5})(0.0100) = 1.01\\times10^{3}\\ \\text{J}", "kind": "answer"},
+            {"label": "Unit trap", "tex": "1\\ \\text{L·atm} = 101.3\\ \\text{J}", "kind": "warn"}
+          ]
     },
     { map:2, title:"Temperature change for free", pose:"write",
       think:"At fixed p, the gas law links pΔV directly to what?",
       say:"Here is an elegant shortcut: at fixed pressure, the gas law says p delta V equals n R delta T. We already have the left side — it is the work! Divide by n R: sixty-one kelvin of warming. The expansion and the temperature rise are the same fact, seen twice.",
       board:[
-        {label:"Link", tex:"p\\,\\Delta V = nR\\,\\Delta T", kind:"key", move:"gas law at fixed p"},
-        {label:"Warming", tex:"\\Delta T = \\frac{1013}{(2.00)(8.314)} = 60.9\\ \\text{K}", kind:"answer"}
-      ]
+            {"label": "Gas law at fixed p", "tex": "pV = nRT \\Rightarrow p\\,\\Delta V = nR\\,\\Delta T", "kind": "key"},
+            {"label": "Solve", "tex": "\\Delta T = \\frac{p\\,\\Delta V}{nR} = \\frac{1013}{(2.00)(8.314)} = \\frac{1013}{16.63}"},
+            {"label": "Warming", "tex": "\\Delta T = 60.9\\ \\text{K}", "kind": "answer"}
+          ]
     },
     { map:3, title:"Audit: expansion is not free", pose:"think",
       think:"The gas did 1013 J of work AND warmed by 61 K — where did it all come from?",
@@ -1646,9 +1671,11 @@ diff:"Challenging",
       think:"Monatomic: C_V = (3/2)R. Price the 100 K climb.",
       say:"Monatomic gas, C V is three halves R. One and a half moles, one hundred kelvin: one point eight seven kilojoules. Every joule of it lands in molecular kinetic energy — nothing leaks out as work, because there is no way for the gas to push anything.",
       board:[
-        {label:"Heat = energy", tex:"Q = \\Delta E_{\\text{int}} = nC_V\\Delta T = (1.50)\\left(\\tfrac{3}{2}\\cdot8.314\\right)(100) = 1.87\\times10^{3}\\ \\text{J}", kind:"answer"},
-        {label:"Work", tex:"W = 0", kind:"answer"}
-      ]
+            {"label": "Monatomic C_V", "tex": "C_V = \\tfrac32R = \\tfrac32(8.314) = 12.47\\ \\text{J/mol·K}"},
+            {"label": "Temperature rise", "tex": "\\Delta T = 400 - 300 = 100\\ \\text{K}"},
+            {"label": "Heat = energy", "tex": "Q = \\Delta E_{\\text{int}} = nC_V\\Delta T = (1.50)(12.47)(100) = 1.87\\times10^{3}\\ \\text{J}", "kind": "answer"},
+            {"label": "Work", "tex": "W = \\int p\\,dV = 0\\ \\ (\\Delta V = 0)", "kind": "answer"}
+          ]
     },
     { map:2, title:"Audit: why this is the minimum", pose:"think",
       think:"Could any process raise this gas 100 K with less heat?",
@@ -1684,22 +1711,27 @@ diff:"Challenging",
       think:"V doubles, so T picks up a factor (1/2)^(2/3).",
       say:"Double the volume: T two equals four hundred times one half to the two thirds — two hundred fifty-two kelvin. The gas dropped one hundred forty-eight degrees just by expanding, with no refrigerator in sight. This is how a spray can chills your hand and how rising air makes clouds.",
       board:[
-        {label:"Cooling", tex:"T_2 = T_1\\left(\\frac{V_1}{V_2}\\right)^{\\gamma-1} = 400\\,(0.5)^{2/3} = 252\\ \\text{K}", kind:"answer"}
-      ]
+            {"label": "Exponent", "tex": "\\gamma - 1 = \\tfrac53 - 1 = \\tfrac23"},
+            {"label": "Ratio", "tex": "\\Big(\\frac{V_1}{V_2}\\Big)^{2/3} = (0.5)^{2/3} = 0.630"},
+            {"label": "Cooling", "tex": "T_2 = 400(0.630) = 252\\ \\text{K}", "kind": "answer"}
+          ]
     },
     { map:2, title:"Pressure ratio", pose:"write",
       think:"p ∝ T/V — both effects push p the same way.",
       say:"Pressure suffers doubly: the volume doubled and the temperature fell. The compact rule is p V to the gamma constant, so the ratio is one half to the five thirds — zero point three one five. The pressure fell to less than a third.",
       board:[
-        {label:"Pressure", tex:"\\frac{p_2}{p_1} = \\left(\\frac{V_1}{V_2}\\right)^{\\gamma} = (0.5)^{5/3} = 0.315", kind:"answer"}
-      ]
+            {"label": "pV^γ const", "tex": "p_1V_1^\\gamma = p_2V_2^\\gamma \\Rightarrow \\frac{p_2}{p_1} = \\Big(\\frac{V_1}{V_2}\\Big)^{\\gamma}"},
+            {"label": "Pressure", "tex": "\\frac{p_2}{p_1} = (0.5)^{5/3} = 0.315", "kind": "answer"}
+          ]
     },
     { map:3, title:"Work from the energy bank", pose:"write",
       think:"Q = 0 turns the first law into W = −ΔE_int.",
       say:"With Q zero, the first law reads W equals minus delta E internal: the work is exactly the internal energy given up. n C V times the temperature drop: one point eight five kilojoules delivered to the piston, every joule of it withdrawn from molecular motion.",
       board:[
-        {label:"Work", tex:"W = -\\Delta E_{\\text{int}} = nC_V(T_1 - T_2) = (1.00)(12.47)(148) = 1.85\\times10^{3}\\ \\text{J}", kind:"answer", move:"Q = 0 in first law"}
-      ]
+            {"label": "Q = 0", "tex": "W = -\\Delta E_{\\text{int}} = nC_V(T_1 - T_2)"},
+            {"label": "Numbers", "tex": "C_V = \\tfrac32(8.314) = 12.47,\\quad T_1 - T_2 = 400 - 252 = 148\\ \\text{K}"},
+            {"label": "Work", "tex": "W = (1.00)(12.47)(148) = 1.85\\times10^{3}\\ \\text{J}", "kind": "answer"}
+          ]
     },
     { map:4, title:"Audit: steeper than the isotherm", pose:"think",
       think:"An isothermal doubling gives p₂/p₁ = 0.5 — why did we get less?",
@@ -1748,8 +1780,10 @@ diff:"Challenging",
       think:"Under a straight line, the area is average pressure times ΔV.",
       say:"Leg one climbs the sloping line. Under a straight ramp, the area is just the average pressure — two hundred kilopascals — times the volume gain of two litres: four hundred joules, done by the expanding gas.",
       board:[
-        {label:"A→B", tex:"W_{AB} = \\bar{p}\\,\\Delta V = (2.00\\times10^{5})(2.00\\times10^{-3}) = 400\\ \\text{J}", kind:"answer"}
-      ]
+            {"label": "Straight line: trapezoid", "tex": "W_{AB} = \\tfrac12(p_A + p_B)(V_B - V_A)"},
+            {"label": "Average pressure", "tex": "\\bar p = \\tfrac12(1.00 + 3.00)\\times10^5 = 2.00\\times10^{5}\\ \\text{Pa}"},
+            {"label": "A→B", "tex": "W_{AB} = (2.00\\times10^{5})(2.00\\times10^{-3}) = 400\\ \\text{J}", "kind": "answer"}
+          ]
     },
     { map:2, title:"The two easy legs", pose:"write",
       think:"B→C is vertical; C→A is a rectangle travelled leftwards.",
@@ -1805,8 +1839,10 @@ diff:"Challenging",
       think:"V₂/V₁ = 1/5 — the log of a number below 1 is negative. Meaning?",
       say:"One litre over five litres — the log of one fifth is minus one point six one. Times n R T: minus two point three four kilojoules. The sign speaks: negative work by the gas means two point three four kilojoules of work done on it. Someone leaned on that piston.",
       board:[
-        {label:"Work", tex:"W = (0.500)(8.314)(350)\\ln\\tfrac{1}{5} = -2.34\\times10^{3}\\ \\text{J}", kind:"answer"}
-      ]
+            {"label": "nRT", "tex": "nRT = (0.500)(8.314)(350) = 1455\\ \\text{J}"},
+            {"label": "Logarithm", "tex": "\\ln\\frac{V_2}{V_1} = \\ln\\frac{1.00}{5.00} = \\ln0.200 = -1.609"},
+            {"label": "Work", "tex": "W = (1455)(-1.609) = -2.34\\times10^{3}\\ \\text{J}", "kind": "answer"}
+          ]
     },
     { map:2, title:"ΔE = 0 routes everything", pose:"write",
       think:"Ideal gas at constant T: what is ΔE_int, and what does that force Q to be?",
@@ -1856,16 +1892,18 @@ diff:"Challenging",
       think:"4RT across 2 mol — how much per mole per kelvin?",
       say:"Per mole, that is two R T, so the mixture's C V is two R — sixteen point six joules per mole-kelvin. Notice it is exactly the mole-weighted average of three halves and five halves. Heat capacities average; keep that in mind for what comes next.",
       board:[
-        {label:"Mixture", tex:"C_V = \\frac{n_1C_{V1} + n_2C_{V2}}{n_1+n_2} = \\tfrac{\\frac{3}{2}R+\\frac{5}{2}R}{2} = 2R = 16.6\\ \\text{J/mol·K}", kind:"answer"}
-      ]
+            {"label": "Mole-weighted", "tex": "C_V = \\frac{n_1C_{V1} + n_2C_{V2}}{n_1+n_2} = \\frac{(1)\\tfrac{3}{2}R+(1)\\tfrac{5}{2}R}{2}"},
+            {"label": "Simplify", "tex": "C_V = \\frac{4R}{2} = 2R"},
+            {"label": "Mixture", "tex": "C_V = 2(8.314) = 16.6\\ \\text{J/mol·K}", "kind": "answer"}
+          ]
     },
     { map:2, title:"C_p, and gamma", pose:"write",
       think:"Why should C_p − C_V = R survive the mixing?",
       say:"At constant pressure the mixture expands obeying p V equals n total R T — indistinguishable from a single ideal gas. The expansion work per mole per kelvin is therefore still R, so C p is C V plus R: three R. And gamma is their ratio: one point five zero, sitting between helium's one point six seven and nitrogen's one point four.",
       board:[
-        {label:"Still true", tex:"C_p = C_V + R = 3R = 24.9\\ \\text{J/mol·K}", kind:"answer"},
-        {label:"Gamma", tex:"\\gamma = \\frac{C_p}{C_V} = \\frac{3R}{2R} = 1.50", kind:"answer"}
-      ]
+            {"label": "Still true", "tex": "C_p = C_V + R = 2R + R = 3R = 24.9\\ \\text{J/mol·K}", "kind": "answer"},
+            {"label": "Gamma", "tex": "\\gamma = \\frac{C_p}{C_V} = \\frac{3R}{2R} = 1.50", "kind": "answer"}
+          ]
     },
     { map:3, title:"Audit: ratios refuse to average", pose:"think",
       think:"Average helium's 1.67 and nitrogen's 1.40 directly — do you get 1.50?",
@@ -1914,9 +1952,12 @@ diff:"Challenging",
       think:"Now every step of expansion does work — funded by what?",
       say:"Route b earns its living: the gas shoves the piston through every millimetre, and with no heat allowed, the wages come from internal energy. T V to the gamma minus one, gamma one point four for nitrogen: two hundred twenty-seven kelvin — a fall of seventy-three degrees — and one point five one kilojoules delivered to the piston.",
       board:[
-        {label:"(b) Adiabatic", tex:"T_2 = 300\\,(0.5)^{0.40} = 227\\ \\text{K}", kind:"answer"},
-        {label:"Work delivered", tex:"W = nC_V(T_1-T_2) = (20.79)(73) = 1.51\\times10^{3}\\ \\text{J}", kind:"answer"}
-      ]
+            {"label": "Diatomic", "tex": "\\gamma = \\tfrac75 \\Rightarrow \\gamma - 1 = 0.40"},
+            {"label": "TV^(γ−1) const", "tex": "T_2 = T_1\\Big(\\frac{V_1}{V_2}\\Big)^{0.40} = 300\\,(0.5)^{0.40}"},
+            {"label": "(b) Adiabatic", "tex": "T_2 = 300(0.758) = 227\\ \\text{K}", "kind": "answer"},
+            {"label": "C_V", "tex": "C_V = \\tfrac52(8.314) = 20.79\\ \\text{J/mol·K}"},
+            {"label": "Work delivered", "tex": "W = nC_V(T_1-T_2) = (1.00)(20.79)(300-227) = (20.79)(73) = 1.51\\times10^{3}\\ \\text{J}", "kind": "answer"}
+          ]
     },
     { map:3, title:"Audit: the opportunity that never returns", pose:"think",
       think:"Route (a) ended warmer — did it come out ahead?",
@@ -1955,23 +1996,27 @@ diff:"Challenging",
       think:"∫cV dV gives what function of V?",
       say:"Integrate c V d V: half c times the difference of squared volumes. Nine minus one millilitres-squared, in SI: four hundred joules. Geometrically, that is the trapezoid under the ramp — average of the two pressures times the width. Two views, one number.",
       board:[
-        {label:"Work", tex:"W = \\int_{V_1}^{V_2} cV\\,dV = \\frac{c}{2}\\left(V_2^2 - V_1^2\\right) = 400\\ \\text{J}", kind:"answer"}
-      ]
+            {"label": "Substitute p = cV", "tex": "W = \\int_{V_1}^{V_2} cV\\,dV = \\frac{c}{2}\\left(V_2^2 - V_1^2\\right)"},
+            {"label": "Squares", "tex": "V_2^2 - V_1^2 = (3.00\\times10^{-3})^2 - (1.00\\times10^{-3})^2 = 8.00\\times10^{-6}\\ \\text{m}^6"},
+            {"label": "Work", "tex": "W = \\frac{1.00\\times10^{8}}{2}(8.00\\times10^{-6}) = 400\\ \\text{J}", "kind": "answer"}
+          ]
     },
     { map:2, title:"Temperature rockets as V²", pose:"write",
       think:"T ∝ pV, and p ∝ V — so T scales how?",
       say:"Temperature tracks p V, and with p proportional to V, that is V squared. Triple the volume, nine times the temperature: twenty-seven hundred kelvin. This innocent-looking ramp is a furnace — the gas ends white-hot.",
       board:[
-        {label:"Scaling", tex:"T \\propto pV \\propto V^2 \\Rightarrow T_2 = 9T_1 = 2700\\ \\text{K}", kind:"answer", move:"p ∝ V into pV"}
-      ]
+            {"label": "Gas law", "tex": "T = \\frac{pV}{nR} = \\frac{cV^2}{nR} \\propto V^2"},
+            {"label": "Ratio", "tex": "\\frac{T_2}{T_1} = \\Big(\\frac{3.00}{1.00}\\Big)^2 = 9"},
+            {"label": "Scaling", "tex": "T_2 = 9(300) = 2700\\ \\text{K},\\quad \\Delta T = 2400\\ \\text{K}", "kind": "answer"}
+          ]
     },
     { map:3, title:"Close the energy books", pose:"write",
       think:"ΔE_int from nC_VΔT; then Q from the first law.",
       say:"Internal energy: n C V times twenty-four hundred kelvin — two point zero kilojoules. Add the work and the first law prices the heat at two point four kilojoules. Note the split: of every six joules of heat, five stayed to warm the gas and only one emerged as work.",
       board:[
-        {label:"Internal energy", tex:"\\Delta E_{\\text{int}} = nC_V\\Delta T = (0.0401)(20.79)(2400) = 2.00\\times10^{3}\\ \\text{J}", kind:"answer"},
-        {label:"Heat", tex:"Q = \\Delta E_{\\text{int}} + W = 2.40\\times10^{3}\\ \\text{J}", kind:"answer"}
-      ]
+            {"label": "Internal energy", "tex": "\\Delta E_{\\text{int}} = nC_V\\Delta T = (0.0401)(20.79)(2400) = 2.00\\times10^{3}\\ \\text{J}", "kind": "answer"},
+            {"label": "Heat", "tex": "Q = \\Delta E_{\\text{int}} + W = 2000 + 400 = 2.40\\times10^{3}\\ \\text{J}", "kind": "answer"}
+          ]
     },
     { map:4, title:"Audit: a heat capacity that belongs to the path", pose:"think",
       think:"Compute Q/(nΔT) for this path — is it C_V? C_p? Something else?",
@@ -2004,23 +2049,27 @@ diff:"Challenging",
       think:"The piston floats freely — what force balance fixes the gas pressure?",
       say:"A frictionless piston floats where forces balance: gas pressure from below equals atmosphere plus the piston's weight per area from above. That balance holds before, during, and after the heating — the load dictates the pressure, and heating cannot change it, only lift the load.",
       board:[
-        {label:"Force balance", tex:"p = p_{\\text{atm}} + \\frac{mg}{A} = 1.00\\times10^{5} + \\frac{(20.0)(9.80)}{0.0100} = 1.196\\times10^{5}\\ \\text{Pa}", kind:"answer"}
-      ]
+            {"label": "Weight over area", "tex": "\\frac{mg}{A} = \\frac{(20.0)(9.80)}{0.0100} = \\frac{196}{0.0100} = 1.96\\times10^{4}\\ \\text{Pa}"},
+            {"label": "Force balance", "tex": "p = p_{\\text{atm}} + \\frac{mg}{A} = 1.00\\times10^{5} + 0.196\\times10^{5} = 1.196\\times10^{5}\\ \\text{Pa}", "kind": "answer"}
+          ]
     },
     { map:1, title:"Constant-pressure heating", pose:"write",
       think:"Fixed p means which heat capacity?",
       say:"Constant pressure means C p — seven halves R for our diatomic nitrogen, twenty-nine point one per mole. Five hundred joules across a tenth of a mole: the gas warms one hundred seventy-two kelvin.",
       board:[
-        {label:"Warming", tex:"\\Delta T = \\frac{Q}{nC_p} = \\frac{500}{(0.100)(29.10)} = 172\\ \\text{K}", kind:"answer"}
-      ]
+            {"label": "Diatomic C_p", "tex": "C_p = \\tfrac72R = \\tfrac72(8.314) = 29.10\\ \\text{J/mol·K}"},
+            {"label": "Q = nC_pΔT", "tex": "\\Delta T = \\frac{Q}{nC_p} = \\frac{500}{(0.100)(29.10)} = \\frac{500}{2.910}"},
+            {"label": "Warming", "tex": "\\Delta T = 172\\ \\text{K}", "kind": "answer"}
+          ]
     },
     { map:2, title:"The piston's journey", pose:"write",
       think:"ΔV from the gas law at fixed p; then h = ΔV/A.",
       say:"The gas law at fixed pressure turns the warming into swelling: about one point two litres of new volume. Spread over the piston's hundred square centimetres, that is a rise of twelve centimetres — visible, satisfying, real.",
       board:[
-        {label:"Expansion", tex:"\\Delta V = \\frac{nR\\,\\Delta T}{p} = \\frac{(0.100)(8.314)(172)}{1.196\\times10^{5}} = 1.19\\times10^{-3}\\ \\text{m}^3", kind:"answer"},
-        {label:"Rise", tex:"h = \\frac{\\Delta V}{A} = 0.119\\ \\text{m}", kind:"answer"}
-      ],
+            {"label": "Fixed p", "tex": "p\\,\\Delta V = nR\\,\\Delta T \\Rightarrow \\Delta V = \\frac{nR\\,\\Delta T}{p}"},
+            {"label": "Expansion", "tex": "\\Delta V = \\frac{(0.100)(8.314)(172)}{1.196\\times10^{5}} = \\frac{143}{1.196\\times10^{5}} = 1.19\\times10^{-3}\\ \\text{m}^3", "kind": "answer"},
+            {"label": "Rise", "tex": "h = \\frac{\\Delta V}{A} = \\frac{1.19\\times10^{-3}}{0.0100} = 0.119\\ \\text{m}", "kind": "answer"}
+          ],
       action(c){
         boxAt(c, 3.0, 4.4, 2.54, 0.5, {fill:'none', stroke:GREEN});
         arrow(c, 4.6, 3.9, 4.6, 4.6, {color:GREEN, w:2, label:'h = 12 cm', fs:11});
@@ -2030,18 +2079,21 @@ diff:"Challenging",
       think:"The gas pushes piston AND atmosphere — price each separately.",
       say:"The gas's total work is p delta V — one hundred forty-three joules. Split it honestly: lifting the piston costs m g h, twenty-three point four joules. Shoving the atmosphere upward and aside costs p atm delta V — one hundred nineteen. The atmosphere, invisible and unpitied, took five times more than the visible payload.",
       board:[
-        {label:"Total work", tex:"W = p\\,\\Delta V = 143\\ \\text{J}", kind:"answer"},
-        {label:"The split", tex:"mgh = 23.4\\ \\text{J (piston)};\\quad p_{\\text{atm}}\\Delta V = 119\\ \\text{J (atmosphere)}", kind:"answer"}
-      ]
+            {"label": "Total work", "tex": "W = p\\,\\Delta V = (1.196\\times10^{5})(1.19\\times10^{-3}) = 143\\ \\text{J}", "kind": "answer"},
+            {"label": "Piston", "tex": "mgh = (20.0)(9.80)(0.119) = 23.4\\ \\text{J}"},
+            {"label": "Atmosphere", "tex": "p_{\\text{atm}}\\Delta V = (1.00\\times10^{5})(1.19\\times10^{-3}) = 119\\ \\text{J}"},
+            {"label": "Sum", "tex": "23.4 + 119 = 143\\ \\text{J}\\;\\checkmark", "kind": "answer"}
+          ]
     },
     { map:4, title:"Audit: the full ledger", pose:"think",
       think:"500 in: does 143 + ΔE_int account for every joule? And what fraction lifted?",
       say:"Now audit every joule of the five hundred. Work out: one forty-three. The remaining three hundred fifty-seven stayed as internal energy — and indeed n C V delta T, with C V now, gives exactly three fifty-seven. The books balance to the joule. The sobering summary: of five hundred joules of heat, five per cent lifted the weight; the rest warmed the gas or leaned on the sky. Real engines fight precisely this arithmetic. Reusable method: load fixes p, C p prices the warming, p delta V is the work — then split it into payload and atmosphere, and confirm the remainder equals n C V delta T.",
       board:[
-        {label:"Balance", tex:"\\Delta E_{\\text{int}} = Q - W = 357\\ \\text{J} = nC_V\\Delta T\\ \\checkmark", kind:"key"},
-        {label:"Payoff", tex:"\\frac{mgh}{Q} = \\frac{23.4}{500} \\approx 5\\%\\ \\text{useful lift}", kind:"key"},
-        {label:"Reusable method", text:"Weighted piston: p from force balance; ΔT via C_p; W = pΔV splits into mgh + p_atmΔV; audit with nC_VΔT.", kind:"answer"}
-      ]
+            {"label": "First law", "tex": "\\Delta E_{\\text{int}} = Q - W = 500 - 143 = 357\\ \\text{J}"},
+            {"label": "Check", "tex": "nC_V\\Delta T = (0.100)(20.79)(172) = 357\\ \\text{J}\\;\\checkmark", "kind": "key"},
+            {"label": "Payoff", "tex": "\\frac{mgh}{Q} = \\frac{23.4}{500} \\approx 5\\%\\ \\text{useful lift}", "kind": "key"},
+            {"label": "Reusable method", "text": "Weighted piston: p from force balance; ΔT via C_p; W = pΔV splits into mgh + p_atmΔV; audit with nC_VΔT.", "kind": "answer"}
+          ]
     }
   ]
 }
@@ -2372,7 +2424,7 @@ diff:"Challenging",
       const rows = [...stack.children];
       const spills = () => stack.scrollHeight > stack.clientHeight + 1 || rows.some(r => r.scrollWidth > stack.clientWidth + 1);
       const run = () => { let sc = 1.5; stack.style.setProperty('--boardScale', sc);
-        while(sc > 1.0 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
+        while(sc > 0.8 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
       /* pass 1: formulas unbroken; if that forces a small font, pass 2 lets long formulas wrap at operators */
       stack.classList.remove('wrap-ok');
       const tight = run();

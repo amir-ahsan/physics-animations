@@ -190,9 +190,9 @@
     .equation-stack.wrap-ok .katex .base{white-space:normal;width:auto}
     .equation-line.show{opacity:1;transform:none}
     .equation-line small{
-      display:block;margin-bottom:1px;
+      display:inline-block;margin:0 .8em 0 0;vertical-align:middle;max-width:10.5em;line-height:1.15;
       color:#91aa9b;font-family:Inter,ui-sans-serif,system-ui,sans-serif;
-      font-size:.56em;font-weight:850;letter-spacing:.13em;text-transform:uppercase;
+      font-size:.6em;font-weight:850;letter-spacing:.04em;text-transform:none;
     }
     .equation-line.key{border-color:var(--amber);background:linear-gradient(90deg,rgba(232,172,86,.13),transparent 85%);color:#fff8df}
     .equation-line.answer{border:1px solid rgba(142,210,155,.55);border-radius:5px;background:rgba(142,210,155,.1);color:#dcffe4}
@@ -1025,9 +1025,10 @@
           pose:"write", solo:true,
           say:"The electrostatic force is conservative, because Coulomb's force has the same radial, one over r squared form as gravity, whose work we proved path independent. So a test charge q nought has a potential energy U, with delta U equals minus the work done by the field: minus the integral of q nought E dot d l. Divide by q nought to get a property of the field alone, the potential V, energy per unit charge, measured in volts, joules per coulomb. So the potential difference from a to b is minus the integral of E dot d l from a to b. Moving along the field, V decreases; positive charges roll downhill in V, like masses in gravitational potential.",
           board:[
-            {label:"Potential energy", tex:"\\Delta U = -\\int_a^b q_0\\vec E\\cdot d\\vec l"},
-            {label:"Per unit charge", tex:"V_b - V_a = \\frac{\\Delta U}{q_0} = -\\int_a^b\\vec E\\cdot d\\vec l", kind:"key"},
-            {label:"Units", text:"1 V = 1 J/C;  E can be written in V/m.", kind:"note"}
+            {"label": "Work by the field on q₀", "tex": "W_{a\\to b} = \\int_a^b q_0\\vec E\\cdot d\\vec l"},
+            {"label": "Conservative: W = −ΔU", "tex": "\\Delta U = -\\int_a^b q_0\\vec E\\cdot d\\vec l"},
+            {"label": "Per unit charge, V = U/q₀", "tex": "V_b - V_a = \\frac{\\Delta U}{q_0} = -\\int_a^b\\vec E\\cdot d\\vec l", "kind": "key"},
+            {"label": "Units", "text": "1 V = 1 J/C;  E can be written in V/m.", "kind": "note"}
           ],
           action(c){
        [1.4,2.8,4.2,5.6].forEach(y => arrow(c, 0.4,y, 9.8,y, {color:GOLD, w:1.6, head:8}));
@@ -1043,9 +1044,11 @@
           pose:"write", solo:true,
           say:"For a point charge q, the field is radial, k q over r squared. Bring the test point in from infinity, where we set V to zero, to a distance r. Along a radial path, E dot d l is E d r. So V of r equals minus the integral from infinity to r of k q over r prime squared, d r prime. The antiderivative of one over r squared is minus one over r, and the integral gives k q over r. So V equals k q over r: positive near a positive charge, negative near a negative one, and a scalar, which is its great convenience. For many charges, just add the numbers, no components: V is the sum of k q i over r i. The potential energy of two charges is then q nought times that: k q q nought over r.",
           board:[
-            {label:"From infinity", tex:"V(r) = -\\int_{\\infty}^{r}\\frac{kq}{r'^2}\\,dr' = \\frac{kq}{r}", kind:"key"},
-            {label:"Superposition (scalars!)", tex:"V = \\sum_i\\frac{kq_i}{r_i}"},
-            {label:"Two charges", tex:"U = \\frac{kqq_0}{r}"}
+            {"label": "Radial path from ∞, V(∞) = 0", "tex": "V(r) = -\\int_{\\infty}^{r}\\frac{kq}{r'^2}\\,dr'"},
+            {"label": "Antiderivative", "tex": "= -kq\\left[-\\frac{1}{r'}\\right]_{\\infty}^{r} = kq\\left(\\frac1r - 0\\right)"},
+            {"tex": "V(r) = \\frac{kq}{r}", "kind": "key"},
+            {"label": "Superposition (scalars)", "tex": "V = \\sum_i\\frac{kq_i}{r_i}"},
+            {"label": "Energy of q₀ at r", "tex": "U = q_0V = \\frac{kqq_0}{r}"}
           ],
           action(c){
        dAxes(c, 'r', 'V');
@@ -1060,8 +1063,10 @@
           pose:"write", solo:true,
           say:"Here is where the scalar potential shines. For the field of a ring we had to worry about components cancelling. For the potential, there are no components. Every piece of charge d q on a ring of radius a is the same distance, root x squared plus a squared, from a point on the axis. So each contributes k d q over that distance, and the integral of d q is just Q. V equals k Q over the square root of x squared plus a squared. No symmetry arguments, no cosines. The same idea gives the potential of a uniformly charged disk by adding rings: the integral of k sigma two pi a d a over root x squared plus a squared, which evaluates neatly to two pi k sigma times root x squared plus R squared minus x.",
           board:[
-            {label:"Same distance for every dq", tex:"V = \\int\\frac{k\\,dq}{\\sqrt{x^2 + a^2}} = \\frac{kQ}{\\sqrt{x^2 + a^2}}", kind:"key"},
-            {label:"Disk from rings", tex:"V_{\\rm disk} = 2\\pi k\\sigma\\left(\\sqrt{x^2 + R^2} - x\\right)", kind:"answer"}
+            {"label": "Every dq at the same distance", "tex": "r = \\sqrt{x^2 + a^2}"},
+            {"tex": "V = \\int\\frac{k\\,dq}{\\sqrt{x^2 + a^2}} = \\frac{k}{\\sqrt{x^2 + a^2}}\\int dq = \\frac{kQ}{\\sqrt{x^2 + a^2}}", "kind": "key"},
+            {"label": "Disk: rings dq = σ 2πa da", "tex": "V_{\\rm disk} = \\int_0^R\\frac{k\\sigma\\,2\\pi a\\,da}{\\sqrt{x^2+a^2}} = 2\\pi k\\sigma\\Big[\\sqrt{x^2+a^2}\\Big]_0^R"},
+            {"tex": "V_{\\rm disk} = 2\\pi k\\sigma\\left(\\sqrt{x^2 + R^2} - x\\right)", "kind": "answer"}
           ],
           action(c){
        el('ellipse',{cx:c.M.X(1.6), cy:c.M.Y(3.3), rx:c.M.S(0.8), ry:c.M.S(2.6), fill:'none', stroke:RED,'stroke-width':3}, c.svg);
@@ -1079,8 +1084,10 @@
           pose:"write", solo:true,
           say:"We can get the field back from the potential. For a small step d x, the change in potential is minus E x d x, straight from the definition. So E x equals minus d V d x, and in three dimensions, E is minus the gradient of V. The field points in the direction V decreases fastest, perpendicular to equipotential surfaces. Test it on the ring. V is k Q times x squared plus a squared to the minus one half. Differentiate: minus one half times two x times x squared plus a squared to the minus three halves. With the minus sign in front, E x equals k Q x over x squared plus a squared to the three halves. Exactly the result we laboured over last tutorial, now in two lines of calculus.",
           board:[
-            {label:"Small step", tex:"dV = -E_x\\,dx \\;\\Rightarrow\\; E_x = -\\frac{dV}{dx},\\qquad \\vec E = -\\nabla V", kind:"key"},
-            {label:"Ring", tex:"E_x = -\\frac{d}{dx}\\frac{kQ}{(x^2 + a^2)^{1/2}} = \\frac{kQx}{(x^2 + a^2)^{3/2}}\\;\\checkmark", kind:"answer"}
+            {"label": "Small step along x", "tex": "dV = -\\vec E\\cdot d\\vec l = -E_x\\,dx"},
+            {"tex": "E_x = -\\frac{dV}{dx},\\qquad \\vec E = -\\nabla V", "kind": "key"},
+            {"label": "Ring", "tex": "E_x = -\\frac{d}{dx}\\left[kQ(x^2 + a^2)^{-1/2}\\right] = -kQ\\left(-\\tfrac12\\right)(x^2+a^2)^{-3/2}(2x)"},
+            {"tex": "E_x = \\frac{kQx}{(x^2 + a^2)^{3/2}}\\;\\checkmark", "kind": "answer"}
           ],
           action(c){
        dAxes(c, 'x', '');
@@ -1096,9 +1103,10 @@
           pose:"write", solo:true,
           say:"Between two large, oppositely charged parallel plates, we derived a uniform field of magnitude sigma over epsilon nought, pointing from the positive plate to the negative one. Integrate it across a gap of width d. With E constant and parallel to the path, the integral is just E times d. So the positive plate is higher in potential by V equals E d. Turned around, E equals V over d, which is why fields are so often quoted in volts per metre. A twelve-volt battery across plates one millimetre apart creates twelve thousand volts per metre. The equipotentials are flat planes parallel to the plates, everywhere perpendicular to the field, as the gradient rule demands.",
           board:[
-            {label:"Uniform field", tex:"V_+ - V_- = -\\int_{-}^{+}\\vec E\\cdot d\\vec l = Ed"},
-            {tex:"V = Ed \\;\\Longleftrightarrow\\; E = \\frac{V}{d}", kind:"key"},
-            {label:"Equipotentials", text:"Planes parallel to the plates, ⊥ to E.", kind:"note"}
+            {"label": "Path from − plate to + plate, against E", "tex": "\\vec E\\cdot d\\vec l = -E\\,dl"},
+            {"tex": "V_+ - V_- = -\\int_0^d(-E)\\,dl = Ed"},
+            {"tex": "V = Ed \\;\\Longleftrightarrow\\; E = \\frac{V}{d}", "kind": "key"},
+            {"label": "Equipotentials", "text": "Planes parallel to the plates, ⊥ to E.", "kind": "note"}
           ],
           action(c){
        dLine(c, [[1.6,0.4],[1.6,6.8]], {color:RED, w:5});
@@ -1182,8 +1190,9 @@ diff:"Basic",
           pose:"write",
           say:"Half m v squared equals 4 times ten to the minus 17 joules. Solve for v: the square root of two times the energy over the electron mass, 9.11 times ten to the minus 31 kilograms — 9.4 million metres per second. Nine million metres per second from a modest lab voltage — three percent of light speed, purchased for the price of a battery stack. Charge is astonishingly cheap to accelerate; that is both the promise of electronics and the reason your oscilloscope needs shielding.",
           board:[
-            {label:"The balance", tex:"\\tfrac12 m_e v^2 = 4.0\\times10^{-17}\\ \\mathrm{J}"},
-            {label:"The speed", tex:"v = \\sqrt{\\frac{2(4.0\\times10^{-17})}{9.11\\times10^{-31}}} = 9.4\\times10^{6}\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "K = −ΔU", "tex": "\\tfrac12 m_e v^2 = 4.0\\times10^{-17}\\ \\mathrm{J}"},
+            {"tex": "v^2 = \\frac{2(4.0\\times10^{-17})}{9.11\\times10^{-31}} = 8.78\\times10^{13}\\ \\mathrm{m^2/s^2}"},
+            {"tex": "v = 9.4\\times10^{6}\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 58,6, 96,6, {color:GREEN, w:3, label:'v = 9.4×10⁶ m/s', fs:12, side:-1, at:'mid', loff:26});
@@ -1329,8 +1338,10 @@ diff:"Intermediate",
           pose:"write",
           say:"Numbers. At z equal 20 centimetres: k Q is 449.5, the root of 0.04 plus 0.01 is 0.2236 — 2 thousand volts. At the CENTRE: k Q over a — 4 and a half thousand volts. Note that well: at the centre the field is ZERO, yet the potential is at its largest. A flat spot on the potential hill is not sea level.",
           board:[
-            {label:"At 20 cm", tex:"V(0.20) = \\frac{(8.99\\times10^{9})(50\\times10^{-9})}{\\sqrt{0.20^2+0.10^2}} = \\frac{449.5}{0.2236} = 2.0\\times10^{3}\\ \\mathrm{V}", kind:"answer"},
-            {label:"At the centre — the paradox", tex:"V(0) = \\frac{kQ}{a} = 4.5\\times10^{3}\\ \\mathrm{V}\\quad(\\text{yet } E=0 \\text{ there!})", kind:"key"}
+            {"label": "Distance", "tex": "\\sqrt{0.20^2+0.10^2} = \\sqrt{0.0500} = 0.2236\\ \\mathrm{m}"},
+            {"label": "kQ", "tex": "(8.99\\times10^{9})(50\\times10^{-9}) = 449.5\\ \\mathrm{V\\,m}"},
+            {"tex": "V(0.20) = \\frac{449.5}{0.2236} = 2.0\\times10^{3}\\ \\mathrm{V}", "kind": "answer"},
+            {"label": "Centre: z = 0", "tex": "V(0) = \\frac{449.5}{0.10} = 4.5\\times10^{3}\\ \\mathrm{V}\\quad(\\text{yet } E = 0 \\text{ there!})", "kind": "key"}
           ],
           action(c){
        dashLine(c, 20,0, 20,2010, {color:'#8A7D60'});
@@ -1492,7 +1503,8 @@ diff:"Challenging",
           pose:"point",
           say:"Draw it to scale: 12 units leftward, 9 units up, and the resultant closing the triangle — up and to the left, downhill on the potential surface at that spot. To-scale drawing is not artistic vanity — a field arrow drawn honestly will CATCH a components error before the arithmetic can smuggle it into your final answer.",
           board:[
-            {label:"The field vector", tex:"\\vec E = (-12\\,\\hat{\\imath} + 9.0\\,\\hat{\\jmath})\\ \\mathrm{V/m}", kind:"answer"}
+            {"tex": "\\vec E = (-12\\,\\hat{\\imath} + 9.0\\,\\hat{\\jmath})\\ \\mathrm{V/m}", "kind": "answer"},
+            {"label": "Magnitude", "tex": "E = \\sqrt{(-12)^2 + (9.0)^2} = \\sqrt{144 + 81} = \\sqrt{225} = 15\\ \\mathrm{V/m}", "kind": "answer"}
           ],
           action(c){
        const {M}=c;
@@ -1510,9 +1522,8 @@ diff:"Challenging",
           pose:"excited",
           say:"The magnitude: root of 144 plus 81 — root 225 — 15 volts per metre. A 3-4-5 triangle scaled by three; the universe recycles. The check is the UNITS: each coefficient carried volts per metre cubed, one derivative removed one power of metres, leaving volts per metre — which, you will be pleased to know, is exactly a newton per coulomb. Calculus and dimensional analysis, agreeing in public.",
           board:[
-            {tex:"E = \\sqrt{(-12)^2 + (9.0)^2} = \\sqrt{225} = 15\\ \\mathrm{V/m}"},
-            {text:"Check: (3,4,5)×3 triangle ✓; units V/m³ · m² = V/m = N/C ✓"},
-            {label:"Reusable method", text:"E = −∇V → partials with spectator variables → evaluate → downhill sanity + units", kind:"answer"}
+            {"label": "Check", "text": "(3, 4, 5)×3 triangle ✓; units V/m³ · m² = V/m = N/C ✓", "kind": "key"},
+            {"label": "Reusable method", "text": "E = −∇V → partials with spectator variables → evaluate → downhill sanity + units", "kind": "answer"}
           ]
         },
       ]
@@ -1538,7 +1549,8 @@ diff:"Challenging",
           pose:"talk",
           say:"Accelerate one elementary charge through five hundred volts and it banks five hundred ELECTRON VOLTS — the unit was invented so that this sentence needs no calculator. Charge times voltage is energy; when the charge is e and the voltage is in volts, the answer is already in eV.",
           board:[
-            {label:"By construction", tex:"K = |q\\,\\Delta V| = 500\\ \\mathrm{eV}", kind:"answer"}
+            {"label": "Energy gained", "tex": "K = |q|\\,\\Delta V = (e)(500\\ \\mathrm{V})"},
+            {"tex": "K = 500\\ \\mathrm{eV}", "kind": "answer"}
           ]
         },
         { map:1, title:"Convert to joules",
@@ -1547,7 +1559,8 @@ diff:"Challenging",
           pose:"write",
           say:"For SI bookkeeping, multiply by e: eight point zero one times ten to the minus seventeen joules. The joule is a clumsy giant at atomic scale — which is precisely why the eV was coined for this neighbourhood.",
           board:[
-            {tex:"K = (500)(1.602\\times10^{-19}) = 8.01\\times10^{-17}\\ \\mathrm{J}", kind:"answer"}
+            {"label": "1 eV = 1.602×10⁻¹⁹ J", "tex": "K = (500)(1.602\\times10^{-19}\\ \\mathrm{J})"},
+            {"tex": "K = 8.01\\times10^{-17}\\ \\mathrm{J}", "kind": "answer"}
           ]
         },
         { map:2, title:"The speed",
@@ -1556,7 +1569,8 @@ diff:"Challenging",
           pose:"write",
           say:"Speed: root of two K over the electron's tiny mass — one point three three times ten to the seven metres per second. Four percent of light speed, from five hundred humble volts! At that fraction, classical mechanics still holds with a straight face; push past a few kilovolts and relativity must be invited.",
           board:[
-            {tex:"v = \\sqrt{\\frac{2K}{m_e}} = \\sqrt{\\frac{2(8.01\\times10^{-17})}{9.11\\times10^{-31}}} = 1.33\\times10^{7}\\ \\mathrm{m/s}\\ (\\approx0.04c)", kind:"answer"}
+            {"tex": "\\tfrac12m_ev^2 = K \\Rightarrow v = \\sqrt{\\frac{2K}{m_e}} = \\sqrt{\\frac{2(8.01\\times10^{-17})}{9.11\\times10^{-31}}}"},
+            {"tex": "v = \\sqrt{1.76\\times10^{14}} = 1.33\\times10^{7}\\ \\mathrm{m/s}\\ (\\approx0.04c)", "kind": "answer"}
           ],
           action(c){
        const b=circleAt(c, 2.2,3.5, 0.22, {stroke:BLUE, w:3});
@@ -1604,7 +1618,8 @@ diff:"Challenging",
           pose:"write",
           say:"At thirty centimetres: nine ten to the nine times five nanocoulombs over point three — one hundred fifty volts. No arrow attached; the potential at P is simply one hundred fifty joules per coulomb, whichever way you approach.",
           board:[
-            {tex:"V = \\frac{(8.99\\times10^{9})(5.00\\times10^{-9})}{0.300} = 150\\ \\mathrm{V}", kind:"answer"}
+            {"tex": "V = \\frac{(8.99\\times10^{9})(5.00\\times10^{-9})}{0.300} = \\frac{45.0}{0.300}"},
+            {"tex": "V = 150\\ \\mathrm{V}", "kind": "answer"}
           ]
         },
         { map:2, title:"Part (b): the bill for arriving",
@@ -1613,7 +1628,8 @@ diff:"Challenging",
           pose:"write",
           say:"Bringing in two nanocoulombs from infinity: work equals charge times potential — three times ten to the minus seven joules, POSITIVE, since we shove a positive charge toward positive territory against its protests. The price list makes the work a one-line multiplication; no path integrals were harmed.",
           board:[
-            {tex:"W = q_2V = (2.00\\times10^{-9})(150) = 3.00\\times10^{-7}\\ \\mathrm{J}", kind:"answer"}
+            {"label": "From ∞ (V = 0)", "tex": "W = q_2(V - 0) = (2.00\\times10^{-9})(150)"},
+            {"tex": "W = 3.00\\times10^{-7}\\ \\mathrm{J}", "kind": "answer"}
           ]
         },
         { map:3, title:"The work is banked, not spent",
@@ -1649,7 +1665,8 @@ diff:"Challenging",
           pose:"talk",
           say:"Between close parallel plates the field is uniform, and for a uniform field, potential difference is simply field times distance. Invert: E equals delta V over d. One hundred twenty volts across two millimetres — sixty thousand volts per metre, aimed from the positive plate to the negative.",
           board:[
-            {tex:"E = \\frac{\\Delta V}{d} = \\frac{120}{2.00\\times10^{-3}} = 6.00\\times10^{4}\\ \\mathrm{V/m}", kind:"answer"}
+            {"label": "Uniform field", "tex": "E = \\frac{\\Delta V}{d} = \\frac{120\\ \\mathrm{V}}{2.00\\times10^{-3}\\ \\mathrm{m}}"},
+            {"tex": "E = 6.00\\times10^{4}\\ \\mathrm{V/m}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 2.8,3.5, 8.2,3.5, {color:GOLD, w:2.5, label:'E', fs:12, side:-1});
@@ -1670,7 +1687,8 @@ diff:"Challenging",
           pose:"write",
           say:"The electron: force e E — nine point six times ten to the minus fifteen newtons — toward the POSITIVE plate, against the field's arrow, as negative charges insist. Small in newtons, colossal against the electron's mass: the accelerations of the last tutorial, funded by a battery.",
           board:[
-            {tex:"F = eE = (1.602\\times10^{-19})(6.00\\times10^{4}) = 9.6\\times10^{-15}\\ \\mathrm{N}", kind:"answer"}
+            {"tex": "F = eE = (1.602\\times10^{-19})(6.00\\times10^{4})"},
+            {"tex": "F = 9.6\\times10^{-15}\\ \\mathrm{N}", "kind": "answer"}
           ]
         },
         { map:3, title:"120 eV, any road taken",
@@ -1708,7 +1726,8 @@ diff:"Challenging",
           pose:"talk",
           say:"First the geometry: P sits at point two, point two. From the origin: root of point zero four plus point zero four — point two eight three metres. From the charge at point four: the same, by symmetry. Both sources equidistant — the problem's small kindness, gratefully accepted.",
           board:[
-            {tex:"r_1 = r_2 = \\sqrt{0.200^2 + 0.200^2} = 0.283\\ \\mathrm{m}", kind:"key"}
+            {"label": "From q₁ at (0, 0)", "tex": "r_1 = \\sqrt{0.200^2 + 0.200^2} = 0.283\\ \\mathrm{m}"},
+            {"label": "From q₂ at (0.400, 0)", "tex": "r_2 = \\sqrt{(0.200-0.400)^2 + 0.200^2} = 0.283\\ \\mathrm{m}", "kind": "key"}
           ]
         },
         { map:1, title:"Add potentials as numbers",
@@ -1717,7 +1736,9 @@ diff:"Challenging",
           pose:"write",
           say:"Now the luxury of scalars: potentials add as NUMBERS, signs included, directions nonexistent. k times three nanocoulombs minus two nanocoulombs, over point two eight three: thirty one point eight volts. The negative charge subtracts arithmetic, not vectors.",
           board:[
-            {tex:"V_P = k\\left(\\frac{3.00\\times10^{-9}}{0.283} + \\frac{-2.00\\times10^{-9}}{0.283}\\right) = 31.8\\ \\mathrm{V}", kind:"answer"}
+            {"tex": "V_1 = \\frac{(8.99\\times10^{9})(3.00\\times10^{-9})}{0.283} = 95.4\\ \\mathrm{V}"},
+            {"tex": "V_2 = \\frac{(8.99\\times10^{9})(-2.00\\times10^{-9})}{0.283} = -63.6\\ \\mathrm{V}"},
+            {"tex": "V_P = 95.4 - 63.6 = 31.8\\ \\mathrm{V}", "kind": "answer"}
           ]
         },
         { map:2, title:"Energy of the visitor",
@@ -1726,7 +1747,8 @@ diff:"Challenging",
           pose:"write",
           say:"A one nanocoulomb visitor at P holds energy q V: three point one eight times ten to the minus eight joules. The single number thirty one point eight volts served instantly; the potential is precomputed hospitality.",
           board:[
-            {tex:"U = qV_P = (1.00\\times10^{-9})(31.8) = 3.18\\times10^{-8}\\ \\mathrm{J}", kind:"answer"}
+            {"tex": "U = qV_P = (1.00\\times10^{-9})(31.8)"},
+            {"tex": "U = 3.18\\times10^{-8}\\ \\mathrm{J}", "kind": "answer"}
           ]
         },
         { map:3, title:"Contrast with the field at P",
@@ -1759,7 +1781,9 @@ diff:"Challenging",
           pose:"talk",
           say:"A conducting sphere wears the point charge's potential from its surface outward: V equals k Q over r. Invert at the skin: Q equals V R over k — three thousand times point one five over nine ten to the nine — fifty nanocoulombs. Voltmeters, suitably read, are charge meters.",
           board:[
-            {tex:"Q = \\frac{VR}{k} = \\frac{(3000)(0.150)}{8.99\\times10^{9}} = 50\\ \\mathrm{nC}", kind:"answer"}
+            {"label": "Sphere surface", "tex": "V = \\frac{kQ}{R} \\Rightarrow Q = \\frac{VR}{k}"},
+            {"tex": "Q = \\frac{(3000)(0.150)}{8.99\\times10^{9}} = \\frac{450}{8.99\\times10^{9}}"},
+            {"tex": "Q = 5.0\\times10^{-8}\\ \\mathrm{C} = 50\\ \\mathrm{nC}", "kind": "answer"}
           ]
         },
         { map:1, title:"Surface field: the V/R shortcut",
@@ -1768,7 +1792,8 @@ diff:"Challenging",
           pose:"write",
           say:"The surface field: k Q over R squared — which is simply V over R: twenty thousand volts per metre. Pocket that relation, E equals V over R, for it explains a whole phenomenology: at a GIVEN voltage, the smaller the sphere, the fiercer its surface field.",
           board:[
-            {tex:"E_{\\rm surface} = \\frac{kQ}{R^2} = \\frac{V}{R} = 2.00\\times10^{4}\\ \\mathrm{V/m}", kind:"answer"}
+            {"tex": "E = \\frac{kQ}{R^2} = \\frac{1}{R}\\cdot\\frac{kQ}{R} = \\frac{V}{R}"},
+            {"tex": "E = \\frac{3000}{0.150} = 2.00\\times10^{4}\\ \\mathrm{V/m}", "kind": "answer"}
           ]
         },
         { map:2, title:"Farther out, and inside",
@@ -1777,7 +1802,9 @@ diff:"Challenging",
           pose:"write",
           say:"At thirty centimetres — double the radius — the potential halves: fifteen hundred volts. And INSIDE the metal? The field is zero, so the potential cannot change: a flat three thousand volts throughout the interior. A conductor in equilibrium is an EQUIPOTENTIAL VOLUME — one number describes the entire lump.",
           board:[
-            {tex:"V(0.300) = \\frac{kQ}{r} = 1500\\ \\mathrm{V}; \\qquad V_{\\rm inside} = 3000\\ \\mathrm{V\\ (flat)}", kind:"answer"}
+            {"label": "V ∝ 1/r outside", "tex": "V(0.300) = V(R)\\frac{R}{r} = 3000\\cdot\\frac{0.150}{0.300}"},
+            {"tex": "V(0.300) = 1500\\ \\mathrm{V}", "kind": "answer"},
+            {"label": "E = 0 inside the metal", "tex": "V_{\\rm inside} = 3000\\ \\mathrm{V\\ (flat)}", "kind": "answer"}
           ]
         },
         { map:3, title:"Why sharp points spark",
@@ -1821,8 +1848,10 @@ diff:"Challenging",
           pose:"write",
           say:"Three identical pairs: three times nine ten to the nine times four ten to the minus twelve, over a tenth — one point zero eight joules. And the classic blunder, named and shamed: counting each pair from BOTH ends and reporting two point one six. A pair is one relationship, not two.",
           board:[
-            {tex:"U = 3\\,\\frac{kq^2}{d} = 3\\,\\frac{(8.99\\times10^{9})(2.00\\times10^{-6})^2}{0.100} = 1.08\\ \\mathrm{J}", kind:"answer"},
-            {label:"The trap", text:"Counting pairs twice gives 2.16 J — wrong. i < j means ONCE per pair.", kind:"warn"}
+            {"label": "Each pair", "tex": "\\frac{kq^2}{d} = \\frac{(8.99\\times10^{9})(2.00\\times10^{-6})^2}{0.100} = \\frac{3.60\\times10^{-2}}{0.100} = 0.360\\ \\mathrm{J}"},
+            {"label": "Three pairs", "tex": "U = 3(0.360)"},
+            {"tex": "U = 1.08\\ \\mathrm{J}", "kind": "answer"},
+            {"label": "The trap", "text": "Counting each pair twice gives 2.16 J, which is wrong. i < j means once per pair.", "kind": "warn"}
           ]
         },
         { map:2, title:"Verify by building it",
@@ -1874,7 +1903,8 @@ diff:"Challenging",
           pose:"write",
           say:"Differentiate: with y frozen, the x partial is ten x y, so E x is minus ten x y. With x frozen, the y partial is five x squared minus six y squared — E y is minus five x squared plus six y squared. Note the cubed term ignored x entirely, and vice versa: partials are loyal to one variable at a time.",
           board:[
-            {tex:"E_x = -10.0\\,xy, \\qquad E_y = -5.00x^2 + 6.00y^2", kind:"answer"}
+            {"tex": "\\frac{\\partial V}{\\partial x} = 10.0\\,xy \\Rightarrow E_x = -10.0\\,xy"},
+            {"tex": "\\frac{\\partial V}{\\partial y} = 5.00x^2 - 6.00y^2 \\Rightarrow E_y = -5.00x^2 + 6.00y^2", "kind": "answer"}
           ]
         },
         { map:2, title:"Evaluate at (1, 2)",
@@ -1883,7 +1913,10 @@ diff:"Challenging",
           pose:"write",
           say:"At one comma two: E x is minus twenty; E y is minus five plus twenty four — plus nineteen. The field: minus twenty i plus nineteen j, magnitude twenty seven point six volts per metre. Units audit: volts differentiated by metres give volts per metre — the field's native tongue.",
           board:[
-            {tex:"\\vec E(1,2) = -20.0\\,\\ihat + 19.0\\,\\jhat\\ \\mathrm{V/m}, \\quad |\\vec E| = 27.6\\ \\mathrm{V/m}", kind:"answer"}
+            {"tex": "E_x(1,2) = -10.0(1.00)(2.00) = -20.0\\ \\mathrm{V/m}"},
+            {"tex": "E_y(1,2) = -5.00(1.00) + 6.00(4.00) = -5.00 + 24.0 = 19.0\\ \\mathrm{V/m}"},
+            {"tex": "\\vec E = -20.0\\,\\ihat + 19.0\\,\\jhat\\ \\mathrm{V/m}", "kind": "answer"},
+            {"tex": "|\\vec E| = \\sqrt{400 + 361} = \\sqrt{761} = 27.6\\ \\mathrm{V/m}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 1,2, 0.35,2.62, {color:GOLD, w:3, label:'E', fs:12, side:-1});
@@ -1929,7 +1962,9 @@ diff:"Challenging",
           pose:"write",
           say:"Sum the rings: integral of two pi k sigma r d r over root z squared plus r squared — an integrand that is its own antiderivative's shadow. Result: sigma over two epsilon nought, times root z squared plus R squared, minus z. One clean closed form, no trigonometric scars.",
           board:[
-            {tex:"V(z) = 2\\pi k\\sigma\\left[\\sqrt{z^2+r^2}\\right]_0^R = \\frac{\\sigma}{2\\varepsilon_0}\\left(\\sqrt{z^2+R^2}-z\\right)", kind:"answer"}
+            {"label": "Ring of radius r", "tex": "dq = \\sigma\\,2\\pi r\\,dr \\Rightarrow dV = \\frac{k\\sigma\\,2\\pi r\\,dr}{\\sqrt{z^2+r^2}}"},
+            {"tex": "V(z) = 2\\pi k\\sigma\\int_0^R\\frac{r\\,dr}{\\sqrt{z^2+r^2}} = 2\\pi k\\sigma\\left[\\sqrt{z^2+r^2}\\right]_0^R"},
+            {"label": "2πk = 1/2ε₀", "tex": "V(z) = \\frac{\\sigma}{2\\varepsilon_0}\\left(\\sqrt{z^2+R^2}-z\\right)", "kind": "answer"}
           ]
         },
         { map:2, title:"Evaluate at 5 cm",
@@ -1938,7 +1973,9 @@ diff:"Challenging",
           pose:"write",
           say:"At five centimetres: the prefactor one point one three times ten to the five, the bracket zero point zero six one eight metres — nearly seven thousand volts on the axis of a hand-sized disk. Static charge is not shy.",
           board:[
-            {tex:"V(0.0500) = (1.13\\times10^{5})(0.1118-0.0500) = 6.98\\times10^{3}\\ \\mathrm{V}", kind:"answer"}
+            {"label": "Prefactor", "tex": "\\frac{\\sigma}{2\\varepsilon_0} = \\frac{2.00\\times10^{-6}}{2(8.854\\times10^{-12})} = 1.13\\times10^{5}\\ \\mathrm{V/m}"},
+            {"label": "Bracket", "tex": "\\sqrt{0.0500^2 + 0.100^2} - 0.0500 = 0.1118 - 0.0500 = 0.0618\\ \\mathrm{m}"},
+            {"tex": "V = (1.13\\times10^{5})(0.0618) = 6.98\\times10^{3}\\ \\mathrm{V}", "kind": "answer"}
           ]
         },
         { map:3, title:"Differentiate to recover E",
@@ -1983,7 +2020,9 @@ diff:"Challenging",
           pose:"write",
           say:"One part to three parts, summing to eight: two nanocoulombs on the small sphere, six on the large. The big sphere, as intuition demanded, holds the bulk of the charge. Intuition may now leave the room; the next line will not flatter it.",
           board:[
-            {tex:"Q_1 = 2.00\\ \\mathrm{nC}, \\qquad Q_2 = 6.00\\ \\mathrm{nC}", kind:"answer"}
+            {"label": "Ratio", "tex": "Q_2 = 3Q_1"},
+            {"label": "Total", "tex": "Q_1 + 3Q_1 = 8.00\\ \\mathrm{nC} \\Rightarrow Q_1 = 2.00\\ \\mathrm{nC}"},
+            {"tex": "Q_1 = 2.00\\ \\mathrm{nC}, \\qquad Q_2 = 6.00\\ \\mathrm{nC}", "kind": "answer"}
           ]
         },
         { map:2, title:"The common potential",
@@ -1992,7 +2031,8 @@ diff:"Challenging",
           pose:"write",
           say:"The shared potential, read off either sphere: k times two nanocoulombs over ten centimetres — one hundred eighty volts. One number for the whole connected system; that is what the wire was for.",
           board:[
-            {tex:"V = \\frac{kQ_1}{R_1} = 180\\ \\mathrm{V}", kind:"answer"}
+            {"tex": "V = \\frac{kQ_1}{R_1} = \\frac{(8.99\\times10^{9})(2.00\\times10^{-9})}{0.100} = \\frac{18.0}{0.100}"},
+            {"tex": "V = 180\\ \\mathrm{V}", "kind": "answer"}
           ]
         },
         { map:3, title:"The fields betray the small sphere",
@@ -2001,7 +2041,8 @@ diff:"Challenging",
           pose:"write",
           say:"Now the surface fields: E equals V over R at a shared V — so the SMALL sphere, despite holding a third of the charge, wears THREE TIMES the field: eighteen hundred versus six hundred volts per metre. Less charge, more intensity: the charge it has is crowded onto a far smaller stage.",
           board:[
-            {tex:"E_1 = \\frac{V}{R_1} = 1.80\\times10^{3}; \\quad E_2 = \\frac{V}{R_2} = 599\\ \\mathrm{V/m}", kind:"answer"}
+            {"tex": "E_1 = \\frac{V}{R_1} = \\frac{180}{0.100} = 1.80\\times10^{3}\\ \\mathrm{V/m}", "kind": "answer"},
+            {"tex": "E_2 = \\frac{V}{R_2} = \\frac{180}{0.300} = 600\\ \\mathrm{V/m}", "kind": "answer"}
           ]
         },
         { map:4, title:"The pointed moral",
@@ -2044,7 +2085,9 @@ diff:"Challenging",
           pose:"write",
           say:"March in from infinity, paying the field's toll: outside, the integral yields the familiar k Q over r, and at the surface the meter reads k Q over R — three hundred sixty volts. So far, indistinguishable from a point charge.",
           board:[
-            {tex:"V(R) = \\frac{kQ}{R} = \\frac{(8.99\\times10^{9})(4.00\\times10^{-9})}{0.100} = 360\\ \\mathrm{V}", kind:"answer"}
+            {"label": "Outside", "tex": "V(r) = -\\int_\\infty^r\\frac{kQ}{r'^2}dr' = \\frac{kQ}{r}"},
+            {"tex": "V(R) = \\frac{(8.99\\times10^{9})(4.00\\times10^{-9})}{0.100} = \\frac{36.0}{0.100}"},
+            {"tex": "V(R) = 360\\ \\mathrm{V}", "kind": "answer"}
           ],
       action(c){
        plotCurve(c, r=>r>=0.1? 35.96/r*1 : NaN, 0.1, 0.23, {color:GREEN, w:3, N:40});
@@ -2056,7 +2099,9 @@ diff:"Challenging",
           pose:"write",
           say:"Crossing the surface, switch integrands mid-march: V of r equals V at R minus the integral of the inside field. The algebra settles into k Q over two R cubed, times three R squared minus r squared — an inverted parabola, gently cresting toward the centre.",
           board:[
-            {tex:"V(r) = \\frac{kQ}{R} - \\int_R^r\\frac{kQr'}{R^3}dr' = \\frac{kQ}{2R^3}(3R^2 - r^2)", kind:"answer"}
+            {"label": "Continue inward", "tex": "V(r) = V(R) - \\int_R^r\\frac{kQr'}{R^3}dr'"},
+            {"tex": "= \\frac{kQ}{R} - \\frac{kQ}{R^3}\\cdot\\frac{r^2 - R^2}{2}"},
+            {"label": "Combine", "tex": "V(r) = \\frac{kQ}{2R^3}\\left(2R^2 - r^2 + R^2\\right) = \\frac{kQ}{2R^3}(3R^2 - r^2)", "kind": "answer"}
           ],
           action(c){
        plotCurve(c, r=>r<0.1? 5394*(0.03-r*r)/1e-2*1 : NaN, 0.001, 0.0999, {color:GOLD, w:3, N:40});
@@ -2068,7 +2113,8 @@ diff:"Challenging",
           pose:"write",
           say:"At the very centre: three halves k Q over R — five hundred thirty nine volts, half again above the surface's three sixty. The deepest point of the charge cloud is its electrical summit.",
           board:[
-            {tex:"V(0) = \\tfrac32\\frac{kQ}{R} = 539\\ \\mathrm{V}", kind:"answer"}
+            {"label": "r = 0", "tex": "V(0) = \\frac{kQ}{2R^3}\\cdot3R^2 = \\tfrac32\\frac{kQ}{R}"},
+            {"tex": "V(0) = \\tfrac32(359.6) = 539\\ \\mathrm{V}", "kind": "answer"}
           ]
         },
         { map:4, title:"Why V climbs while E dies",
@@ -2410,7 +2456,7 @@ diff:"Challenging",
       const rows = [...stack.children];
       const spills = () => stack.scrollHeight > stack.clientHeight + 1 || rows.some(r => r.scrollWidth > stack.clientWidth + 1);
       const run = () => { let sc = 1.5; stack.style.setProperty('--boardScale', sc);
-        while(sc > 1.0 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
+        while(sc > 0.8 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
       /* pass 1: formulas unbroken; if that forces a small font, pass 2 lets long formulas wrap at operators */
       stack.classList.remove('wrap-ok');
       const tight = run();

@@ -190,9 +190,9 @@
     .equation-stack.wrap-ok .katex .base{white-space:normal;width:auto}
     .equation-line.show{opacity:1;transform:none}
     .equation-line small{
-      display:block;margin-bottom:1px;
+      display:inline-block;margin:0 .8em 0 0;vertical-align:middle;max-width:10.5em;line-height:1.15;
       color:#91aa9b;font-family:Inter,ui-sans-serif,system-ui,sans-serif;
-      font-size:.56em;font-weight:850;letter-spacing:.13em;text-transform:uppercase;
+      font-size:.6em;font-weight:850;letter-spacing:.04em;text-transform:none;
     }
     .equation-line.key{border-color:var(--amber);background:linear-gradient(90deg,rgba(232,172,86,.13),transparent 85%);color:#fff8df}
     .equation-line.answer{border:1px solid rgba(142,210,155,.55);border-radius:5px;background:rgba(142,210,155,.1);color:#dcffe4}
@@ -1007,9 +1007,10 @@
           pose:"talk", solo:true,
           say:"Einstein built special relativity on two statements. First, the laws of physics are the same in every inertial frame: no experiment can tell you whether you are moving uniformly. Second, the speed of light in vacuum is the same, c, for every inertial observer, regardless of the motion of the source. Together they sound contradictory. If I chase a light beam at half of c, common sense says I should see it receding at half of c. The postulates say I measure c. Something in common sense must give: our assumption that time and distance are the same for everyone. Every formula in this lecture follows from these two statements and some geometry.",
           board:[
-            {label:"1. Relativity", text:"Physics is the same in every inertial frame.", kind:"key"},
-            {label:"2. Light", text:"c is the same for all inertial observers.", kind:"key"},
-            {label:"Consequence", text:"Time intervals and lengths depend on the observer.", kind:"warn"}
+            {"label": "1. Relativity", "text": "Physics is the same in every inertial frame.", "kind": "key"},
+            {"label": "2. Light", "text": "c is the same for all inertial observers.", "kind": "key"},
+            {"label": "Clash with Galileo", "text": "Galileo: light from a moving source at c + v. Postulate 2 forbids it."},
+            {"label": "So something gives", "text": "Time intervals and lengths must depend on the observer.", "kind": "warn"}
           ],
           action(c){
        boxAt(c, 1.0,1.0, 3.0,1.4, {fill:'rgba(127,184,232,.25)', stroke:BLUE});
@@ -1024,9 +1025,11 @@
           pose:"write", solo:true,
           say:"Build a clock from two mirrors a distance L apart, with a light pulse bouncing between them. In the clock's own rest frame, one tick, up and back, takes delta t nought equals two L over c. That is the proper time. Now watch the clock move past you at speed v. In your frame, during half a tick, the clock moves v delta t over two sideways, so the pulse travels a diagonal. By the second postulate it still moves at c. Pythagoras: c delta t over two, squared, equals L squared plus v delta t over two, squared. Solve for delta t: it equals two L over c, divided by the square root of one minus v squared over c squared. So delta t equals gamma delta t nought. Moving clocks run slow, by the Lorentz factor gamma.",
           board:[
-            {label:"Rest frame", tex:"\\Delta t_0 = \\frac{2L}{c}"},
-            {label:"Lab frame, Pythagoras", tex:"\\left(\\frac{c\\Delta t}{2}\\right)^2 = L^2 + \\left(\\frac{v\\Delta t}{2}\\right)^2"},
-            {tex:"\\Delta t = \\frac{\\Delta t_0}{\\sqrt{1 - v^2/c^2}} = \\gamma\\,\\Delta t_0", kind:"key"}
+            {"label": "Rest frame, up and back", "tex": "\\Delta t_0 = \\frac{2L}{c}"},
+            {"label": "Lab: diagonal path", "tex": "\\left(\\frac{c\\Delta t}{2}\\right)^2 = L^2 + \\left(\\frac{v\\Delta t}{2}\\right)^2"},
+            {"label": "Collect Δt²", "tex": "\\frac{\\Delta t^2}{4}(c^2 - v^2) = L^2"},
+            {"label": "Solve", "tex": "\\Delta t = \\frac{2L}{\\sqrt{c^2 - v^2}} = \\frac{2L/c}{\\sqrt{1 - v^2/c^2}}"},
+            {"label": "Use Δt₀ = 2L/c", "tex": "\\Delta t = \\frac{\\Delta t_0}{\\sqrt{1 - v^2/c^2}} = \\gamma\\,\\Delta t_0", "kind": "key"}
           ],
           action(c){
        [1.0,5.0,9.0].forEach(x => { dLine(c, [[x-0.6,6.0],[x+0.6,6.0]], {color:CHALKC, w:4}); dLine(c, [[x-0.6,1.0],[x+0.6,1.0]], {color:CHALKC, w:4}); });
@@ -1043,9 +1046,10 @@
           pose:"write", solo:true,
           say:"A spaceship flies between two stars that are at rest relative to each other, a distance L nought apart in their own frame: the proper length. Earth observers time the trip: delta t equals L nought over v. The traveller's clock is present at both events, departure and arrival, so it records the proper time, delta t nought, which is delta t over gamma. In the traveller's frame, the stars rush past at speed v, so the distance between them is v times delta t nought, which is v delta t over gamma, which is L nought over gamma. Lengths along the direction of motion are contracted by gamma. Lengths perpendicular to the motion are unchanged; otherwise two passing hoops would disagree about which slipped inside the other.",
           board:[
-            {label:"Earth", tex:"\\Delta t = \\frac{L_0}{v}"},
-            {label:"Traveller: proper time", tex:"L = v\\,\\Delta t_0 = v\\,\\frac{\\Delta t}{\\gamma}"},
-            {tex:"L = \\frac{L_0}{\\gamma}", kind:"key"}
+            {"label": "Earth: rod length L₀", "tex": "\\Delta t = \\frac{L_0}{v}"},
+            {"label": "Traveller: one clock", "tex": "\\Delta t_0 = \\frac{\\Delta t}{\\gamma} = \\frac{L_0}{\\gamma v}"},
+            {"label": "Traveller: road length", "tex": "L = v\\,\\Delta t_0 = v\\cdot\\frac{L_0}{\\gamma v}"},
+            {"label": "Result", "tex": "L = \\frac{L_0}{\\gamma}", "kind": "key"}
           ],
           action(c){
        circleAt(c, 1.0,4.0, 0.35, {fill:GOLD}); circleAt(c, 9.0,4.0, 0.35, {fill:GOLD});
@@ -1061,9 +1065,11 @@
           pose:"write", solo:true,
           say:"Now relate coordinates of any event in two frames, the primed frame moving at v along x. The transformation must be linear, so that uniform motion stays uniform, and at low speeds it must reduce to Galileo's x prime equals x minus v t. Try x prime equals gamma times x minus v t, and by the first postulate, symmetrically, x equals gamma times x prime plus v t prime. Now use the second postulate: a pulse leaving the origin at t equals zero obeys x equals c t and x prime equals c t prime. Substitute both into the two equations and multiply them: c squared t t prime equals gamma squared t t prime times c squared minus v squared. So gamma squared equals one over one minus v squared over c squared: the same gamma. Solving the pair for t prime gives t prime equals gamma times t minus v x over c squared.",
           board:[
-            {label:"Ansatz and its inverse", tex:"x' = \\gamma(x - vt),\\quad x = \\gamma(x' + vt')"},
-            {label:"Light pulse x = ct, x′ = ct′", tex:"c^2tt' = \\gamma^2 tt'(c^2 - v^2) \\Rightarrow \\gamma = \\frac{1}{\\sqrt{1 - v^2/c^2}}"},
-            {tex:"x' = \\gamma(x - vt),\\qquad t' = \\gamma\\left(t - \\frac{vx}{c^2}\\right)", kind:"key"}
+            {"label": "Linear ansatz", "tex": "x' = \\gamma(x - vt),\\quad x = \\gamma(x' + vt')"},
+            {"label": "Pulse x = ct, x′ = ct′", "tex": "ct' = \\gamma t(c - v),\\quad ct = \\gamma t'(c + v)"},
+            {"label": "Multiply the two", "tex": "c^2tt' = \\gamma^2 tt'(c^2 - v^2) \\Rightarrow \\gamma = \\frac{1}{\\sqrt{1 - v^2/c^2}}"},
+            {"label": "x′ into x = γ(x′+vt′)", "tex": "vt' = \\frac{x}{\\gamma} - \\gamma(x - vt) \\Rightarrow t' = \\gamma t - \\frac{x}{v}\\Big(\\gamma - \\frac1\\gamma\\Big)"},
+            {"label": "Lorentz transformation", "tex": "x' = \\gamma(x - vt),\\quad t' = \\gamma\\left(t - \\frac{vx}{c^2}\\right)", "kind": "key"}
           ],
           action(c){
        dAxes(c, 'x', 'ct');
@@ -1079,9 +1085,10 @@
           pose:"write", solo:true,
           say:"Galileo says velocities simply subtract: u prime equals u minus v. That cannot be right, because light would then have different speeds in different frames. Take small changes of the Lorentz transformation: d x prime equals gamma times d x minus v d t, and d t prime equals gamma times d t minus v d x over c squared. Divide them, and divide top and bottom by d t: u prime equals u minus v, over one minus u v over c squared. The gammas cancel. At low speeds, the denominator is nearly one: Galileo returns. And if u equals c, then u prime equals c minus v over one minus v over c, which is c. Light moves at c in every frame, exactly as the second postulate demands.",
           board:[
-            {label:"Differentials", tex:"dx' = \\gamma(dx - v\\,dt),\\quad dt' = \\gamma\\left(dt - \\frac{v\\,dx}{c^2}\\right)"},
-            {tex:"u' = \\frac{u - v}{1 - uv/c^2}", kind:"key"},
-            {label:"u = c", tex:"u' = \\frac{c - v}{1 - v/c} = c\\;\\checkmark", kind:"answer"}
+            {"label": "Differentials", "tex": "dx' = \\gamma(dx - v\\,dt),\\quad dt' = \\gamma\\left(dt - \\frac{v\\,dx}{c^2}\\right)"},
+            {"label": "Divide", "tex": "u' = \\frac{dx'}{dt'} = \\frac{dx - v\\,dt}{dt - v\\,dx/c^2}"},
+            {"label": "Divide top and bottom by dt", "tex": "u' = \\frac{u - v}{1 - uv/c^2}", "kind": "key"},
+            {"label": "Test u = c", "tex": "u' = \\frac{c - v}{1 - v/c} = \\frac{c(c - v)}{c - v} = c\\;\\checkmark", "kind": "answer"}
           ],
           action(c){
        dAxes(c, 'v/c', "u′/c for u = 0.9c");
@@ -1096,9 +1103,12 @@
           pose:"write", solo:true,
           say:"With time dilation, m v is not conserved in collisions viewed from every frame. The fix is to measure displacement per unit of the object's own proper time: p equals m d x over d t nought, which is gamma m v. Now find the kinetic energy by the work-energy theorem: K equals the integral of F d x, with F equals d p over d t. That is the integral of v d p. Doing the integral with p equals gamma m v gives K equals gamma minus one, times m c squared. Write it as gamma m c squared minus m c squared: the total energy E equals gamma m c squared, of which m c squared is rest energy. Finally, square: E squared minus p c squared equals gamma squared m squared c squared times c squared minus v squared, which is m c squared, squared. So E squared equals p c squared plus m c squared, all squared.",
           board:[
-            {label:"Momentum", tex:"p = m\\frac{dx}{dt_0} = \\gamma m v"},
-            {label:"Work–energy", tex:"K = \\int v\\,dp = (\\gamma - 1)mc^2"},
-            {tex:"E = \\gamma mc^2,\\qquad E^2 = (pc)^2 + (mc^2)^2", kind:"key"}
+            {"label": "Momentum", "tex": "p = m\\frac{dx}{dt_0} = \\gamma mv,\\qquad dK = \\frac{dp}{dt}dx = v\\,dp"},
+            {"label": "Integrate by parts", "tex": "K = pv - \\int_0^v p\\,dv = \\gamma mv^2 + mc^2\\sqrt{1 - v^2/c^2} - mc^2"},
+            {"label": "Combine", "tex": "K = \\gamma m\\Big(v^2 + \\frac{c^2}{\\gamma^2}\\Big) - mc^2 = (\\gamma - 1)mc^2"},
+            {"label": "Total energy", "tex": "E = K + mc^2 = \\gamma mc^2", "kind": "key"},
+            {"label": "Square and subtract", "tex": "E^2 - (pc)^2 = \\gamma^2m^2c^4\\Big(1 - \\frac{v^2}{c^2}\\Big) = (mc^2)^2"},
+            {"label": "Energy–momentum", "tex": "E^2 = (pc)^2 + (mc^2)^2", "kind": "key"}
           ],
           action(c){
        dPoly(c, [[2.0,1.0],[8.0,1.0],[8.0,5.5]], {fill:'rgba(232,196,106,.12)', stroke:GOLD});
@@ -1114,9 +1124,10 @@
           pose:"think", solo:true,
           say:"Checks. For v much less than c, gamma is approximately one plus v squared over two c squared, using the binomial expansion. Then K equals gamma minus one times m c squared, which is one half m v squared: Newton's kinetic energy returns. Gamma approaches one, so time dilation and length contraction vanish, and the Lorentz transformation becomes Galileo's. As v approaches c, gamma grows without bound, so it would take infinite energy to accelerate a massive object to light speed. For a massless particle, like a photon, the energy relation gives E equals p c. And the speed limit c appears as the speed of anything massless. Every result came from two postulates.",
           board:[
-            {label:"Low speed", tex:"\\gamma \\approx 1 + \\frac{v^2}{2c^2} \\Rightarrow K \\approx \\tfrac12 mv^2\\;\\checkmark"},
-            {label:"Speed limit", tex:"v\\to c \\Rightarrow \\gamma\\to\\infty"},
-            {label:"Massless", tex:"m = 0 \\Rightarrow E = pc", kind:"answer"}
+            {"label": "Low speed", "tex": "\\gamma = \\left(1 - \\frac{v^2}{c^2}\\right)^{-1/2} \\approx 1 + \\frac{v^2}{2c^2}"},
+            {"label": "So", "tex": "K = (\\gamma - 1)mc^2 \\approx \\frac{v^2}{2c^2}mc^2 = \\tfrac12mv^2\\;\\checkmark"},
+            {"label": "Speed limit", "tex": "v\\to c \\Rightarrow \\gamma\\to\\infty \\Rightarrow K\\to\\infty"},
+            {"label": "Massless", "tex": "m = 0 \\Rightarrow E = pc", "kind": "answer"}
           ],
           action(c){
        dFlow(c, ['postulates: relativity + constant c','light clock: Δt = γΔt₀','proper time ⇒ L = L₀/γ','Lorentz: x′ = γ(x − vt)','u′ = (u − v)/(1 − uv/c²)','p = γmv, E = γmc²']);
@@ -1146,8 +1157,8 @@ diff:"Basic",
           pose:"talk",
           say:"The classic proof that relativity is not philosophy. A muon — an unstable heavy cousin of the electron — is born ten kilometres up, plunging at ninety-eight per cent of c, with a mean lifetime at rest of just 2.20 microseconds. Question: does it live long enough to reach the ground?",
           board:[
-            {label:"Given", text:"τ = 2.20 μs (at rest), v = 0.980c, altitude 10.0 km."},
-            {label:"The tools", tex:"\\gamma = \\frac{1}{\\sqrt{1-\\beta^2}},\\qquad \\Delta t = \\gamma\\tau,\\qquad L = \\frac{L_0}{\\gamma}", kind:"key"}
+            {"label": "Given", "text": "τ = 2.20 μs (at rest), v = 0.980c, altitude 10.0 km."},
+            {"label": "The tools", "tex": "\\gamma = \\frac{1}{\\sqrt{1-\\beta^2}},\\quad \\Delta t = \\gamma\\tau,\\quad L = \\frac{L_0}{\\gamma}", "kind": "key"}
           ]
         },
         { map:1, title:"Part (a): the classical forecast",
@@ -1156,7 +1167,10 @@ diff:"Basic",
           pose:"write",
           say:"For part a, the classical forecast: distance is speed times lifetime — 0.980 times 3 ten-to-the-8, times 2.20 microseconds — six hundred and forty-seven metres. On Newton’s books the muon perishes over nine kilometres short. Yet detectors at sea level catch them in abundance. Something in the forecast is wrong.",
           board:[
-            {label:"The failure", tex:"d_{\\rm cl} = v\\tau = (0.980)(3.00\\times10^{8})(2.20\\times10^{-6}) = 647\\ \\mathrm m\\ \\ (\\text{nine km short!})", kind:"key"}
+            {"label": "Speed", "tex": "v = 0.980(3.00\\times10^{8}) = 2.94\\times10^{8}\\ \\mathrm{m/s}"},
+            {"label": "Classical distance", "tex": "d_{\\rm cl} = v\\tau = (2.94\\times10^{8})(2.20\\times10^{-6})"},
+            {"label": "Result", "tex": "d_{\\rm cl} = 647\\ \\mathrm m"},
+            {"label": "The failure", "text": "Nine kilometres short of the ground.", "kind": "key"}
           ],
           action(c){
        const {M}=c;
@@ -1171,8 +1185,11 @@ diff:"Basic",
           pose:"point",
           say:"For part b, Earth’s accounting. Gamma: one over the root of one minus 0.980 squared — one over root 0.0396 — five point nought three. Earth watches a MOVING clock, so the muon’s lifetime dilates to gamma tau: eleven point one microseconds, in which it falls three point two five kilometres. And since decay is exponential, gamma buys e-foldings — a healthy fraction survives the full ten kilometres. Sea-level muons are time dilation, measured daily.",
           board:[
-            {label:"γ", tex:"\\gamma = \\frac{1}{\\sqrt{1-0.980^2}} = \\frac{1}{\\sqrt{0.0396}} = 5.03"},
-            {label:"The stretched life", tex:"\\Delta t = \\gamma\\tau = 11.1\\ \\mu\\mathrm s\\ \\Rightarrow\\ d = v\\,\\Delta t = (2.94\\times10^{8})(11.1\\times10^{-6}) = 3.25\\ \\mathrm{km}", kind:"answer"}
+            {"label": "Square β", "tex": "\\beta^2 = 0.980^2 = 0.9604"},
+            {"label": "γ", "tex": "\\gamma = \\frac{1}{\\sqrt{1 - 0.9604}} = \\frac{1}{\\sqrt{0.0396}} = \\frac{1}{0.199} = 5.03"},
+            {"label": "Stretched life", "tex": "\\Delta t = \\gamma\\tau = (5.03)(2.20\\ \\mu\\mathrm s) = 11.1\\ \\mu\\mathrm s"},
+            {"label": "Distance", "tex": "d = v\\,\\Delta t = (2.94\\times10^{8})(11.1\\times10^{-6})"},
+            {"label": "Result", "tex": "d = 3.25\\times10^{3}\\ \\mathrm m = 3.25\\ \\mathrm{km}", "kind": "answer"}
           ],
           action(c){
        const {M}=c;
@@ -1188,8 +1205,9 @@ diff:"Basic",
           pose:"write",
           say:"For part c, the muon’s own accounting — because its clock is perfectly healthy, thank you. In its frame the ATMOSPHERE rushes upward at 0.980c, and moving lengths contract: ten kilometres shrinks to ten over gamma — one point nine nine kilometres — crossable in six point eight microseconds of muon time. Same survival, two stories: what Earth calls time dilation, the muon calls length contraction.",
           board:[
-            {label:"The contracted road", tex:"L = \\frac{L_0}{\\gamma} = \\frac{10.0}{5.03} = 1.99\\ \\mathrm{km}, \\qquad t^{\\prime} = \\frac{L}{v} = 6.8\\ \\mu\\mathrm s", kind:"answer"},
-            {label:"The duality", text:"Dilation in one frame = contraction in the other. Both books balance.", kind:"key"}
+            {"label": "Contracted road", "tex": "L = \\frac{L_0}{\\gamma} = \\frac{10.0\\ \\mathrm{km}}{5.03} = 1.99\\ \\mathrm{km}"},
+            {"label": "Time to cross", "tex": "t' = \\frac{L}{v} = \\frac{1.99\\times10^{3}}{2.94\\times10^{8}} = 6.8\\ \\mu\\mathrm s", "kind": "answer"},
+            {"label": "The duality", "text": "Dilation in one frame = contraction in the other.", "kind": "key"}
           ]
         },
         { map:4, title:"The audit",
@@ -1198,8 +1216,9 @@ diff:"Basic",
           pose:"excited",
           say:"The audit: the two descriptions must agree, and they do — 11.1 microseconds of Earth time over gamma is 2.2, and 6.8 microseconds covers 1.99 contracted kilometres at 0.98 c. Check. The muon needs no philosophy; it simply arrives. Two frames, two stories, one event — relativity permits any consistent account and forbids only contradiction; the muon's arrival is a fact, and facts are frame-proof.",
           board:[
-            {label:"Both books balance", tex:"\\frac{\\Delta t}{\\gamma} = \\frac{11.1}{5.03} = 2.20\\ \\mu\\mathrm s = \\tau\\ \\checkmark, \\qquad \\frac{L}{v} = \\frac{1.99\\ \\mathrm{km}}{0.294\\ \\mathrm{km}/\\mu\\mathrm s} = 6.8\\ \\mu\\mathrm s = t^{\\prime}\\ \\checkmark", kind:"key"},
-            {label:"Reusable method", text:"classical failure first → γ → dilate in one frame OR contract in the other → reconcile the ledgers", kind:"answer"}
+            {"label": "Earth's books", "tex": "\\frac{\\Delta t}{\\gamma} = \\frac{11.1}{5.03} = 2.20\\ \\mu\\mathrm s = \\tau\\ \\checkmark"},
+            {"label": "Muon's books", "tex": "\\frac{L}{v} = \\frac{1.99\\ \\mathrm{km}}{0.294\\ \\mathrm{km}/\\mu\\mathrm s} = 6.8\\ \\mu\\mathrm s\\ \\checkmark", "kind": "key"},
+            {"label": "Reusable method", "text": "classical failure first → γ → dilate in one frame OR contract in the other → reconcile the ledgers", "kind": "answer"}
           ]
         },
       ]
@@ -1223,8 +1242,8 @@ diff:"Intermediate",
           pose:"talk",
           say:"A starship of rest length six hundred and fifty metres streaks past a stationary buoy at 0.850 c, where gamma is one point eight nine eight. Three questions, three frames of mind: how long is the ship to Earth, how long does the passing take on Earth’s clocks, and how long on the ship’s own.",
           board:[
-            {label:"Given", text:"L₀ = 650 m, v = 0.850c, γ = 1.898."},
-            {label:"The tools", tex:"L = \\frac{L_0}{\\gamma}, \\qquad \\Delta t = \\frac{\\text{length that passes}}{v}", kind:"key"}
+            {"label": "Given", "text": "L₀ = 650 m, v = 0.850c, γ = 1.898."},
+            {"label": "The tools", "tex": "L = \\frac{L_0}{\\gamma}, \\qquad \\Delta t = \\frac{\\text{length that passes}}{v}", "kind": "key"}
           ]
         },
         { map:1, title:"Part (a): Earth's measurement",
@@ -1233,7 +1252,8 @@ diff:"Intermediate",
           pose:"write",
           say:"Let us take part a. Earth measures a MOVING ship, so its length contracts: six hundred and fifty over one point eight nine eight — three hundred and forty-two metres. Nearly half the ship, gone from Earth’s ledger — though every rivet is intact in the ship’s own frame.",
           board:[
-            {label:"The contracted ship", tex:"L = \\frac{L_0}{\\gamma} = \\frac{650}{1.898} = 342\\ \\mathrm m", kind:"answer"}
+            {"label": "Contract", "tex": "L = \\frac{L_0}{\\gamma} = \\frac{650\\ \\mathrm m}{1.898}"},
+            {"label": "Result", "tex": "L = 342\\ \\mathrm m", "kind": "answer"}
           ],
           action(c){
        const {M}=c;
@@ -1250,7 +1270,9 @@ diff:"Intermediate",
           pose:"point",
           say:"On we go to part b. The buoy watches a three-hundred-and-forty-two-metre object stream past at 2.55 ten-to-the-8 metres per second: one point three four microseconds, nose to tail. Note whose length and whose clock appear together: the buoy uses ITS time and the CONTRACTED length — mixing ingredients from different frames is the cardinal sin of relativity kitchens.",
           board:[
-            {label:"Earth's stopwatch", tex:"\\Delta t = \\frac{L}{v} = \\frac{342}{2.55\\times10^{8}} = 1.34\\ \\mu\\mathrm s", kind:"answer"}
+            {"label": "Speed", "tex": "v = 0.850(3.00\\times10^{8}) = 2.55\\times10^{8}\\ \\mathrm{m/s}"},
+            {"label": "Earth's stopwatch", "tex": "\\Delta t = \\frac{L}{v} = \\frac{342}{2.55\\times10^{8}}"},
+            {"label": "Result", "tex": "\\Delta t = 1.34\\times10^{-6}\\ \\mathrm s = 1.34\\ \\mu\\mathrm s", "kind": "answer"}
           ],
           action(c){
        dashLine(c, 5.5,1.6, 5.5,4.6, {color:GREEN});
@@ -1263,7 +1285,8 @@ diff:"Intermediate",
           pose:"write",
           say:"And now, part c. On board, the ship is its full six hundred and fifty metres, and it is the BUOY that flies by at 0.850c: six hundred and fifty over 2.55 ten-to-the-8 — two point five five microseconds. Both answers are correct; they are answers to different questions, asked with different rulers and clocks.",
           board:[
-            {label:"The ship's stopwatch", tex:"\\Delta t^{\\prime} = \\frac{L_0}{v} = \\frac{650}{2.55\\times10^{8}} = 2.55\\ \\mu\\mathrm s", kind:"answer"}
+            {"label": "Ship: buoy covers L₀", "tex": "\\Delta t' = \\frac{L_0}{v} = \\frac{650}{2.55\\times10^{8}}"},
+            {"label": "Result", "tex": "\\Delta t' = 2.55\\ \\mu\\mathrm s", "kind": "answer"}
           ],
           action(c){
        arrow(c, 6.6,6.3, 4.4,6.3, {color:PURPLE, w:2.5, label:'ship frame: buoy sweeps by at 0.850c', fs:11});
@@ -1275,9 +1298,9 @@ diff:"Intermediate",
           pose:"excited",
           say:"The consistency audit — and here is the subtlety worth savouring. The passing is marked by two events at the BUOY’s location: nose arrives, tail departs. Same place, buoy’s frame — so the BUOY holds the proper time, and the ship must see it dilated: two point five five over gamma is one point three four microseconds. Check. Proper time belongs to whoever hosts both events, not to whoever feels important.",
           board:[
-            {label:"The reconciliation", tex:"\\Delta t = \\frac{\\Delta t^{\\prime}}{\\gamma} = \\frac{2.55}{1.898} = 1.34\\ \\mu\\mathrm s\\ \\checkmark", kind:"key"},
-            {label:"The honour roll", text:"Proper time = same-place events. Here that honour belongs to the buoy.", kind:"key"},
-            {label:"Reusable method", text:"name the frames → contract the mover → time = length/v per frame → proper time to the same-place observer", kind:"answer"}
+            {"label": "Buoy's clock is proper", "tex": "\\Delta t = \\frac{\\Delta t'}{\\gamma} = \\frac{2.55}{1.898} = 1.34\\ \\mu\\mathrm s\\ \\checkmark", "kind": "key"},
+            {"label": "The honour roll", "text": "Proper time = same-place events. Here that honour belongs to the buoy.", "kind": "key"},
+            {"label": "Reusable method", "text": "name the frames → contract the mover → time = length/v per frame → proper time to the same-place observer", "kind": "answer"}
           ]
         },
       ]
@@ -1303,8 +1326,8 @@ diff:"Challenging",
           pose:"talk",
           say:"Newtonian mechanics would say: ship at 0.55 c, probe fired forward at 0.60 c, so the probe does one point one five c. Relativity says: derive before you declare. We differentiate the Lorentz transformation and let the algebra rule. Deriving before declaring is the whole discipline of this chapter — intuition was trained at walking pace, and at half the speed of light it is a tourist without a map.",
           board:[
-            {label:"Given", text:"Ship → Earth at v = 0.55c; probe fired forward at u′ = 0.60c (ship frame)."},
-            {label:"The inverse Lorentz", tex:"x = \\gamma(x^{\\prime} + vt^{\\prime}), \\qquad t = \\gamma\\Big(t^{\\prime} + \\frac{vx^{\\prime}}{c^2}\\Big)", kind:"key"}
+            {"label": "Given", "text": "Ship → Earth at v = 0.55c; probe fired forward at u′ = 0.60c (ship frame)."},
+            {"label": "The inverse Lorentz", "tex": "x = \\gamma(x' + vt'), \\qquad t = \\gamma\\Big(t' + \\frac{vx'}{c^2}\\Big)", "kind": "key"}
           ]
         },
         { map:1, title:"Part (a): take differentials",
@@ -1313,8 +1336,10 @@ diff:"Challenging",
           pose:"write",
           say:"For part a, the derivation. Take differentials of the inverse Lorentz transformation: d-x is gamma times d-x-prime plus v d-t-prime; d-t is gamma times d-t-prime plus v d-x-prime over c squared. Divide one by the other — the gammas cancel — then divide top and bottom by d-t-prime, and d-x-prime over d-t-prime is the probe’s speed in the ship frame.",
           board:[
-            {label:"The differentials", tex:"dx = \\gamma(dx^{\\prime} + v\\,dt^{\\prime}), \\qquad dt = \\gamma\\Big(dt^{\\prime} + \\frac{v\\,dx^{\\prime}}{c^2}\\Big)"},
-            {label:"The formula", tex:"u_x = \\frac{dx}{dt} = \\frac{dx^{\\prime} + v\\,dt^{\\prime}}{dt^{\\prime} + v\\,dx^{\\prime}/c^2} = \\boxed{\\frac{u_x^{\\prime} + v}{1 + u_x^{\\prime}v/c^2}}", kind:"answer", move:"divide"}
+            {"label": "Differentials", "tex": "dx = \\gamma(dx' + v\\,dt'), \\qquad dt = \\gamma\\Big(dt' + \\frac{v\\,dx'}{c^2}\\Big)"},
+            {"label": "Divide; γ cancels", "tex": "u_x = \\frac{dx}{dt} = \\frac{dx' + v\\,dt'}{dt' + v\\,dx'/c^2}"},
+            {"label": "Divide by dt′", "tex": "u_x = \\frac{dx'/dt' + v}{1 + (dx'/dt')\\,v/c^2}"},
+            {"label": "The formula", "tex": "u_x = \\frac{u_x' + v}{1 + u_x'v/c^2}", "kind": "answer"}
           ]
         },
         { map:2, title:"Read the anatomy",
@@ -1323,7 +1348,7 @@ diff:"Challenging",
           pose:"point",
           say:"Read the anatomy: the NUMERATOR is Newton’s naive sum; the denominator is the correction — one plus u v over c squared — and it is nothing but the relativity of simultaneity, the v x over c-squared term, now refereeing velocities. At everyday speeds the denominator is one to a dozen decimal places, and Newton returns unharmed.",
           board:[
-            {label:"The anatomy", text:"Numerator: Newton’s sum. Denominator: the simultaneity term, enforcing the speed limit.", kind:"key"}
+            {"label": "The anatomy", "text": "Numerator: Newton’s sum. Denominator: the simultaneity term, enforcing the speed limit.", "kind": "key"}
           ]
         },
         { map:3, title:"Part (b): the probe",
@@ -1332,7 +1357,9 @@ diff:"Challenging",
           pose:"write",
           say:"For part b, the numbers: 0.60 plus 0.55 over one plus 0.60 times 0.55 — one point one five over one point three three — 0.865 c. Not one point one five c: the denominator quietly confiscates the excess. The universe’s speed limit has no fines; it simply rescales your arithmetic.",
           board:[
-            {label:"The probe", tex:"u = \\frac{(0.60 + 0.55)c}{1 + (0.60)(0.55)} = \\frac{1.15c}{1.330} = 0.865c", kind:"answer"}
+            {"label": "Numerator", "tex": "u' + v = 0.60c + 0.55c = 1.15c"},
+            {"label": "Denominator", "tex": "1 + \\frac{u'v}{c^2} = 1 + (0.60)(0.55) = 1 + 0.330 = 1.330"},
+            {"label": "Divide", "tex": "u = \\frac{1.15c}{1.330} = 0.865c", "kind": "answer"}
           ],
           action(c){
        const {M}=c;
@@ -1347,8 +1374,9 @@ diff:"Challenging",
           pose:"excited",
           say:"For part c, the self-consistency test: fire LIGHT forward instead. u-prime equals c gives c plus v over one plus v over c — factor out c — c times c plus v over c plus v. Exactly c. The formula does not merely respect postulate 2; it enshrines it. Any velocity composed with c yields c, always.",
           board:[
-            {label:"The self-consistency", tex:"u = \\frac{c + v}{1 + v/c} = c\\,\\frac{c+v}{c+v} = c\\ \\checkmark\\ \\ (\\text{postulate 2, baked in})", kind:"key"},
-            {label:"Reusable method", text:"differentials of Lorentz → divide → Newton's sum over the simultaneity correction → light as the limit check", kind:"answer"}
+            {"label": "Put u′ = c", "tex": "u = \\frac{c + v}{1 + cv/c^2} = \\frac{c + v}{1 + v/c}"},
+            {"label": "Multiply by c/c", "tex": "u = \\frac{c(c + v)}{c + v} = c\\ \\checkmark", "kind": "key"},
+            {"label": "Reusable method", "text": "differentials of Lorentz → divide → Newton's sum over the simultaneity correction → light as the limit check", "kind": "answer"}
           ]
         },
       ]
@@ -1373,8 +1401,8 @@ diff:"Intermediate",
           pose:"talk",
           say:"Energy bookkeeping for a fast electron: rest energy nought point five one one M-e-V, speed ninety-five per cent of c. We want gamma, total energy, kinetic energy, momentum — and the size of Newton’s error at this speed. Fast electrons are routine hardware — even the old television tube pushed them to a third of c — so this is not exotic bookkeeping; it is the maintenance manual of the twentieth century.",
           board:[
-            {label:"Given", text:"mc² = 0.511 MeV, β = 0.950."},
-            {label:"The tools", tex:"E = \\gamma mc^2, \\qquad K = (\\gamma-1)mc^2, \\qquad pc = E\\beta", kind:"key"}
+            {"label": "Given", "text": "mc² = 0.511 MeV, β = 0.950."},
+            {"label": "The tools", "tex": "E = \\gamma mc^2, \\quad K = (\\gamma-1)mc^2, \\quad pc = E\\beta", "kind": "key"}
           ]
         },
         { map:1, title:"γ first, four figures",
@@ -1383,7 +1411,10 @@ diff:"Intermediate",
           pose:"write",
           say:"Gamma first — always gamma first, and keep four figures: one over the root of one minus 0.950 squared is one over root 0.0975 — three point two nought three. Mark it on the curve: we are well up the steep wall. Four significant figures is not fussiness: gamma near one hides its relativity in the later decimals, and rounding early amputates precisely the physics you were sent to find.",
           board:[
-            {label:"γ", tex:"\\gamma = \\frac{1}{\\sqrt{1-0.950^2}} = \\frac{1}{\\sqrt{0.0975}} = 3.203", kind:"key"}
+            {"label": "Square β", "tex": "\\beta^2 = 0.950^2 = 0.9025"},
+            {"label": "Subtract", "tex": "1 - \\beta^2 = 0.0975"},
+            {"label": "Root", "tex": "\\sqrt{0.0975} = 0.3122"},
+            {"label": "γ", "tex": "\\gamma = \\frac{1}{0.3122} = 3.203", "kind": "key"}
           ],
           action(c){
        dashLine(c, 0.95,0, 0.95,3.203, {color:'#8A7D60'});
@@ -1398,8 +1429,8 @@ diff:"Intermediate",
           pose:"point",
           say:"Total energy: gamma times the rest energy — three point two nought three times 0.511 — one point six three seven M-e-V. Kinetic energy is what remains after the rest energy is set aside: one point one two six M-e-V. The electron carries more than twice its own rest energy as motion.",
           board:[
-            {label:"Total", tex:"E = \\gamma mc^2 = 3.203(0.511) = 1.637\\ \\mathrm{MeV}", kind:"answer"},
-            {label:"Kinetic", tex:"K = E - mc^2 = 1.637 - 0.511 = 1.126\\ \\mathrm{MeV}", kind:"answer"}
+            {"label": "Total", "tex": "E = \\gamma mc^2 = (3.203)(0.511\\ \\mathrm{MeV}) = 1.637\\ \\mathrm{MeV}", "kind": "answer"},
+            {"label": "Kinetic", "tex": "K = E - mc^2 = 1.637 - 0.511 = 1.126\\ \\mathrm{MeV}", "kind": "answer"}
           ],
           action(c){
        const {M}=c, x0=0.13, x1=0.20, s=2.6;   /* energy stack: 1 MeV = 2.6 axis units */
@@ -1416,8 +1447,10 @@ diff:"Intermediate",
           pose:"write",
           say:"Momentum, without ever touching kilogram-metres-per-second: p c equals E times beta — one point six three seven times 0.950 — one point five five five M-e-V. So p is 1.555 M-e-V over c, the particle physicist’s favourite unit, because the triangle E, p c, m c squared then closes by inspection.",
           board:[
-            {label:"Momentum", tex:"pc = E\\beta = (1.637)(0.950) = 1.555\\ \\mathrm{MeV}\\ \\Rightarrow\\ p = 1.555\\ \\mathrm{MeV}/c", kind:"answer"},
-            {label:"Triangle check", tex:"\\text{check: } \\sqrt{(pc)^2+(mc^2)^2} = \\sqrt{1.555^2 + 0.511^2} = 1.637 = E\\ \\checkmark", kind:"key"}
+            {"label": "Why pc = Eβ", "tex": "\\frac{pc}{E} = \\frac{\\gamma mvc}{\\gamma mc^2} = \\frac vc = \\beta"},
+            {"label": "Momentum", "tex": "pc = (1.637)(0.950) = 1.555\\ \\mathrm{MeV} \\Rightarrow p = 1.555\\ \\mathrm{MeV}/c", "kind": "answer"},
+            {"label": "Squares", "tex": "1.555^2 + 0.511^2 = 2.418 + 0.261 = 2.679"},
+            {"label": "Triangle check", "tex": "\\sqrt{2.679} = 1.637\\ \\mathrm{MeV} = E\\ \\checkmark", "kind": "key"}
           ]
         },
         { map:4, title:"Newton's report card",
@@ -1426,9 +1459,10 @@ diff:"Intermediate",
           pose:"excited",
           say:"And Newton’s report card: one half m v squared is one half times 0.511 times 0.950 squared — nought point two three one M-e-V — too small by a factor of four point nine. Yet expand gamma for small beta: one plus a half beta squared, so K tends to one half m v squared exactly. Newtonian mechanics is not wrong; it is relativity’s low-speed shadow — and at beta 0.95, shadows mislead.",
           board:[
-            {label:"The failure", tex:"K_{\\rm cl} = \\tfrac12mv^2 = \\tfrac12(0.511)(0.950)^2 = 0.231\\ \\mathrm{MeV}\\ \\ (\\text{low by } 4.9\\times)"},
-            {label:"The low-speed amnesty", tex:"\\beta \\ll 1:\\ \\gamma \\approx 1+\\tfrac12\\beta^2\\ \\Rightarrow\\ K \\to \\tfrac12mv^2\\ \\checkmark", kind:"key"},
-            {label:"Reusable method", text:"γ to four figures → E = γmc² → K = E − mc² → pc = Eβ → close the triangle", kind:"answer"}
+            {"label": "Classical", "tex": "K_{\\rm cl} = \\tfrac12(mc^2)\\beta^2 = \\tfrac12(0.511)(0.9025) = 0.231\\ \\mathrm{MeV}"},
+            {"label": "Ratio", "tex": "\\frac{K}{K_{\\rm cl}} = \\frac{1.126}{0.231} = 4.9\\ \\ (\\text{Newton low by } 4.9\\times)", "kind": "warn"},
+            {"label": "Low-speed amnesty", "tex": "\\beta \\ll 1:\\ \\gamma \\approx 1+\\tfrac12\\beta^2\\ \\Rightarrow\\ K \\to \\tfrac12mv^2\\ \\checkmark", "kind": "key"},
+            {"label": "Reusable method", "text": "γ to four figures → E = γmc² → K = E − mc² → pc = Eβ → close the triangle", "kind": "answer"}
           ],
           action(c){
        plotCurve(c, b=>[b, 1+0.5*b*b], 0, 0.992, {color:GREEN, w:2.5, dash:'6,5', dur:900});
@@ -1452,8 +1486,8 @@ diff:"Challenging",
           pose:"talk",
           say:"A proton with five hundred M-e-V of kinetic energy. We want its momentum and speed — and then, for contrast, the momentum of a five-hundred-M-e-V photon. Watch how far we get without ever computing a velocity: in relativistic dynamics, energy and momentum are the native tongue.",
           board:[
-            {label:"Given", text:"Proton: mc² = 938.3 MeV, K = 500 MeV. Photon: E = 500 MeV."},
-            {label:"The tools", tex:"E = K + mc^2, \\qquad E^2 = (pc)^2 + (mc^2)^2", kind:"key"}
+            {"label": "Given", "text": "Proton: mc² = 938.3 MeV, K = 500 MeV. Photon: E = 500 MeV."},
+            {"label": "The tools", "tex": "E = K + mc^2, \\qquad E^2 = (pc)^2 + (mc^2)^2", "kind": "key"}
           ],
           action(c){
        el('circle',{cx:c.M.X(2.0),cy:c.M.Y(5.8),r:13,fill:PURPLE},c.svg);
@@ -1468,7 +1502,7 @@ diff:"Challenging",
           pose:"write",
           say:"Total energy first: kinetic plus rest — five hundred plus nine three eight point three — one thousand four hundred and thirty-eight point three M-e-V. Total, not kinetic, is what the triangle wants. The triangle accepts only TOTAL energy — feed it kinetic energy and it returns elegant nonsense. Add the rest energy first, every time, without exception.",
           board:[
-            {label:"Total", tex:"E = K + mc^2 = 500 + 938.3 = 1438.3\\ \\mathrm{MeV}", kind:"key"}
+            {"label": "Total", "tex": "E = K + mc^2 = 500 + 938.3 = 1438.3\\ \\mathrm{MeV}", "kind": "key"}
           ]
         },
         { map:2, title:"Factor, don't square blindly",
@@ -1477,8 +1511,11 @@ diff:"Challenging",
           pose:"point",
           say:"Now solve the energy–momentum relation for p c — and factor the difference of squares rather than squaring blindly: E minus m c squared times E plus m c squared is five hundred times two three seven six point six. Root: one thousand and ninety M-e-V. Factoring first spares your significant figures; squaring fourteen hundred and subtracting nine hundred squared invites digit carnage.",
           board:[
-            {label:"The factoring", tex:"pc = \\sqrt{E^2 - (mc^2)^2} = \\sqrt{(E-mc^2)(E+mc^2)} = \\sqrt{(500.0)(2376.6)}", kind:"key", move:"factor"},
-            {label:"Momentum", tex:"pc = 1090\\ \\mathrm{MeV}\\ \\Rightarrow\\ p = 1090\\ \\mathrm{MeV}/c", kind:"answer"}
+            {"label": "Solve for pc", "tex": "pc = \\sqrt{E^2 - (mc^2)^2}"},
+            {"label": "Factor", "tex": "pc = \\sqrt{(E - mc^2)(E + mc^2)}"},
+            {"label": "Substitute", "tex": "pc = \\sqrt{(1438.3 - 938.3)(1438.3 + 938.3)} = \\sqrt{(500.0)(2376.6)}"},
+            {"label": "Multiply", "tex": "pc = \\sqrt{1.188\\times10^{6}} = 1090\\ \\mathrm{MeV}"},
+            {"label": "Momentum", "tex": "p = 1090\\ \\mathrm{MeV}/c", "kind": "answer"}
           ],
           action(c){
        const x0=1.6, y0=1.2, sc=0.0038;
@@ -1494,7 +1531,8 @@ diff:"Challenging",
           pose:"write",
           say:"The speed now comes free — beta equals p c over E: one thousand and ninety over one four three eight point three — nought point seven five eight. Three-quarters of light speed, obtained at the very last step, from quantities we already owned. We never once summoned gamma.",
           board:[
-            {label:"The speed", tex:"\\beta = \\frac{pc}{E} = \\frac{1090}{1438.3} = 0.758", kind:"answer"}
+            {"label": "Speed from pc/E", "tex": "\\beta = \\frac{pc}{E} = \\frac{1090}{1438.3} = 0.758", "kind": "answer"},
+            {"label": "Check with γ", "tex": "\\gamma = \\frac{E}{mc^2} = \\frac{1438.3}{938.3} = 1.533,\\ \\ \\sqrt{1 - 1/1.533^2} = 0.758\\ \\checkmark", "kind": "key"}
           ]
         },
         { map:4, title:"The photon's collapsed triangle",
@@ -1503,9 +1541,10 @@ diff:"Challenging",
           pose:"excited",
           say:"The photon: massless, so the triangle collapses onto its base — p equals E over c, five hundred M-e-V over c, full stop. LESS momentum than the proton at equal KINETIC energy, because the proton also carries its rest energy in the hypotenuse. Moral: match particles by total E, p, or K deliberately — the triangle treats each differently.",
           board:[
-            {label:"The photon", tex:"\\text{photon: } p = \\frac{E}{c} = 500\\ \\mathrm{MeV}/c\\ \\ (< 1090:\\ \\text{the proton’s rest energy tips the triangle})", kind:"answer"},
-            {label:"The rules for massless", text:"Massless: E = pc, v = c, no γ, no ½mv² — ever."},
-            {label:"Reusable method", text:"E = K + mc² → factor the difference of squares → β = pc/E → photons: E = pc, always", kind:"answer"}
+            {"label": "Photon, m = 0", "tex": "E^2 = (pc)^2 \\Rightarrow p = \\frac{E}{c} = 500\\ \\mathrm{MeV}/c", "kind": "answer"},
+            {"label": "Compare", "tex": "500 < 1090:\\ \\text{the proton's rest energy tips the triangle}"},
+            {"label": "The rules for massless", "text": "Massless: E = pc, v = c, no γ, no ½mv² — ever."},
+            {"label": "Reusable method", "text": "E = K + mc² → factor the difference of squares → β = pc/E → photons: E = pc, always", "kind": "answer"}
           ],
           action(c){
        const x0=1.6, sc=0.0038;
@@ -1536,8 +1575,9 @@ diff:"Challenging",
           pose:"talk",
           say:"The famous twins, settled by radio rather than rhetoric. One twin flies to a star three light-years away at 0.600 c — gamma one and a quarter — turns round instantly, and comes home. Each sends a greeting every year, by their own clock. We shall count the greetings; photons do not take sides.",
           board:[
-            {label:"Given", text:"Star at 3.00 ly, v = 0.600c, γ = 1.250. Yearly radio greetings each way."},
-            {label:"The Doppler rates", tex:"\\sqrt{\\frac{1-\\beta}{1+\\beta}} = \\sqrt{\\frac{0.400}{1.600}} = \\frac12\\ \\ (\\text{receding rate}); \\ \\times2\\ \\text{approaching}", kind:"key"}
+            {"label": "Given", "text": "Star at 3.00 ly, v = 0.600c, γ = 1.250. Yearly radio greetings each way."},
+            {"label": "Receding Doppler", "tex": "\\sqrt{\\frac{1-\\beta}{1+\\beta}} = \\sqrt{\\frac{0.400}{1.600}} = \\sqrt{0.25} = \\frac12"},
+            {"label": "Approaching Doppler", "tex": "\\sqrt{\\frac{1+\\beta}{1-\\beta}} = \\sqrt{\\frac{1.600}{0.400}} = 2", "kind": "key"}
           ]
         },
         { map:1, title:"Part (a): the two clocks",
@@ -1546,7 +1586,9 @@ diff:"Challenging",
           pose:"write",
           say:"Let us take part a. In Earth’s frame each leg takes three light-years over 0.600 c — five years — so Earth ages TEN years. The traveller’s clock ticks proper time on each leg: ten over gamma, EIGHT years. And no, the situation is not symmetric: the traveller occupies TWO inertial frames stitched together by a very real turnaround; Earth occupies one throughout. The worldline on the stage shows the kink.",
           board:[
-            {label:"The times", tex:"t_{\\rm Earth} = 2\\times\\frac{3.00}{0.600} = 10.0\\ \\mathrm y, \\qquad \\Delta\\tau = \\frac{10.0}{\\gamma} = 8.00\\ \\mathrm y", kind:"answer"}
+            {"label": "One leg, Earth time", "tex": "\\frac{3.00\\ \\mathrm{ly}}{0.600c} = 5.00\\ \\mathrm y"},
+            {"label": "Round trip", "tex": "t_{\\rm Earth} = 2(5.00) = 10.0\\ \\mathrm y"},
+            {"label": "Traveller's clock", "tex": "\\Delta\\tau = \\frac{t_{\\rm Earth}}{\\gamma} = \\frac{10.0}{1.250} = 8.00\\ \\mathrm y", "kind": "answer"}
           ],
           action(c){
        const {M}=c;
@@ -1561,8 +1603,9 @@ diff:"Challenging",
           pose:"point",
           say:"For part b, the traveller’s inbox. Outbound she recedes, so Earth’s yearly greetings arrive at HALF rate: four years of her time yield two messages. Inbound they arrive at DOUBLE rate: four years yield eight. Total: ten messages — and each message is one Earth year. She directly WATCHES Earth age ten years. Check.",
           board:[
-            {label:"The count", tex:"\\text{out: } 4.00\\ \\mathrm y \\times \\tfrac12 = 2, \\qquad \\text{back: } 4.00\\ \\mathrm y \\times 2 = 8"},
-            {label:"It matches", tex:"\\text{traveller receives } 2+8 = 10\\ \\text{messages} = \\text{Earth’s } 10\\ \\mathrm y\\ \\checkmark", kind:"key"}
+            {"label": "Out: 4.00 y at ½ per year", "tex": "4.00 \\times \\tfrac12 = 2\\ \\text{messages}"},
+            {"label": "Back: 4.00 y at 2 per year", "tex": "4.00 \\times 2 = 8\\ \\text{messages}"},
+            {"label": "Total received", "tex": "2 + 8 = 10 = \\text{Earth's } 10\\ \\mathrm y\\ \\checkmark", "kind": "key"}
           ],
           action(c){
        /* Earth’s yearly greetings as light rays (slope 1 ly/y) hitting the traveller’s worldline */
@@ -1581,8 +1624,11 @@ diff:"Challenging",
           pose:"write",
           say:"Now Earth’s inbox — and here sits the asymmetry. Earth hears half-rate greetings until the IMAGE of the turnaround arrives: the turnaround happens at Earth-year five, but its light needs three more years to cross three light-years. So Earth hears rate one-half for EIGHT years — four messages — then rate two for the final two years — four more. Total: eight messages, which is precisely the traveller’s eight years. Check.",
           board:[
-            {label:"The count", tex:"\\text{Earth: } 8.00\\ \\mathrm y \\times \\tfrac12 = 4, \\quad \\text{then } 2.00\\ \\mathrm y \\times 2 = 4\\ \\Rightarrow\\ 8 = \\Delta\\tau\\ \\checkmark"},
-            {label:"The asymmetry IS the turnaround", text:"The rate switches at year 5 for her, year 8 for Earth — that asymmetry IS the turnaround.", kind:"key"}
+            {"label": "Last outbound signal", "tex": "\\text{turnaround at } t = 5\\ \\mathrm y \\text{, seen } 3\\ \\mathrm y \\text{ later: } t = 8\\ \\mathrm y"},
+            {"label": "Earth, slow phase", "tex": "8.00\\ \\mathrm y \\times \\tfrac12 = 4\\ \\text{messages}"},
+            {"label": "Earth, fast phase", "tex": "(10.0 - 8.00)\\ \\mathrm y \\times 2 = 4\\ \\text{messages}"},
+            {"label": "Total", "tex": "4 + 4 = 8 = \\Delta\\tau\\ \\checkmark"},
+            {"label": "The asymmetry", "text": "The rate switches at year 5 for her, year 8 for Earth — that asymmetry IS the turnaround.", "kind": "key"}
           ],
           action(c){
        dashLine(c, 3,5, 0,8, {color:GOLD});
@@ -1595,9 +1641,9 @@ diff:"Challenging",
           pose:"excited",
           say:"So the paradox evaporates under bookkeeping: both twins agree the traveller banked eight years to Earth’s ten, and both can point to the raw data — WHEN the Doppler rate flipped in their logs — to identify who turned around. No paradox survives contact with a well-kept inbox. And with that, relativity’s books are closed and balanced.",
           board:[
-            {label:"Both ledgers agree", text:"Both ledgers agree: traveller 8 y, Earth 10 y. The Doppler logs name who accelerated.", kind:"key"},
-            {label:"The moral", text:"Moral: dilation is symmetric between inertial frames; the turnaround is not.", kind:"answer"},
-            {label:"Reusable method", text:"times by γ → count messages at Doppler rates → the switch-point asymmetry resolves the 'paradox'", kind:"answer"}
+            {"label": "Both ledgers agree", "text": "Both ledgers agree: traveller 8 y, Earth 10 y. The Doppler logs name who accelerated.", "kind": "key"},
+            {"label": "The moral", "text": "Moral: dilation is symmetric between inertial frames; the turnaround is not.", "kind": "answer"},
+            {"label": "Reusable method", "text": "times by γ → count messages at Doppler rates → the switch-point asymmetry resolves the 'paradox'", "kind": "answer"}
           ]
         },
       ]
@@ -1622,30 +1668,33 @@ diff:"Challenging",
       think:"γ = 1/√(1 − v²/c²) at v = 0.6c — a Pythagorean-triple gift.",
       say:"Every relativity problem begins by computing gamma. At six tenths of c: one over root of one minus zero point three six — one over zero point eight — one point two five. The three-four-five triangle in disguise; examiners love zero point six c for exactly this tidiness.",
       board:[
-        {label:"Gamma", tex:"\\gamma = \\frac{1}{\\sqrt{1 - 0.36}} = \\frac{1}{0.800} = 1.25", kind:"answer"}
-      ]
+            {"label": "Square β", "tex": "\\beta^2 = 0.600^2 = 0.36"},
+            {"label": "Subtract and root", "tex": "\\sqrt{1 - 0.36} = \\sqrt{0.64} = 0.800"},
+            {"label": "Gamma", "tex": "\\gamma = \\frac{1}{0.800} = 1.25", "kind": "answer"}
+          ]
     },
     { map:1, title:"Who owns the proper time?", pose:"talk",
       think:"Proper time: both ticks at the same place — in whose frame?",
       say:"Now the concept that sorts every dilation problem: proper time belongs to the clock that witnesses both events at the same location. The ship's clock ticks its start and its end at the same spot on the ship — the ship owns the proper time, ten seconds. Earth sees those two ticks at different places, and pays the gamma surcharge.",
       board:[
-        {label:"Proper time", tex:"\\Delta t_0 = 10.0\\ \\text{s (ship: both ticks at one place)}", kind:"key"}
-      ]
+            {"label": "Proper time", "tex": "\\Delta t_0 = 10.0\\ \\text{s (ship: both ticks at one place)}", "kind": "key"}
+          ]
     },
     { map:2, title:"Dilate", pose:"write",
       think:"Earth's interval is γ times the proper one.",
       say:"Earth measures gamma times the proper time: twelve and a half seconds. Moving clocks run slow — the ship's ten seconds stretch to twelve point five on Earth's ledger. The proper time is always the shortest anyone measures.",
       board:[
-        {label:"Earth time", tex:"\\Delta t = \\gamma\\,\\Delta t_0 = (1.25)(10.0) = 12.5\\ \\text{s}", kind:"answer"}
-      ]
+            {"label": "Dilate", "tex": "\\Delta t = \\gamma\\,\\Delta t_0"},
+            {"label": "Substitute", "tex": "\\Delta t = (1.25)(10.0\\ \\mathrm s) = 12.5\\ \\mathrm s", "kind": "answer"}
+          ]
     },
     { map:3, title:"Audit: but the ship says the same of Earth!", pose:"think",
       think:"The ship judges Earth's clocks slow too — contradiction?",
       say:"The audit faces the famous discomfort: from the ship, Earth is the one moving, and Earth's clocks run slow by the same factor. Both statements are true, and no contradiction survives inspection — because the two frames disagree about which distant events are simultaneous, they are never comparing the same pairs of readings. Each is right about its own comparison. And at human speeds? A jetliner's gamma minus one is three and a half parts in ten to the thirteen — thirty nanoseconds a day, measured by flying atomic clocks, confirming all of this to the decimal. Reusable method: compute gamma, award proper time to the same-place clock, multiply outward — and never compare clocks without asking who defines simultaneity.",
       board:[
-        {label:"Symmetry", tex:"\\text{each frame sees the other's clocks slow — simultaneity differs}", kind:"key"},
-        {label:"Reusable method", text:"γ first; proper time = same-place clock; Δt = γΔt₀. Everyday speeds: γ−1 ≈ ½(v/c)².", kind:"answer"}
-      ]
+            {"label": "Symmetry", "tex": "\\text{each frame sees the other's clocks slow — simultaneity differs}", "kind": "key"},
+            {"label": "Reusable method", "text": "γ first; proper time = same-place clock; Δt = γΔt₀. Everyday speeds: γ−1 ≈ ½(v/c)².", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -1666,15 +1715,18 @@ diff:"Challenging",
       think:"1 − 0.64 = 0.36 — another Pythagorean special.",
       say:"Zero point eight c: one minus zero point six four is zero point three six, root zero point six — gamma is five thirds, one point six six seven. The other beloved exam speed, courtesy of the same three-four-five triangle.",
       board:[
-        {label:"Gamma", tex:"\\gamma = \\frac{1}{\\sqrt{1 - 0.64}} = \\frac{1}{0.600} = 1.667", kind:"answer"}
-      ]
+            {"label": "Square β", "tex": "\\beta^2 = 0.800^2 = 0.64"},
+            {"label": "Subtract and root", "tex": "\\sqrt{1 - 0.64} = \\sqrt{0.36} = 0.600"},
+            {"label": "Gamma", "tex": "\\gamma = \\frac{1}{0.600} = 1.667", "kind": "answer"}
+          ]
     },
     { map:1, title:"The moving ship is shorter", pose:"write",
       think:"Proper length is the rest-frame length; observers divide by γ.",
       say:"The hundred metres is the proper length — measured in the ship's own frame, where it sits still. The passing observer measures it shorter by gamma: sixty metres. Where time dilated by multiplying, length contracts by dividing; the two effects are the same geometry read along different axes.",
       board:[
-        {label:"Contracted", tex:"L = \\frac{L_0}{\\gamma} = \\frac{100}{1.667} = 60.0\\ \\text{m}", kind:"answer"}
-      ],
+            {"label": "Contract", "tex": "L = \\frac{L_0}{\\gamma} = \\frac{100\\ \\mathrm m}{1.667}"},
+            {"label": "Same as × 0.600", "tex": "L = (100)(0.600) = 60.0\\ \\mathrm m", "kind": "answer"}
+          ],
       action(c){
         boxAt(c, 5.0, 1.6, 3.85, 1.3, {fill:'none', stroke:BLUE});
         label(c, 5.0, 0.9, 'observer measures: 60.0 m', {fs:11, color:BLUE});
@@ -1685,16 +1737,16 @@ diff:"Challenging",
       think:"Contraction acts along which direction only?",
       say:"Only the dimension along the motion contracts. Width and height cross the velocity at right angles and pass unmolested — perpendicular metre sticks agree between frames, which is in fact the lemma that makes the whole framework consistent. The starship arrives shortened, never thinned.",
       board:[
-        {label:"Along only", tex:"L_\\parallel = \\frac{L_0}{\\gamma};\\qquad L_\\perp\\ \\text{unchanged}", kind:"key"}
-      ]
+            {"label": "Along only", "tex": "L_\\parallel = \\frac{L_0}{\\gamma};\\qquad L_\\perp\\ \\text{unchanged}", "kind": "key"}
+          ]
     },
     { map:3, title:"Audit: no press, no strain", pose:"think",
       think:"And the crew sees the observer's metre sticks how? What is contraction, really?",
       say:"The audit removes the last cartoon. The crew feels no squeeze — in their frame the ship is its full hundred metres, and it is the observer's metre sticks that look sixty centimetres long. Symmetric, like the clocks. What contraction really is: measuring a moving object's length means marking both ends simultaneously, and the two frames disagree about which pairs of events are simultaneous — different event pairs, different lengths, no forces anywhere. Geometry of spacetime, not mechanics of matter. Reusable method: proper length lives in the object's rest frame; divide by gamma along the motion only; and trace any 'paradox' back to simultaneity, where it always dissolves.",
       board:[
-        {label:"The truth", tex:"\\text{contraction = disagreement over simultaneous end-marking}", kind:"key"},
-        {label:"Reusable method", text:"L = L₀/γ, parallel only, symmetric between frames. No physical squashing — no stress, no strain.", kind:"answer"}
-      ]
+            {"label": "The truth", "tex": "\\text{contraction = disagreement over simultaneous end-marking}", "kind": "key"},
+            {"label": "Reusable method", "text": "L = L₀/γ, parallel only, symmetric between frames. No physical squashing — no stress, no strain.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -1717,31 +1769,33 @@ diff:"Challenging",
       think:"c² is huge — what does that make even tiny masses worth?",
       say:"Einstein's most quoted line is an exchange rate: every kilogram of mass is c squared joules of energy, banked. And c squared is nine times ten to the sixteen — an exchange rate so extravagant that everyday masses hide astronomical energies. Let us price an electron, then a gram of anything.",
       board:[
-        {label:"Rest energy", tex:"E_0 = mc^2", kind:"key"}
-      ]
+            {"label": "Rest energy", "tex": "E_0 = mc^2", "kind": "key"},
+            {"label": "c²", "tex": "c^2 = (2.998\\times10^{8})^2 = 8.988\\times10^{16}\\ \\mathrm{m^2/s^2}"}
+          ]
     },
     { map:1, title:"(a) The electron", pose:"write",
       think:"9.11×10⁻³¹ kg × c² — then convert to MeV.",
       say:"The electron: nine point one one times ten to the minus thirty-one kilograms, times c squared — eight point two times ten to the minus fourteen joules. In the particle physicist's currency: zero point five one one M e V. Commit that number to permanent memory — it recurs in every quantum and nuclear chapter to come.",
       board:[
-        {label:"(a) Electron", tex:"E_0 = (9.11\\times10^{-31})(2.998\\times10^{8})^2 = 0.511\\ \\text{MeV}", kind:"answer"}
-      ]
+            {"label": "In joules", "tex": "E_0 = (9.11\\times10^{-31})(8.988\\times10^{16}) = 8.19\\times10^{-14}\\ \\mathrm J"},
+            {"label": "To MeV", "tex": "E_0 = \\frac{8.19\\times10^{-14}}{1.602\\times10^{-13}\\ \\mathrm{J/MeV}} = 0.511\\ \\mathrm{MeV}", "kind": "answer"}
+          ]
     },
     { map:2, title:"(b) One gram, priced honestly", pose:"write",
       think:"10⁻³ kg × 9×10¹⁶ — and set gasoline beside it.",
       say:"One gram — a paperclip, a raisin: nine times ten to the thirteen joules, a small city's daily consumption. Burning the same gram of gasoline liberates forty-six kilojoules. The ratio: two billion. Chemistry withdraws two parts in ten to the nine of what the mass account holds; the rest sleeps on.",
       board:[
-        {label:"(b) One gram", tex:"E_0 = (10^{-3})(2.998\\times10^{8})^2 = 9.0\\times10^{13}\\ \\text{J}", kind:"answer"},
-        {label:"Vs gasoline", tex:"\\frac{9.0\\times10^{13}}{4.6\\times10^{4}} \\approx 2\\times10^{9}", kind:"key"}
-      ]
+            {"label": "One gram", "tex": "E_0 = (1.00\\times10^{-3})(8.988\\times10^{16}) = 9.0\\times10^{13}\\ \\mathrm J", "kind": "answer"},
+            {"label": "Vs gasoline", "tex": "\\frac{9.0\\times10^{13}}{4.6\\times10^{4}} = 2.0\\times10^{9}", "kind": "key"}
+          ]
     },
     { map:3, title:"Audit: the ladder of release", pose:"think",
       think:"Chemical ~10⁻⁹, nuclear ~10⁻³, annihilation = 1 — of what?",
       say:"The audit organises the energy economy of the universe on one ladder: what fraction of m c squared each process unlocks. Chemistry, a part in a billion — electrons rearranging in their shells. Nuclear fission and fusion, a part in a thousand — nucleons rearranging in their wells, a million times richer, hence reactors and stars. And only matter meeting antimatter cashes the entire account. Reusable method: E nought equals m c squared prices any mass; compare energy releases as fractions of it, and you know instantly which physics — chemical, nuclear, or annihilative — you are watching.",
       board:[
-        {label:"The ladder", tex:"\\text{chemical} \\sim 10^{-9};\\ \\text{nuclear} \\sim 10^{-3};\\ \\text{annihilation} = 1", kind:"key"},
-        {label:"Reusable method", text:"0.511 MeV (electron) and 931.5 MeV (per u) are the working units. Fraction of mc² released names the mechanism.", kind:"answer"}
-      ]
+            {"label": "The ladder", "tex": "\\text{chemical} \\sim 10^{-9};\\ \\text{nuclear} \\sim 10^{-3};\\ \\text{annihilation} = 1", "kind": "key"},
+            {"label": "Reusable method", "text": "0.511 MeV (electron) and 931.5 MeV (per u) are the working units. Fraction of mc² released names the mechanism.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -1765,30 +1819,33 @@ diff:"Challenging",
       think:"0.7c + 0.7c = 1.4c — what principle forbids this as a measured speed?",
       say:"Instinct says each pilot sees the other closing at one point four c. But no object may be measured moving faster than light in any frame — the naive sum must be wrong, and the error is Galilean addition itself, a low-speed approximation we have outgrown. Velocities do not add; they compose.",
       board:[
-        {label:"Composition law", tex:"u' = \\frac{u + v}{1 + \\dfrac{uv}{c^2}}", kind:"key"}
-      ]
+            {"label": "Composition law", "tex": "u' = \\frac{u + v}{1 + \\dfrac{uv}{c^2}}", "kind": "key"}
+          ]
     },
     { map:1, title:"Compose", pose:"write",
       think:"u = v = 0.7c: numerator 1.4c, denominator 1.49.",
       say:"Sit in ship A: Earth streams past at zero point seven c, and ship B moves at zero point seven c relative to Earth, same direction. Compose: one point four c over one plus zero point four nine — zero point nine four c. Fast, ferocious — and legal. The denominator is relativity's customs officer, taxing every sum back below c.",
       board:[
-        {label:"Result", tex:"u' = \\frac{0.700c + 0.700c}{1 + (0.700)(0.700)} = \\frac{1.40c}{1.49} = 0.940c", kind:"answer"}
-      ]
+            {"label": "Numerator", "tex": "u + v = 0.700c + 0.700c = 1.40c"},
+            {"label": "Denominator", "tex": "1 + (0.700)(0.700) = 1 + 0.490 = 1.49"},
+            {"label": "Divide", "tex": "u' = \\frac{1.40c}{1.49} = 0.940c", "kind": "answer"}
+          ]
     },
     { map:2, title:"Stress-test the law", pose:"write",
       think:"Compose c with anything; compose two small speeds — sensible limits?",
       say:"Interrogate the formula at its frontiers. Let one speed be c itself — light from ship B: the algebra returns exactly c, regardless of the other speed. The second postulate, honoured automatically. Let both speeds be small: the denominator melts to one and Galileo returns, as he must — the old law was the small print of the new one.",
       board:[
-        {label:"Limits", tex:"u = c \\Rightarrow u' = c;\\qquad uv \\ll c^2 \\Rightarrow u' \\approx u + v", kind:"key"}
-      ]
+            {"label": "u = c", "tex": "u' = \\frac{c + v}{1 + v/c} = c"},
+            {"label": "uv ≪ c²", "tex": "u' \\approx u + v", "kind": "key"}
+          ]
     },
     { map:3, title:"Audit: and yet Earth says 1.40c", pose:"think",
       think:"Earth measures the gap shrinking at 1.4c — is Earth wrong?",
       say:"The audit rehabilitates the naive number. Earth observers watch the gap between the ships shrink at one point four c — and they are perfectly correct. No law is bruised, because that is the rate of change of a distance Earth measures, not the velocity of any single object through Earth's frame. Nothing material moves at one point four c; a gap is not a thing. Distinguishing 'speed of an object in my frame' from 'closing rate I compute between others' resolves half the paradoxes ever posed at dinner parties. Reusable method: compose any object's velocity with the full formula; closing rates between third parties may exceed c freely, carrying neither matter nor message.",
       board:[
-        {label:"Closing rate", tex:"\\text{Earth's } 1.40c\\ \\text{is a gap-shrink rate — allowed}", kind:"key"},
-        {label:"Reusable method", text:"Objects: compose, never add. Gaps between others: any rate up to 2c, harmlessly. Ask WHOSE measurement it is.", kind:"answer"}
-      ]
+            {"label": "Closing rate", "tex": "\\text{Earth's } 1.40c\\ \\text{is a gap-shrink rate — allowed}", "kind": "key"},
+            {"label": "Reusable method", "text": "Objects: compose, never add. Gaps between others: any rate up to 2c, harmlessly. Ask WHOSE measurement it is.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -1809,30 +1866,35 @@ diff:"Challenging",
       think:"1 − 0.81 = 0.19 — γ is climbing fast now.",
       say:"Nine tenths of c: one minus zero point eight one, root zero point one nine — gamma is two point two nine. Notice the trend: gamma crawled at low speed, but past ninety per cent of c it climbs a wall. Everything relativistic inherits that wall.",
       board:[
-        {label:"Gamma", tex:"\\gamma = \\frac{1}{\\sqrt{1 - 0.81}} = 2.29", kind:"answer"}
-      ]
+            {"label": "Square β", "tex": "\\beta^2 = 0.900^2 = 0.81"},
+            {"label": "Root", "tex": "\\sqrt{1 - 0.81} = \\sqrt{0.19} = 0.436"},
+            {"label": "Gamma", "tex": "\\gamma = \\frac{1}{0.436} = 2.29", "kind": "answer"}
+          ]
     },
     { map:1, title:"The honest momentum", pose:"write",
       think:"p = γmv — assemble the four factors.",
       say:"Relativistic momentum is gamma m v: two point two nine times the proton mass times zero point nine c — one point zero four times ten to the minus eighteen kilogram-metres per second. The gamma rides along with the mass, and grows without bound as v creeps toward c: momentum has no ceiling even though speed does.",
       board:[
-        {label:"Momentum", tex:"p = \\gamma mv = (2.29)(1.673\\times10^{-27})(0.900)(2.998\\times10^{8}) = 1.04\\times10^{-18}\\ \\text{kg·m/s}", kind:"answer"}
-      ]
+            {"label": "Speed", "tex": "v = 0.900(2.998\\times10^{8}) = 2.698\\times10^{8}\\ \\mathrm{m/s}"},
+            {"label": "Classical part", "tex": "mv = (1.673\\times10^{-27})(2.698\\times10^{8}) = 4.51\\times10^{-19}"},
+            {"label": "Momentum", "tex": "p = \\gamma mv = (2.29)(4.51\\times10^{-19}) = 1.04\\times10^{-18}\\ \\text{kg·m/s}", "kind": "answer"}
+          ]
     },
     { map:2, title:"Newton's shortfall", pose:"write",
       think:"mv alone gives 4.5×10⁻¹⁹ — low by what factor exactly?",
       say:"The classical formula returns four point five times ten to the minus nineteen — low by exactly the factor gamma, two point two nine. Not a small correction to be footnoted: the true momentum is more than double the Newtonian claim, and every further decimal of speed widens the gap.",
       board:[
-        {label:"Classical", tex:"mv = 4.51\\times10^{-19}\\ \\text{kg·m/s — low by } \\gamma = 2.29", kind:"key"}
-      ]
+            {"label": "Classical", "tex": "mv = 4.51\\times10^{-19}\\ \\text{kg·m/s}"},
+            {"label": "Ratio", "tex": "\\frac{p}{mv} = \\gamma = 2.29\\ \\ (\\text{Newton low})", "kind": "key"}
+          ]
     },
     { map:3, title:"Audit: the accelerators testify", pose:"think",
       think:"r = p/qB in a magnetic field — what did cyclotrons discover the hard way?",
       say:"The audit calls the machines as witnesses. In a magnetic field the orbit radius is p over q B — so this proton circles on a track two point two nine times wider than Newton predicts. Early cyclotrons discovered this the hard way: their fixed-frequency kick fell out of step as gamma grew, and the beam died. The cure — ramping the field and frequency to chase gamma — is the synchrotron, and every ring since CERN's first is an engineering monument to gamma m v. Reusable method: momentum is always gamma m v; in fields, radius p over q B diagnoses gamma directly; and when a classical formula fails by a clean factor, that factor is usually gamma itself.",
       board:[
-        {label:"Testimony", tex:"r = \\frac{p}{qB} = \\gamma\\,r_{\\text{classical}}:\\ \\text{synchrotrons ramp to follow}", kind:"key"},
-        {label:"Reusable method", text:"p = γmv, unbounded as v→c. Magnetic bending measures p, hence γ — accelerators live on this formula.", kind:"answer"}
-      ]
+            {"label": "Testimony", "tex": "r = \\frac{p}{qB} = \\gamma\\,r_{\\text{classical}}:\\ \\text{synchrotrons ramp to follow}", "kind": "key"},
+            {"label": "Reusable method", "text": "p = γmv, unbounded as v→c. Magnetic bending measures p, hence γ — accelerators live on this formula.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -1856,31 +1918,38 @@ diff:"Challenging",
       think:"K = (γ−1)mc² — with K and mc² both in MeV, γ is a one-liner.",
       say:"Relativistic kinetic energy is gamma minus one, times the rest energy. Work in M e V and the electron's rest energy is our memorised zero point five one one: gamma is one plus one over zero point five one one — two point nine six. The particle carries nearly twice its rest energy as motion.",
       board:[
-        {label:"Gamma", tex:"\\gamma = 1 + \\frac{K}{mc^2} = 1 + \\frac{1.00}{0.511} = 2.96", kind:"answer", move:"invert K = (γ−1)mc²"}
-      ]
+            {"label": "Start", "tex": "K = (\\gamma - 1)mc^2"},
+            {"label": "Invert", "tex": "\\gamma = 1 + \\frac{K}{mc^2}"},
+            {"label": "Substitute", "tex": "\\gamma = 1 + \\frac{1.00}{0.511} = 1 + 1.957 = 2.96", "kind": "answer"}
+          ]
     },
     { map:1, title:"From gamma to speed", pose:"write",
       think:"v/c = √(1 − 1/γ²) — the standard inversion.",
       say:"Unwind gamma for the speed: v over c is root of one minus one over gamma squared — zero point nine four one. An old television tube, at a casual million volts of accumulated kicks, launched electrons at ninety-four per cent of light speed toward your childhood cartoons.",
       board:[
-        {label:"Speed", tex:"\\frac{v}{c} = \\sqrt{1 - \\frac{1}{\\gamma^2}} = \\sqrt{1 - \\frac{1}{8.74}} = 0.941", kind:"answer"}
-      ]
+            {"label": "From γ = 1/√(1−β²)", "tex": "\\beta = \\sqrt{1 - \\frac{1}{\\gamma^2}}"},
+            {"label": "γ²", "tex": "\\gamma^2 = 2.957^2 = 8.74"},
+            {"label": "Substitute", "tex": "\\beta = \\sqrt{1 - \\frac{1}{8.74}} = \\sqrt{1 - 0.114} = \\sqrt{0.886}"},
+            {"label": "Result", "tex": "\\frac vc = 0.941", "kind": "answer"}
+          ]
     },
     { map:2, title:"Newton predicts the impossible", pose:"write",
       think:"v = √(2K/m) — evaluate and wince.",
       say:"Feed the same M e V to the classical formula and it answers: one point nine eight c. Faster than light — not inaccurate but absurd, a formula wandering outside its jurisdiction. The border of that jurisdiction is precise: once K rivals m c squared, relativity is mandatory. For electrons that border is half a million volts — laboratory-trivial; for protons, a full G e V.",
       board:[
-        {label:"Classical", tex:"v = \\sqrt{\\frac{2K}{m}} = 1.98c\\ \\text{✗ nonsense}", kind:"warn"},
-        {label:"The border", tex:"K \\sim mc^2 \\Rightarrow \\text{relativity mandatory}", kind:"key"}
-      ]
+            {"label": "Classical", "tex": "\\frac vc = \\sqrt{\\frac{2K}{mc^2}} = \\sqrt{\\frac{2(1.00)}{0.511}} = \\sqrt{3.91}"},
+            {"label": "Result", "tex": "v = 1.98c\\ \\text{✗ nonsense}", "kind": "warn"},
+            {"label": "The border", "tex": "K \\sim mc^2 \\Rightarrow \\text{relativity mandatory}", "kind": "key"}
+          ]
     },
     { map:3, title:"Audit: pour in energy, gain no speed", pose:"think",
       think:"Double K to 2 MeV — how much does v rise?",
       say:"The audit reveals the asymptote's tyranny. Double the kinetic energy to two M e V: gamma jumps to four point nine — but the speed inches from zero point nine four one to zero point nine seven nine c. Every further M e V buys almost no velocity; the energy pours into gamma — into momentum, into inertia — while v presses its face against the ceiling. This is why accelerator physicists quote beams in energy, never in speed: the LHC's protons and a hospital linac's electrons differ by metres per second and by factors of thousands in physics. Reusable method: from K, gamma is one plus K over m c squared; from gamma, the speed; and past gamma of a few, stop thinking in velocity at all.",
       board:[
-        {label:"Diminishing", tex:"K = 2\\ \\text{MeV}:\\ v = 0.979c\\ \\text{— energy} \\to \\gamma,\\ \\text{not speed}", kind:"key"},
-        {label:"Reusable method", text:"γ = 1 + K/mc², v = c√(1−1/γ²). Near c, energy is the honest coordinate; speed saturates.", kind:"answer"}
-      ]
+            {"label": "K = 2 MeV", "tex": "\\gamma = 1 + \\frac{2.00}{0.511} = 4.91,\\quad \\beta = \\sqrt{1 - \\frac{1}{24.1}} = 0.979"},
+            {"label": "Diminishing", "tex": "\\text{double the energy: } 0.941c \\to 0.979c", "kind": "key"},
+            {"label": "Reusable method", "text": "γ = 1 + K/mc², v = c√(1−1/γ²). Near c, energy is the honest coordinate; speed saturates.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -1904,31 +1973,35 @@ diff:"Challenging",
       think:"Light has no medium — what replaces the sound formulas' two cases?",
       say:"Sound's Doppler needed two formulas — source moving or observer moving — because the air kept score. Light carries no medium: only the relative velocity exists, and one formula serves all. For recession, the observed wavelength stretches by root of one plus beta over one minus beta — part classical stretching, part time dilation of the emitting atoms themselves.",
       board:[
-        {label:"Relativistic Doppler", tex:"\\frac{\\lambda_{\\text{obs}}}{\\lambda_0} = \\sqrt{\\frac{1+\\beta}{1-\\beta}}", kind:"key"}
-      ]
+            {"label": "Relativistic Doppler", "tex": "\\frac{\\lambda_{\\text{obs}}}{\\lambda_0} = \\sqrt{\\frac{1+\\beta}{1-\\beta}}", "kind": "key"},
+            {"label": "Ratio", "tex": "r = \\frac{700.0}{656.3} = 1.0666"}
+          ]
     },
     { map:1, title:"Invert for the speed", pose:"write",
       think:"With r = λ_obs/λ₀, solve: β = (r²−1)/(r²+1).",
       say:"Hydrogen's fingerprint, six fifty-six point three, arrives at seven hundred: the ratio r is one point zero six six six. Square it, and beta is r squared minus one over r squared plus one: zero point zero six four four. The galaxy flees at nineteen thousand three hundred kilometres per second — six per cent of light speed, read from a shifted spectral line.",
       board:[
-        {label:"Invert", tex:"\\beta = \\frac{r^2 - 1}{r^2 + 1} = \\frac{0.1376}{2.1376} = 0.0644", kind:"answer", move:"solve for β"},
-        {label:"Speed", tex:"v = 1.93\\times10^{4}\\ \\text{km/s}", kind:"answer"}
-      ]
+            {"label": "Square", "tex": "r^2 = \\frac{1+\\beta}{1-\\beta} \\Rightarrow r^2 - r^2\\beta = 1 + \\beta"},
+            {"label": "Solve for β", "tex": "\\beta = \\frac{r^2 - 1}{r^2 + 1}"},
+            {"label": "Substitute", "tex": "r^2 = 1.1376 \\Rightarrow \\beta = \\frac{0.1376}{2.1376} = 0.0644"},
+            {"label": "Speed", "tex": "v = (0.0644)(3.00\\times10^{5}\\ \\mathrm{km/s}) = 1.93\\times10^{4}\\ \\mathrm{km/s}", "kind": "answer"}
+          ]
     },
     { map:2, title:"Hubble converts speed to distance", pose:"write",
       think:"d = v/H₀ — the recession speed doubles as a ruler.",
       say:"Now the cosmological dividend. Hubble's law: recession speed is proportional to distance, seventy kilometres per second per megaparsec. Divide: two hundred seventy-six megaparsecs — nine hundred million light-years. The light entering the spectrograph tonight left that galaxy before animals crawled onto Earth's land. A wavelength ratio has measured a cosmic distance.",
       board:[
-        {label:"Distance", tex:"d = \\frac{v}{H_0} = \\frac{19\\,300}{70} = 276\\ \\text{Mpc} \\approx 9\\times10^{8}\\ \\text{ly}", kind:"answer"}
-      ]
+            {"label": "Hubble", "tex": "d = \\frac{v}{H_0} = \\frac{19\\,300\\ \\mathrm{km/s}}{70\\ \\mathrm{km/s/Mpc}} = 276\\ \\mathrm{Mpc}"},
+            {"label": "In light-years", "tex": "276 \\times 3.26\\times10^{6}\\ \\mathrm{ly} \\approx 9\\times10^{8}\\ \\mathrm{ly}", "kind": "answer"}
+          ]
     },
     { map:3, title:"Audit: the shortcut's error, the law's symmetry", pose:"think",
       think:"How good is β ≈ Δλ/λ here? And why is light's Doppler symmetric?",
       say:"Two audits. Numerically: the low-speed shortcut beta equals delta lambda over lambda gives zero point zero six six six — three per cent high already at six per cent of c; by half of c it is badly wrong, so use the exact form whenever the shift is more than a few per cent. Conceptually: light's formula is symmetric — it cannot matter whether we recede from the galaxy or it from us, because with no medium there is no fact of the matter about who moves. Einstein's first postulate, written into a wavelength. Reusable method: form r, invert for beta exactly, then Hubble for distance — redshift is the astronomer's speedometer and tape measure in one.",
       board:[
-        {label:"Shortcut error", tex:"\\beta \\approx \\frac{\\Delta\\lambda}{\\lambda_0} = 0.0666\\ \\text{(3\\% high)}", kind:"warn"},
-        {label:"Reusable method", text:"Exact: β = (r²−1)/(r²+1). Only relative velocity exists — the formula is source–observer symmetric.", kind:"answer"}
-      ]
+            {"label": "Shortcut", "tex": "\\beta \\approx \\frac{\\Delta\\lambda}{\\lambda_0} = \\frac{43.7}{656.3} = 0.0666\\ \\text{(3\\% high)}", "kind": "warn"},
+            {"label": "Reusable method", "text": "Exact: β = (r²−1)/(r²+1). Only relative velocity exists — the formula is source–observer symmetric.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -1951,31 +2024,34 @@ diff:"Challenging",
       think:"γ = E/mc² — total energy over rest energy, no square roots needed.",
       say:"When a particle's total energy is given, gamma arrives by pure division: one thousand M e V over one hundred five point seven — nine point four six. And from gamma, the speed: ninety-nine point four per cent of c. The muon is relativistic to its core.",
       board:[
-        {label:"Gamma", tex:"\\gamma = \\frac{E}{mc^2} = \\frac{1000}{105.7} = 9.46,\\quad v = 0.994c", kind:"answer"}
-      ]
+            {"label": "Gamma from energy", "tex": "\\gamma = \\frac{E}{mc^2} = \\frac{1000}{105.7} = 9.46"},
+            {"label": "Speed", "tex": "\\beta = \\sqrt{1 - \\frac{1}{9.46^2}} = \\sqrt{1 - 0.0112} = 0.994", "kind": "answer"}
+          ]
     },
     { map:1, title:"The laboratory's story", pose:"write",
       think:"Lab lifetime γτ, times v — the range.",
       say:"In the lab, the moving muon's internal clock runs slow: its two point two microseconds stretch to twenty point eight. Travelling at essentially c, it covers six point two kilometres before decaying — versus a mere six hundred sixty metres if Newton kept the books. Time dilation is the difference between dying in the stratosphere and reaching the ground.",
       board:[
-        {label:"Lab range", tex:"v\\gamma\\tau = (0.994c)(20.8\\ \\mu\\text{s}) = 6.2\\ \\text{km}", kind:"answer"},
-        {label:"Without relativity", tex:"v\\tau = 0.66\\ \\text{km only}", kind:"note"}
-      ]
+            {"label": "Dilated life", "tex": "\\gamma\\tau = (9.46)(2.20\\ \\mu\\mathrm s) = 20.8\\ \\mu\\mathrm s"},
+            {"label": "Lab range", "tex": "d = v\\gamma\\tau = (0.994)(3.00\\times10^{8})(20.8\\times10^{-6}) = 6.2\\ \\mathrm{km}", "kind": "answer"},
+            {"label": "Without relativity", "tex": "v\\tau = (2.98\\times10^{8})(2.20\\times10^{-6}) = 0.66\\ \\mathrm{km}", "kind": "note"}
+          ]
     },
     { map:2, title:"The muon's own story", pose:"talk",
       think:"The muon's clock reads only 2.20 μs — how does IT explain arriving?",
       say:"Now interview the muon. Its clock is not slow to itself — it lives its honest two point two microseconds, no more. But in its frame the atmosphere is the thing rushing past at zero point nine nine four c, and that six point two kilometres of air is length-contracted by gamma to six hundred sixty metres — a distance it crosses comfortably in its brief life. Where the lab invokes dilated time, the muon invokes contracted space.",
       board:[
-        {label:"Muon frame", tex:"\\frac{6.2\\ \\text{km}}{\\gamma} = 0.66\\ \\text{km, crossed in } 2.20\\ \\mu\\text{s}", kind:"answer"}
-      ]
+            {"label": "Contracted path", "tex": "L = \\frac{6.2\\ \\mathrm{km}}{\\gamma} = \\frac{6.2}{9.46} = 0.66\\ \\mathrm{km}"},
+            {"label": "Crossing time", "tex": "\\frac{L}{v} = \\frac{656\\ \\mathrm m}{2.98\\times10^{8}\\ \\mathrm{m/s}} = 2.20\\ \\mu\\mathrm s", "kind": "answer"}
+          ]
     },
     { map:3, title:"Audit: the invariant at the bottom", pose:"think",
       think:"The two stories share exactly one claim — which?",
       say:"The audit distils the deepest lesson in the chapter. Two frames, two mutually alien narratives — slow clock over long road, honest clock over short road — and yet one shared, frame-proof fact: the muon reaches the ground. Events are invariant; the coordinates draping them are negotiable. Cosmic-ray muons pattering through your body right now, several per second, are this calculation running live: sea-level muon counts are among the oldest daily confirmations of relativity. Reusable method: gamma from E over m c squared; range as v gamma tau in the lab or contracted distance over v aboard; and when frames seem to disagree, find the invariant event — they never disagree about that.",
       board:[
-        {label:"Invariant", tex:"\\text{dilation (lab)} \\equiv \\text{contraction (muon)}:\\ \\text{same arrival}", kind:"key"},
-        {label:"Reusable method", text:"γ = E/mc². Tell the story in both frames as a cross-check — coordinates differ, events agree.", kind:"answer"}
-      ]
+            {"label": "Invariant", "tex": "\\text{dilation (lab)} \\equiv \\text{contraction (muon)}:\\ \\text{same arrival}", "kind": "key"},
+            {"label": "Reusable method", "text": "γ = E/mc². Tell the story in both frames as a cross-check — coordinates differ, events agree.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -1997,31 +2073,34 @@ diff:"Challenging",
       think:"If E and m are two names for one conserved quantity, radiated power implies what?",
       say:"Read E equals m c squared not as a recipe but as an identity: energy and mass are two units for a single conserved bookkeeping entry. Whatever energy leaves a system, the corresponding mass leaves with it — divide any power by c squared and you have a mass-loss rate. Let us weigh sunlight.",
       board:[
-        {label:"Rate form", tex:"\\frac{\\Delta m}{\\Delta t} = \\frac{P}{c^2}", kind:"key"}
-      ]
+            {"label": "Rest energy", "tex": "E = mc^2 \\Rightarrow \\Delta m = \\frac{E}{c^2}"},
+            {"label": "Rate form", "tex": "\\frac{\\Delta m}{\\Delta t} = \\frac{P}{c^2}", "kind": "key"}
+          ]
     },
     { map:1, title:"(a) Weighing the sunshine", pose:"write",
       think:"3.83×10²⁶ over 9×10¹⁶ — tonnes upon tonnes.",
       say:"The Sun's luminosity over c squared: four point three billion kilograms per second. Four million tonnes of Sun, converted to light, every second — and yet audit the lifetime total: over four point six billion years it sums to barely three hundredths of one per cent of the solar mass. Prodigious spending, bottomless account.",
       board:[
-        {label:"(a) Rate", tex:"\\frac{3.83\\times10^{26}}{(2.998\\times10^{8})^2} = 4.3\\times10^{9}\\ \\text{kg/s}", kind:"answer"},
-        {label:"Lifetime", tex:"\\sim6\\times10^{26}\\ \\text{kg so far} = 0.03\\%\\ M_\\odot", kind:"note"}
-      ]
+            {"label": "Substitute", "tex": "\\frac{\\Delta m}{\\Delta t} = \\frac{3.83\\times10^{26}\\ \\mathrm W}{(2.998\\times10^{8})^2}"},
+            {"label": "Divide", "tex": "\\frac{3.83\\times10^{26}}{8.988\\times10^{16}} = 4.3\\times10^{9}\\ \\mathrm{kg/s}", "kind": "answer"},
+            {"label": "Lifetime", "tex": "\\sim6\\times10^{26}\\ \\text{kg so far} = 0.03\\%\\ M_\\odot", "kind": "note"}
+          ]
     },
     { map:2, title:"(b) Fission's modest tithe", pose:"write",
       think:"Rest energy of ²³⁵U ≈ 235 × 931.5 MeV — divide 200 by it.",
       say:"Uranium's turn. The nucleus's rest energy: two hundred thirty-five times nine thirty-one and a half — about two point two times ten to the five M e V. The fission prize of two hundred M e V is thus nine parts in ten thousand of the mass — less than a tenth of a per cent. The 'vanished' mass is the binding-energy gap between uranium and its fragments, flying off as their kinetic energy. Modest fraction; yet a million times chemistry's, which is the whole story of nuclear power.",
       board:[
-        {label:"(b) Fraction", tex:"\\frac{200}{(235)(931.5)} = 9.1\\times10^{-4}", kind:"answer"}
-      ]
+            {"label": "Nucleus rest energy", "tex": "(235\\ \\mathrm u)(931.5\\ \\mathrm{MeV/u}) = 2.19\\times10^{5}\\ \\mathrm{MeV}"},
+            {"label": "Fraction", "tex": "\\frac{200}{2.19\\times10^{5}} = 9.1\\times10^{-4}", "kind": "answer"}
+          ]
     },
     { map:3, title:"Audit: no alchemy anywhere", pose:"think",
       think:"Does 'converting mass to energy' create anything? Weigh the sealed box.",
       say:"The audit dissolves a persistent myth. Nothing is 'converted' in the sense of alchemy: seal the fissioning uranium in a perfectly insulated box and the box's weight never changes — the fragments' kinetic energy still has mass, and it is all still inside. Only when heat leaks out does the box lighten, by exactly the leaked energy over c squared. E equals m c squared is a conservation ledger, not a furnace: energy departs, and its mass departs on the same ticket. Reusable method: P over c squared converts any luminosity to mass loss; released energy over total m c squared classifies the mechanism; and when confused, weigh the closed system — it never lies.",
       board:[
-        {label:"Sealed box", tex:"\\text{insulated box: weight constant — mass leaves only with energy}", kind:"key"},
-        {label:"Reusable method", text:"E and m: one ledger, two units. Δm = E_released/c² for whatever actually escapes the system.", kind:"answer"}
-      ]
+            {"label": "Sealed box", "tex": "\\text{insulated box: weight constant — mass leaves only with energy}", "kind": "key"},
+            {"label": "Reusable method", "text": "E and m: one ledger, two units. Δm = E_released/c² for whatever actually escapes the system.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -2046,38 +2125,45 @@ diff:"Challenging",
       think:"Times dilate, lengths contract — does anything survive the frame change intact?",
       say:"After a chapter of quantities that bend with the observer, meet the one that does not. The spacetime interval — c delta t squared minus delta x squared — comes out identical in every inertial frame, the Pythagorean theorem of spacetime with a crucial minus sign. Frames trade time for space like currencies, but the interval is the gold standard beneath them.",
       board:[
-        {label:"Invariant interval", tex:"(\\Delta s)^2 = (c\\,\\Delta t)^2 - (\\Delta x)^2\\ \\text{— same in all frames}", kind:"key"}
-      ]
+            {"label": "Invariant interval", "tex": "(\\Delta s)^2 = (c\\,\\Delta t)^2 - (\\Delta x)^2\\ \\text{— same in all frames}", "kind": "key"}
+          ]
     },
     { map:1, title:"(a) Compute and classify", pose:"write",
       think:"cΔt = 899 m against Δx = 600 m — which wins?",
       say:"Convert the time to metres: c times three microseconds is eight ninety-nine. Interval squared: eight ninety-nine squared minus six hundred squared — positive, four point four nine times ten to the five square metres. Positive means timelike: the temporal separation dominates, and the events are close enough in space, patient enough in time, that one could have caused the other.",
       board:[
-        {label:"(a)", tex:"(\\Delta s)^2 = 899^2 - 600^2 = 4.49\\times10^{5}\\ \\text{m}^2 > 0:\\ \\text{timelike}", kind:"answer"}
-      ]
+            {"label": "cΔt", "tex": "c\\,\\Delta t = (2.998\\times10^{8})(3.00\\times10^{-6}) = 899\\ \\mathrm m"},
+            {"label": "Squares", "tex": "899^2 = 8.09\\times10^{5},\\quad 600^2 = 3.60\\times10^{5}"},
+            {"label": "Subtract", "tex": "(\\Delta s)^2 = 8.09\\times10^{5} - 3.60\\times10^{5} = 4.49\\times10^{5}\\ \\mathrm{m^2}"},
+            {"label": "Classify", "tex": "(\\Delta s)^2 > 0:\\ \\text{timelike}", "kind": "answer"}
+          ]
     },
     { map:2, title:"(b) The frame where they touch", pose:"write",
       think:"A frame travelling Δx in Δt sees both at one spot — find v, then Δt′.",
       say:"Timelike events can be brought to the same place: ride a frame covering six hundred metres in three microseconds — two thirds of c. There the interval is pure time, and its square root, six hundred seventy metres of light-travel, is two point two four microseconds: the proper time between the events. Cross-check with the dilation formula — gamma is one point three four two, and three microseconds over gamma is precisely two point two four. The machinery meshes.",
       board:[
-        {label:"(b) Frame", tex:"v = \\frac{\\Delta x}{\\Delta t} = \\frac{600}{3.00\\ \\mu\\text{s}} = 0.667c", kind:"answer"},
-        {label:"Proper time", tex:"\\Delta t' = \\frac{\\sqrt{4.49\\times10^{5}}}{c} = 2.24\\ \\mu\\text{s} = \\frac{\\Delta t}{\\gamma}\\ \\checkmark", kind:"answer"}
-      ]
+            {"label": "Need Δx′ = 0", "tex": "v = \\frac{\\Delta x}{\\Delta t} = \\frac{600}{3.00\\times10^{-6}} = 2.00\\times10^{8}\\ \\mathrm{m/s} = 0.667c", "kind": "answer"},
+            {"label": "Interval there", "tex": "(c\\,\\Delta t')^2 = 4.49\\times10^{5} \\Rightarrow c\\,\\Delta t' = 670\\ \\mathrm m"},
+            {"label": "Proper time", "tex": "\\Delta t' = \\frac{670}{2.998\\times10^{8}} = 2.24\\ \\mu\\mathrm s", "kind": "answer"},
+            {"label": "Check", "tex": "\\gamma = \\frac{1}{\\sqrt{1 - 0.667^2}} = 1.34,\\ \\ \\frac{3.00}{1.34} = 2.24\\ \\mu\\mathrm s\\ \\checkmark"}
+          ]
     },
     { map:3, title:"(c) Simultaneity is forbidden", pose:"write",
       think:"Simultaneous means Δt′ = 0 — what sign would the interval need?",
       say:"Could some cleverly moving observer see the events simultaneous? Simultaneity means delta t prime zero, leaving the interval squared negative — but the interval is invariant and ours is stubbornly positive. No frame in the universe sees these events at the same moment, and none can reverse their order. Their sequence is absolute.",
       board:[
-        {label:"(c)", tex:"\\text{simultaneous} \\Rightarrow (\\Delta s)^2 < 0\\ \\text{✗ — impossible here}", kind:"answer"}
-      ]
+            {"label": "Simultaneous needs", "tex": "\\Delta t' = 0 \\Rightarrow (\\Delta s)^2 = -(\\Delta x')^2 < 0"},
+            {"label": "But here", "tex": "(\\Delta s)^2 = +4.49\\times10^{5} > 0\\ \\text{✗ — impossible}", "kind": "answer"}
+          ]
     },
     { map:4, title:"Audit: causality's bookkeeper", pose:"think",
       think:"Timelike vs spacelike — what does each sign permit and forbid?",
       say:"The audit crowns the invariant as causality's bookkeeper. Positive — timelike: some frame sees the events co-located, none sees them simultaneous, their order is fixed forever, and cause may flow between them — a signal at two thirds c could carry it here. Negative — spacelike: the mirror image — some frame sees simultaneity, none co-location, the order flips with the observer, and causation is geometrically impossible; no paradox can be built because no influence can bridge them. The sign of one number partitions the universe into what can and cannot touch what. Reusable method: compute c delta t and delta x in the same units, form the interval, and read its sign before any other analysis — it is the question every relativity problem secretly asks.",
       board:[
-        {label:"The partition", tex:"(\\Delta s)^2 > 0:\\ \\text{order absolute, causation possible};\\ < 0:\\ \\text{order relative, causation impossible}", kind:"key"},
-        {label:"Reusable method", text:"Interval first, always. Timelike → proper time frame exists; spacelike → simultaneity frame exists. Never both.", kind:"answer"}
-      ]
+            {"label": "The partition", "tex": "(\\Delta s)^2 > 0:\\ \\text{order absolute};\\ < 0:\\ \\text{order relative}", "kind": "key"},
+            {"label": "Causality", "text": "Timelike pairs can be cause and effect; spacelike pairs never can."},
+            {"label": "Reusable method", "text": "Interval first, always. Timelike → proper time frame exists; spacelike → simultaneity frame exists. Never both.", "kind": "answer"}
+          ]
     }
   ]
 }
@@ -2408,7 +2494,7 @@ diff:"Challenging",
       const rows = [...stack.children];
       const spills = () => stack.scrollHeight > stack.clientHeight + 1 || rows.some(r => r.scrollWidth > stack.clientWidth + 1);
       const run = () => { let sc = 1.5; stack.style.setProperty('--boardScale', sc);
-        while(sc > 1.0 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
+        while(sc > 0.8 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
       /* pass 1: formulas unbroken; if that forces a small font, pass 2 lets long formulas wrap at operators */
       stack.classList.remove('wrap-ok');
       const tight = run();

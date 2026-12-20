@@ -190,9 +190,9 @@
     .equation-stack.wrap-ok .katex .base{white-space:normal;width:auto}
     .equation-line.show{opacity:1;transform:none}
     .equation-line small{
-      display:block;margin-bottom:1px;
+      display:inline-block;margin:0 .8em 0 0;vertical-align:middle;max-width:10.5em;line-height:1.15;
       color:#91aa9b;font-family:Inter,ui-sans-serif,system-ui,sans-serif;
-      font-size:.56em;font-weight:850;letter-spacing:.13em;text-transform:uppercase;
+      font-size:.6em;font-weight:850;letter-spacing:.04em;text-transform:none;
     }
     .equation-line.key{border-color:var(--amber);background:linear-gradient(90deg,rgba(232,172,86,.13),transparent 85%);color:#fff8df}
     .equation-line.answer{border:1px solid rgba(142,210,155,.55);border-radius:5px;background:rgba(142,210,155,.1);color:#dcffe4}
@@ -1033,9 +1033,12 @@
           pose:"write", solo:true,
           say:"Set the acceleration to a constant. The integral of a constant over a time interval is just the constant times the interval, so the change in velocity is a times t. Add the starting velocity v nought, and we have the first equation: v equals v nought plus a t. A straight line on the velocity graph, starting at v nought, with slope a. Notice the derivation also tells us when the equation fails: the moment the acceleration changes, the integral is no longer a times t, and the straight line bends.",
           board:[
-            {label:"Constant a", tex:"v - v_0 = \\int_0^t a\\,dt' = a\\,t"},
-            {tex:"v = v_0 + at", kind:"key"},
-            {label:"Valid only while a is constant", text:"If a changes, go back to the integral.", kind:"warn"}
+            {"label": "Definition of a", "tex": "a = \\frac{dv}{dt} \\;\\Rightarrow\\; dv = a\\,dt"},
+            {"label": "Integrate both sides", "tex": "\\int_{v_0}^{v} dv' = \\int_0^t a\\,dt'"},
+            {"label": "Left side", "tex": "\\int_{v_0}^{v} dv' = v - v_0"},
+            {"label": "Constant a comes out", "tex": "\\int_0^t a\\,dt' = a\\int_0^t dt' = a\\,t"},
+            {"tex": "v = v_0 + at", "kind": "key"},
+            {"label": "Valid only while a is constant", "text": "If a changes, go back to the integral.", "kind": "warn"}
           ],
           action(c){
        dAxes(c, 't', 'v');
@@ -1052,8 +1055,10 @@
           pose:"write", solo:true,
           say:"Now feed that velocity into the second integral. The change in position is the integral from zero to t of v nought plus a t prime, d t prime. The constant v nought integrates to v nought t. The term a t prime integrates to one half a t squared, because the antiderivative of t is one half t squared. So x equals x nought plus v nought t plus one half a t squared. The position graph is a parabola: opening upward for positive acceleration, downward for negative. The one half is not decoration; it comes straight from the power rule of integration.",
           board:[
-            {label:"Second integral", tex:"x - x_0 = \\int_0^t (v_0 + a t')\\,dt' = v_0 t + \\tfrac12 a t^2"},
-            {tex:"x = x_0 + v_0 t + \\tfrac12 a t^2", kind:"key"}
+            {"label": "Definition of v", "tex": "v = \\frac{dx}{dt} \\;\\Rightarrow\\; dx = v\\,dt"},
+            {"label": "Integrate", "tex": "x - x_0 = \\int_0^t v(t')\\,dt' = \\int_0^t (v_0 + a t')\\,dt'"},
+            {"label": "Term by term", "tex": "= v_0\\int_0^t dt' + a\\int_0^t t'\\,dt' = v_0 t + a\\,\\frac{t^2}{2}"},
+            {"tex": "x = x_0 + v_0 t + \\tfrac12 a t^2", "kind": "key"}
           ],
           action(c){
        dAxes(c, 't', 'x');
@@ -1067,10 +1072,12 @@
           pose:"point", solo:true,
           say:"Many problems never mention time. So eliminate it. From the first equation, t equals v minus v nought, over a. Substitute into the position equation. The middle term gives v nought times v minus v nought over a. The last term gives one half a times v minus v nought squared over a squared, which is v minus v nought squared over two a. Put everything over two a and expand: the cross terms cancel, leaving v squared minus v nought squared, over two a. Multiply through: v squared equals v nought squared plus two a times the displacement. A shortcut through the algebra: average velocity is v nought plus v over two, for a straight-line graph, and displacement is that average times t. That gives the fourth equation too.",
           board:[
-            {label:"Time from the first equation", tex:"t = \\frac{v - v_0}{a}"},
-            {label:"Substitute and simplify", tex:"x - x_0 = \\frac{v_0(v - v_0)}{a} + \\frac{(v - v_0)^2}{2a} = \\frac{v^2 - v_0^2}{2a}"},
-            {tex:"v^2 = v_0^2 + 2a\\,(x - x_0)", kind:"key"},
-            {label:"Average-velocity form", tex:"x - x_0 = \\tfrac12\\,(v_0 + v)\\,t", kind:"answer"}
+            {"label": "Time from v = v₀ + at", "tex": "t = \\frac{v - v_0}{a}"},
+            {"label": "Substitute into x − x₀", "tex": "x - x_0 = v_0\\frac{v - v_0}{a} + \\tfrac12 a\\frac{(v - v_0)^2}{a^2}"},
+            {"label": "Common denominator 2a", "tex": "x - x_0 = \\frac{2v_0v - 2v_0^2 + v^2 - 2v_0v + v_0^2}{2a}"},
+            {"label": "Cross terms cancel", "tex": "x - x_0 = \\frac{v^2 - v_0^2}{2a}"},
+            {"label": "Multiply by 2a", "tex": "v^2 = v_0^2 + 2a\\,(x - x_0)", "kind": "key"},
+            {"label": "Average-velocity form", "tex": "x - x_0 = \\tfrac12\\,(v_0 + v)\\,t"}
           ],
           action(c){
        dFlow(c, ['v = v₀ + at','solve: t = (v − v₀)/a','substitute into x(t)','cross terms cancel','v² = v₀² + 2aΔx']);
@@ -1082,8 +1089,11 @@
           pose:"point", solo:true,
           say:"Here is the same result with no calculus at all. Displacement is the area under the velocity graph. For constant acceleration the graph is a straight line from v nought to v, so the area is a rectangle plus a triangle. The rectangle has height v nought and width t: area v nought t. The triangle sits on top with base t and height a t, the gain in velocity: area one half a t squared. Add them and you recover x minus x nought equals v nought t plus one half a t squared. Alternatively, treat the whole region as a trapezoid: the average of the two parallel sides, v nought plus v over two, times the width t. Geometry and calculus agree, as they must.",
           board:[
-            {label:"Area = rectangle + triangle", tex:"\\Delta x = v_0 t + \\tfrac12 (at)\\,t = v_0 t + \\tfrac12 a t^2"},
-            {label:"Or as a trapezoid", tex:"\\Delta x = \\tfrac12(v_0 + v)\\,t", kind:"key"}
+            {"label": "Area under v–t", "tex": "\\Delta x = \\int_0^t v\\,dt' = \\text{area}"},
+            {"label": "Rectangle (height v₀)", "tex": "v_0\\,t"},
+            {"label": "Triangle (rise at)", "tex": "\\tfrac12\\,(at)\\,t = \\tfrac12 a t^2"},
+            {"label": "Sum", "tex": "\\Delta x = v_0 t + \\tfrac12 a t^2", "kind": "key"},
+            {"label": "Or as a trapezoid", "tex": "\\Delta x = \\tfrac12(v_0 + v)\\,t"}
           ],
           action(c){
        dAxes(c, 't', 'v');
@@ -1102,9 +1112,11 @@
           pose:"write", solo:true,
           say:"Apply the machine to a ball thrown straight up with speed v nought, taking up as positive so the acceleration is minus g. At the top the velocity is momentarily zero. The time-free equation gives zero equals v nought squared minus two g H, so the maximum height is v nought squared over two g. The first equation gives the time to the top: zero equals v nought minus g t, so t equals v nought over g. When does it land? Set the displacement to zero: v nought t minus one half g t squared equals zero. Factor out t: either t is zero, the launch, or t equals two v nought over g. Exactly twice the rise time: the fall mirrors the climb.",
           board:[
-            {label:"Top: v = 0", tex:"0 = v_0^2 - 2gH \\;\\Rightarrow\\; H = \\frac{v_0^2}{2g}", kind:"key"},
-            {label:"Rise time", tex:"0 = v_0 - g\\,t_{\\rm up} \\;\\Rightarrow\\; t_{\\rm up} = \\frac{v_0}{g}"},
-            {label:"Landing: Δy = 0", tex:"t\\left(v_0 - \\tfrac12 g t\\right) = 0 \\;\\Rightarrow\\; t_{\\rm flight} = \\frac{2v_0}{g} = 2\\,t_{\\rm up}", kind:"answer"}
+            {"label": "Up is positive", "tex": "a = -g"},
+            {"label": "Top: v = 0", "tex": "0 = v_0^2 - 2gH \\;\\Rightarrow\\; H = \\frac{v_0^2}{2g}", "kind": "key"},
+            {"label": "Rise time", "tex": "0 = v_0 - g\\,t_{\\rm up} \\;\\Rightarrow\\; t_{\\rm up} = \\frac{v_0}{g}"},
+            {"label": "Landing: Δy = 0", "tex": "0 = v_0t - \\tfrac12 g t^2 = t\\left(v_0 - \\tfrac12 g t\\right)"},
+            {"label": "Nonzero root", "tex": "t_{\\rm flight} = \\frac{2v_0}{g} = 2\\,t_{\\rm up}", "kind": "key"}
           ],
           action(c){
        dAxes(c, 't', 'y');
@@ -1178,7 +1190,10 @@ diff:"Basic",
           pose:"write",
           say:"Let us take part a. Velocity drops linearly: v equals v-nought plus a t. Set v to zero — the whole point of brakes — and solve. Six seconds. An eternity, if the trouble is close. Do sit with that number a moment: six full seconds of physics between the foot and the outcome, every one of them governed by an equation written three centuries before the motor car.",
           board:[
-            {label:"Missing Δx on purpose", tex:"v = v_0 + at = 0 \\;\\Rightarrow\\; t = \\frac{v - v_0}{a} = \\frac{0 - 30.0}{-5.00} = 6.00\\ \\mathrm{s}", kind:"answer"}
+            {"label": "Missing Δx on purpose", "tex": "v = v_0 + at"},
+            {"label": "Stopped: v = 0", "tex": "0 = 30.0 + (-5.00)\\,t"},
+            {"label": "Solve", "tex": "t = \\frac{0 - 30.0}{-5.00} = \\frac{-30.0}{-5.00}"},
+            {"tex": "t = 6.00\\ \\mathrm{s}", "kind": "answer"}
           ],
           action(c){
        const car = boxAt(c, 6,1, 11,6, {fill:'rgba(46,109,164,.35)', stroke:'#1D4568'});
@@ -1193,7 +1208,10 @@ diff:"Basic",
           pose:"write",
           say:"On we go to part b. For distance without time, use v squared equals v-nought squared plus 2 a delta x. Ninety metres. Nine tenths of a football pitch, spent entirely on regret. And notice what the equation did for us: it traded away time, which we neither knew nor cared about, and handed us distance directly. Choosing the right kinematic equation is choosing which ignorance to keep.",
           board:[
-            {label:"Missing t on purpose", tex:"v^2 = v_0^2 + 2a\\,\\Delta x \\;\\Rightarrow\\; \\Delta x = \\frac{v^2 - v_0^2}{2a} = \\frac{0-(30.0)^2}{2(-5.00)} = 90.0\\ \\mathrm{m}", kind:"answer"}
+            {"label": "Missing t on purpose", "tex": "v^2 = v_0^2 + 2a\\,\\Delta x"},
+            {"label": "Solve for Δx", "tex": "\\Delta x = \\frac{v^2 - v_0^2}{2a}"},
+            {"label": "Substitute", "tex": "\\Delta x = \\frac{0 - (30.0)^2}{2(-5.00)} = \\frac{-900}{-10.0}"},
+            {"tex": "\\Delta x = 90.0\\ \\mathrm{m}", "kind": "answer"}
           ],
           action(c){
        dashLine(c, 0,22, 90,22, {color:GREEN});
@@ -1247,7 +1265,9 @@ diff:"Intermediate",
           pose:"write",
           say:"Let us take part a. Acceleration is the slope: 24 over 6 — 4 metres per second squared. On the graph, stage one is a straight ramp. Constant acceleration always is; it hasn't the energy for anything fancier. Nature is remarkably fond of straight lines on the right graph — find the coordinates in which your problem is a straight line, and you have already done half the physics.",
           board:[
-            {label:"Slope = acceleration", tex:"a = \\frac{v - v_0}{t} = \\frac{24.0 - 0}{6.00} = 4.00\\ \\mathrm{m/s^2}", kind:"answer"}
+            {"label": "Slope = acceleration", "tex": "a = \\frac{v - v_0}{t}"},
+            {"tex": "a = \\frac{24.0 - 0}{6.00} = \\frac{24.0\\ \\mathrm{m/s}}{6.00\\ \\mathrm{s}}"},
+            {"tex": "a = 4.00\\ \\mathrm{m/s^2}", "kind": "answer"}
           ],
           action(c){ plotCurve(c, t=>4*t, 0, 6, {color:BLUE, w:4}); dashLine(c, 0,24, 6,24, {}); }
         },
@@ -1257,7 +1277,9 @@ diff:"Intermediate",
           pose:"point",
           say:"Now the beautiful part: displacement is the AREA under the velocity-time graph. Stage one is a triangle: half of 6 times 24 — 72 metres. A triangle! The area under a graph turning into metres travelled — distance hiding inside geometry — is one of those small miracles we shall exploit shamelessly all term.",
           board:[
-            {label:"Area 1 — triangle", tex:"\\Delta x_1 = \\tfrac12(v_0+v)t = \\tfrac12(24.0)(6.00) = 72.0\\ \\mathrm{m}", kind:"key"}
+            {"label": "Area 1, triangle", "tex": "\\Delta x_1 = \\tfrac12(v_0+v)t"},
+            {"tex": "= \\tfrac12(0 + 24.0)(6.00) = (12.0)(6.00)"},
+            {"tex": "\\Delta x_1 = 72.0\\ \\mathrm{m}", "kind": "key"}
           ],
           action(c){
        shadePoly(c, [[0,0],[6,24],[6,0]], {color:'rgba(46,109,164,.25)'});
@@ -1341,8 +1363,11 @@ diff:"Intermediate",
           pose:"write",
           say:"Let us take part a. 'At rest' means velocity zero — and velocity is the derivative. Differentiate: 6 t squared minus 18 t plus 12, which factors sweetly into 6 times t minus 1 times t minus 2. Rest at t equals 1 and t equals 2. The factoring gods are kind today.",
           board:[
-            {label:"Differentiate", tex:"v(t) = \\frac{dx}{dt} = 6.00t^2 - 18.0t + 12.0 = 6.00(t-1.00)(t-2.00)", kind:"key"},
-            {label:"The rest instants", tex:"v = 0 \\;\\text{at}\\; t = 1.00\\ \\mathrm{s} \\;\\text{and}\\; t = 2.00\\ \\mathrm{s}", kind:"answer"}
+            {"label": "Differentiate term by term", "tex": "v = \\frac{dx}{dt} = 3(2.00)t^2 - 2(9.00)t + 12.0"},
+            {"tex": "v(t) = 6.00t^2 - 18.0t + 12.0"},
+            {"label": "Factor out 6.00", "tex": "v(t) = 6.00\\,(t^2 - 3.00t + 2.00) = 6.00(t-1.00)(t-2.00)", "kind": "key"},
+            {"label": "Set v = 0", "tex": "t - 1.00 = 0 \\ \\text{or}\\ t - 2.00 = 0"},
+            {"label": "The rest instants", "tex": "t = 1.00\\ \\mathrm{s} \\;\\text{and}\\; t = 2.00\\ \\mathrm{s}", "kind": "answer"}
           ],
           action(c){
        markPoint(c, 1, 5, 't = 1 s', {color:PURPLE, dx:-86, dy:-14});
@@ -1355,8 +1380,9 @@ diff:"Intermediate",
           pose:"write",
           say:"On we go to part b. Differentiate again: a of t is 12 t minus 18. At t equals 1: minus 6. At t equals 2: plus 6. At each instant the particle is at rest yet accelerating — paused at the top of its swing, already changing its mind. If that sounds paradoxical, think of the instant you toss your keys upward: at the very top they are motionless AND falling. Rest and change can share an instant; they merely cannot share an interval. On the graph: flat tangents at both marks, but the curve bends DOWN at the first and UP at the second — that bending is the acceleration.",
           board:[
-            {tex:"a(t) = 12.0t - 18.0"},
-            {label:"At the stops", tex:"a(1.00) = -6.00\\ \\mathrm{m/s^2}, \\qquad a(2.00) = +6.00\\ \\mathrm{m/s^2}", kind:"answer"}
+            {"label": "Differentiate v", "tex": "a(t) = \\frac{dv}{dt} = 2(6.00)t - 18.0 = 12.0t - 18.0"},
+            {"label": "t = 1.00 s", "tex": "a = 12.0(1.00) - 18.0 = -6.00\\ \\mathrm{m/s^2}", "kind": "answer"},
+            {"label": "t = 2.00 s", "tex": "a = 12.0(2.00) - 18.0 = +6.00\\ \\mathrm{m/s^2}", "kind": "answer"}
           ],
           action(c){
        dashLine(c, 0.6,5, 1.4,5, {color:PURPLE});
@@ -1373,7 +1399,9 @@ diff:"Intermediate",
           pose:"write",
           say:"And now, part c. Where is the first stop? Substitute t equals 1 into the ORIGINAL x of t — not the derivative; the derivative has told us all it knows. Two minus nine plus twelve: 5 metres. A common tragedy: students solve the derivative for t, then substitute back into the derivative. The velocity knows WHEN; only the position knows WHERE. Ask each function what it actually knows.",
           board:[
-            {label:"The original x(t)", tex:"x(1.00) = 2.00(1.00)^3 - 9.00(1.00)^2 + 12.0(1.00) = 5.00\\ \\mathrm{m}", kind:"answer"}
+            {"label": "The original x(t) at t = 1.00 s", "tex": "x(1.00) = 2.00(1.00)^3 - 9.00(1.00)^2 + 12.0(1.00)"},
+            {"tex": "= 2.00 - 9.00 + 12.0"},
+            {"tex": "x(1.00) = 5.00\\ \\mathrm{m}", "kind": "answer"}
           ],
           action(c){ dashLine(c, 0,5, 1,5, {}); dashLine(c, 1,0, 1,5, {}); }
         },
@@ -1440,8 +1468,9 @@ diff:"Intermediate",
           pose:"write",
           say:"Let us take part a. Position equation: minus 20 equals 15 t minus 4.9 t squared. Rearrange into a proper quadratic. Yes — a quadratic. Do not flinch; you have survived worse. The mathematics of the seventeenth century is entirely adequate to the plumbing of the twenty-first: a ball, a roof, and a quadratic — the same equation your ancestors feared in algebra class, now gainfully employed.",
           board:[
-            {label:"Position equation", tex:"y = v_0t + \\tfrac12 at^2: \\quad -20.0 = 15.0\\,t - 4.90\\,t^2", kind:"key"},
-            {label:"In standard form", tex:"4.90\\,t^2 - 15.0\\,t - 20.0 = 0"}
+            {"label": "Position equation", "tex": "y = v_0t + \\tfrac12 at^2"},
+            {"label": "Street: y = −20.0 m, a = −9.80", "tex": "-20.0 = 15.0\\,t + \\tfrac12(-9.80)\\,t^2 = 15.0\\,t - 4.90\\,t^2", "kind": "key"},
+            {"label": "Move all terms to one side", "tex": "4.90\\,t^2 - 15.0\\,t - 20.0 = 0"}
           ]
         },
         { map:3, title:"Solve, and keep the future root",
@@ -1450,8 +1479,11 @@ diff:"Intermediate",
           pose:"write",
           say:"The quadratic formula gives t equals 15 plus-or-minus root 617, all over 9.8. Take the positive root: 4.07 seconds. The negative root describes a ball thrown before we threw it — poetic, but unhelpful. Physics equations, you will find, are scrupulously honest about the past as well as the future — it falls to us to tell them which direction we actually care about.",
           board:[
-            {tex:"t = \\frac{-b+\\sqrt{b^2-4ac}}{2a}\\ \\text{with } a\\!=\\!4.90,\\ b\\!=\\!-15.0,\\ c\\!=\\!-20.0"},
-            {label:"Flight time", tex:"t = \\frac{15.0 + \\sqrt{15.0^2 + 4(4.90)(20.0)}}{2(4.90)} = \\frac{15.0+24.84}{9.80} = 4.07\\ \\mathrm{s}", kind:"answer"}
+            {"label": "Quadratic formula", "tex": "t = \\frac{-b\\pm\\sqrt{b^2-4ac}}{2a},\\quad a\\!=\\!4.90,\\ b\\!=\\!-15.0,\\ c\\!=\\!-20.0"},
+            {"label": "Discriminant", "tex": "b^2 - 4ac = 225 - 4(4.90)(-20.0) = 225 + 392 = 617"},
+            {"tex": "\\sqrt{617} = 24.84"},
+            {"label": "Keep the + root (t > 0)", "tex": "t = \\frac{15.0 + 24.84}{2(4.90)} = \\frac{39.84}{9.80}"},
+            {"label": "Flight time", "tex": "t = 4.07\\ \\mathrm{s}", "kind": "answer"}
           ]
         },
         { map:4, title:"Part (b): speed at the street",
@@ -1460,7 +1492,9 @@ diff:"Intermediate",
           pose:"write",
           say:"On we go to part b. Speed at the street: v equals 15 minus 9.8 times 4.066 — minus 24.8 metres per second. The minus sign is the direction; the 24.8 is the news. Signs carry the geometry; magnitudes carry the consequences. Read them separately and you will never be confused by either.",
           board:[
-            {label:"Velocity, then speed", tex:"v = v_0 + at = 15.0 - (9.80)(4.066) = -24.8\\ \\mathrm{m/s} \\;\\Rightarrow\\; |v| = 24.8\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "Velocity", "tex": "v = v_0 + at = 15.0 + (-9.80)(4.066)"},
+            {"tex": "v = 15.0 - 39.8 = -24.8\\ \\mathrm{m/s}"},
+            {"label": "Speed", "tex": "|v| = 24.8\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){ arrow(c, 0.9,-13, 0.9,-19, {color:GREEN, label:'24.8 m/s', fs:14, at:'mid', loff:56}); }
         },
@@ -1470,8 +1504,9 @@ diff:"Intermediate",
           pose:"excited",
           say:"The check — by a second road: v squared equals v-nought squared plus 2 a delta y — 225 plus 980 — 617, whose root is 24.8. Two methods, same speed. When independent calculations agree, somewhere a physicist smiles. I encourage this habit even when — especially when — you are confident. Confidence is a mood; agreement between independent methods is evidence.",
           board:[
-            {label:"Independent check", tex:"\\text{Check: } v^2 = v_0^2 + 2a\\,\\Delta y = 15.0^2 + 2(-9.80)(-20.0) = 617 \\Rightarrow |v| = 24.8\\ \\mathrm{m/s}\\;\\checkmark", kind:"key"},
-            {label:"Reusable method", text:"origin + sign convention → position equation → quadratic → keep the physical root → speed from |v| → check via v²", kind:"answer"}
+            {"label": "Independent check", "tex": "v^2 = v_0^2 + 2a\\,\\Delta y = (15.0)^2 + 2(-9.80)(-20.0)"},
+            {"tex": "v^2 = 225 + 392 = 617 \\Rightarrow |v| = \\sqrt{617} = 24.8\\ \\mathrm{m/s}\\;\\checkmark", "kind": "key"},
+            {"label": "Reusable method", "text": "origin + sign convention → position equation → quadratic → keep the physical root → speed from |v| → check via v²", "kind": "answer"}
           ]
         },
       ]
@@ -1503,7 +1538,9 @@ diff:"Challenging",
           pose:"write",
           say:"Let us take part a. Velocity is v-nought plus the integral of a. Integrate term by term: 2 plus 6 t minus t squared. There is the whole story of the velocity, in one polynomial. Notice the initial velocity riding along as the constant of integration — the mathematics politely asking, 'and where did all this begin?' Integration always asks; never forget to answer.",
           board:[
-            {label:"First integration", tex:"v(t) = v_0 + \\textstyle\\int_0^t a\\,dt^{\\prime} = 2.00 + 6.00\\,t - t^2", kind:"key"}
+            {"label": "First integration", "tex": "v(t) = v_0 + \\int_0^t a(t')\\,dt' = 2.00 + \\int_0^t (6.00 - 2.00t')\\,dt'"},
+            {"label": "Term by term", "tex": "= 2.00 + \\Big[6.00t' - t'^2\\Big]_0^t"},
+            {"tex": "v(t) = 2.00 + 6.00\\,t - t^2", "kind": "key"}
           ],
           action(c){ plotCurve(c, t=>2+6*t-t*t, 0, 6.32, {color:BLUE, w:3.5, dur:1400}); }
         },
@@ -1513,8 +1550,10 @@ diff:"Challenging",
           pose:"write",
           say:"Integrate once more for position: 2 t plus 3 t squared minus a third t cubed. Quick check before we trust it: differentiate x and v reappears; differentiate v and a reappears. The chain holds. Calculus is generous with receipts. Differentiation and integration undoing each other is not luck; it is the fundamental theorem of the calculus, moonlighting here as quality control.",
           board:[
-            {label:"Second integration", tex:"x(t) = \\textstyle\\int_0^t v\\,dt^{\\prime} = 2.00\\,t + 3.00\\,t^2 - \\tfrac13 t^3", kind:"key"},
-            {label:"Trust, then verify", text:"Check: dx/dt = v(t) ✓ and dv/dt = a(t) ✓"}
+            {"label": "Second integration", "tex": "x(t) = x_0 + \\int_0^t (2.00 + 6.00t' - t'^2)\\,dt'"},
+            {"label": "Term by term", "tex": "= 0 + \\Big[2.00t' + 3.00t'^2 - \\tfrac13 t'^3\\Big]_0^t"},
+            {"tex": "x(t) = 2.00\\,t + 3.00\\,t^2 - \\tfrac13 t^3", "kind": "key"},
+            {"label": "Trust, then verify", "text": "Check: dx/dt = 2.00 + 6.00t − t² = v(t) ✓ and dv/dt = 6.00 − 2.00t = a(t) ✓"}
           ]
         },
         { map:3, title:"Part (b): maximum velocity",
@@ -1523,8 +1562,9 @@ diff:"Challenging",
           pose:"point",
           say:"On we go to part b. Maximum velocity where its derivative — the acceleration — is zero: t equals 3. Then v is 2 plus 18 minus 9: 11 metres per second. The peak of the curve, right where a crosses zero. No coincidence; that IS the condition. Extremes live where derivatives vanish — a fact that will follow you loyally through economics, engineering, and the rest of your life's optimisation problems.",
           board:[
-            {label:"a = 0 locates the peak", tex:"a = 0 \\Rightarrow t = 3.00\\ \\mathrm{s}"},
-            {label:"Maximum velocity", tex:"v_{\\max} = v(3.00) = 2.00 + 6.00(3.00) - (3.00)^2 = 11.0\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "v is largest where dv/dt = 0", "tex": "a = 6.00 - 2.00t = 0 \\Rightarrow t = 3.00\\ \\mathrm{s}"},
+            {"tex": "v(3.00) = 2.00 + 6.00(3.00) - (3.00)^2 = 2.00 + 18.0 - 9.00"},
+            {"label": "Maximum velocity", "tex": "v_{\\max} = 11.0\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){ markPoint(c, 3, 11, 'v_max = 11.0 m/s', {color:GREEN, dy:-12, dx:-40}); dashLine(c, 3,0, 3,11, {}); }
         },
@@ -1534,7 +1574,9 @@ diff:"Challenging",
           pose:"write",
           say:"And now, part c. The particle stops when v is zero: t squared minus 6 t minus 2 equals zero, so t is 3 plus root 11 — 6.32 seconds. Only the positive root; the other happened before the experiment began. Mathematics, having no calendar, cheerfully offers solutions from before the beginning; physics, having a memory, declines them.",
           board:[
-            {label:"Stop condition", tex:"v = 0: \\; t^2 - 6.00t - 2.00 = 0 \\Rightarrow t = 3.00+\\sqrt{11.0} = 6.32\\ \\mathrm{s}", kind:"answer"}
+            {"label": "Stop condition", "tex": "2.00 + 6.00t - t^2 = 0 \\;\\Rightarrow\\; t^2 - 6.00t - 2.00 = 0"},
+            {"label": "Quadratic formula", "tex": "t = \\frac{6.00 \\pm \\sqrt{36.0 + 8.00}}{2} = 3.00 \\pm \\sqrt{11.0}"},
+            {"label": "Positive root", "tex": "t = 3.00 + 3.32 = 6.32\\ \\mathrm{s}", "kind": "answer"}
           ],
           action(c){ markPoint(c, 6.32, 0, 't = 6.32 s', {color:RED, dy:-12, dx:-80}); }
         },
@@ -1544,9 +1586,10 @@ diff:"Challenging",
           pose:"excited",
           say:"Position at that moment: 12.6 plus 119.7 minus 84.0 — 48.3 metres. And the moral, in capital letters: check whether a depends on time BEFORE reaching for the old formulas. They are lovely formulas. They are also wrong here. The formulas are innocent; the misapplication is ours. A tool used outside its warranty voids the answer, not the tool.",
           board:[
-            {label:"Position at the stop", tex:"x(6.32) = 2.00(6.32) + 3.00(6.32)^2 - \\tfrac13(6.32)^3 = 48.3\\ \\mathrm{m}", kind:"answer"},
-            {text:"Moral: constant-acceleration formulas require constant acceleration. Read the fine print.", kind:"warn"},
-            {label:"Reusable method", text:"a constant? if not: integrate a → v → x, verify by differentiating, extremes where derivatives vanish", kind:"answer"}
+            {"label": "Substitute t = 6.32 s", "tex": "x = 2.00(6.32) + 3.00(6.32)^2 - \\tfrac13(6.32)^3"},
+            {"label": "Each term", "tex": "= 12.6 + 119.8 - 84.1"},
+            {"label": "Position at the stop", "tex": "x = 48.3\\ \\mathrm{m}", "kind": "answer"},
+            {"text": "Moral: constant-acceleration formulas require constant acceleration. Read the fine print.", "kind": "warn"}
           ]
         },
       ]
@@ -1582,7 +1625,8 @@ diff:"Challenging",
           pose:"write",
           say:"Take east as positive. The first leg contributes plus one hundred; the second, being westward, MINUS forty. Net displacement: plus sixty metres, achieved in twenty seconds. The minus sign is the turn-around, recorded in arithmetic.",
           board:[
-            {tex:"\\Delta x = +100 - 40.0 = +60.0\\ \\mathrm{m}, \\qquad \\Delta t = 20.0\\ \\mathrm{s}", kind:"key"}
+            {"label": "East positive", "tex": "\\Delta x = (+100\\ \\mathrm{m}) + (-40.0\\ \\mathrm{m}) = +60.0\\ \\mathrm{m}"},
+            {"label": "Total time", "tex": "\\Delta t = 12.0 + 8.00 = 20.0\\ \\mathrm{s}", "kind": "key"}
           ],
           action(c){
        arrow(c, 0,10, 100,10, {color:GREEN, w:3, label:'100 m east', fs:12, at:'mid'});
@@ -1608,7 +1652,8 @@ diff:"Challenging",
           pose:"write",
           say:"Average speed uses DISTANCE — the odometer, not the map. One hundred plus forty: one hundred forty metres in twenty seconds. Seven metres per second. More than double the average velocity, because every backtracked metre still cost time and effort.",
           board:[
-            {label:"Speed", tex:"\\text{speed}_{\\rm avg} = \\frac{140}{20.0} = 7.00\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "Distance (no signs)", "tex": "d = 100 + 40.0 = 140\\ \\mathrm{m}"},
+            {"label": "Speed", "tex": "\\text{speed}_{\\rm avg} = \\frac{d}{\\Delta t} = \\frac{140\\ \\mathrm{m}}{20.0\\ \\mathrm{s}} = 7.00\\ \\mathrm{m/s}", "kind": "answer"}
           ]
         },
         { map:4, title:"When do they agree?",
@@ -1662,7 +1707,9 @@ diff:"Challenging",
           pose:"write",
           say:"For distance, the friendliest route is the average velocity: with constant acceleration the average of nought and twenty seven is thirteen point five, sustained for nine seconds — one hundred twenty two metres of ramp. Constant acceleration is the one regime where averaging endpoints is honest.",
           board:[
-            {label:"Average route", tex:"\\Delta x = \\tfrac12(v_0+v)\\,t = \\tfrac12(0+27.0)(9.00) = 122\\ \\mathrm{m}", kind:"answer"}
+            {"label": "Average route", "tex": "\\Delta x = \\bar v\\,t = \\tfrac12(v_0+v)\\,t"},
+            {"tex": "= \\tfrac12(0+27.0)(9.00) = (13.5)(9.00)"},
+            {"tex": "\\Delta x = 121.5 \\approx 122\\ \\mathrm{m}", "kind": "answer"}
           ],
           action(c){
        boxAt(c, 8,1, 12,6, {fill:'rgba(46,109,164,.4)', stroke:'#1D4568'});
@@ -1676,8 +1723,9 @@ diff:"Challenging",
           pose:"excited",
           say:"Or take the other road: one half a t squared — one half times three times eighty one — one hundred twenty two metres again. Two roads, one answer: the cheapest self-check in kinematics. When two independent equations agree, your arithmetic has earned its keep.",
           board:[
-            {label:"Cross-check", tex:"\\Delta x = \\tfrac12at^2 = \\tfrac12(3.00)(81.0) = 122\\ \\mathrm{m}\\;\\checkmark", kind:"key"},
-            {label:"Reusable method", text:"a from Δv/Δt → distance from the endpoint average → confirm with ½at² (two roads, one answer)", kind:"answer"}
+            {"label": "Cross-check", "tex": "\\Delta x = v_0t + \\tfrac12at^2 = 0 + \\tfrac12(3.00)(9.00)^2"},
+            {"tex": "= \\tfrac12(3.00)(81.0) = 122\\ \\mathrm{m}\\;\\checkmark", "kind": "key"},
+            {"label": "Reusable method", "text": "a from Δv/Δt → distance from the endpoint average → confirm with ½at² (two roads, one answer)", "kind": "answer"}
           ]
         },
       ]
@@ -1711,7 +1759,10 @@ diff:"Challenging",
           pose:"write",
           say:"With no initial velocity, displacement is minus one half g t squared. Solve: t equals the root of two times forty five over nine point eight — three point zero three seconds. Three seconds of silence, then the splash.",
           board:[
-            {tex:"\\Delta y = -\\tfrac12gt^2 \\;\\Rightarrow\\; t = \\sqrt{\\frac{2(45.0)}{9.80}} = 3.03\\ \\mathrm{s}", kind:"answer"}
+            {"label": "Position equation, v₀ = 0", "tex": "\\Delta y = v_0t + \\tfrac12 at^2 = -\\tfrac12 g t^2"},
+            {"tex": "-45.0 = -\\tfrac12(9.80)\\,t^2 = -4.90\\,t^2"},
+            {"label": "Solve for t²", "tex": "t^2 = \\frac{45.0}{4.90} = 9.18\\ \\mathrm{s^2}"},
+            {"tex": "t = \\sqrt{9.18} = 3.03\\ \\mathrm{s}", "kind": "answer"}
           ],
           action(c){
        const b=circleAt(c, 0,45, 0.9, {stroke:RED, w:3});
@@ -1725,8 +1776,9 @@ diff:"Challenging",
           pose:"write",
           say:"For the impact speed use the timeless equation: v squared equals v nought squared plus two a delta y — two times nine point eight times forty five, root it: twenty nine point seven metres per second. And mind the vector: the VELOCITY is minus twenty nine point seven — downward. Over a hundred kilometres per hour, from a three second fall.",
           board:[
-            {tex:"v^2 = v_0^2 + 2a\\,\\Delta y = 2(9.80)(45.0) \\;\\Rightarrow\\; |v| = 29.7\\ \\mathrm{m/s}", kind:"answer"},
-            {label:"As a vector", tex:"v = -29.7\\ \\mathrm{m/s}\\ \\text{(downward)}", kind:"key"}
+            {"label": "Timeless equation", "tex": "v^2 = v_0^2 + 2a\\,\\Delta y = 0 + 2(-9.80)(-45.0)"},
+            {"tex": "v^2 = 882\\ \\mathrm{m^2/s^2} \\;\\Rightarrow\\; |v| = \\sqrt{882} = 29.7\\ \\mathrm{m/s}", "kind": "answer"},
+            {"label": "Downward, so", "tex": "v = -29.7\\ \\mathrm{m/s}", "kind": "key"}
           ]
         },
         { map:3, title:"Check with v = −gt",
@@ -1769,7 +1821,9 @@ diff:"Challenging",
           pose:"write",
           say:"The top is where v equals zero. The timeless equation gives nought equals v nought squared minus two g y max, so y max is fifteen squared over twice nine point eight — eleven point five metres. A four-storey throw.",
           board:[
-            {tex:"0 = v_0^2 - 2g\\,y_{\\max} \\;\\Rightarrow\\; y_{\\max} = \\frac{(15.0)^2}{2(9.80)} = 11.5\\ \\mathrm{m}", kind:"answer"}
+            {"label": "Top: v = 0", "tex": "v^2 = v_0^2 + 2a\\,\\Delta y \\;\\Rightarrow\\; 0 = v_0^2 - 2g\\,y_{\\max}"},
+            {"label": "Solve", "tex": "y_{\\max} = \\frac{v_0^2}{2g} = \\frac{(15.0)^2}{2(9.80)} = \\frac{225}{19.6}"},
+            {"tex": "y_{\\max} = 11.5\\ \\mathrm{m}", "kind": "answer"}
           ],
           action(c){
        const b=circleAt(c, 2,0.3, 0.35, {stroke:RED, w:3});
@@ -1784,8 +1838,10 @@ diff:"Challenging",
           pose:"write",
           say:"Home again when y returns to zero: nought equals v nought t minus half g t squared. Factor out t and the flight time is two v nought over g — three point zero six seconds, precisely twice the one point five three second climb. Free flight is symmetric: the film played backwards is also physics.",
           board:[
-            {tex:"0 = v_0t - \\tfrac12gt^2 \\;\\Rightarrow\\; t = \\frac{2v_0}{g} = 3.06\\ \\mathrm{s}", kind:"answer"},
-            {label:"Symmetry", text:"Rise time 1.53 s = fall time. Up and down are mirror images.", kind:"note"}
+            {"label": "Back at y = 0", "tex": "0 = v_0t - \\tfrac12gt^2 = t\\left(v_0 - \\tfrac12 g t\\right)"},
+            {"label": "Nonzero root", "tex": "t = \\frac{2v_0}{g} = \\frac{2(15.0)}{9.80}"},
+            {"tex": "t = 3.06\\ \\mathrm{s}", "kind": "answer"},
+            {"label": "Symmetry", "text": "Rise time v₀/g = 1.53 s = fall time. Up and down are mirror images.", "kind": "note"}
           ]
         },
         { map:3, title:"Part (c): set y = 8 and solve",
@@ -1794,7 +1850,9 @@ diff:"Challenging",
           pose:"write",
           say:"When is y eight metres? Set the position formula to eight and collect: four point nine t squared minus fifteen t plus eight equals zero. A quadratic — and rightly so, because the ball visits eight metres twice: once climbing, once descending. The algebra knows the physics before we do.",
           board:[
-            {tex:"8.00 = 15.0\\,t - 4.90\\,t^2 \\;\\Rightarrow\\; 4.90\\,t^2 - 15.0\\,t + 8.00 = 0", kind:"key"}
+            {"label": "Position equation", "tex": "y = v_0t - \\tfrac12gt^2"},
+            {"label": "Set y = 8.00 m", "tex": "8.00 = 15.0\\,t - 4.90\\,t^2"},
+            {"label": "Standard form", "tex": "4.90\\,t^2 - 15.0\\,t + 8.00 = 0", "kind": "key"}
           ]
         },
         { map:4, title:"Two roots, both true",
@@ -1803,8 +1861,11 @@ diff:"Challenging",
           pose:"excited",
           say:"The quadratic formula: fifteen plus or minus eight point two six, all over nine point eight. Zero point six eight eight seconds — passing eight metres on the way up — and two point three seven seconds, on the way down. BOTH roots are physical; discard neither. When algebra offers you two answers, it is usually because nature has two.",
           board:[
-            {tex:"t = \\frac{15.0 \\pm \\sqrt{225 - 156.8}}{9.80} = \\frac{15.0 \\pm 8.26}{9.80} = 0.688\\ \\mathrm{s},\\ 2.37\\ \\mathrm{s}", kind:"answer"},
-            {label:"Reusable method", text:"v = 0 at the top → symmetry for the round trip → quadratic for a crossing height → interpret BOTH roots", kind:"answer"}
+            {"label": "Discriminant", "tex": "b^2 - 4ac = (15.0)^2 - 4(4.90)(8.00) = 225 - 156.8 = 68.2"},
+            {"tex": "\\sqrt{68.2} = 8.26"},
+            {"tex": "t = \\frac{15.0 \\pm 8.26}{2(4.90)} = \\frac{15.0 \\pm 8.26}{9.80}"},
+            {"label": "Going up, then coming down", "tex": "t = 0.688\\ \\mathrm{s}\\ \\ \\text{and}\\ \\ 2.37\\ \\mathrm{s}", "kind": "answer"},
+            {"label": "Reusable method", "text": "v = 0 at the top → symmetry for the round trip → quadratic for a crossing height → interpret BOTH roots", "kind": "answer"}
           ],
           action(c){
        plotCurve(c, t=>[2+ t*2.45, 15*t-4.9*t*t], 0, 3.06, {color:DIMC, w:2, dash:'5,4', N:70});
@@ -1857,7 +1918,10 @@ diff:"Challenging",
           pose:"write",
           say:"Equal positions: thirty t equals one point five t squared. One solution is t equals zero — they were together at the passing; algebra never forgets. The interesting root: t equals twenty seconds, at which point x is thirty times twenty — six hundred metres down the road.",
           board:[
-            {tex:"30.0\\,t = 1.50\\,t^2 \\;\\Rightarrow\\; t = 20.0\\ \\mathrm{s}, \\qquad x = 600\\ \\mathrm{m}", kind:"answer"}
+            {"label": "Same place", "tex": "x_c = x_p \\;\\Rightarrow\\; 30.0\\,t = 1.50\\,t^2"},
+            {"label": "Factor", "tex": "t\\,(1.50\\,t - 30.0) = 0"},
+            {"label": "Nontrivial root", "tex": "t = \\frac{30.0}{1.50} = 20.0\\ \\mathrm{s}", "kind": "answer"},
+            {"label": "Where", "tex": "x = 30.0(20.0) = 600\\ \\mathrm{m}", "kind": "answer"}
           ],
           action(c){
        plotCurve(c, t=>[t*30, 30*t*0.2], 0, 20, {color:BLUE, w:2.5, N:40});
@@ -1872,7 +1936,8 @@ diff:"Challenging",
           pose:"point",
           say:"How fast is the cruiser moving as it draws level? v equals a t: three times twenty — sixty metres per second. Twice the car's speed, which sounds dramatic until you see it had to be.",
           board:[
-            {tex:"v = at = (3.00)(20.0) = 60.0\\ \\mathrm{m/s}", kind:"answer"}
+            {"tex": "v = v_0 + at = 0 + (3.00)(20.0)"},
+            {"tex": "v = 60.0\\ \\mathrm{m/s}", "kind": "answer"}
           ]
         },
         { map:4, title:"Why exactly double?",
@@ -1917,7 +1982,10 @@ diff:"Challenging",
           pose:"write",
           say:"Displacement is the area under the velocity graph — here, a trapezoid: parallel sides two and eleven — the velocity at t six — and width six. Area: half the sum of the sides times the width. Half of thirteen times six: thirty nine metres.",
           board:[
-            {tex:"\\Delta x = \\tfrac12\\,(v_0 + v_6)\\,t = \\tfrac12(2.00 + 11.0)(6.00) = 39.0\\ \\mathrm{m}", kind:"answer"}
+            {"label": "Final velocity", "tex": "v_6 = 2.00 + 1.50(6.00) = 2.00 + 9.00 = 11.0\\ \\mathrm{m/s}"},
+            {"label": "Trapezoid area", "tex": "\\Delta x = \\tfrac12\\,(v_0 + v_6)\\,t"},
+            {"tex": "= \\tfrac12(2.00 + 11.0)(6.00) = \\tfrac12(13.0)(6.00)"},
+            {"tex": "\\Delta x = 39.0\\ \\mathrm{m}", "kind": "answer"}
           ],
           action(c){
        shadePoly(c, [[0,0],[0,2],[6,11],[6,0]], {color:'rgba(232,172,86,.28)'});
@@ -1948,8 +2016,9 @@ diff:"Challenging",
           pose:"excited",
           say:"Average velocity: thirty nine metres in six seconds — six point five metres per second. And notice where that number sits: exactly midway between two and eleven, the value of v at t equals three, the middle instant. For LINEAR velocity the average is the midpoint — a symmetry gift, valid only while the graph stays straight.",
           board:[
-            {tex:"v_{\\rm avg} = \\frac{39.0}{6.00} = 6.50\\ \\mathrm{m/s} = v(3.00\\ \\mathrm{s})", kind:"answer"},
-            {label:"Reusable method", text:"v–t line: intercept = v₀, slope = a → area = displacement (rectangle + triangle) → average = midpoint for linear v", kind:"answer"}
+            {"tex": "v_{\\rm avg} = \\frac{\\Delta x}{\\Delta t} = \\frac{39.0\\ \\mathrm{m}}{6.00\\ \\mathrm{s}} = 6.50\\ \\mathrm{m/s}", "kind": "answer"},
+            {"label": "Midpoint check", "tex": "v(3.00) = 2.00 + 1.50(3.00) = 6.50\\ \\mathrm{m/s}\\;\\checkmark"},
+            {"label": "Reusable method", "text": "v–t line: intercept = v₀, slope = a → area = displacement (rectangle + triangle) → average = midpoint for linear v", "kind": "answer"}
           ],
           action(c){
        plotCurve(c, t=>2+1.5*t, 0, 6, {color:GOLD, w:3});
@@ -1988,7 +2057,9 @@ diff:"Challenging",
           pose:"write",
           say:"During the reaction: no acceleration, plain multiplication. Twenty five times point seven five — eighteen point eight metres. Nearly nineteen metres of road consumed before the brake pedal so much as hears about the problem.",
           board:[
-            {label:"Reaction distance", tex:"x_1 = v\\,t_r = (25.0)(0.750) = 18.8\\ \\mathrm{m}", kind:"answer"}
+            {"label": "Constant speed", "tex": "x_1 = v\\,t_r"},
+            {"tex": "= (25.0\\ \\mathrm{m/s})(0.750\\ \\mathrm{s})"},
+            {"tex": "x_1 = 18.75 \\approx 18.8\\ \\mathrm{m}", "kind": "answer"}
           ],
           action(c){
        boxAt(c, 2,1, 9,5, {fill:'#2E6DA4', stroke:'#1D4568'});
@@ -2001,7 +2072,9 @@ diff:"Challenging",
           pose:"write",
           say:"Braking, with time uninvited: v squared over twice the deceleration. Six hundred twenty five over sixteen — thirty nine point one metres. Add the join and the sum tells the story of the whole emergency.",
           board:[
-            {label:"Braking distance", tex:"x_2 = \\frac{v^2}{2|a|} = \\frac{(25.0)^2}{2(8.00)} = 39.1\\ \\mathrm{m}", kind:"answer"}
+            {"label": "Timeless equation, v = 0", "tex": "0 = v^2 - 2|a|\\,x_2 \\;\\Rightarrow\\; x_2 = \\frac{v^2}{2|a|}"},
+            {"tex": "x_2 = \\frac{(25.0)^2}{2(8.00)} = \\frac{625}{16.0}"},
+            {"tex": "x_2 = 39.1\\ \\mathrm{m}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 18.8,10, 57.9,10, {color:RED, w:3, label:'39.1 m braking', fs:12, at:'mid'});
@@ -2051,7 +2124,8 @@ diff:"Challenging",
           pose:"write",
           say:"The stone: sixty minus four point nine t squared. The ball: twenty t minus four point nine t squared. Identical gravity terms — poised to annihilate each other the moment we compare the two.",
           board:[
-            {tex:"y_s = 60.0 - 4.90\\,t^2, \\qquad y_b = 20.0\\,t - 4.90\\,t^2", kind:"key"}
+            {"label": "Stone (y₀ = 60.0, v₀ = 0)", "tex": "y_s = 60.0 + 0\\cdot t - \\tfrac12(9.80)t^2 = 60.0 - 4.90\\,t^2"},
+            {"label": "Ball (y₀ = 0, v₀ = 20.0)", "tex": "y_b = 0 + 20.0\\,t - \\tfrac12(9.80)t^2 = 20.0\\,t - 4.90\\,t^2", "kind": "key"}
           ]
         },
         { map:2, title:"Set equal: gravity resigns",
@@ -2060,7 +2134,9 @@ diff:"Challenging",
           pose:"write",
           say:"Equate them and the quadratic terms vanish: sixty equals twenty t — t equals three seconds, no quadratic formula required. In the stone's falling frame, the ball closes at a steady twenty metres per second on a sixty metre gap. Sixty over twenty: three. Gravity, being common to both, resigned from the problem.",
           board:[
-            {tex:"60.0 - 4.90t^2 = 20.0t - 4.90t^2 \\;\\Rightarrow\\; t = \\frac{60.0}{20.0} = 3.00\\ \\mathrm{s}", kind:"answer", move:"cancel −4.9t²"}
+            {"label": "Meet: y_s = y_b", "tex": "60.0 - 4.90t^2 = 20.0t - 4.90t^2"},
+            {"label": "Add 4.90t² to both sides", "tex": "60.0 = 20.0\\,t"},
+            {"tex": "t = \\frac{60.0}{20.0} = 3.00\\ \\mathrm{s}", "kind": "answer"}
           ],
           action(c){
        const s=circleAt(c, 0,60, 0.8, {stroke:RED, w:3});
@@ -2076,9 +2152,10 @@ diff:"Challenging",
           pose:"excited",
           say:"Insert three seconds anywhere: the stone reads sixty minus forty four point one — fifteen point nine metres, and the ball agrees. One subtlety with a moral: the ball's velocity at that instant is twenty minus twenty nine point four — minus nine point four. It peaked at about two seconds and was already FALLING when the stone arrived. The meeting happens on the way down; check the state, not just the place.",
           board:[
-            {tex:"y = 60.0 - 4.90(9.00) = 15.9\\ \\mathrm{m}", kind:"answer"},
-            {label:"State check", tex:"v_b(3.00) = 20.0 - 29.4 = -9.4\\ \\mathrm{m/s}\\ \\text{(falling)}", kind:"warn"},
-            {label:"Reusable method", text:"one frame, one clock → write both y(t) → equate (watch common terms cancel) → verify the meeting point in both equations", kind:"answer"}
+            {"tex": "y = 60.0 - 4.90(3.00)^2 = 60.0 - 4.90(9.00) = 60.0 - 44.1"},
+            {"tex": "y = 15.9\\ \\mathrm{m}", "kind": "answer"},
+            {"label": "Same from the ball", "tex": "y_b = 20.0(3.00) - 44.1 = 60.0 - 44.1 = 15.9\\ \\mathrm{m}\\;\\checkmark"},
+            {"label": "State check", "tex": "v_b(3.00) = 20.0 - 9.80(3.00) = 20.0 - 29.4 = -9.4\\ \\mathrm{m/s}\\ \\text{(falling)}", "kind": "warn"}
           ],
           action(c){
        circleAt(c, 3,15.9, 1.0, {stroke:GOLD, w:3});
@@ -2105,7 +2182,9 @@ diff:"Challenging",
           pose:"talk",
           say:"A cubic position function — and a trap. The displacement is easy: endpoints. The DISTANCE, though, needs to know every reversal, and reversals hide where velocity changes sign. Differentiate: v equals three t squared minus twelve t plus nine, which factors beautifully into three times t minus one times t minus three.",
           board:[
-            {label:"Velocity", tex:"v(t) = \\frac{dx}{dt} = 3t^2 - 12t + 9 = 3(t-1)(t-3)", kind:"key"}
+            {"label": "Velocity", "tex": "v(t) = \\frac{dx}{dt} = 3t^2 - 12t + 9"},
+            {"label": "Factor", "tex": "= 3(t^2 - 4t + 3) = 3(t-1)(t-3)", "kind": "key"},
+            {"label": "Reversals", "tex": "v = 0\\ \\text{at}\\ t = 1\\ \\mathrm{s},\\ 3\\ \\mathrm{s}"}
           ],
           action(c){
        plotCurve(c, t=>t*t*t-6*t*t+9*t, 0, 4, {color:GOLD, w:3, N:80});
@@ -2117,7 +2196,10 @@ diff:"Challenging",
           pose:"write",
           say:"Velocity vanishes at t equals one and t equals three, and is negative between them: forward, backward, forward again. Tabulate the milestones: x of nought is nought; x of one is four; x of three is back to nought; x of four is four again. The particle paces its room.",
           board:[
-            {tex:"x(0)=0, \\quad x(1)=4.00, \\quad x(3)=0, \\quad x(4)=4.00\\ \\mathrm{m}", kind:"key"}
+            {"tex": "x(0) = 0"},
+            {"tex": "x(1) = 1 - 6 + 9 = 4.00\\ \\mathrm{m}"},
+            {"tex": "x(3) = 27 - 54 + 27 = 0"},
+            {"tex": "x(4) = 64 - 96 + 36 = 4.00\\ \\mathrm{m}", "kind": "key"}
           ],
           action(c){
        plotCurve(c, t=>t*t*t-6*t*t+9*t, 0, 4, {color:GOLD, w:3, N:80});
@@ -2142,8 +2224,10 @@ diff:"Challenging",
           pose:"excited",
           say:"Distance adds every leg without signs: out four metres, back four, out four again — twelve metres of actual travel to achieve four metres of net progress. Integrating v directly would have collapsed to the displacement; integrating the SPEED — the absolute value — is what odometers do. Know when v changes sign, or the distance will lie to you.",
           board:[
-            {tex:"d = |4-0| + |0-4| + |4-0| = 12.0\\ \\mathrm{m}", kind:"answer"},
-            {label:"Reusable method", text:"v = dx/dt → roots of v mark reversals → tabulate x at the turning points → distance = Σ|legs|, displacement = endpoints", kind:"answer"}
+            {"label": "Leg 0 → 1 s", "tex": "|x(1) - x(0)| = |4 - 0| = 4\\ \\mathrm{m}"},
+            {"label": "Leg 1 → 3 s", "tex": "|x(3) - x(1)| = |0 - 4| = 4\\ \\mathrm{m}"},
+            {"label": "Leg 3 → 4 s", "tex": "|x(4) - x(3)| = |4 - 0| = 4\\ \\mathrm{m}"},
+            {"tex": "d = 4 + 4 + 4 = 12.0\\ \\mathrm{m}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 0.15,5.0, 1,5.0, {color:GREEN, w:2.5, label:'+4', fs:11, at:'mid'});
@@ -2179,7 +2263,9 @@ diff:"Challenging",
           pose:"write",
           say:"Separate: all the v's to one side, all the t's to the other. d v over v equals minus k d t. Integrate both sides — the left gives a logarithm, the right a straight line. The natural log of v over v nought equals minus k t.",
           board:[
-            {tex:"\\int_{v_0}^{v}\\frac{dv'}{v'} = -k\\int_0^t dt' \\;\\Rightarrow\\; \\ln\\frac{v}{v_0} = -kt", kind:"key"}
+            {"label": "Separate", "tex": "\\frac{dv}{v} = -k\\,dt"},
+            {"label": "Integrate", "tex": "\\int_{v_0}^{v}\\frac{dv'}{v'} = -k\\int_0^t dt'"},
+            {"tex": "\\ln v - \\ln v_0 = -kt \\;\\Rightarrow\\; \\ln\\frac{v}{v_0} = -kt", "kind": "key"}
           ]
         },
         { map:2, title:"Exponential decay of speed",
@@ -2188,7 +2274,8 @@ diff:"Challenging",
           pose:"write",
           say:"Exponentiate: v equals eight e to the minus half t. The boat loses the same FRACTION of its speed every two seconds — the time constant one over k. Exponential decay: nature's favourite way of giving up gradually.",
           board:[
-            {label:"Velocity", tex:"v(t) = v_0e^{-kt} = 8.00\\,e^{-0.500\\,t}\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "Exponentiate", "tex": "\\frac{v}{v_0} = e^{-kt}"},
+            {"label": "Velocity", "tex": "v(t) = v_0e^{-kt} = 8.00\\,e^{-0.500\\,t}\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){
        plotCurve(c, t=>8*Math.exp(-0.5*t), 0, 10, {color:GOLD, w:3, N:70});
@@ -2202,7 +2289,9 @@ diff:"Challenging",
           pose:"write",
           say:"Position is the integral of velocity: x equals v nought over k times one minus e to the minus k t — sixteen times one minus e to the minus half t. The boat forever approaches, never quite reaches, a final resting distance.",
           board:[
-            {label:"Position", tex:"x(t) = \\frac{v_0}{k}\\left(1 - e^{-kt}\\right) = 16.0\\,(1 - e^{-0.500t})\\ \\mathrm{m}", kind:"answer"}
+            {"label": "Integrate v", "tex": "x(t) = \\int_0^t v_0e^{-kt'}\\,dt' = v_0\\Big[-\\frac{e^{-kt'}}{k}\\Big]_0^t"},
+            {"tex": "= \\frac{v_0}{k}\\left(1 - e^{-kt}\\right)"},
+            {"label": "v₀/k = 8.00/0.500 = 16.0 m", "tex": "x(t) = 16.0\\,(1 - e^{-0.500t})\\ \\mathrm{m}", "kind": "answer"}
           ]
         },
         { map:4, title:"The coasting limit", solo:true,
@@ -2211,8 +2300,9 @@ diff:"Challenging",
           pose:"excited",
           say:"Let t run to infinity: the exponential dies and x approaches v nought over k — sixteen metres, full stop. A boat that technically never stops nevertheless cannot pass sixteen metres. Infinite patience, finite distance: the signature of exponential decay, and a first taste of how calculus handles motion the toolkit cannot touch.",
           board:[
-            {label:"The limit", tex:"x_{\\max} = \\frac{v_0}{k} = \\frac{8.00}{0.500} = 16.0\\ \\mathrm{m}", kind:"answer"},
-            {label:"Reusable method", text:"a not constant → separate variables → integrate for v(t), again for x(t) → interrogate the t → ∞ limit", kind:"answer"}
+            {"label": "t → ∞: e^{−kt} → 0", "tex": "x_{\\max} = \\frac{v_0}{k}(1 - 0)"},
+            {"tex": "x_{\\max} = \\frac{8.00}{0.500} = 16.0\\ \\mathrm{m}", "kind": "answer"},
+            {"label": "Reusable method", "text": "a not constant → separate variables → integrate for v(t), again for x(t) → interrogate the t → ∞ limit", "kind": "answer"}
           ],
           action(c){
        axes2D(c.svg, c.M, {x0:-0.6,x1:10.5,y0:-1,y1:9}, {xlab:'t (s)', ylab:'x/2 (m)'});
@@ -2550,7 +2640,7 @@ diff:"Challenging",
       const rows = [...stack.children];
       const spills = () => stack.scrollHeight > stack.clientHeight + 1 || rows.some(r => r.scrollWidth > stack.clientWidth + 1);
       const run = () => { let sc = 1.5; stack.style.setProperty('--boardScale', sc);
-        while(sc > 1.0 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
+        while(sc > 0.8 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
       /* pass 1: formulas unbroken; if that forces a small font, pass 2 lets long formulas wrap at operators */
       stack.classList.remove('wrap-ok');
       const tight = run();

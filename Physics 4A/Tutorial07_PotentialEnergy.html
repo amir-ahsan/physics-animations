@@ -190,9 +190,9 @@
     .equation-stack.wrap-ok .katex .base{white-space:normal;width:auto}
     .equation-line.show{opacity:1;transform:none}
     .equation-line small{
-      display:block;margin-bottom:1px;
+      display:inline-block;margin:0 .8em 0 0;vertical-align:middle;max-width:10.5em;line-height:1.15;
       color:#91aa9b;font-family:Inter,ui-sans-serif,system-ui,sans-serif;
-      font-size:.56em;font-weight:850;letter-spacing:.13em;text-transform:uppercase;
+      font-size:.6em;font-weight:850;letter-spacing:.04em;text-transform:none;
     }
     .equation-line.key{border-color:var(--amber);background:linear-gradient(90deg,rgba(232,172,86,.13),transparent 85%);color:#fff8df}
     .equation-line.answer{border:1px solid rgba(142,210,155,.55);border-radius:5px;background:rgba(142,210,155,.1);color:#dcffe4}
@@ -1058,9 +1058,12 @@
           pose:"write", solo:true,
           say:"Now compute U for our two conservative forces, using the work integrals we already derived. Gravity near the Earth: the work from y one to y two is minus m g times y two minus y one. Setting that equal to minus delta U gives delta U equals m g delta y, so U equals m g y, plus a constant we are free to choose. Only differences matter, so put the zero wherever is convenient. The spring: the work by the spring is minus one half k times x two squared minus x one squared, so U equals one half k x squared, with the natural choice of zero at the relaxed length. Notice the spring's U is always positive: stretched or compressed, the spring is storing energy.",
           board:[
-            {label:"Gravity", tex:"W_{\\rm grav} = -mg(y_2 - y_1) \\Rightarrow U_{\\rm grav} = mgy + C", kind:"key"},
-            {label:"Spring", tex:"W_{\\rm spr} = -\\tfrac12k(x_2^2 - x_1^2) \\Rightarrow U_{\\rm el} = \\tfrac12 kx^2", kind:"key"},
-            {label:"Freedom", text:"Only ΔU is physical: choose the zero of U for convenience.", kind:"note"}
+            {"label": "Gravity's work", "tex": "W_{\\rm grav} = \\int_{y_1}^{y_2}(-mg)\\,dy = -mg(y_2 - y_1)"},
+            {"label": "Match W = −ΔU", "tex": "-(U_2 - U_1) = -(mgy_2 - mgy_1)"},
+            {"tex": "U_{\\rm grav} = mgy + C", "kind": "key"},
+            {"label": "Spring's work", "tex": "W_{\\rm spr} = \\int_{x_1}^{x_2}(-kx)\\,dx = -\\left(\\tfrac12kx_2^2 - \\tfrac12kx_1^2\\right)"},
+            {"label": "Match W = −ΔU", "tex": "U_{\\rm el} = \\tfrac12 kx^2 \\quad (U = 0 \\text{ at } x = 0)", "kind": "key"},
+            {"label": "Freedom", "text": "Only ΔU is physical: choose the zero of U for convenience.", "kind": "note"}
           ],
           action(c){
        dAxes(c, 'x', 'U');
@@ -1077,9 +1080,10 @@
           pose:"point", solo:true,
           say:"We built U from the force; we can also go back. Move a tiny distance d x. The work done by the force is F x d x, and by definition it is also minus d U. Equate the two and divide: F x equals minus d U d x. The force is minus the slope of the potential energy graph. That gives a vivid picture: the force always points downhill on the U curve, toward lower potential energy. Check it on the spring: minus the derivative of one half k x squared is minus k x, Hooke's law. On gravity: minus d by d y of m g y is minus m g, pointing down. At the bottom of a valley in U the slope is zero, there is no force, and the equilibrium is stable.",
           board:[
-            {label:"Tiny step", tex:"F_x\\,dx = -\\,dU"},
-            {tex:"F_x = -\\frac{dU}{dx}", kind:"key"},
-            {label:"Check", tex:"-\\frac{d}{dx}\\left(\\tfrac12kx^2\\right) = -kx\\;\\checkmark,\\qquad -\\frac{d}{dy}(mgy) = -mg\\;\\checkmark"}
+            {"label": "Definition, tiny step", "tex": "dW = F_x\\,dx = -\\,dU"},
+            {"label": "Divide by dx", "tex": "F_x = -\\frac{dU}{dx}", "kind": "key"},
+            {"label": "Spring check", "tex": "-\\frac{d}{dx}\\left(\\tfrac12kx^2\\right) = -kx\\;\\checkmark"},
+            {"label": "Gravity check", "tex": "-\\frac{d}{dy}(mgy) = -mg\\;\\checkmark"}
           ],
           action(c){
        dAxes(c, 'x', 'U');
@@ -1098,9 +1102,11 @@
           pose:"write", solo:true,
           say:"Start from the work-energy theorem: the total work equals delta K. Split the total into the work done by conservative forces and everything else, like friction or a push from your hand. Replace the conservative work with minus delta U. Rearranging, delta K plus delta U equals W other. That is the general energy equation. If no other forces do work, the right side is zero and K plus U never changes: mechanical energy is conserved. And if kinetic friction acts, W other is minus f k times the path length; the missing mechanical energy has become thermal energy in the surfaces. Nothing new has been assumed; this is the work-energy theorem, rewritten with better bookkeeping.",
           board:[
-            {label:"Work–energy theorem", tex:"W_{\\rm cons} + W_{\\rm other} = \\Delta K"},
-            {label:"Substitute W_cons = −ΔU", tex:"\\Delta K + \\Delta U = W_{\\rm other}", kind:"key"},
-            {label:"No other work", tex:"K_1 + U_1 = K_2 + U_2", kind:"answer"}
+            {"label": "Work–energy theorem", "tex": "W_{\\rm tot} = W_{\\rm cons} + W_{\\rm other} = \\Delta K"},
+            {"label": "Substitute W_cons = −ΔU", "tex": "-\\Delta U + W_{\\rm other} = \\Delta K"},
+            {"tex": "\\Delta K + \\Delta U = W_{\\rm other}", "kind": "key"},
+            {"label": "Expand", "tex": "(K_2 - K_1) + (U_2 - U_1) = W_{\\rm other}"},
+            {"label": "No other work", "tex": "K_1 + U_1 = K_2 + U_2", "kind": "answer"}
           ],
           action(c){
        dFlow(c, ['W_tot = ΔK','split: W_cons + W_other','W_cons = −ΔU','ΔK + ΔU = W_other','W_other = 0 ⇒ K + U = const']);
@@ -1112,9 +1118,11 @@
           pose:"write", solo:true,
           say:"A cart released from rest at height h runs down a frictionless track into a vertical loop of radius R. How high must it start? At the top of the loop, both gravity and the normal force point down, toward the centre, so m g plus N equals m v squared over R. To stay on the track, N must be zero or positive, so v top squared must be at least g R. Now energy conservation from the release point to the top, at height two R: m g h equals m g times two R plus one half m v top squared. Insert the minimum, v top squared equals g R: g h equals two g R plus one half g R. So h must be at least five halves of R. Starting at exactly 2R, which feels natural, is not enough.",
           board:[
-            {label:"Top of loop", tex:"mg + N = \\frac{mv_{\\rm top}^2}{R},\\quad N \\ge 0 \\Rightarrow v_{\\rm top}^2 \\ge gR"},
-            {label:"Energy, release → top", tex:"mgh = mg(2R) + \\tfrac12 m v_{\\rm top}^2"},
-            {tex:"h_{\\min} = 2R + \\tfrac12R = \\tfrac52 R", kind:"key"}
+            {"label": "Top of loop, toward centre", "tex": "mg + N = \\frac{mv_{\\rm top}^2}{R}"},
+            {"label": "Contact needs N ≥ 0", "tex": "\\frac{mv_{\\rm top}^2}{R} \\ge mg \\Rightarrow v_{\\rm top}^2 \\ge gR"},
+            {"label": "Energy, release → top", "tex": "mgh = mg(2R) + \\tfrac12 m v_{\\rm top}^2"},
+            {"label": "Use minimum v² = gR", "tex": "mgh_{\\min} = 2mgR + \\tfrac12 mgR"},
+            {"label": "Cancel mg", "tex": "h_{\\min} = 2R + \\tfrac12R = \\tfrac52 R", "kind": "key"}
           ],
           action(c){
        plotCurve(c, t => [0.5 + 4.5*t, 6.8 - 6.6*Math.sin(Math.PI*t/2)], 0, 1, {color:DIMC, w:2.5});
@@ -1195,7 +1203,9 @@ diff:"Basic",
           pose:"write",
           say:"We solve: v equals root of 2 g h. The mass cancels — a bowling ball and a marble hit together, as Galileo allegedly demonstrated and gift shops have commemorated ever since. The cancellation of mass is the whole splendour of energy methods: the equation quietly announces that free fall is a property of the FIELD, and every object is merely along for the ride.",
           board:[
-            {label:"The speed", tex:"v = \\sqrt{2gh} = \\sqrt{2(9.80)(10.0)} = 14.0\\ \\mathrm{m/s}", kind:"answer", move:"cancel m"}
+            {"label": "Cancel m", "tex": "gh = \\tfrac12 v^2"},
+            {"tex": "v = \\sqrt{2gh} = \\sqrt{2(9.80)(10.0)} = \\sqrt{196}"},
+            {"tex": "v = 14.0\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){ arrow(c, 1.0,1.9, 1.0,0.4, {color:GREEN, w:3, label:'v = 14.0 m/s', fs:13, at:'mid', side:1}); }
         },
@@ -1254,8 +1264,11 @@ diff:"Intermediate",
           pose:"write",
           say:"Solve for h: k x squared over 2 m g — 450 times 0.0225, over 9.8 — 1.03 metres. The spring's 5.06 joules, deposited in full with gravity. Not a joule lost in transit; frictionless problems have excellent couriers. Follow the joule on its journey: from your hand, into coiled steel, through a flash of speed, and finally into altitude — four addresses in half a second, the total never once miscounted.",
           board:[
-            {label:"The height", tex:"h = \\frac{kx^2}{2mg} = \\frac{(450)(0.0225)}{2(0.500)(9.80)} = \\frac{10.125}{9.80} = 1.03\\ \\mathrm{m}", kind:"answer"},
-            {label:"The deposit, in joules", tex:"U_{\\rm el} = \\tfrac12(450)(0.150)^2 = 5.06\\ \\mathrm{J}"}
+            {"label": "Solve", "tex": "h = \\frac{kx^2}{2mg}"},
+            {"label": "Numerator", "tex": "kx^2 = (450)(0.150)^2 = (450)(0.0225) = 10.125\\ \\mathrm{J}"},
+            {"label": "Denominator", "tex": "2mg = 2(0.500)(9.80) = 9.80\\ \\mathrm{N}"},
+            {"tex": "h = \\frac{10.125}{9.80} = 1.03\\ \\mathrm{m}", "kind": "answer"},
+            {"label": "The deposit", "tex": "U_{\\rm el} = \\tfrac12(450)(0.150)^2 = 5.06\\ \\mathrm{J}"}
           ],
           action(c){ textAt(c, -1.1,1.38, '1.03 m', {fs:13, color:GREEN, italic:true}); }
         },
@@ -1323,7 +1336,8 @@ diff:"Intermediate",
           pose:"write",
           say:"We solve: v equals root of 2 times 925 over 25 — root 74 — 8.60 metres per second. From a five-metre hill, that is respectable speed — about the pace of a decent sprinter, achieved by simply agreeing to descend.",
           board:[
-            {label:"The speed", tex:"v = \\sqrt{\\frac{2K_2}{m}} = \\sqrt{\\frac{2(925)}{25.0}} = \\sqrt{74.0} = 8.60\\ \\mathrm{m/s}", kind:"answer"}
+            {"tex": "v^2 = \\frac{2K_2}{m} = \\frac{2(925)}{25.0} = 74.0\\ \\mathrm{m^2/s^2}"},
+            {"tex": "v = \\sqrt{74.0} = 8.60\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){ arrow(c, 9.3,0.8, 10.7,0.8, {color:GREEN, w:3, label:'v = 8.60 m/s', fs:12}); }
         },
@@ -1386,7 +1400,9 @@ diff:"Challenging",
           pose:"write",
           say:"Let us take part a. Differentiate and flip the sign: F equals 3 x squared minus 6 x. Where the landscape climbs, the force points back down; the minus sign is the particle's homing instinct. The particle, wherever it stands, consults only the slope beneath its feet — steepness sets the force's size, downhill sets its direction. Local information, global consequences.",
           board:[
-            {label:"The force", tex:"F_x = -(6.00\\,x - 3.00\\,x^2) = 3.00\\,x^2 - 6.00\\,x", kind:"answer", move:"−d/dx"}
+            {"label": "Differentiate", "tex": "\\frac{dU}{dx} = \\frac{d}{dx}(3.00x^2) - \\frac{d}{dx}(1.00x^3) = 6.00x - 3.00x^2"},
+            {"label": "Flip the sign", "tex": "F_x = -\\frac{dU}{dx} = -(6.00\\,x - 3.00\\,x^2)"},
+            {"tex": "F_x = 3.00\\,x^2 - 6.00\\,x", "kind": "answer"}
           ],
           action(c){
        arrow(c, 1.05,2.75, 0.5,2.75, {color:GREEN, w:2.5, label:'F', fs:12, side:-1});
@@ -1399,7 +1415,9 @@ diff:"Challenging",
           pose:"write",
           say:"On we go to part b. Equilibrium wherever the force vanishes — the flat spots. Factor: 3 x times x minus 2. Two candidates: x equals 0, the valley floor, and x equals 2, the summit. Both are genuine equilibria — the force vanishes at each — but as with people, the interesting question is not where they stand but how they respond to being pushed.",
           board:[
-            {label:"Candidates", tex:"F_x = 3.00\\,x(x - 2.00) = 0 \\;\\Rightarrow\\; x = 0 \\;\\text{and}\\; x = 2.00\\ \\mathrm{m}", kind:"key"}
+            {"label": "Set F = 0", "tex": "3.00\\,x^2 - 6.00\\,x = 0"},
+            {"label": "Factor", "tex": "3.00\\,x\\,(x - 2.00) = 0"},
+            {"tex": "x = 0 \\;\\text{and}\\; x = 2.00\\ \\mathrm{m}", "kind": "key"}
           ],
           action(c){
        markPoint(c, 0, 0, 'x = 0', {color:GREEN, dy:22, dx:16});
@@ -1412,7 +1430,9 @@ diff:"Challenging",
           pose:"write",
           say:"Stability is the second derivative's verdict: U-double-prime is 6 minus 6 x. At the origin: plus 6 — a minimum, STABLE; nudge the particle and the walls escort it home. At x equals 2: minus 6 — a maximum, UNSTABLE; breathe on it and it departs, one direction or the other, without a note.",
           board:[
-            {label:"The verdicts", tex:"U^{\\prime\\prime}(x) = 6.00 - 6.00x: \\quad U^{\\prime\\prime}(0) = +6 \\Rightarrow \\textbf{stable}; \\quad U^{\\prime\\prime}(2) = -6 \\Rightarrow \\textbf{unstable}", kind:"answer"}
+            {"label": "Curvature", "tex": "U''(x) = \\frac{d}{dx}(6.00x - 3.00x^2) = 6.00 - 6.00x"},
+            {"label": "x = 0", "tex": "U''(0) = +6.00 > 0 \\Rightarrow \\text{valley: stable}", "kind": "answer"},
+            {"label": "x = 2.00 m", "tex": "U''(2.00) = 6.00 - 12.0 = -6.00 < 0 \\Rightarrow \\text{crest: unstable}", "kind": "answer"}
           ]
         },
         { map:5, title:"Check by marble",
@@ -1475,7 +1495,9 @@ diff:"Challenging",
           pose:"write",
           say:"Set n to zero: v-top equals root g R — root of 9.8 times 2 — 4.43 metres per second. Slower than this at the summit, and cart and track file for separation midway up. The condition is wonderfully austere: at minimum speed the track contributes NOTHING, and gravity alone plays centripetal. Any slower, and the cart requires a force the track is incapable of providing — tracks push, they do not pull.",
           board:[
-            {label:"Minimum speed", tex:"mg = \\frac{mv_{\\rm top}^2}{R} \\Rightarrow v_{\\rm top} = \\sqrt{gR} = \\sqrt{(9.80)(2.00)} = 4.43\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "n = 0", "tex": "mg = \\frac{mv_{\\rm top}^2}{R}"},
+            {"label": "Cancel m", "tex": "v_{\\rm top}^2 = gR"},
+            {"tex": "v_{\\rm top} = \\sqrt{(9.80)(2.00)} = \\sqrt{19.6} = 4.43\\ \\mathrm{m/s}", "kind": "answer"}
           ]
         },
         { map:3, title:"Part (b): energy takes over",
@@ -1484,10 +1506,10 @@ diff:"Challenging",
           pose:"write",
           say:"Part b — now energy takes over. From rest at height h to the loop's top at height 2R with speed root g R: m g h equals half m g R plus 2 m g R. Every m and g cancels, leaving the splendidly clean h equals five halves R — 5 metres. Five halves R — no mass, no friction coefficients, no opinions — just pure geometry dictating the entrance fee to a loop. Roller-coaster designers carry this fraction the way priests carry scripture.",
           board:[
-            {label:"The snapshots", tex:"\\text{point 1: release (rest, height } h); \\quad \\text{point 2: top of loop (speed } v_{\\rm top},\\ \\text{height } 2R)"},
-            {label:"The balance", tex:"K_1 + U_1 = K_2 + U_2:\\quad 0 + mgh = \\tfrac12mv_{\\rm top}^2 + mg(2R)", kind:"key"},
-            {tex:"mgh = \\tfrac12mv_{\\rm top}^2 + mg(2R) = \\tfrac12mgR + 2mgR"},
-            {label:"Minimum release height", tex:"h = \\tfrac52R = 5.00\\ \\mathrm{m}", kind:"answer", move:"cancel m"}
+            {"label": "The balance", "tex": "0 + mgh = \\tfrac12mv_{\\rm top}^2 + mg(2R)", "kind": "key"},
+            {"label": "Insert v² = gR", "tex": "mgh = \\tfrac12mgR + 2mgR"},
+            {"label": "Cancel mg", "tex": "h = \\tfrac12R + 2R = \\tfrac52R"},
+            {"tex": "h = \\tfrac52(2.00) = 5.00\\ \\mathrm{m}", "kind": "answer"}
           ],
           action(c){
        const b = el('circle',{cx:c.M.X(-7),cy:c.M.Y(5.15),r:8,fill:RED,stroke:'#7A2015','stroke-width':1.5},c.svg);
@@ -1555,8 +1577,9 @@ diff:"Challenging",
           pose:"write",
           say:"Zero at the floor: initially, three times nine point eight times point eight — twenty three and a half joules. Finally, at two point eight metres — eighty two point three. The difference: fifty eight point eight joules.",
           board:[
-            {tex:"U_i = (3.00)(9.80)(0.800) = 23.5\\ \\mathrm{J}; \\quad U_f = (3.00)(9.80)(2.80) = 82.3\\ \\mathrm{J}"},
-            {tex:"\\Delta U = 82.3 - 23.5 = 58.8\\ \\mathrm{J}", kind:"answer"}
+            {"tex": "U_i = mgy_i = (3.00)(9.80)(0.800) = 23.5\\ \\mathrm{J}"},
+            {"tex": "U_f = mgy_f = (3.00)(9.80)(2.80) = 82.3\\ \\mathrm{J}"},
+            {"tex": "\\Delta U = 82.3 - 23.5 = 58.8\\ \\mathrm{J}", "kind": "answer"}
           ]
         },
         { map:2, title:"Zero at the desk",
@@ -1565,7 +1588,9 @@ diff:"Challenging",
           pose:"write",
           say:"Now put the zero at the desk: the book starts AT zero, and rises two metres to the shelf — fifty eight point eight joules, full stop. Same change, half the arithmetic. A well-chosen zero is the difference between bookkeeping and busywork.",
           board:[
-            {tex:"U_i = 0; \\quad U_f = (3.00)(9.80)(2.00) = 58.8\\ \\mathrm{J}; \\quad \\Delta U = 58.8\\ \\mathrm{J}", kind:"answer"}
+            {"label": "Desk at y = 0", "tex": "U_i = 0"},
+            {"label": "Shelf at y = 2.00 m", "tex": "U_f = (3.00)(9.80)(2.80 - 0.800) = (3.00)(9.80)(2.00) = 58.8\\ \\mathrm{J}"},
+            {"tex": "\\Delta U = 58.8 - 0 = 58.8\\ \\mathrm{J}", "kind": "answer"}
           ],
           action(c){
        const b=boxAt(c, 2.5,0.82, 1.2,0.5, {fill:'rgba(138,68,68,.6)', stroke:'#5a2424'});
@@ -1615,7 +1640,9 @@ diff:"Challenging",
           pose:"write",
           say:"All energy needs is the vertical drop. The bob hangs L cosine forty below the pivot at release, and a full L below at the bottom: h equals L times one minus cosine forty — thirty five point one centimetres. That little geometric phrase, L one minus cosine theta, is worth memorising; every pendulum problem begins with it.",
           board:[
-            {tex:"h = L(1 - \\cos40.0^{\\circ}) = 1.50(1 - 0.766) = 0.351\\ \\mathrm{m}", kind:"key"}
+            {"label": "Height below pivot", "tex": "y = L\\cos\\theta"},
+            {"label": "Drop", "tex": "h = L - L\\cos40.0^{\\circ} = L(1 - \\cos40.0^{\\circ})"},
+            {"tex": "h = 1.50\\,(1 - 0.766) = 1.50\\,(0.234) = 0.351\\ \\mathrm{m}", "kind": "key"}
           ],
           action(c){
        dashLine(c, 3.93,3.1, 3.93,2.4, {});
@@ -1630,7 +1657,9 @@ diff:"Challenging",
           pose:"write",
           say:"Conservation: m g h becomes one half m v squared. The mass cancels — pendulums are egalitarian — and the CURVE of the path never appears: v equals root two g h, two point six two metres per second. The bob might as well have fallen straight down thirty five centimetres, so far as its speed is concerned.",
           board:[
-            {tex:"mgh = \\tfrac12mv^2 \\;\\Rightarrow\\; v = \\sqrt{2(9.80)(0.351)} = 2.62\\ \\mathrm{m/s}", kind:"answer", move:"cancel m"}
+            {"label": "Energy", "tex": "mgh = \\tfrac12mv^2"},
+            {"label": "Cancel m", "tex": "v = \\sqrt{2gh} = \\sqrt{2(9.80)(0.351)} = \\sqrt{6.88}"},
+            {"tex": "v = 2.62\\ \\mathrm{m/s}", "kind": "answer"}
           ]
         },
         { map:3, title:"What Newton would have charged",
@@ -1664,7 +1693,8 @@ diff:"Challenging",
           pose:"talk",
           say:"Half k x squared: half of five hundred times four hundredths — ten joules, wound into the coils and held there by your hand. The spring is a loaded bank account with a hair trigger.",
           board:[
-            {label:"Stored", tex:"U_s = \\tfrac12kx^2 = \\tfrac12(500)(0.200)^2 = 10.0\\ \\mathrm{J}", kind:"key"}
+            {"tex": "U_s = \\tfrac12kx^2 = \\tfrac12(500)(0.200)^2 = (250)(0.0400)"},
+            {"tex": "U_s = 10.0\\ \\mathrm{J}", "kind": "key"}
           ]
         },
         { map:1, title:"Release: a clean conversion",
@@ -1673,7 +1703,8 @@ diff:"Challenging",
           pose:"write",
           say:"Release. No friction to skim, no height to bank — every joule of spring energy has exactly one destination: kinetic. Half k x squared equals half m v squared, a complete and unembezzled transfer.",
           board:[
-            {tex:"\\tfrac12kx^2 = \\tfrac12mv^2", kind:"key"}
+            {"label": "Frictionless, level", "tex": "\\tfrac12kx^2 = \\tfrac12mv^2", "kind": "key"},
+            {"tex": "v^2 = \\frac{k}{m}x^2"}
           ],
           action(c){
        const b=boxAt(c, 4.4,0.05, 2.2,1.9, {fill:'rgba(46,109,164,.55)', stroke:'#1D4568'});
@@ -1687,7 +1718,9 @@ diff:"Challenging",
           pose:"write",
           say:"Solve: v equals x root k over m — point two times the root of a thousand — six point three two metres per second. Note the tidy structure: the compression sets the scale, and root k over m converts metres of squeeze into metres per second of launch.",
           board:[
-            {tex:"v = x\\sqrt{\\frac{k}{m}} = 0.200\\sqrt{\\frac{500}{0.500}} = 6.32\\ \\mathrm{m/s}", kind:"answer"}
+            {"tex": "v = x\\sqrt{\\frac{k}{m}} = 0.200\\sqrt{\\frac{500}{0.500}} = 0.200\\sqrt{1000}"},
+            {"tex": "v = 0.200\\,(31.6) = 6.32\\ \\mathrm{m/s}", "kind": "answer"},
+            {"label": "Check via K", "tex": "\\tfrac12(0.500)(6.32)^2 = 10.0\\ \\mathrm{J}\\;\\checkmark"}
           ]
         },
         { map:3, title:"Double the squeeze",
@@ -1730,7 +1763,9 @@ diff:"Challenging",
           pose:"write",
           say:"At the bottom the entire account is kinetic: v equals root two g h — root of two times nine point eight times thirty — twenty four point two metres per second. Eighty seven kilometres per hour, and again the mass cancelled: loaded or empty, the car arrives at the same speed.",
           board:[
-            {tex:"v = \\sqrt{2(9.80)(30.0)} = 24.2\\ \\mathrm{m/s}", kind:"answer", move:"cancel m"}
+            {"label": "Energy", "tex": "mg(30.0) = \\tfrac12mv^2"},
+            {"label": "Cancel m", "tex": "v = \\sqrt{2(9.80)(30.0)} = \\sqrt{588}"},
+            {"tex": "v = 24.2\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){
        circleAt(c, 11,1.6, 1.1, {stroke:GOLD, w:3});
@@ -1743,7 +1778,9 @@ diff:"Challenging",
           pose:"write",
           say:"Atop the twenty metre hill, ten metres of the original altitude remain converted: v equals root two g times ten — fourteen metres per second. The car did not care that it went DOWN thirty and UP twenty; energy reads only the net ten.",
           board:[
-            {tex:"\\tfrac12mv^2 = mg(30.0-20.0) \\;\\Rightarrow\\; v = \\sqrt{2(9.80)(10.0)} = 14.0\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "Energy", "tex": "mg(30.0) = mg(20.0) + \\tfrac12mv^2"},
+            {"tex": "\\tfrac12mv^2 = mg(30.0 - 20.0) = mg(10.0)"},
+            {"tex": "v = \\sqrt{2(9.80)(10.0)} = \\sqrt{196} = 14.0\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){
        circleAt(c, 18,21.5, 1.1, {stroke:GOLD, w:3});
@@ -1789,7 +1826,8 @@ diff:"Challenging",
           pose:"write",
           say:"The deposit: sixty kilograms lowered twenty five metres — fourteen thousand seven hundred joules released by gravity. That is what the skier's speed SHOULD be built from.",
           board:[
-            {tex:"mgh = (60.0)(9.80)(25.0) = 1.47\\times10^{4}\\ \\mathrm{J}", kind:"key"}
+            {"tex": "U_1 = mgh = (60.0)(9.80)(25.0)"},
+            {"tex": "U_1 = 1.47\\times10^{4}\\ \\mathrm{J},\\quad K_1 = 0", "kind": "key"}
           ]
         },
         { map:2, title:"The actual arrival",
@@ -1798,7 +1836,8 @@ diff:"Challenging",
           pose:"write",
           say:"The arrival: half of sixty times eighteen squared — nine thousand seven hundred twenty joules of actual kinetic energy at the bottom. The books do not balance, and the difference has a culprit.",
           board:[
-            {tex:"K_2 = \\tfrac12(60.0)(18.0)^2 = 9720\\ \\mathrm{J}", kind:"key"}
+            {"tex": "K_2 = \\tfrac12mv^2 = \\tfrac12(60.0)(18.0)^2 = (30.0)(324)"},
+            {"tex": "K_2 = 9720\\ \\mathrm{J},\\quad U_2 = 0", "kind": "key"}
           ]
         },
         { map:3, title:"Read off the loss",
@@ -1807,7 +1846,9 @@ diff:"Challenging",
           pose:"write",
           say:"Subtract: nine seven two zero minus fourteen seven hundred — minus four thousand nine hundred eighty joules. Friction and the wind pocketed four point nine eight kilojoules — a full third of the estate — now dispersed as slightly warmer snow and stirred air, unrecoverable by any legal process.",
           board:[
-            {tex:"W_{\\rm other} = 9720 - 14700 = -4980\\ \\mathrm{J} \\quad (34\\%\\ \\text{of the initial energy})", kind:"answer"}
+            {"label": "Ledger", "tex": "0 + 14\\,700 + W_{\\rm other} = 9720 + 0"},
+            {"tex": "W_{\\rm other} = 9720 - 14\\,700 = -4980\\ \\mathrm{J}", "kind": "answer"},
+            {"label": "Fraction", "tex": "\\frac{4980}{14\\,700} = 0.34 = 34\\%", "kind": "answer"}
           ]
         },
         { map:4, title:"What we never needed",
@@ -1863,7 +1904,10 @@ diff:"Challenging",
           pose:"write",
           say:"Energy: m g times h plus x, all captured by the spring as one half k x squared. Insert numbers and tidy: nine hundred eighty x squared minus nineteen point six x minus nine point eight equals zero. A quadratic — because the spring's storage is quadratic while gravity's spending is linear.",
           board:[
-            {tex:"mg(h+x) = \\tfrac12kx^2 \\;\\Rightarrow\\; 980x^2 - 19.6x - 9.80 = 0", kind:"key"}
+            {"label": "Energy (K = 0 at both ends)", "tex": "mg(h + x) = \\tfrac12kx^2", "kind": "key"},
+            {"label": "Numbers", "tex": "(2.00)(9.80)(0.500 + x) = \\tfrac12(1960)x^2"},
+            {"tex": "9.80 + 19.6x = 980x^2"},
+            {"label": "Standard form", "tex": "980x^2 - 19.6x - 9.80 = 0"}
           ]
         },
         { map:3, title:"Take the physical root",
@@ -1872,7 +1916,10 @@ diff:"Challenging",
           pose:"write",
           say:"The quadratic formula yields two candidates; compression must be positive, so we take the plus branch: eleven point zero centimetres. The negative root describes a mathematical spring that pulls — interesting to algebra, unemployed by this problem.",
           board:[
-            {tex:"x = \\frac{19.6 + \\sqrt{19.6^2 + 4(980)(9.80)}}{2(980)} = 0.110\\ \\mathrm{m}", kind:"answer"}
+            {"label": "Quadratic formula", "tex": "x = \\frac{19.6 \\pm \\sqrt{(19.6)^2 + 4(980)(9.80)}}{2(980)}"},
+            {"label": "Discriminant", "tex": "384 + 38\\,416 = 38\\,800,\\quad \\sqrt{38\\,800} = 197.0"},
+            {"label": "Positive root", "tex": "x = \\frac{19.6 + 197.0}{1960} = \\frac{216.6}{1960}"},
+            {"tex": "x = 0.110\\ \\mathrm{m}", "kind": "answer"}
           ],
           action(c){
        const b=boxAt(c, 3,6.0, 2.0,1.4, {fill:'rgba(138,68,68,.6)', stroke:'#5a2424'});
@@ -1909,7 +1956,8 @@ diff:"Challenging",
           pose:"talk",
           say:"A potential energy curve is a landscape, and force is the urge to roll downhill: F equals MINUS the slope of U. Differentiate: minus six x plus six x squared — six x times x minus one. Wherever the landscape climbs, the force points back down; the minus sign is gravity's metaphor made algebra.",
           board:[
-            {label:"The rule", tex:"F_x = -\\frac{dU}{dx} = -6x + 6x^2 = 6x(x-1)", kind:"key"}
+            {"label": "Differentiate", "tex": "\\frac{dU}{dx} = 6x - 6x^2"},
+            {"tex": "F_x = -\\frac{dU}{dx} = -6x + 6x^2 = 6x(x - 1)", "kind": "key"}
           ]
         },
         { map:1, title:"Find the flat spots",
@@ -1918,7 +1966,8 @@ diff:"Challenging",
           pose:"write",
           say:"Equilibrium is where the force vanishes — the flat spots of the landscape: x equals zero and x equals one. The curve shows them plainly: a valley floor at the origin, a hilltop at one.",
           board:[
-            {tex:"F = 0: \\quad x = 0\\ \\text{and}\\ x = 1\\ \\mathrm{m}", kind:"answer"}
+            {"label": "F = 0", "tex": "6x(x - 1) = 0"},
+            {"tex": "x = 0\\ \\text{and}\\ x = 1\\ \\mathrm{m}", "kind": "answer"}
           ],
           action(c){
        circleAt(c, 0,0, 0.05, {stroke:GREEN, w:3});
@@ -1931,7 +1980,9 @@ diff:"Challenging",
           pose:"write",
           say:"Stability is curvature. The second derivative, six minus twelve x: positive six at the origin — a true valley; displace the particle and the force ushers it home. Minus six at x equals one — a summit; the slightest tremor and the force ESCORTS it away. Valleys forgive; summits hold grudges.",
           board:[
-            {tex:"U'' = 6 - 12x: \\quad U''(0) = +6\\ \\text{(stable)}, \\quad U''(1) = -6\\ \\text{(unstable)}", kind:"answer"}
+            {"tex": "U'' = \\frac{d}{dx}(6x - 6x^2) = 6 - 12x"},
+            {"tex": "U''(0) = +6 > 0\\ \\text{(stable)}", "kind": "answer"},
+            {"tex": "U''(1) = 6 - 12 = -6 < 0\\ \\text{(unstable)}", "kind": "answer"}
           ],
           action(c){
        arrow(c, -0.35,0.5, -0.12,0.12, {color:GREEN, w:2.5});
@@ -1946,8 +1997,8 @@ diff:"Challenging",
           pose:"excited",
           say:"The valley's depth: U at the summit minus U at the floor — one joule exactly. A particle at the origin with LESS than a joule of kinetic energy is a prisoner, shuttling between the two turning points where U meets its energy line. Grant it a full joule and it crests the barrier at x equals one, beyond which the landscape plunges forever. Every barrier in chemistry, every escape velocity, every trapped electron — this picture, with different labels.",
           board:[
-            {label:"The well", tex:"\\text{depth} = U(1) - U(0) = 1.00\\ \\mathrm{J}: \\ K<1\\ \\text{trapped}, \\ K\\ge1\\ \\text{escapes}", kind:"key"},
-            {label:"Reusable method", text:"F = −U′ → roots of F are equilibria → U″ sign classifies → energy line vs barrier heights reads the fate", kind:"answer"}
+            {"label": "Values", "tex": "U(0) = 0,\\quad U(1) = 3(1)^2 - 2(1)^3 = 1.00\\ \\mathrm{J}"},
+            {"tex": "\\text{depth} = U(1) - U(0) = 1.00\\ \\mathrm{J}", "kind": "key"}
           ]
         },
       ]
@@ -1979,7 +2030,9 @@ diff:"Challenging",
           pose:"write",
           say:"At angle theta from the vertical, the block sits R cosine theta above the centre — it has descended R times one minus cosine theta. Energy converts that directly: v squared equals two g R one minus cosine theta. Faster and faster, as the fall deepens.",
           board:[
-            {tex:"v^2 = 2gR(1 - \\cos\\theta)", kind:"key"}
+            {"label": "Drop from the top", "tex": "\\Delta h = R - R\\cos\\theta = R(1 - \\cos\\theta)"},
+            {"label": "Energy", "tex": "\\tfrac12mv^2 = mgR(1 - \\cos\\theta)"},
+            {"tex": "v^2 = 2gR(1 - \\cos\\theta)", "kind": "key"}
           ],
           action(c){
        circleAt(c, 1.2,2.078, 0.16, {stroke:GOLD, w:3});
@@ -1994,7 +2047,8 @@ diff:"Challenging",
           pose:"write",
           say:"Along the radius, pointing inward: gravity's share m g cosine theta, minus the surface's outward push n, must equal the centripetal demand m v squared over R. As v grows and cosine theta shrinks, poor n is squeezed from both sides.",
           board:[
-            {tex:"mg\\cos\\theta - n = \\frac{mv^2}{R}", kind:"key"}
+            {"label": "Toward centre", "tex": "mg\\cos\\theta - n = \\frac{mv^2}{R}", "kind": "key"},
+            {"tex": "n = mg\\cos\\theta - \\frac{mv^2}{R}"}
           ]
         },
         { map:3, title:"n = 0: the departure",
@@ -2003,8 +2057,10 @@ diff:"Challenging",
           pose:"write",
           say:"Set n to zero and marry the two ideas: g cosine theta equals two g one minus cosine theta. Three cosine theta equals two: cosine theta is two thirds, theta is forty eight point two degrees. The speed there: root of g R times two thirds — three point six one metres per second. From that instant the dome is scenery and the block is a projectile.",
           board:[
-            {tex:"g\\cos\\theta = 2g(1-\\cos\\theta) \\;\\Rightarrow\\; \\cos\\theta = \\tfrac23, \\ \\theta = 48.2^{\\circ}", kind:"answer"},
-            {tex:"v = \\sqrt{gR\\cos\\theta} = \\sqrt{(9.80)(2.00)(2/3)} = 3.61\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "Departure: n = 0", "tex": "g\\cos\\theta = \\frac{v^2}{R} = 2g(1 - \\cos\\theta)"},
+            {"tex": "\\cos\\theta = 2 - 2\\cos\\theta \\Rightarrow 3\\cos\\theta = 2"},
+            {"tex": "\\cos\\theta = \\tfrac23,\\quad \\theta = 48.2^{\\circ}", "kind": "answer"},
+            {"tex": "v = \\sqrt{gR\\cos\\theta} = \\sqrt{(9.80)(2.00)(0.667)} = \\sqrt{13.1} = 3.61\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){
        circleAt(c, 1.79,1.6, 0.16, {stroke:RED, w:3});
@@ -2052,7 +2108,11 @@ diff:"Challenging",
           pose:"write",
           say:"Bridge to bottom, rest to rest: gravity's full donation m g times L plus x is banked entirely in the cord, one half k x squared. The quadratic: fifty x squared minus six eighty six x minus thirteen thousand seven twenty. Positive root: twenty four point eight metres of stretch — a total plunge of forty four point eight metres.",
           board:[
-            {tex:"mg(L+x) = \\tfrac12kx^2 \\;\\Rightarrow\\; x = 24.8\\ \\mathrm{m}; \\quad \\text{fall} = 44.8\\ \\mathrm{m}", kind:"answer"}
+            {"label": "Rest to rest", "tex": "mg(L + x) = \\tfrac12kx^2"},
+            {"label": "Numbers", "tex": "686(20.0 + x) = 50.0x^2"},
+            {"label": "Standard form", "tex": "50.0x^2 - 686x - 13\\,720 = 0"},
+            {"tex": "x = \\frac{686 + \\sqrt{686^2 + 4(50.0)(13\\,720)}}{100} = \\frac{686 + 1798}{100}"},
+            {"tex": "x = 24.8\\ \\mathrm{m},\\quad \\text{fall} = 20.0 + 24.8 = 44.8\\ \\mathrm{m}", "kind": "answer"}
           ],
           action(c){
        circleAt(c, 2,-44.8, 1.2, {stroke:GOLD, w:3});
@@ -2066,7 +2126,8 @@ diff:"Challenging",
           pose:"point",
           say:"The jumper accelerates as long as gravity outpulls the cord — so the speed peaks where the two forces momentarily balance: k x equals m g, at six point eight six metres of stretch. Beyond that the cord wins and every metre costs speed. Maximum speed lives at the equilibrium point; maximum stretch, much further down, where all that speed has been spent.",
           board:[
-            {tex:"kx_1 = mg \\;\\Rightarrow\\; x_1 = \\frac{686}{100} = 6.86\\ \\mathrm{m}", kind:"key"}
+            {"label": "Speed peaks where a = 0", "tex": "kx_1 = mg"},
+            {"tex": "x_1 = \\frac{mg}{k} = \\frac{(70.0)(9.80)}{100} = \\frac{686}{100} = 6.86\\ \\mathrm{m}", "kind": "key"}
           ]
         },
         { map:3, title:"Evaluate v_max",
@@ -2075,8 +2136,11 @@ diff:"Challenging",
           pose:"write",
           say:"Energy to that point: gravity has released m g times twenty six point eight six metres; the cord has impounded half k x one squared. Balance: sixteen thousand eighty joules of kinetic energy — twenty one point four metres per second. Note free fall alone through that height would have given twenty three: the cord had already begun its rescue before the fastest moment.",
           board:[
-            {tex:"\\tfrac12mv^2 = mg(L+x_1) - \\tfrac12kx_1^2 = 18430 - 2353 = 16080\\ \\mathrm{J}", kind:"key"},
-            {tex:"v_{\\max} = \\sqrt{\\frac{2(16080)}{70.0}} = 21.4\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "Energy at x₁", "tex": "\\tfrac12mv^2 = mg(L + x_1) - \\tfrac12kx_1^2"},
+            {"label": "Gravity's term", "tex": "mg(L + x_1) = 686(26.86) = 18\\,430\\ \\mathrm{J}"},
+            {"label": "Cord's term", "tex": "\\tfrac12kx_1^2 = \\tfrac12(100)(6.86)^2 = 2353\\ \\mathrm{J}"},
+            {"tex": "\\tfrac12mv^2 = 18\\,430 - 2353 = 16\\,080\\ \\mathrm{J}"},
+            {"tex": "v_{\\max} = \\sqrt{\\frac{2(16\\,080)}{70.0}} = \\sqrt{459} = 21.4\\ \\mathrm{m/s}", "kind": "answer"}
           ]
         },
         { map:4, title:"v = 0 versus a = 0",
@@ -2118,8 +2182,10 @@ diff:"Challenging",
           pose:"write",
           say:"Equilibrium: differentiate and demand zero. Two a over x cubed equals b over x squared — x nought equals two a over b: half a metre. The floor's depth: four minus eight — minus four joules, and since the far countryside sits at zero, the well is four joules deep. The curvature there is positive: a stable home.",
           board:[
-            {tex:"F = \\frac{2a}{x^3} - \\frac{b}{x^2} = 0 \\;\\Rightarrow\\; x_0 = \\frac{2a}{b} = 0.500\\ \\mathrm{m}", kind:"answer"},
-            {tex:"U_{\\min} = 4.00 - 8.00 = -4.00\\ \\mathrm{J}\\ \\text{(well depth 4.00 J)}", kind:"answer"}
+            {"tex": "F = -\\frac{dU}{dx} = -\\left(-\\frac{2a}{x^3} + \\frac{b}{x^2}\\right) = \\frac{2a}{x^3} - \\frac{b}{x^2}"},
+            {"label": "F = 0, multiply by x³", "tex": "2a - bx = 0"},
+            {"tex": "x_0 = \\frac{2a}{b} = \\frac{2(1.00)}{4.00} = 0.500\\ \\mathrm{m}", "kind": "answer"},
+            {"tex": "U_{\\min} = \\frac{1.00}{(0.500)^2} - \\frac{4.00}{0.500} = 4.00 - 8.00 = -4.00\\ \\mathrm{J}", "kind": "answer"}
           ],
           action(c){
        circleAt(c, 0.5,-4, 0.07, {stroke:GOLD, w:3});
@@ -2131,7 +2197,10 @@ diff:"Challenging",
           pose:"write",
           say:"With total energy minus one joule, the particle turns wherever U climbs to meet that line: one over x squared minus four over x equals minus one — clear the fractions — x squared minus four x plus one equals zero. Roots: two plus or minus root three — zero point two seven and three point seven three metres. Between them it shuttles; beyond them, its energy cannot pay U's toll.",
           board:[
-            {tex:"U = E: \\ x^2 - 4x + 1 = 0 \\;\\Rightarrow\\; x = 2\\pm\\sqrt3 = 0.268,\\ 3.73\\ \\mathrm{m}", kind:"answer"}
+            {"label": "U = E", "tex": "\\frac{1}{x^2} - \\frac{4}{x} = -1"},
+            {"label": "Multiply by x²", "tex": "1 - 4x = -x^2 \\Rightarrow x^2 - 4x + 1 = 0"},
+            {"tex": "x = \\frac{4 \\pm \\sqrt{16 - 4}}{2} = 2 \\pm \\sqrt3"},
+            {"tex": "x = 0.268\\ \\mathrm{m}\\ \\text{and}\\ 3.73\\ \\mathrm{m}", "kind": "answer"}
           ],
           action(c){
        dashLine(c, 0.2,-1, 4.2,-1, {});
@@ -2479,7 +2548,7 @@ diff:"Challenging",
       const rows = [...stack.children];
       const spills = () => stack.scrollHeight > stack.clientHeight + 1 || rows.some(r => r.scrollWidth > stack.clientWidth + 1);
       const run = () => { let sc = 1.5; stack.style.setProperty('--boardScale', sc);
-        while(sc > 1.0 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
+        while(sc > 0.8 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
       /* pass 1: formulas unbroken; if that forces a small font, pass 2 lets long formulas wrap at operators */
       stack.classList.remove('wrap-ok');
       const tight = run();

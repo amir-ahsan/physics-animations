@@ -190,9 +190,9 @@
     .equation-stack.wrap-ok .katex .base{white-space:normal;width:auto}
     .equation-line.show{opacity:1;transform:none}
     .equation-line small{
-      display:block;margin-bottom:1px;
+      display:inline-block;margin:0 .8em 0 0;vertical-align:middle;max-width:10.5em;line-height:1.15;
       color:#91aa9b;font-family:Inter,ui-sans-serif,system-ui,sans-serif;
-      font-size:.56em;font-weight:850;letter-spacing:.13em;text-transform:uppercase;
+      font-size:.6em;font-weight:850;letter-spacing:.04em;text-transform:none;
     }
     .equation-line.key{border-color:var(--amber);background:linear-gradient(90deg,rgba(232,172,86,.13),transparent 85%);color:#fff8df}
     .equation-line.answer{border:1px solid rgba(142,210,155,.55);border-radius:5px;background:rgba(142,210,155,.1);color:#dcffe4}
@@ -1037,9 +1037,11 @@
           pose:"write", solo:true,
           say:"A mass on a spring, on a frictionless surface. Hooke's law gives the force minus k x, a restoring force proportional to the displacement. Newton's second law says m times the acceleration equals that force. Write the acceleration as the second derivative of x: m d squared x d t squared equals minus k x. Divide by m. The second derivative of x is minus k over m times x itself. Give the positive constant k over m a name: omega squared. So d squared x d t squared equals minus omega squared x. Any system whose acceleration is proportional to minus its displacement obeys this same equation, and so oscillates in exactly the same way.",
           board:[
-            {label:"Newton + Hooke", tex:"m\\frac{d^2x}{dt^2} = -kx"},
-            {tex:"\\frac{d^2x}{dt^2} = -\\omega^2 x,\\qquad \\omega^2 \\equiv \\frac{k}{m}", kind:"key"},
-            {label:"Universal", text:"Acceleration ∝ −displacement ⇒ SHM, whatever the system.", kind:"note"}
+            {"label": "Hooke", "tex": "F_x = -kx"},
+            {"label": "Newton", "tex": "m\\frac{d^2x}{dt^2} = -kx"},
+            {"label": "Divide by m", "tex": "\\frac{d^2x}{dt^2} = -\\frac{k}{m}x"},
+            {"label": "Name the constant", "tex": "\\frac{d^2x}{dt^2} = -\\omega^2 x,\\qquad \\omega^2 \\equiv \\frac{k}{m}", "kind": "key"},
+            {"label": "Universal", "text": "Acceleration ∝ −displacement ⇒ SHM, whatever the system.", "kind": "note"}
           ],
           action(c){
        dLine(c, [[0.4,0.6],[0.4,4.0]], {color:DIMC, w:4});
@@ -1059,9 +1061,11 @@
           pose:"write", solo:true,
           say:"Guess a solution: x equals A cos of omega t plus phi. Differentiate once: the velocity is minus A omega sin of omega t plus phi. Differentiate again: the acceleration is minus A omega squared cos of omega t plus phi, which is minus omega squared times x. The equation is satisfied for any amplitude A and any phase phi, the two constants set by how the motion starts. The motion repeats when omega t advances by two pi, so the period is two pi over omega, which is two pi times the square root of m over k. A stiffer spring is faster; a heavier mass is slower. And remarkably, the period does not depend on the amplitude at all.",
           board:[
-            {label:"Trial solution", tex:"x = A\\cos(\\omega t + \\phi)"},
-            {label:"Differentiate twice", tex:"\\dot x = -A\\omega\\sin(\\omega t + \\phi),\\quad \\ddot x = -\\omega^2 A\\cos(\\omega t + \\phi) = -\\omega^2 x\\;\\checkmark"},
-            {tex:"\\omega = \\sqrt{\\frac{k}{m}},\\qquad T = 2\\pi\\sqrt{\\frac{m}{k}}", kind:"key"}
+            {"label": "Trial solution", "tex": "x = A\\cos(\\omega t + \\phi)"},
+            {"label": "First derivative", "tex": "\\dot x = -A\\omega\\sin(\\omega t + \\phi)"},
+            {"label": "Second derivative", "tex": "\\ddot x = -A\\omega^2\\cos(\\omega t + \\phi) = -\\omega^2 x\\;\\checkmark"},
+            {"label": "Match ω² = k/m", "tex": "\\omega = \\sqrt{\\frac{k}{m}}", "kind": "key"},
+            {"label": "One cycle: ωT = 2π", "tex": "T = \\frac{2\\pi}{\\omega} = 2\\pi\\sqrt{\\frac{m}{k}}", "kind": "key"}
           ],
           action(c){
        el('line',{x1:c.M.X(-0.5),y1:c.M.Y(3.3),x2:c.M.X(10.6),y2:c.M.Y(3.3),stroke:DIMC,'stroke-width':2},c.svg);
@@ -1080,9 +1084,11 @@
           pose:"write", solo:true,
           say:"Now compute the total mechanical energy for the solution. The kinetic energy is one half m A squared omega squared sin squared. Since m omega squared is k, that is one half k A squared sin squared. The potential energy is one half k x squared, one half k A squared cos squared. Add them: sin squared plus cos squared is one, so the total is one half k A squared, constant in time, as energy conservation demands. Turn that around to find the speed at any position: one half m v squared plus one half k x squared equals one half k A squared. Solve: v equals plus or minus omega times the square root of A squared minus x squared. Fastest at the centre, momentarily still at the ends.",
           board:[
-            {label:"Add K and U", tex:"\\tfrac12 kA^2\\sin^2(\\omega t + \\phi) + \\tfrac12 kA^2\\cos^2(\\omega t + \\phi)"},
-            {tex:"E = \\tfrac12 kA^2", kind:"key"},
-            {label:"Speed at position x", tex:"v = \\pm\\,\\omega\\sqrt{A^2 - x^2},\\qquad v_{\\max} = \\omega A", kind:"answer"}
+            {"label": "Kinetic, using mω² = k", "tex": "K = \\tfrac12 m\\dot x^2 = \\tfrac12 mA^2\\omega^2\\sin^2(\\omega t + \\phi) = \\tfrac12 kA^2\\sin^2(\\omega t + \\phi)"},
+            {"label": "Potential", "tex": "U = \\tfrac12 kx^2 = \\tfrac12 kA^2\\cos^2(\\omega t + \\phi)"},
+            {"label": "Add; sin² + cos² = 1", "tex": "E = K + U = \\tfrac12 kA^2", "kind": "key"},
+            {"label": "At position x", "tex": "\\tfrac12mv^2 = \\tfrac12k(A^2 - x^2) \\Rightarrow v^2 = \\frac{k}{m}(A^2 - x^2)"},
+            {"tex": "v = \\pm\\,\\omega\\sqrt{A^2 - x^2},\\qquad v_{\\max} = \\omega A", "kind": "answer"}
           ],
           action(c){
        dAxes(c, 'x', 'energy');
@@ -1101,9 +1107,11 @@
           pose:"write", solo:true,
           say:"A simple pendulum: a point mass m on a light string of length L. Measure the position along the arc, s equals L theta. The tension is along the string and does no tangential work; the tangential component of gravity is minus m g sin theta, always pulling back toward the bottom. Newton along the arc: m L theta double-dot equals minus m g sin theta. That is not quite simple harmonic, because of the sine. But for small angles, in radians, sin theta is approximately theta, within one percent up to about fourteen degrees. Then theta double-dot equals minus g over L times theta: SHM with omega equals the square root of g over L. The period, two pi root L over g, is independent of the mass.",
           board:[
-            {label:"Along the arc", tex:"mL\\ddot\\theta = -mg\\sin\\theta"},
-            {label:"Small angles", tex:"\\sin\\theta \\approx \\theta \\;\\Rightarrow\\; \\ddot\\theta = -\\frac{g}{L}\\theta"},
-            {tex:"\\omega = \\sqrt{\\frac{g}{L}},\\qquad T = 2\\pi\\sqrt{\\frac{L}{g}}", kind:"key"}
+            {"label": "Arc length", "tex": "s = L\\theta \\Rightarrow a_{\\rm tan} = L\\ddot\\theta"},
+            {"label": "Tangential force", "tex": "F_{\\rm tan} = -mg\\sin\\theta"},
+            {"label": "Newton along the arc", "tex": "mL\\ddot\\theta = -mg\\sin\\theta"},
+            {"label": "Small angles, sin θ ≈ θ", "tex": "\\ddot\\theta = -\\frac{g}{L}\\theta"},
+            {"label": "Compare ẍ = −ω²x", "tex": "\\omega = \\sqrt{\\frac{g}{L}},\\qquad T = 2\\pi\\sqrt{\\frac{L}{g}}", "kind": "key"}
           ],
           action(c){
        dLine(c, [[2.5,7.0],[7.5,7.0]], {color:DIMC, w:3});
@@ -1123,9 +1131,11 @@
           pose:"write", solo:true,
           say:"Real pendulums are extended bodies: a swinging leg, a ruler on a nail. Let a rigid body of mass m pivot about an axis a distance d from its centre of mass, with moment of inertia I about that pivot. Gravity acts at the centre of mass, so its torque about the pivot is minus m g d sin theta. The rotational second law: I theta double-dot equals minus m g d sin theta. For small angles, sin theta approaches theta, so this is SHM with omega squared equals m g d over I. For a point mass, I is m d squared, and omega squared becomes g over d, the simple pendulum. For a uniform rod pivoted at its end, I is one third m L squared and d is L over two: omega is the square root of three g over two L.",
           board:[
-            {label:"Rotational second law", tex:"I\\ddot\\theta = -mgd\\sin\\theta \\approx -mgd\\,\\theta"},
-            {tex:"\\omega = \\sqrt{\\frac{mgd}{I}},\\qquad T = 2\\pi\\sqrt{\\frac{I}{mgd}}", kind:"key"},
-            {label:"Rod from one end", tex:"I = \\tfrac13 mL^2,\\ d = \\tfrac L2 \\Rightarrow \\omega = \\sqrt{\\frac{3g}{2L}}", kind:"answer"}
+            {"label": "Torque of gravity about pivot", "tex": "\\tau = -mgd\\sin\\theta"},
+            {"label": "Rotational second law", "tex": "I\\ddot\\theta = -mgd\\sin\\theta \\approx -mgd\\,\\theta"},
+            {"tex": "\\ddot\\theta = -\\frac{mgd}{I}\\theta"},
+            {"tex": "\\omega = \\sqrt{\\frac{mgd}{I}},\\qquad T = 2\\pi\\sqrt{\\frac{I}{mgd}}", "kind": "key"},
+            {"label": "Rod from one end", "tex": "I = \\tfrac13 mL^2,\\ d = \\tfrac L2 \\Rightarrow \\omega = \\sqrt{\\frac{mgL/2}{mL^2/3}} = \\sqrt{\\frac{3g}{2L}}", "kind": "answer"}
           ],
           action(c){
        const th = 0.35, cx = 5, cy = 6.6;
@@ -1145,9 +1155,11 @@
           pose:"write", solo:true,
           say:"Real oscillators lose energy. Add a drag force proportional to velocity, minus b v. Newton gives m x double-dot plus b x dot plus k x equals zero. Try a decaying cosine: A e to the minus gamma t, times cos omega prime t. Differentiating twice and substituting, the sine terms vanish only if gamma equals b over two m, and the cosine terms vanish only if omega prime squared equals k over m minus b squared over four m squared. So the amplitude decays exponentially, and the oscillation is slightly slower than undamped. If b grows until omega prime reaches zero, at b equals two root k m, the system no longer oscillates at all; it returns to zero as fast as possible. Car shock absorbers are tuned near this critical damping.",
           board:[
-            {label:"Equation", tex:"m\\ddot x + b\\dot x + kx = 0"},
-            {tex:"x = Ae^{-(b/2m)t}\\cos(\\omega' t + \\phi),\\qquad \\omega' = \\sqrt{\\frac{k}{m} - \\frac{b^2}{4m^2}}", kind:"key"},
-            {label:"Critical damping", tex:"\\omega' = 0 \\;\\Rightarrow\\; b = 2\\sqrt{km}", kind:"answer"}
+            {"label": "Forces: spring + drag", "tex": "m\\ddot x = -kx - b\\dot x"},
+            {"label": "Equation", "tex": "m\\ddot x + b\\dot x + kx = 0"},
+            {"label": "Try a decaying cosine", "tex": "x = Ae^{-(b/2m)t}\\cos(\\omega' t + \\phi)"},
+            {"label": "Substituting fixes ω′", "tex": "\\omega'^2 = \\frac{k}{m} - \\frac{b^2}{4m^2}", "kind": "key"},
+            {"label": "Critical damping", "tex": "\\omega' = 0 \\;\\Rightarrow\\; b = 2\\sqrt{km}", "kind": "answer"}
           ],
           action(c){
        el('line',{x1:c.M.X(-0.5),y1:c.M.Y(3.3),x2:c.M.X(10.6),y2:c.M.Y(3.3),stroke:DIMC,'stroke-width':2},c.svg);
@@ -1201,7 +1213,10 @@ diff:"Basic",
           pose:"point",
           say:"Invert the formula: L equals g times T over 2 pi, squared. Now we put in the numbers: 9.8 times a third-of-a-second squared — 0.993 metres. Watch it keep time. Nearly one metre exactly for a two-second round trip — this tidy coincidence is why the metre and the pendulum flirted for a century before the metre married the speed of light instead.",
           board:[
-            {label:"The length", tex:"L = g\\left(\\frac{T}{2\\pi}\\right)^2 = 9.80\\,(0.3183)^2 = 9.80\\,(0.1013) = 0.993\\ \\mathrm{m}", kind:"answer"}
+            {"label": "Square both sides", "tex": "T^2 = 4\\pi^2\\frac{L}{g}"},
+            {"label": "Solve", "tex": "L = g\\left(\\frac{T}{2\\pi}\\right)^2 = 9.80\\left(\\frac{2.00}{6.283}\\right)^2"},
+            {"tex": "L = 9.80\\,(0.3183)^2 = 9.80\\,(0.1013)"},
+            {"tex": "L = 0.993\\ \\mathrm{m}", "kind": "answer"}
           ],
           action(c){
        pendulum(c, 0,1.6, 2.6, u=>0.42*Math.cos(u*4*Math.PI), 4200);
@@ -1330,8 +1345,11 @@ diff:"Intermediate",
           pose:"write",
           say:"The amplitude combines both clues in quadrature: root of x-nought squared plus v-nought over omega, squared — root of 9 plus 4, in ten-thousandths — 3.61 centimetres. LARGER than the starting displacement: the initial kinetic energy carries the glider beyond its launch point before turning. Motion is credit toward amplitude.",
           board:[
-            {label:"Convert the clue", tex:"\\frac{v_0}{\\omega} = \\frac{0.400}{20.0} = 0.0200\\ \\mathrm{m}"},
-            {label:"The amplitude", tex:"A = \\sqrt{x_0^2 + \\frac{v_0^2}{\\omega^2}} = \\sqrt{(0.0300)^2 + (0.0200)^2} = 0.0361\\ \\mathrm{m}", kind:"answer"}
+            {"label": "x(0)", "tex": "x_0 = A\\cos\\phi"},
+            {"label": "v(0)", "tex": "v_0 = -A\\omega\\sin\\phi \\Rightarrow \\frac{v_0}{\\omega} = -A\\sin\\phi"},
+            {"label": "Square and add", "tex": "x_0^2 + \\frac{v_0^2}{\\omega^2} = A^2(\\cos^2\\phi + \\sin^2\\phi) = A^2"},
+            {"label": "Convert the clue", "tex": "\\frac{v_0}{\\omega} = \\frac{-0.400}{20.0} = -0.0200\\ \\mathrm{m}"},
+            {"tex": "A = \\sqrt{(0.0300)^2 + (0.0200)^2} = \\sqrt{0.00130} = 0.0361\\ \\mathrm{m}", "kind": "answer"}
           ],
           action(c){
        const {M}=c;
@@ -1347,8 +1365,10 @@ diff:"Intermediate",
           pose:"write",
           say:"The phase: tangent phi equals minus v-nought over omega x-nought — plus two thirds — giving 0.588 radians. But the arctangent is a double agent — it offers two quadrants. Check BOTH conditions: cosine phi positive matches x-nought positive; sine phi positive makes v-nought negative. Quadrant one, confirmed on both counts. Never let the calculator choose your quadrant unsupervised.",
           board:[
-            {label:"The phase", tex:"\\tan\\phi = -\\frac{v_0}{\\omega x_0} = -\\frac{(-0.400)}{(20.0)(0.0300)} = +0.667 \\;\\Rightarrow\\; \\phi = 0.588\\ \\mathrm{rad}\\;(33.7^{\\circ})", kind:"answer"},
-            {label:"Quadrant check", text:"Quadrant check: cos φ > 0 (x₀ > 0 ✓), sin φ > 0 (v₀ < 0 ✓) → quadrant I.", kind:"warn"}
+            {"label": "Divide the two", "tex": "\\frac{-A\\sin\\phi}{A\\cos\\phi} = \\frac{v_0/\\omega}{x_0} \\Rightarrow \\tan\\phi = -\\frac{v_0}{\\omega x_0}"},
+            {"tex": "\\tan\\phi = -\\frac{(-0.400)}{(20.0)(0.0300)} = \\frac{0.400}{0.600} = +0.667"},
+            {"tex": "\\phi = \\tan^{-1}(0.667) = 0.588\\ \\mathrm{rad}\\;(33.7^{\\circ})", "kind": "answer"},
+            {"label": "Quadrant check", "text": "cos φ > 0 (x₀ > 0 ✓), sin φ > 0 (v₀ < 0 ✓) → quadrant I.", "kind": "warn"}
           ]
         },
         { map:3, title:"Assemble x(t)",
@@ -1405,7 +1425,10 @@ diff:"Intermediate",
           pose:"write",
           say:"Gather the ingredients: I about the end is one third m L squared — an old friend from Tutorial 9 — and the centre of mass hangs at d equals L over 2. Substitute, watch the m's cancel as always, and the rod's own L's tidy themselves into: 2 pi root of 2 L over 3 g.",
           board:[
-            {label:"Substitute and simplify", tex:"T = 2\\pi\\sqrt{\\frac{\\tfrac13mL^2}{mg(L/2)}} = 2\\pi\\sqrt{\\frac{2L}{3g}} = 2\\pi\\sqrt{\\frac{2(1.00)}{29.4}} = 2\\pi(0.2608)", kind:"key", move:"cancel m"}
+            {"label": "Rod about its end", "tex": "I = \\tfrac13mL^2,\\quad d = \\frac{L}{2}"},
+            {"label": "Substitute", "tex": "T = 2\\pi\\sqrt{\\frac{\\tfrac13mL^2}{mg(L/2)}}"},
+            {"label": "Cancel m", "tex": "T = 2\\pi\\sqrt{\\frac{2L}{3g}} = 2\\pi\\sqrt{\\frac{2(1.00)}{3(9.80)}} = 2\\pi\\sqrt{0.0680}"},
+            {"tex": "T = 2\\pi\\,(0.2608)", "kind": "key"}
           ]
         },
         { map:2, title:"Compute and compare",
@@ -1414,7 +1437,8 @@ diff:"Intermediate",
           pose:"point",
           say:"Now we put in the numbers: 2 pi root of 2 over 29.4 — 1.64 seconds. And the comparison: a simple pendulum of the same one-metre length ticks at 2.01 seconds. The rod swings FASTER. Watch them fall out of step. The rod beats the pendulum because its mass is, on average, closer to the pivot — distributed bodies swing by their own private clock, set by the RATIO of inertia to torque, not by length alone.",
           board:[
-            {label:"The comparison", tex:"T_{\\rm rod} = 1.64\\ \\mathrm{s} \\quad \\text{vs} \\quad T_{\\rm simple} = 2\\pi\\sqrt{L/g} = 2.01\\ \\mathrm{s}", kind:"answer"}
+            {"tex": "T_{\\rm rod} = 1.64\\ \\mathrm{s}", "kind": "answer"},
+            {"label": "Simple pendulum", "tex": "T_{\\rm simple} = 2\\pi\\sqrt{\\frac{1.00}{9.80}} = 2\\pi(0.3194) = 2.01\\ \\mathrm{s}"}
           ],
           action(c){
        pendulum(c, -1.1,1.6, 2.9, u=>0.38*Math.cos(u*2*Math.PI/0.671*1), 4000, {fill:GOLD});
@@ -1464,7 +1488,9 @@ diff:"Challenging",
           pose:"write",
           say:"Let us take part a. The damped frequency: root of omega-nought squared minus b over 2 m, squared — root of 400 minus 4 — 19.9 radians per second. Barely half a percent below the undamped 20. Light damping is an assassin of AMPLITUDE and a mere critic of frequency.",
           board:[
-            {label:"Damped frequency", tex:"\\omega^{\\prime} = \\sqrt{\\omega_0^2 - \\left(\\frac{b}{2m}\\right)^2} = \\sqrt{400-4.00} = 19.9\\ \\mathrm{rad/s}", kind:"answer"}
+            {"label": "Decay rate", "tex": "\\frac{b}{2m} = \\frac{2.00}{2(0.500)} = 2.00\\ \\mathrm{s^{-1}}"},
+            {"tex": "\\omega^{\\prime} = \\sqrt{\\omega_0^2 - \\left(\\frac{b}{2m}\\right)^2} = \\sqrt{(20.0)^2 - (2.00)^2}"},
+            {"tex": "\\omega^{\\prime} = \\sqrt{400 - 4.00} = \\sqrt{396} = 19.9\\ \\mathrm{rad/s}", "kind": "answer"}
           ]
         },
         { map:2, title:"Part (b): the halving time",
@@ -1473,7 +1499,9 @@ diff:"Challenging",
           pose:"point",
           say:"On we go to part b. Set the envelope to one half: t-half equals 2 m natural-log 2 over b — 0.347 seconds. Behold the whole tragedy on one graph: the cosine dancing, the envelope closing in like theatre curtains. The envelope is the damping's signature and the cosine is the spring's — the graph shows both personalities at once, one insisting on rhythm, the other on retirement.",
           board:[
-            {label:"The half-life", tex:"e^{-bt/2m} = \\tfrac12 \\;\\Rightarrow\\; t_{1/2} = \\frac{2m\\ln 2}{b} = \\frac{2(0.500)\\ln 2}{2.00} = 0.347\\ \\mathrm{s}", kind:"answer"}
+            {"label": "Envelope halves", "tex": "e^{-bt/2m} = \\tfrac12"},
+            {"label": "Take ln", "tex": "-\\frac{b}{2m}t = -\\ln 2 \\Rightarrow t_{1/2} = \\frac{2m\\ln 2}{b}"},
+            {"tex": "t_{1/2} = \\frac{\\ln 2}{2.00} = \\frac{0.693}{2.00} = 0.347\\ \\mathrm{s}", "kind": "answer"}
           ],
           action(c){
        plotCurve(c, t=>[t, 0.05*Math.exp(-2*t)*Math.cos(19.9*t)], 0, 1.25, {color:BLUE, w:3, dur:2000});
@@ -1528,7 +1556,8 @@ diff:"Challenging",
           pose:"talk",
           say:"Every simple harmonic oscillator is governed by one number: omega, the root of stiffness over inertia. Root of two hundred over half: twenty radians per second. A stiff spring pulls back harder; a light mass responds faster; omega is their negotiated tempo.",
           board:[
-            {tex:"\\omega = \\sqrt{\\frac{k}{m}} = \\sqrt{\\frac{200}{0.500}} = 20.0\\ \\mathrm{rad/s}", kind:"answer"}
+            {"tex": "\\omega = \\sqrt{\\frac{k}{m}} = \\sqrt{\\frac{200}{0.500}} = \\sqrt{400}"},
+            {"tex": "\\omega = 20.0\\ \\mathrm{rad/s}", "kind": "answer"}
           ]
         },
         { map:1, title:"Frequency and period",
@@ -1537,7 +1566,8 @@ diff:"Challenging",
           pose:"write",
           say:"Convert for the laboratory: frequency is omega over two pi — three point one eight cycles per second — and the period is its reciprocal, point three one four seconds per round trip. Three complete journeys out, back, through, and back again, every second.",
           board:[
-            {tex:"f = \\frac{\\omega}{2\\pi} = 3.18\\ \\mathrm{Hz}, \\qquad T = \\frac{1}{f} = 0.314\\ \\mathrm{s}", kind:"answer"}
+            {"tex": "f = \\frac{\\omega}{2\\pi} = \\frac{20.0}{6.283} = 3.18\\ \\mathrm{Hz}", "kind": "answer"},
+            {"tex": "T = \\frac{1}{f} = \\frac{1}{3.18} = 0.314\\ \\mathrm{s}", "kind": "answer"}
           ]
         },
         { map:2, title:"The amplitude never appeared",
@@ -1653,7 +1683,9 @@ diff:"Challenging",
           pose:"write",
           say:"Same pendulum, different planet: the ratio disposes of two pi and L together. T Moon equals two point zero one times root of nine point eight over one point six two — root six — four point nine four seconds. The ratio method again: constants are for cancelling.",
           board:[
-            {tex:"T_{\\rm Moon} = T_{\\rm Earth}\\sqrt{\\frac{g_E}{g_M}} = 2.01\\sqrt{\\frac{9.80}{1.62}} = 4.94\\ \\mathrm{s}", kind:"answer", move:"ratio: 2π, L cancel"}
+            {"label": "Same L on both worlds", "tex": "\\frac{T_{\\rm Moon}}{T_{\\rm Earth}} = \\frac{2\\pi\\sqrt{L/g_M}}{2\\pi\\sqrt{L/g_E}} = \\sqrt{\\frac{g_E}{g_M}}"},
+            {"tex": "T_{\\rm Moon} = 2.01\\sqrt{\\frac{9.80}{1.62}} = 2.01\\sqrt{6.05} = 2.01\\,(2.46)"},
+            {"tex": "T_{\\rm Moon} = 4.94\\ \\mathrm{s}", "kind": "answer"}
           ]
         },
         { map:2, title:"A world in slow motion",
@@ -1698,7 +1730,9 @@ diff:"Challenging",
           pose:"talk",
           say:"The oscillator's fortune is fixed at birth: one half k A squared — a quarter joule. Audit it from the other end of the swing: one half m v max squared, half of half times one — the same quarter joule. All potential at the turning points, all kinetic at the centre, constant in total: energy sloshing in a parabolic bowl.",
           board:[
-            {tex:"E = \\tfrac12kA^2 = 0.250\\ \\mathrm{J} = \\tfrac12mv_{\\max}^2\\;\\checkmark", kind:"answer"}
+            {"tex": "E = \\tfrac12kA^2 = \\tfrac12(200)(0.0500)^2 = (100)(0.00250)"},
+            {"tex": "E = 0.250\\ \\mathrm{J}", "kind": "answer"},
+            {"label": "Check", "tex": "\\tfrac12mv_{\\max}^2 = \\tfrac12(0.500)(1.00)^2 = 0.250\\ \\mathrm{J}\\;\\checkmark"}
           ]
         },
         { map:1, title:"Speed at any station",
@@ -1707,7 +1741,9 @@ diff:"Challenging",
           pose:"write",
           say:"At any displacement, the kinetic share is the total minus the spring's holdings: v equals omega root A squared minus x squared. At three centimetres: twenty times root of twenty five minus nine, in centimetres — zero point eight metres per second. One formula, every station on the line.",
           board:[
-            {tex:"v = \\omega\\sqrt{A^2 - x^2} = 20.0\\sqrt{(0.0500)^2-(0.0300)^2} = 0.800\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "Energy at x", "tex": "\\tfrac12mv^2 = \\tfrac12k(A^2 - x^2) \\Rightarrow v = \\omega\\sqrt{A^2 - x^2}"},
+            {"tex": "v = 20.0\\sqrt{(0.0500)^2-(0.0300)^2} = 20.0\\sqrt{0.00160}"},
+            {"tex": "v = 20.0\\,(0.0400) = 0.800\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){
        circleAt(c, 0.03,0.09, 0.0015, {stroke:GOLD, w:4});
@@ -1721,7 +1757,9 @@ diff:"Challenging",
           pose:"write",
           say:"Where do the two accounts hold equal shares? U must be HALF the total: one half k x squared equals one quarter k A squared — x equals A over root two, three point five four centimetres.",
           board:[
-            {tex:"\\tfrac12kx^2 = \\tfrac12\\cdot\\tfrac12kA^2 \\;\\Rightarrow\\; x = \\frac{A}{\\sqrt2} = 3.54\\ \\mathrm{cm}", kind:"answer"}
+            {"label": "U = K = E/2", "tex": "\\tfrac12kx^2 = \\tfrac12\\cdot\\tfrac12kA^2"},
+            {"tex": "x^2 = \\frac{A^2}{2} \\Rightarrow x = \\frac{A}{\\sqrt2}"},
+            {"tex": "x = \\frac{5.00\\ \\mathrm{cm}}{1.414} = 3.54\\ \\mathrm{cm}", "kind": "answer"}
           ]
         },
         { map:3, title:"71%, not 50%",
@@ -1755,7 +1793,9 @@ diff:"Challenging",
           pose:"talk",
           say:"The static sag is a free measurement: at rest, the spring's pull balances the weight, so k equals m g over the stretch — nineteen point six over a tenth — one hundred ninety six newtons per metre. The spring constant, read off with a ruler.",
           board:[
-            {tex:"k = \\frac{mg}{\\Delta\\ell} = \\frac{(2.00)(9.80)}{0.100} = 196\\ \\mathrm{N/m}", kind:"answer"}
+            {"label": "At rest: spring holds weight", "tex": "k\\Delta\\ell = mg"},
+            {"tex": "k = \\frac{mg}{\\Delta\\ell} = \\frac{(2.00)(9.80)}{0.100}"},
+            {"tex": "k = 196\\ \\mathrm{N/m}", "kind": "answer"}
           ]
         },
         { map:1, title:"Oscillation about the NEW equilibrium",
@@ -1773,7 +1813,9 @@ diff:"Challenging",
           pose:"write",
           say:"Hence the period is the horizontal formula untouched: two pi root of two over one ninety six — zero point six three five seconds. Top speed, at the equilibrium crossing: omega A — root of ninety eight, times point zero four — zero point three nine six metres per second.",
           board:[
-            {tex:"T = 2\\pi\\sqrt{\\frac{m}{k}} = 0.635\\ \\mathrm{s}; \\qquad v_{\\max} = \\omega A = 0.396\\ \\mathrm{m/s}", kind:"answer"}
+            {"tex": "\\omega = \\sqrt{\\frac{k}{m}} = \\sqrt{\\frac{196}{2.00}} = \\sqrt{98.0} = 9.90\\ \\mathrm{rad/s}"},
+            {"tex": "T = \\frac{2\\pi}{\\omega} = \\frac{6.283}{9.90} = 0.635\\ \\mathrm{s}", "kind": "answer"},
+            {"label": "Amplitude A = 4.00 cm", "tex": "v_{\\max} = \\omega A = (9.90)(0.0400) = 0.396\\ \\mathrm{m/s}", "kind": "answer"}
           ]
         },
         { map:3, title:"The ruler-only shortcut",
@@ -1818,7 +1860,8 @@ diff:"Challenging",
           pose:"write",
           say:"The disk about a rim point: the central half M R squared, plus the parallel axis surcharge M R squared — three halves M R squared. And the centre of mass hangs exactly one radius below the pivot: d equals R.",
           board:[
-            {tex:"I = \\tfrac12MR^2 + MR^2 = \\tfrac32MR^2; \\qquad d = R", kind:"key"}
+            {"label": "Parallel axis, d = R", "tex": "I = I_{\\rm cm} + MR^2 = \\tfrac12MR^2 + MR^2"},
+            {"tex": "I = \\tfrac32MR^2;\\qquad d = R", "kind": "key"}
           ]
         },
         { map:2, title:"Evaluate",
@@ -1827,7 +1870,9 @@ diff:"Challenging",
           pose:"write",
           say:"Substitute and the mass bows out, as it must for anything swung by gravity: T equals two pi root of three R over two g. For a twenty centimetre radius: two pi root of point six over nineteen point six — one point one zero seconds.",
           board:[
-            {tex:"T = 2\\pi\\sqrt{\\frac{3R}{2g}} = 2\\pi\\sqrt{\\frac{0.600}{19.6}} = 1.10\\ \\mathrm{s}", kind:"answer", move:"cancel M"}
+            {"label": "Substitute", "tex": "T = 2\\pi\\sqrt{\\frac{\\tfrac32MR^2}{MgR}}"},
+            {"label": "Cancel M, R", "tex": "T = 2\\pi\\sqrt{\\frac{3R}{2g}} = 2\\pi\\sqrt{\\frac{0.600}{19.6}} = 2\\pi\\sqrt{0.0306}"},
+            {"tex": "T = 2\\pi\\,(0.175) = 1.10\\ \\mathrm{s}", "kind": "answer"}
           ]
         },
         { map:3, title:"The equivalent simple pendulum",
@@ -1870,7 +1915,9 @@ diff:"Challenging",
           pose:"write",
           say:"The period: two pi root I over kappa — two pi root of four thousandths — zero point three nine seven seconds. The oscillation's own angular frequency: fifteen point eight radians per second.",
           board:[
-            {tex:"T = 2\\pi\\sqrt{\\frac{I}{\\kappa}} = 2\\pi\\sqrt{\\frac{2.00\\times10^{-3}}{0.500}} = 0.397\\ \\mathrm{s}", kind:"answer"}
+            {"label": "Compare ẍ = −ω²x", "tex": "\\omega_{\\rm osc} = \\sqrt{\\frac{\\kappa}{I}} = \\sqrt{\\frac{0.500}{2.00\\times10^{-3}}} = \\sqrt{250} = 15.8\\ \\mathrm{rad/s}"},
+            {"tex": "T = \\frac{2\\pi}{\\omega_{\\rm osc}} = 2\\pi\\sqrt{\\frac{I}{\\kappa}} = \\frac{6.283}{15.8}"},
+            {"tex": "T = 0.397\\ \\mathrm{s}", "kind": "answer"}
           ]
         },
         { map:2, title:"Maximum angular speed",
@@ -1879,7 +1926,8 @@ diff:"Challenging",
           pose:"write",
           say:"The rotational analogue of omega A: maximum angular speed equals the oscillation frequency times the angular amplitude — fifteen point eight times point three — four point seven four radians per second, collected as the disk whirls through its untwisted position.",
           board:[
-            {tex:"\\dot\\theta_{\\max} = \\omega_{\\rm osc}\\Theta = (15.8)(0.300) = 4.74\\ \\mathrm{rad/s}", kind:"answer"}
+            {"label": "Amplitude Θ = 0.300 rad", "tex": "\\dot\\theta_{\\max} = \\omega_{\\rm osc}\\Theta = (15.8)(0.300)"},
+            {"tex": "\\dot\\theta_{\\max} = 4.74\\ \\mathrm{rad/s}", "kind": "answer"}
           ]
         },
         { map:3, title:"The laboratory's favourite oscillator",
@@ -1911,7 +1959,9 @@ diff:"Challenging",
           pose:"talk",
           say:"Side by side, both springs suffer the SAME stretch and their pulls simply add: effective stiffness one hundred plus three hundred — four hundred newtons per metre, stiffer than either alone. Period: two pi root of one over four hundred — zero point three one four seconds.",
           board:[
-            {tex:"\\text{parallel: } k_{\\rm eff} = k_1+k_2 = 400\\ \\mathrm{N/m}; \\quad T = 2\\pi\\sqrt{\\frac{1.00}{400}} = 0.314\\ \\mathrm{s}", kind:"answer"}
+            {"label": "Same stretch, forces add", "tex": "F = k_1x + k_2x = (k_1 + k_2)x"},
+            {"tex": "k_{\\parallel} = 100 + 300 = 400\\ \\mathrm{N/m}"},
+            {"tex": "T = 2\\pi\\sqrt{\\frac{m}{k}} = 2\\pi\\sqrt{\\frac{1.00}{400}} = 2\\pi(0.0500) = 0.314\\ \\mathrm{s}", "kind": "answer"}
           ],
           action(c){
        el('path',{d:`M ${c.M.X(0)} ${c.M.Y(4.6)} q 8 -8 16 0 q 8 -8 16 0 q 8 -8 16 0`,fill:'none',stroke:CHALKC,'stroke-width':2},c.svg);
@@ -1926,7 +1976,9 @@ diff:"Challenging",
           pose:"write",
           say:"End to end, the same FORCE threads both springs and their STRETCHES add: one over k effective equals one over one hundred plus one over three hundred — k effective is seventy five, softer than the SOFTEST member. Period: zero point seven two six seconds, more than double the parallel case.",
           board:[
-            {tex:"\\text{series: } \\frac{1}{k_{\\rm eff}} = \\frac{1}{100}+\\frac{1}{300} \\Rightarrow k_{\\rm eff} = 75.0; \\quad T = 0.726\\ \\mathrm{s}", kind:"answer"}
+            {"label": "Same force, stretches add", "tex": "x = \\frac{F}{k_1} + \\frac{F}{k_2} \\Rightarrow \\frac{1}{k_{\\rm s}} = \\frac{1}{k_1} + \\frac{1}{k_2}"},
+            {"tex": "\\frac{1}{k_{\\rm s}} = \\frac{1}{100}+\\frac{1}{300} = \\frac{3 + 1}{300} \\Rightarrow k_{\\rm s} = 75.0\\ \\mathrm{N/m}"},
+            {"tex": "T = 2\\pi\\sqrt{\\frac{1.00}{75.0}} = 2\\pi(0.1155) = 0.726\\ \\mathrm{s}", "kind": "answer"}
           ]
         },
         { map:2, title:"Bracket the answers",
@@ -1988,7 +2040,9 @@ diff:"Challenging",
           pose:"write",
           say:"Set omega squared A equal to g: A equals g over omega squared, with omega two pi times two — about twelve point six. Nine point eight over one fifty eight: six point two centimetres. Raise the amplitude past that and, at every crest, the block briefly becomes a projectile — the rattling begins.",
           board:[
-            {tex:"A = \\frac{g}{\\omega^2} = \\frac{9.80}{(2\\pi\\cdot2.00)^2} = 0.0621\\ \\mathrm{m} = 6.2\\ \\mathrm{cm}", kind:"answer"}
+            {"label": "Lose contact when", "tex": "\\omega^2A = g \\Rightarrow A = \\frac{g}{\\omega^2}"},
+            {"tex": "\\omega = 2\\pi f = 2\\pi(2.00) = 12.57\\ \\mathrm{rad/s},\\quad \\omega^2 = 158"},
+            {"tex": "A = \\frac{9.80}{158} = 0.0621\\ \\mathrm{m} = 6.2\\ \\mathrm{cm}", "kind": "answer"}
           ]
         },
         { map:3, title:"Why high frequencies rattle",
@@ -2024,7 +2078,9 @@ diff:"Challenging",
           pose:"talk",
           say:"Push the liquid so one arm rides x high and the other x low. Most of the liquid balances itself, arm against arm; the entire net force comes from the surplus column of height TWO x — one x of excess here, one of deficit there. Its weight, rho times two x A times g, is gravity's whole complaint.",
           board:[
-            {label:"The unbalance", tex:"F = -\\rho(2xA)g\\ \\text{— the weight of the 2x column}", kind:"key"}
+            {"label": "Displace by x", "tex": "\\text{one side up } x,\\ \\text{other down } x \\Rightarrow \\text{height difference } 2x"},
+            {"label": "Unbalanced column", "tex": "m_{\\rm extra} = \\rho(2xA)"},
+            {"tex": "F = -\\rho(2xA)g", "kind": "key"}
           ]
         },
         { map:1, title:"Who gets accelerated",
@@ -2033,7 +2089,8 @@ diff:"Challenging",
           pose:"point",
           say:"But that modest force must shepherd the ENTIRE column — every drop in both arms and the bend moves in unison, a mass of rho A L. Small force, full congregation: the makings of a gentle oscillation.",
           board:[
-            {tex:"\\rho AL\\,\\frac{d^2x}{dt^2} = -2\\rho gA\\,x", kind:"key"}
+            {"label": "Whole column moves", "tex": "m = \\rho AL"},
+            {"label": "Newton", "tex": "\\rho AL\\,\\frac{d^2x}{dt^2} = -2\\rho gA\\,x", "kind": "key"}
           ]
         },
         { map:2, title:"Recognise the equation",
@@ -2042,7 +2099,8 @@ diff:"Challenging",
           pose:"write",
           say:"Cancel rho and A — the liquid's identity and the tube's calibre both resign — and behold: acceleration proportional to minus displacement, constant of two g over L. That IS the simple harmonic equation; the sloshing is proven sinusoidal, QED, with omega squared equal to two g over L.",
           board:[
-            {tex:"\\frac{d^2x}{dt^2} = -\\frac{2g}{L}x \\;\\Rightarrow\\; \\omega^2 = \\frac{2g}{L}\\ \\text{— SHM, proven}", kind:"answer", move:"cancel ρ, A"}
+            {"label": "Cancel ρA", "tex": "\\frac{d^2x}{dt^2} = -\\frac{2g}{L}x"},
+            {"label": "Compare ẍ = −ω²x", "tex": "\\omega^2 = \\frac{2g}{L}\\ \\text{— SHM, proven}", "kind": "answer"}
           ]
         },
         { map:3, title:"The period",
@@ -2051,7 +2109,8 @@ diff:"Challenging",
           pose:"write",
           say:"The period: two pi root of L over two g — two pi root of point five over nineteen point six — one point zero zero seconds, by the friendly conspiracy of these numbers. Half a metre of liquid in a bent straw is a one-second clock.",
           board:[
-            {tex:"T = 2\\pi\\sqrt{\\frac{L}{2g}} = 2\\pi\\sqrt{\\frac{0.500}{19.6}} = 1.00\\ \\mathrm{s}", kind:"answer"}
+            {"tex": "T = \\frac{2\\pi}{\\omega} = 2\\pi\\sqrt{\\frac{L}{2g}} = 2\\pi\\sqrt{\\frac{0.500}{19.6}} = 2\\pi\\sqrt{0.0255}"},
+            {"tex": "T = 2\\pi(0.160) = 1.00\\ \\mathrm{s}", "kind": "answer"}
           ]
         },
         { map:4, title:"The SHM-recognition method",
@@ -2393,7 +2452,7 @@ diff:"Challenging",
       const rows = [...stack.children];
       const spills = () => stack.scrollHeight > stack.clientHeight + 1 || rows.some(r => r.scrollWidth > stack.clientWidth + 1);
       const run = () => { let sc = 1.5; stack.style.setProperty('--boardScale', sc);
-        while(sc > 1.0 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
+        while(sc > 0.8 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
       /* pass 1: formulas unbroken; if that forces a small font, pass 2 lets long formulas wrap at operators */
       stack.classList.remove('wrap-ok');
       const tight = run();

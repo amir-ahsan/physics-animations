@@ -190,9 +190,9 @@
     .equation-stack.wrap-ok .katex .base{white-space:normal;width:auto}
     .equation-line.show{opacity:1;transform:none}
     .equation-line small{
-      display:block;margin-bottom:1px;
+      display:inline-block;margin:0 .8em 0 0;vertical-align:middle;max-width:10.5em;line-height:1.15;
       color:#91aa9b;font-family:Inter,ui-sans-serif,system-ui,sans-serif;
-      font-size:.56em;font-weight:850;letter-spacing:.13em;text-transform:uppercase;
+      font-size:.6em;font-weight:850;letter-spacing:.04em;text-transform:none;
     }
     .equation-line.key{border-color:var(--amber);background:linear-gradient(90deg,rgba(232,172,86,.13),transparent 85%);color:#fff8df}
     .equation-line.answer{border:1px solid rgba(142,210,155,.55);border-radius:5px;background:rgba(142,210,155,.1);color:#dcffe4}
@@ -1015,9 +1015,11 @@
           pose:"write", solo:true,
           say:"Start from the second law in momentum form, sum of F equals d p d t. Multiply by d t and integrate over the time of a collision. The right side integrates to p two minus p one, the change in momentum. The left side is a new quantity, the impulse J, the integral of force over time: the area under the force-time graph. So the impulse equals the change in momentum. This is why airbags and bent knees save us. The change in momentum when you stop is fixed; spreading it over a longer time makes the area the same but the peak force smaller. Defining the average force as J over delta t makes that precise.",
           board:[
-            {label:"Integrate the second law", tex:"\\int_{t_1}^{t_2}\\sum\\vec F\\,dt = \\int_{p_1}^{p_2} d\\vec p"},
-            {tex:"\\vec J = \\int\\sum\\vec F\\,dt = \\vec p_2 - \\vec p_1", kind:"key"},
-            {label:"Average force", tex:"F_{\\rm av} = \\frac{\\Delta p}{\\Delta t}\\quad(\\text{longer } \\Delta t \\Rightarrow \\text{smaller force})"}
+            {"label": "Second law, momentum form", "tex": "\\sum\\vec F = \\frac{d\\vec p}{dt}"},
+            {"label": "Multiply by dt", "tex": "\\sum\\vec F\\,dt = d\\vec p"},
+            {"label": "Integrate t₁ → t₂", "tex": "\\int_{t_1}^{t_2}\\sum\\vec F\\,dt = \\int_{p_1}^{p_2} d\\vec p"},
+            {"tex": "\\vec J = \\int\\sum\\vec F\\,dt = \\vec p_2 - \\vec p_1", "kind": "key"},
+            {"label": "Average force", "tex": "F_{\\rm av} = \\frac{\\Delta p}{\\Delta t}\\quad(\\text{longer } \\Delta t \\Rightarrow \\text{smaller force})"}
           ],
           action(c){
        dAxes(c, 't', 'F');
@@ -1035,9 +1037,11 @@
           pose:"write", solo:true,
           say:"In a collision, the internal forces are huge and brief, so external forces like friction hardly change the total momentum during the impact. Momentum is conserved. Let m one, moving at v one, hit m two at rest, and stick. Momentum: m one v one equals m one plus m two, times v. So v equals m one v one over the total. Now kinetic energy. Before: one half m one v one squared. After: one half times the total mass times v squared, which simplifies to one half m one squared v one squared over the total. The ratio of after to before is m one over m one plus m two. So the fraction lost is m two over the total. Equal masses: half the kinetic energy turns into heat, sound and deformation.",
           board:[
-            {label:"Momentum", tex:"m_1v_1 = (m_1 + m_2)\\,v \\;\\Rightarrow\\; v = \\frac{m_1 v_1}{m_1 + m_2}", kind:"key"},
-            {label:"Kinetic energy ratio", tex:"\\frac{K_f}{K_i} = \\frac{\\tfrac12(m_1+m_2)v^2}{\\tfrac12 m_1v_1^2} = \\frac{m_1}{m_1 + m_2}"},
-            {label:"Fraction lost", tex:"\\frac{K_i - K_f}{K_i} = \\frac{m_2}{m_1 + m_2}", kind:"answer"}
+            {"label": "Momentum", "tex": "m_1v_1 + m_2(0) = (m_1 + m_2)\\,v"},
+            {"tex": "v = \\frac{m_1 v_1}{m_1 + m_2}", "kind": "key"},
+            {"label": "K after", "tex": "K_f = \\tfrac12(m_1+m_2)v^2 = \\tfrac12(m_1+m_2)\\frac{m_1^2v_1^2}{(m_1+m_2)^2} = \\frac{m_1}{m_1+m_2}\\cdot\\tfrac12m_1v_1^2"},
+            {"label": "Ratio", "tex": "\\frac{K_f}{K_i} = \\frac{m_1}{m_1 + m_2}"},
+            {"label": "Fraction lost", "tex": "\\frac{K_i - K_f}{K_i} = 1 - \\frac{m_1}{m_1 + m_2} = \\frac{m_2}{m_1 + m_2}", "kind": "answer"}
           ],
           action(c){
        ground(c, 0, 10.5, 1.0);
@@ -1057,10 +1061,12 @@
           pose:"write", solo:true,
           say:"In an elastic collision, kinetic energy is conserved as well. With m two initially at rest, momentum gives m one times v one minus v one prime equals m two v two prime. Energy gives m one times v one squared minus v one prime squared equals m two v two prime squared. Factor the difference of squares on the left: v one minus v one prime, times v one plus v one prime. Now divide the energy equation by the momentum equation. Almost everything cancels: v one plus v one prime equals v two prime. In words, the relative velocity simply reverses. Substitute back into the momentum equation and solve: v one prime is m one minus m two over the total, times v one; v two prime is two m one over the total, times v one.",
           board:[
-            {label:"Momentum", tex:"m_1(v_1 - v_1') = m_2 v_2'"},
-            {label:"Energy", tex:"m_1(v_1 - v_1')(v_1 + v_1') = m_2 v_2'^2"},
-            {label:"Divide", tex:"v_1 + v_1' = v_2' \\quad(\\text{relative velocity reverses})"},
-            {tex:"v_1' = \\frac{m_1 - m_2}{m_1 + m_2}v_1,\\qquad v_2' = \\frac{2m_1}{m_1 + m_2}v_1", kind:"key"}
+            {"label": "Momentum, regroup", "tex": "m_1v_1 = m_1v_1' + m_2v_2' \\Rightarrow m_1(v_1 - v_1') = m_2 v_2'"},
+            {"label": "Energy, regroup", "tex": "m_1(v_1^2 - v_1'^2) = m_2v_2'^2"},
+            {"label": "Factor difference of squares", "tex": "m_1(v_1 - v_1')(v_1 + v_1') = m_2 v_2'^2"},
+            {"label": "Divide by momentum eq.", "tex": "v_1 + v_1' = v_2'"},
+            {"label": "Back into momentum", "tex": "m_1(v_1 - v_1') = m_2(v_1 + v_1') \\Rightarrow v_1' = \\frac{m_1 - m_2}{m_1 + m_2}v_1", "kind": "key"},
+            {"label": "Then", "tex": "v_2' = v_1 + v_1' = \\frac{2m_1}{m_1 + m_2}v_1", "kind": "key"}
           ],
           action(c){
        dFlow(c, ['conserve p and K','factor: a² − b² = (a − b)(a + b)','divide: v₁ + v₁′ = v₂′','substitute into momentum','solve for v₁′ and v₂′']);
@@ -1072,9 +1078,11 @@
           pose:"point", solo:true,
           say:"Define the centre of mass as the mass-weighted average position: M times r c m equals the sum of m i r i. Differentiate once: M v c m equals the sum of m i v i, which is the total momentum. Differentiate again: M a c m equals the sum of m i a i, which is the sum of all forces on all particles. Now split those forces into external and internal. By the third law, internal forces come in equal and opposite pairs, so they cancel in the sum. What remains is M a c m equals the net external force. However a body spins, tumbles or explodes, its centre of mass follows the same path as a single particle would under the external forces. A fireworks shell's centre of mass continues along the parabola after it bursts.",
           board:[
-            {label:"Definition", tex:"M\\vec r_{\\rm cm} = \\sum m_i\\vec r_i"},
-            {label:"Once", tex:"M\\vec v_{\\rm cm} = \\sum m_i\\vec v_i = \\vec P_{\\rm tot}"},
-            {label:"Twice; internal pairs cancel", tex:"M\\vec a_{\\rm cm} = \\sum\\vec F_{\\rm ext}", kind:"key"}
+            {"label": "Definition", "tex": "M\\vec r_{\\rm cm} = \\sum m_i\\vec r_i"},
+            {"label": "Differentiate once", "tex": "M\\vec v_{\\rm cm} = \\sum m_i\\vec v_i = \\vec P_{\\rm tot}"},
+            {"label": "Differentiate twice", "tex": "M\\vec a_{\\rm cm} = \\sum m_i\\vec a_i = \\sum \\vec F_i"},
+            {"label": "Split forces", "tex": "\\sum \\vec F_i = \\sum\\vec F_{\\rm ext} + \\sum\\vec F_{\\rm int},\\quad \\sum\\vec F_{\\rm int} = 0\\ \\text{(3rd-law pairs)}"},
+            {"tex": "M\\vec a_{\\rm cm} = \\sum\\vec F_{\\rm ext}", "kind": "key"}
           ],
           action(c){
        dAxes(c, 'x', 'y');
@@ -1092,9 +1100,11 @@
           pose:"write", solo:true,
           say:"A rocket in empty space has mass m and velocity v. In a short time it ejects a small mass of fuel, minus d m, backward at speed u relative to the rocket. Conserve momentum for the whole system in the original frame. Before: m v. After: the rocket has mass m plus d m and velocity v plus d v, while the exhaust has mass minus d m and velocity v minus u. Expand and drop the tiny product d m d v: everything cancels except m d v equals minus u d m. Separate variables: d v equals minus u d m over m. Integrate from the initial mass m nought to the final mass m: delta v equals u times the natural log of m nought over m. The logarithm is cruel: doubling the speed needs the square of the mass ratio.",
           board:[
-            {label:"Momentum before = after", tex:"mv = (m + dm)(v + dv) + (-dm)(v - u)"},
-            {label:"Drop dm·dv", tex:"m\\,dv = -u\\,dm"},
-            {tex:"\\Delta v = u\\ln\\frac{m_0}{m}", kind:"key"}
+            {"label": "Before = after", "tex": "mv = (m + dm)(v + dv) + (-dm)(v - u)"},
+            {"label": "Expand", "tex": "mv = mv + m\\,dv + v\\,dm + dm\\,dv - v\\,dm + u\\,dm"},
+            {"label": "Cancel, drop dm·dv", "tex": "0 = m\\,dv + u\\,dm \\Rightarrow dv = -u\\frac{dm}{m}"},
+            {"label": "Integrate", "tex": "\\int_{v_0}^{v} dv = -u\\int_{m_0}^{m}\\frac{dm}{m} = -u\\ln\\frac{m}{m_0}"},
+            {"tex": "\\Delta v = u\\ln\\frac{m_0}{m}", "kind": "key"}
           ],
           action(c){
        dPoly(c, [[2,3.0],[7,3.0],[8.4,3.6],[7,4.2],[2,4.2]], {fill:'rgba(201,143,82,.55)', stroke:'#8a5a24'});
@@ -1162,7 +1172,9 @@ diff:"Basic",
           pose:"write",
           say:"We solve: the rifle's velocity is minus m-b v-b over m-r — minus 0.01 times 300 over 4 — minus 0.75 metres per second. The minus sign is the whole point: opposite the bullet. That gentle shove into the shoulder is conservation of momentum, delivered personally.",
           board:[
-            {label:"Recoil velocity", tex:"v_r = -\\frac{m_b v_b}{m_r} = -\\frac{(0.0100)(300)}{4.00} = -0.750\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "Solve", "tex": "m_rv_r = -m_bv_b \\Rightarrow v_r = -\\frac{m_b v_b}{m_r}"},
+            {"tex": "v_r = -\\frac{(0.0100)(300)}{4.00} = -\\frac{3.00}{4.00}"},
+            {"tex": "v_r = -0.750\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 1.2,4.6, 8.2,4.6, {color:GREEN, w:4, label:'p_b', fs:16});
@@ -1175,7 +1187,9 @@ diff:"Basic",
           pose:"excited",
           say:"Now the delicious asymmetry: the momenta are equal and opposite — 3 kilogram-metres per second each way — but the ENERGIES are not remotely equal. The bullet carries 450 joules; the rifle, barely more than one. Momentum splits evenly; energy elopes with the lighter partner. This is why the bullet is dangerous and the recoil merely rude.",
           board:[
-            {label:"The asymmetry", tex:"K_b = \\tfrac12(0.0100)(300)^2 = 450\\ \\mathrm{J} \\quad \\text{vs} \\quad K_r = \\tfrac12(4.00)(0.750)^2 = 1.13\\ \\mathrm{J}", kind:"key"}
+            {"label": "Bullet", "tex": "K_b = \\tfrac12(0.0100)(300)^2 = 450\\ \\mathrm{J}"},
+            {"label": "Rifle", "tex": "K_r = \\tfrac12(4.00)(0.750)^2 = 1.13\\ \\mathrm{J}"},
+            {"label": "Same |p|, K = p²/2m", "tex": "\\frac{K_b}{K_r} = \\frac{m_r}{m_b} = \\frac{4.00}{0.0100} = 400", "kind": "key"}
           ],
           action(c){
        textAt(c, 4.2,3.5, 'K = 450 J', {fs:13, color:GREEN, italic:true});
@@ -1295,9 +1309,10 @@ diff:"Intermediate",
           pose:"point",
           say:"Act one — the embedding. Perfectly inelastic: they leave together. Momentum: 0.01 times 400 equals 2.01 times V. So V is 1.99 metres per second. Four hundred became two: the bullet paid a 99.5 percent speed tax to drag the block along. Perfectly inelastic collisions are nature's most expensive handshake: maximum possible kinetic energy destroyed, momentum untouched — the crime and the alibi in one event.",
           board:[
-            {label:"The system + the law", tex:"\\text{Act 1 (the embedding): system = bullet + block; } \\vec p_{\\rm before} = \\vec p_{\\rm after}", kind:"key"},
-            {label:"Before and after", tex:"p_{\\rm before} = mv + M(0); \\qquad p_{\\rm after} = (m+M)V"},
-            {label:"Speed after impact", tex:"mv = (m+M)V \\;\\Rightarrow\\; V = \\frac{mv}{m+M} = \\frac{(0.0100)(400)}{2.01} = 1.99\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "System + law", "tex": "\\text{bullet + block};\\quad p_{\\rm before} = p_{\\rm after}", "kind": "key"},
+            {"label": "Before and after", "tex": "mv + M(0) = (m+M)V"},
+            {"tex": "V = \\frac{mv}{m+M} = \\frac{(0.0100)(400)}{0.0100 + 2.00} = \\frac{4.00}{2.01}"},
+            {"tex": "V = 1.99\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){
        const {M}=c;
@@ -1315,7 +1330,10 @@ diff:"Intermediate",
           pose:"write",
           say:"Act two — the swing. Now the motion is smooth and the cords do no work; mechanical energy is safe. Half of 2.01 times 1.99 squared converts to 2.01 g h. The masses cancel — h equals V squared over 2 g: 0.202 metres. About the width of your hand, from a bullet that could cross the campus in a second.",
           board:[
-            {label:"The rise", tex:"\\tfrac12(m+M)V^2 = (m+M)gh \\;\\Rightarrow\\; h = \\frac{V^2}{2g} = \\frac{(1.990)^2}{19.6} = 0.202\\ \\mathrm{m}", kind:"answer", move:"cancel (m+M)"}
+            {"label": "Energy, smooth swing", "tex": "\\tfrac12(m+M)V^2 = (m+M)gh"},
+            {"label": "Cancel (m + M)", "tex": "h = \\frac{V^2}{2g}"},
+            {"tex": "h = \\frac{(1.990)^2}{2(9.80)} = \\frac{3.96}{19.6}"},
+            {"tex": "h = 0.202\\ \\mathrm{m}", "kind": "answer"}
           ],
           action(c){
        const {M}=c;
@@ -1378,7 +1396,10 @@ diff:"Intermediate",
           pose:"point",
           say:"Insert the masses: v-one-prime is minus one third of 6 — MINUS 2 metres per second: the light glider bounces straight back. v-two-prime is two thirds of 6 — plus 4: the heavy one trundles forward. Watch the whole negotiation. Commit this choreography to memory: light off heavy bounces BACK, heavy carries ON — the same pattern whether it is gliders on a track, a tennis ball on a basketball, or a comet grazing Jupiter.",
           board:[
-            {label:"Both final velocities", tex:"v_1' = \\frac{2.00-4.00}{6.00}(6.00) = -2.00\\ \\mathrm{m/s}, \\qquad v_2' = \\frac{2(2.00)}{6.00}(6.00) = +4.00\\ \\mathrm{m/s}", kind:"answer"}
+            {"tex": "v_1' = \\frac{2.00 - 4.00}{2.00 + 4.00}(6.00) = \\frac{-2.00}{6.00}(6.00)"},
+            {"tex": "v_1' = -2.00\\ \\mathrm{m/s}", "kind": "answer"},
+            {"tex": "v_2' = \\frac{2(2.00)}{2.00 + 4.00}(6.00) = \\frac{4.00}{6.00}(6.00)"},
+            {"tex": "v_2' = +4.00\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){
        const g1 = boxAt(c, -7,0.6, 2.2,1.5, {fill:'#C98F52'});
@@ -1483,9 +1504,11 @@ diff:"Challenging",
           pose:"write",
           say:"The y-equation is the gift: 0.25 v-one equals 0.212 v-two, so v-one is 0.849 v-two. Substitute into x: 2 equals 0.580 v-two. Thus v-two is 3.45, and v-one is 2.93 metres per second. Two speeds, extracted purely from directions — geometry paying its debts.",
           board:[
-            {label:"The gift equation", tex:"y:\\; 0.250\\,v_1 = 0.2121\\,v_2 \\Rightarrow v_1 = 0.8485\\,v_2", move:"ratio"},
-            {label:"Substitute", tex:"x:\\; 2.00 = \\big[0.500(0.8485)(0.866) + 0.300(0.707)\\big]v_2 = (0.3674+0.2121)\\,v_2 = 0.5796\\,v_2"},
-            {label:"Both speeds", tex:"v_2 = 3.45\\ \\mathrm{m/s}, \\qquad v_1 = 2.93\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "From y", "tex": "0.250\\,v_1 = 0.2121\\,v_2 \\Rightarrow v_1 = 0.8485\\,v_2"},
+            {"label": "Into x", "tex": "2.00 = 0.4330(0.8485\\,v_2) + 0.2121\\,v_2"},
+            {"tex": "2.00 = (0.3674 + 0.2121)\\,v_2 = 0.5796\\,v_2"},
+            {"tex": "v_2 = \\frac{2.00}{0.5796} = 3.45\\ \\mathrm{m/s}", "kind": "answer"},
+            {"tex": "v_1 = 0.8485(3.45) = 2.93\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){
        textAt(c, 3.4,4.0, 'v₁ = 2.93 m/s', {fs:13, color:GOLD, italic:true});
@@ -1532,7 +1555,8 @@ diff:"Challenging",
           pose:"talk",
           say:"A fastball: one hundred forty five grams at forty metres per second. Momentum: m v — five point eight kilogram metres per second, aimed at the catcher's palm. Not a large number; the drama is in how QUICKLY it must become zero.",
           board:[
-            {tex:"p = mv = (0.145)(40.0) = 5.80\\ \\mathrm{kg\\cdot m/s}", kind:"answer"}
+            {"tex": "p = mv = (0.145\\ \\mathrm{kg})(40.0\\ \\mathrm{m/s})"},
+            {"tex": "p = 5.80\\ \\mathrm{kg\\cdot m/s}", "kind": "answer"}
           ],
           action(c){
        const b=circleAt(c, 1,3, 0.4, {stroke:RED, w:3});
@@ -1546,7 +1570,8 @@ diff:"Challenging",
           pose:"write",
           say:"To stop the ball, the mitt must deliver an impulse equal and opposite to its momentum: minus five point eight, full stop. That figure is fixed the moment the ball leaves the pitcher's hand. What remains negotiable is only HOW the bill is paid — hard and fast, or soft and slow.",
           board:[
-            {label:"Impulse–momentum", tex:"J = \\Delta p = 0 - 5.80 = -5.80\\ \\mathrm{kg\\cdot m/s}", kind:"key"}
+            {"label": "Impulse–momentum", "tex": "J = \\Delta p = p_f - p_i"},
+            {"tex": "J = 0 - 5.80 = -5.80\\ \\mathrm{kg\\cdot m/s}", "kind": "key"}
           ]
         },
         { map:2, title:"Average force over 5 ms",
@@ -1555,7 +1580,8 @@ diff:"Challenging",
           pose:"write",
           say:"Divide by the five milliseconds of the catch: eleven hundred sixty newtons — roughly eight hundred times the ball's own weight, concentrated briefly on a leather-clad hand. Short times manufacture large forces; that is the entire economics of impact.",
           board:[
-            {tex:"F_{\\rm avg} = \\frac{|\\Delta p|}{\\Delta t} = \\frac{5.80}{5.00\\times10^{-3}} = 1.16\\times10^{3}\\ \\mathrm{N}", kind:"answer"}
+            {"tex": "F_{\\rm avg} = \\frac{|\\Delta p|}{\\Delta t} = \\frac{5.80}{5.00\\times10^{-3}}"},
+            {"tex": "F_{\\rm avg} = 1.16\\times10^{3}\\ \\mathrm{N}", "kind": "answer"}
           ]
         },
         { map:3, title:"Why catchers 'give'",
@@ -1589,7 +1615,9 @@ diff:"Challenging",
           pose:"talk",
           say:"Fifteen hundred kilograms at twenty metres per second meets an immovable wall. The impulse required: thirty thousand kilogram metres per second, directed backward. As with the baseball, this figure is beyond appeal — only its delivery schedule is up for discussion.",
           board:[
-            {tex:"J = \\Delta p = 0 - (1500)(20.0) = -3.00\\times10^{4}\\ \\mathrm{kg\\cdot m/s}", kind:"answer"}
+            {"label": "Initial momentum", "tex": "p_i = mv = (1500)(20.0) = 3.00\\times10^{4}\\ \\mathrm{kg\\cdot m/s}"},
+            {"tex": "J = \\Delta p = 0 - 3.00\\times10^{4}"},
+            {"tex": "J = -3.00\\times10^{4}\\ \\mathrm{kg\\cdot m/s}", "kind": "answer"}
           ],
           action(c){
        const b=boxAt(c, 2,0.05, 3,2, {fill:'#2E6DA4', stroke:'#1D4568'});
@@ -1602,7 +1630,8 @@ diff:"Challenging",
           pose:"write",
           say:"Stopped in fifteen hundredths of a second: two hundred thousand newtons average — the weight of about thirteen such cars, applied horizontally through the structure and the passengers. Rigid barriers make punishing accountants.",
           board:[
-            {tex:"F = \\frac{|J|}{\\Delta t} = \\frac{3.00\\times10^{4}}{0.150} = 2.00\\times10^{5}\\ \\mathrm{N}", kind:"answer"}
+            {"tex": "F = \\frac{|J|}{\\Delta t} = \\frac{3.00\\times10^{4}}{0.150}"},
+            {"tex": "F = 2.00\\times10^{5}\\ \\mathrm{N}", "kind": "answer"}
           ]
         },
         { map:2, title:"Crumple: double the time, halve the force",
@@ -1611,7 +1640,8 @@ diff:"Challenging",
           pose:"write",
           say:"Now let the front of the car crumple by design, stretching the stop to three tenths of a second: the force halves, to one hundred thousand newtons. The car is sacrificed; the sacrifice IS the safety. A vehicle that survives the crash intact has, by definition, delivered the harshest possible impulse schedule to its occupants.",
           board:[
-            {tex:"\\Delta t \\to 0.300\\ \\mathrm{s}: \\quad F \\to 1.00\\times10^{5}\\ \\mathrm{N}\\ \\text{(halved)}", kind:"answer"}
+            {"label": "Same J, longer Δt", "tex": "F = \\frac{3.00\\times10^{4}}{0.300}"},
+            {"tex": "F = 1.00\\times10^{5}\\ \\mathrm{N}\\ \\text{(halved)}", "kind": "answer"}
           ]
         },
         { map:3, title:"Impulse thinking as design",
@@ -1649,7 +1679,8 @@ diff:"Challenging",
           pose:"talk",
           say:"The centre of mass is an average of positions in which each particle votes with its mass — a democracy of kilograms rather than of heads. The plain average of the three positions would treat the five kilogram voter as the equal of the two; the weighted average knows better.",
           board:[
-            {label:"Definition", tex:"x_{\\rm cm} = \\frac{\\sum m_ix_i}{M}, \\qquad y_{\\rm cm} = \\frac{\\sum m_iy_i}{M}, \\qquad M = 10.0\\ \\mathrm{kg}", kind:"key"}
+            {"label": "Total mass", "tex": "M = 2.00 + 3.00 + 5.00 = 10.0\\ \\mathrm{kg}"},
+            {"label": "Definition", "tex": "x_{\\rm cm} = \\frac{\\sum m_ix_i}{M}, \\qquad y_{\\rm cm} = \\frac{\\sum m_iy_i}{M}", "kind": "key"}
           ]
         },
         { map:1, title:"The x coordinate",
@@ -1658,7 +1689,8 @@ diff:"Challenging",
           pose:"write",
           say:"Along x, only the three kilogram particle stands away from the axis: three times four, over the total ten — one point two metres. Two thirds of the mass at x equals zero drags the average firmly leftward.",
           board:[
-            {tex:"x_{\\rm cm} = \\frac{(2)(0) + (3)(4.00) + (5)(0)}{10.0} = 1.20\\ \\mathrm{m}", kind:"answer"}
+            {"tex": "x_{\\rm cm} = \\frac{(2.00)(0) + (3.00)(4.00) + (5.00)(0)}{10.0} = \\frac{12.0}{10.0}"},
+            {"tex": "x_{\\rm cm} = 1.20\\ \\mathrm{m}", "kind": "answer"}
           ]
         },
         { map:2, title:"The y coordinate",
@@ -1667,7 +1699,8 @@ diff:"Challenging",
           pose:"write",
           say:"Along y the five kilogram heavyweight holds the only elevation: five times two over ten — one metre. The centre of mass: one point two, one point zero — inside the triangle, leaning toward the heaviest corner, as weighted averages must.",
           board:[
-            {tex:"y_{\\rm cm} = \\frac{(2)(0) + (3)(0) + (5)(2.00)}{10.0} = 1.00\\ \\mathrm{m}", kind:"answer"}
+            {"tex": "y_{\\rm cm} = \\frac{(2.00)(0) + (3.00)(0) + (5.00)(2.00)}{10.0} = \\frac{10.0}{10.0}"},
+            {"tex": "y_{\\rm cm} = 1.00\\ \\mathrm{m}", "kind": "answer"}
           ],
           action(c){
        circleAt(c, 1.2,1.0, 0.1, {stroke:GOLD, w:4});
@@ -1713,7 +1746,9 @@ diff:"Challenging",
           pose:"write",
           say:"Before: twelve hundred times twenty — twenty four thousand units of momentum. After: the same twenty four thousand, now dragging three thousand kilograms. V equals eight metres per second — the locked pair grinding forward together.",
           board:[
-            {tex:"(1200)(20.0) = (3000)V \\;\\Rightarrow\\; V = 8.00\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "Momentum", "tex": "m_1v_1 + 0 = (m_1 + m_2)V"},
+            {"tex": "(1200)(20.0) = (1200 + 1800)V \\Rightarrow 24\\,000 = 3000\\,V"},
+            {"tex": "V = 8.00\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){
        const a=boxAt(c, 2,0.05, 2.6,1.8, {fill:'#2E6DA4', stroke:'#1D4568'});
@@ -1727,7 +1762,10 @@ diff:"Challenging",
           pose:"write",
           say:"The energy books: before, half of twelve hundred times four hundred — two hundred forty thousand joules. After, half of three thousand times sixty four — ninety six thousand. The difference — one hundred forty four thousand joules — bought the dents, the heat, and the noise. Sixty percent of the estate, liquidated in a tenth of a second.",
           board:[
-            {tex:"K_1 = 2.40\\times10^{5}\\ \\mathrm{J}; \\quad K_2 = 9.60\\times10^{4}\\ \\mathrm{J}; \\quad \\Delta K = -1.44\\times10^{5}\\ \\mathrm{J}\\ (60\\%)", kind:"answer"}
+            {"label": "Before", "tex": "K_1 = \\tfrac12(1200)(20.0)^2 = 2.40\\times10^{5}\\ \\mathrm{J}"},
+            {"label": "After", "tex": "K_2 = \\tfrac12(3000)(8.00)^2 = 9.60\\times10^{4}\\ \\mathrm{J}"},
+            {"tex": "\\Delta K = 9.60\\times10^{4} - 2.40\\times10^{5} = -1.44\\times10^{5}\\ \\mathrm{J}", "kind": "answer"},
+            {"label": "Fraction", "tex": "\\frac{1.44\\times10^{5}}{2.40\\times10^{5}} = 0.600 = 60\\%", "kind": "answer"}
           ]
         },
         { map:3, title:"The fraction was inevitable",
@@ -1768,8 +1806,10 @@ diff:"Challenging",
           pose:"write",
           say:"For a stationary target the algebra has been done once for all: v one final is m one minus m two over the sum, times the incoming speed — half of four, two metres per second. v two final is twice m one over the sum — six metres per second. The heavy glider ploughs on; the light one is flung ahead FASTER than the projectile ever moved.",
           board:[
-            {tex:"v_{1f} = \\frac{m_1-m_2}{m_1+m_2}v_{1i} = \\frac{2.00}{4.00}(4.00) = 2.00\\ \\mathrm{m/s}", kind:"answer"},
-            {tex:"v_{2f} = \\frac{2m_1}{m_1+m_2}v_{1i} = \\frac{6.00}{4.00}(4.00) = 6.00\\ \\mathrm{m/s}", kind:"answer"}
+            {"tex": "v_{1f} = \\frac{m_1-m_2}{m_1+m_2}v_{1i} = \\frac{3.00 - 1.00}{3.00 + 1.00}(4.00) = \\frac{2.00}{4.00}(4.00)"},
+            {"tex": "v_{1f} = 2.00\\ \\mathrm{m/s}", "kind": "answer"},
+            {"tex": "v_{2f} = \\frac{2m_1}{m_1+m_2}v_{1i} = \\frac{2(3.00)}{4.00}(4.00) = \\frac{6.00}{4.00}(4.00)"},
+            {"tex": "v_{2f} = 6.00\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){
        boxAt(c, 3,0.05, 2.8,2, {fill:'#2E6DA4', stroke:'#1D4568'});
@@ -1784,8 +1824,9 @@ diff:"Challenging",
           pose:"write",
           say:"Audit thrice. Momentum: twelve before; six plus six after. Energy: twenty four before; six plus eighteen after. And the elegant third check — in ANY elastic head-on collision the relative velocity simply reverses: they approached at four, they separate at four. Three locks on one answer.",
           board:[
-            {tex:"p: 12.0 = 6.00+6.00\\;\\checkmark \\quad K: 24.0 = 6.00+18.0\\;\\checkmark", kind:"key"},
-            {tex:"v_{2f}-v_{1f} = +4.00 = -(v_{2i}-v_{1i})\\;\\checkmark", kind:"key"}
+            {"label": "Momentum", "tex": "(3.00)(4.00) = 12.0;\\quad (3.00)(2.00) + (1.00)(6.00) = 12.0\\;\\checkmark"},
+            {"label": "Energy", "tex": "\\tfrac12(3.00)(4.00)^2 = 24.0;\\quad 6.00 + 18.0 = 24.0\\;\\checkmark"},
+            {"label": "Relative velocity", "tex": "v_{2f}-v_{1f} = +4.00 = -(v_{2i}-v_{1i})\\;\\checkmark", "kind": "key"}
           ]
         },
         { map:3, title:"Heavy hitters never bounce back",
@@ -1826,7 +1867,9 @@ diff:"Challenging",
           pose:"write",
           say:"The one kilogram piece north: twelve units of momentum along j. The two kilogram piece east: eighteen along i. Their sum — eighteen east, twelve north — is the debt the third fragment must repay in full, with a minus sign.",
           board:[
-            {tex:"\\vec p_1 = 12.0\\,\\jhat, \\quad \\vec p_2 = 18.0\\,\\ihat\\ \\ \\mathrm{kg\\cdot m/s}", kind:"key"}
+            {"tex": "\\vec p_1 = (1.00)(12.0)\\,\\jhat = 12.0\\,\\jhat\\ \\mathrm{kg\\cdot m/s}"},
+            {"tex": "\\vec p_2 = (2.00)(9.00)\\,\\ihat = 18.0\\,\\ihat\\ \\mathrm{kg\\cdot m/s}", "kind": "key"},
+            {"label": "Third mass", "tex": "m_3 = 6.00 - 1.00 - 2.00 = 3.00\\ \\mathrm{kg}"}
           ],
           action(c){
        arrow(c, 0,0, 0,3.4, {color:GREEN, w:3, label:'1 kg: 12 N-units', fs:10, side:-1});
@@ -1839,8 +1882,10 @@ diff:"Challenging",
           pose:"write",
           say:"So p three is minus eighteen i minus twelve j; divide by its three kilograms: minus six east, minus four north — six west and four south, if we speak plainly. Speed: root of fifty two — seven point two one metres per second, at thirty three point seven degrees south of west. The three arrows now close like a well-behaved triangle.",
           board:[
-            {tex:"\\vec v_3 = \\frac{-18.0\\,\\ihat - 12.0\\,\\jhat}{3.00} = -6.00\\,\\ihat - 4.00\\,\\jhat\\ \\mathrm{m/s}", kind:"answer"},
-            {tex:"|\\vec v_3| = 7.21\\ \\mathrm{m/s}, \\quad 33.7^{\\circ}\\ \\text{S of W}", kind:"answer"}
+            {"tex": "\\vec p_3 = -(\\vec p_1 + \\vec p_2) = -18.0\\,\\ihat - 12.0\\,\\jhat"},
+            {"tex": "\\vec v_3 = \\frac{\\vec p_3}{m_3} = \\frac{-18.0\\,\\ihat - 12.0\\,\\jhat}{3.00} = -6.00\\,\\ihat - 4.00\\,\\jhat\\ \\mathrm{m/s}", "kind": "answer"},
+            {"tex": "|\\vec v_3| = \\sqrt{6.00^2 + 4.00^2} = \\sqrt{52.0} = 7.21\\ \\mathrm{m/s}", "kind": "answer"},
+            {"tex": "\\tan^{-1}\\!\\frac{4.00}{6.00} = 33.7^{\\circ}\\ \\text{S of W}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 0,0, -6,-4, {color:GOLD, w:3.5, label:'3 kg piece', fs:11, at:'mid', side:-1});
@@ -1885,7 +1930,10 @@ diff:"Challenging",
           pose:"write",
           say:"The half sine integrates to two over pi times the rectangle F nought tau: two times two hundred times point zero two, over pi — two point five five newton seconds. The area of a sine arch is always two pi-ths of its bounding box; a fact worth pocketing.",
           board:[
-            {tex:"J = F_0\\frac{\\tau}{\\pi}\\left[-\\cos\\frac{\\pi t}{\\tau}\\right]_0^{\\tau} = \\frac{2F_0\\tau}{\\pi} = 2.55\\ \\mathrm{N\\cdot s}", kind:"answer"}
+            {"tex": "J = \\int_0^{\\tau}F_0\\sin\\frac{\\pi t}{\\tau}\\,dt = F_0\\frac{\\tau}{\\pi}\\left[-\\cos\\frac{\\pi t}{\\tau}\\right]_0^{\\tau}"},
+            {"tex": "= F_0\\frac{\\tau}{\\pi}\\left[-\\cos\\pi + \\cos 0\\right] = F_0\\frac{\\tau}{\\pi}(1 + 1)"},
+            {"tex": "J = \\frac{2F_0\\tau}{\\pi} = \\frac{2(200)(0.0200)}{\\pi} = \\frac{8.00}{3.14}"},
+            {"tex": "J = 2.55\\ \\mathrm{N\\cdot s}", "kind": "answer"}
           ],
           action(c){
        shadePoly(c, [[0,0],[2,60],[4,117],[6,161],[8,190],[10,200],[12,190],[14,161],[16,117],[18,60],[20,0]], {color:'rgba(232,172,86,.3)'});
@@ -1898,7 +1946,8 @@ diff:"Challenging",
           pose:"write",
           say:"Impulse equals the change of momentum: divide by fifty grams — fifty point nine metres per second off the tee, courtesy of one graceful sine arch. About one hundred eighty kilometres per hour, for the club-minded.",
           board:[
-            {tex:"v = \\frac{J}{m} = \\frac{2.55}{0.0500} = 50.9\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "From rest", "tex": "J = mv - 0"},
+            {"tex": "v = \\frac{J}{m} = \\frac{2.55}{0.0500} = 50.9\\ \\mathrm{m/s}", "kind": "answer"}
           ]
         },
         { map:3, title:"Never quote the peak",
@@ -1907,8 +1956,8 @@ diff:"Challenging",
           pose:"excited",
           say:"A last accounting subtlety: the average force over contact is J over tau — one hundred twenty seven newtons — just two pi-ths of the two hundred newton peak. The summit of a pulse flatters it; the AREA is its honest résumé. Sensors report peaks, physics bills averages — remember which one launches the ball.",
           board:[
-            {label:"Peak vs average", tex:"F_{\\rm avg} = \\frac{J}{\\tau} = 127\\ \\mathrm{N} = \\frac{2}{\\pi}F_0", kind:"key"},
-            {label:"Reusable method", text:"impulse = area under F(t) → v = J/m → quote averages, not peaks, for a pulse's effect", kind:"answer"}
+            {"tex": "F_{\\rm avg} = \\frac{J}{\\tau} = \\frac{2.55}{0.0200} = 127\\ \\mathrm{N}", "kind": "key"},
+            {"label": "Ratio to peak", "tex": "\\frac{F_{\\rm avg}}{F_0} = \\frac{2}{\\pi} = 0.637"}
           ]
         },
       ]
@@ -1942,7 +1991,9 @@ diff:"Challenging",
           pose:"write",
           say:"Momentum in: point zero two times three hundred — six units. Momentum out: the same six, spread over two point zero two kilograms. V equals two point nine seven metres per second — the block barely flinches, as blocks facing bullets do.",
           board:[
-            {tex:"(0.0200)(300) = (2.02)V \\;\\Rightarrow\\; V = 2.97\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "Momentum", "tex": "mv = (m + M)V"},
+            {"tex": "(0.0200)(300) = (2.02)V \\Rightarrow 6.00 = 2.02\\,V"},
+            {"tex": "V = 2.97\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){
        const b=circleAt(c, 1,1, 0.25, {stroke:GOLD, w:3});
@@ -1956,7 +2007,9 @@ diff:"Challenging",
           pose:"write",
           say:"Now the clean half: the pair's kinetic energy — half of two point zero two times two point nine seven squared, about eight point nine joules — pours entirely into the spring. x equals V root M over k: twenty one point one centimetres of maximum compression.",
           board:[
-            {tex:"\\tfrac12MV^2 = \\tfrac12kx^2 \\;\\Rightarrow\\; x = V\\sqrt{\\frac{M}{k}} = 2.97\\sqrt{\\frac{2.02}{400}} = 0.211\\ \\mathrm{m}", kind:"answer"}
+            {"label": "Energy, spring stage", "tex": "\\tfrac12(m+M)V^2 = \\tfrac12kx^2"},
+            {"tex": "x = V\\sqrt{\\frac{m+M}{k}} = 2.97\\sqrt{\\frac{2.02}{400}} = 2.97\\sqrt{0.00505}"},
+            {"tex": "x = 2.97\\,(0.0711) = 0.211\\ \\mathrm{m}", "kind": "answer"}
           ]
         },
         { map:3, title:"The forbidden shortcut, quantified",
@@ -1988,7 +2041,8 @@ diff:"Challenging",
           pose:"talk",
           say:"There exists a moving observatory from which every collision looks symmetric: the centre of mass frame. It glides at total momentum over total mass — twenty over ten, two metres per second — and aboard it the total momentum is exactly ZERO. Collisions viewed from this train shed their algebra like a coat.",
           board:[
-            {tex:"v_{\\rm cm} = \\frac{(4.00)(5.00)}{10.0} = 2.00\\ \\mathrm{m/s}", kind:"key"}
+            {"tex": "v_{\\rm cm} = \\frac{m_1v_1 + m_2v_2}{m_1 + m_2} = \\frac{(4.00)(5.00) + 0}{10.0}"},
+            {"tex": "v_{\\rm cm} = 2.00\\ \\mathrm{m/s}", "kind": "key"}
           ]
         },
         { map:1, title:"Transform into the frame",
@@ -1997,7 +2051,9 @@ diff:"Challenging",
           pose:"write",
           say:"Subtract two from everything: the projectile now approaches at plus three, the target drifts back at minus two. Audit: four times three is twelve forward; six times two is twelve backward. Zero, as promised — the frame has done its first job.",
           board:[
-            {tex:"u_1 = 5.00-2.00 = +3.00, \\quad u_2 = 0-2.00 = -2.00\\ \\mathrm{m/s} \\quad (\\Sigma p = 0\\checkmark)", kind:"key"}
+            {"label": "Subtract v_cm", "tex": "u_1 = v_1 - v_{\\rm cm} = 5.00 - 2.00 = +3.00\\ \\mathrm{m/s}"},
+            {"tex": "u_2 = v_2 - v_{\\rm cm} = 0 - 2.00 = -2.00\\ \\mathrm{m/s}"},
+            {"label": "Check Σp = 0", "tex": "(4.00)(3.00) + (6.00)(-2.00) = 0\\;\\checkmark", "kind": "key"}
           ],
           action(c){
        circleAt(c, 4,1.5, 0.9, {stroke:BLUE, w:3});
@@ -2022,7 +2078,9 @@ diff:"Challenging",
           pose:"write",
           say:"Step off the train — add the two back: the projectile finishes at MINUS one metre per second, bouncing backward off its heavier target; the six kilogram ball rolls away at plus four. Notice the light-hits-heavy signature: rebound.",
           board:[
-            {tex:"v_{1f} = -3.00+2.00 = -1.00, \\quad v_{2f} = 2.00+2.00 = 4.00\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "Add v_cm back", "tex": "v_{1f} = u_{1f} + v_{\\rm cm} = -3.00 + 2.00"},
+            {"tex": "v_{1f} = -1.00\\ \\mathrm{m/s}", "kind": "answer"},
+            {"tex": "v_{2f} = u_{2f} + v_{\\rm cm} = 2.00 + 2.00 = 4.00\\ \\mathrm{m/s}", "kind": "answer"}
           ]
         },
         { map:4, title:"Verify, and pocket the trick",
@@ -2065,7 +2123,8 @@ diff:"Challenging",
           pose:"write",
           say:"The mass: integrate lambda nought times one plus x over L, from zero to L — L plus L over two — three halves lambda nought L. Sensible: the density averages one and a half lambda nought along the way.",
           board:[
-            {tex:"M = \\lambda_0\\int_0^L\\left(1+\\frac{x}{L}\\right)dx = \\tfrac32\\lambda_0L", kind:"answer"}
+            {"tex": "M = \\int_0^L \\lambda_0\\left(1+\\frac{x}{L}\\right)dx = \\lambda_0\\left[x + \\frac{x^2}{2L}\\right]_0^L"},
+            {"tex": "M = \\lambda_0\\left(L + \\frac{L}{2}\\right) = \\tfrac32\\lambda_0L", "kind": "answer"}
           ],
           action(c){
        shadePoly(c, [[0,0],[0,1],[1,2],[1,0]], {color:'rgba(232,172,86,.25)'});
@@ -2077,7 +2136,8 @@ diff:"Challenging",
           pose:"write",
           say:"The numerator — the first moment — weights every sliver by its position: integrate x plus x squared over L. Half plus a third: five sixths lambda nought L squared. The far slivers, being both farther AND heavier, punch twice.",
           board:[
-            {tex:"\\int_0^Lx\\lambda\\,dx = \\lambda_0\\left(\\frac{L^2}{2}+\\frac{L^2}{3}\\right) = \\tfrac56\\lambda_0L^2", kind:"answer"}
+            {"tex": "\\int_0^L x\\lambda\\,dx = \\lambda_0\\int_0^L\\left(x + \\frac{x^2}{L}\\right)dx = \\lambda_0\\left[\\frac{x^2}{2} + \\frac{x^3}{3L}\\right]_0^L"},
+            {"tex": "= \\lambda_0\\left(\\frac{L^2}{2}+\\frac{L^2}{3}\\right) = \\tfrac56\\lambda_0L^2", "kind": "answer"}
           ]
         },
         { map:3, title:"Divide",
@@ -2086,7 +2146,8 @@ diff:"Challenging",
           pose:"write",
           say:"Divide: five sixths over three halves — five ninths of L, zero point five five six. Past the midpoint, leaning toward the dense end — but NOT at two thirds, where a naive glance at doubled density might have guessed. Linear growth shifts the balance point gently, not dramatically.",
           board:[
-            {tex:"x_{\\rm cm} = \\frac{\\tfrac56\\lambda_0L^2}{\\tfrac32\\lambda_0L} = \\frac{5}{9}L = 0.556\\,L", kind:"answer"}
+            {"tex": "x_{\\rm cm} = \\frac{\\tfrac56\\lambda_0L^2}{\\tfrac32\\lambda_0L} = \\frac56\\cdot\\frac23\\,L"},
+            {"tex": "x_{\\rm cm} = \\frac{5}{9}L = 0.556\\,L", "kind": "answer"}
           ],
           action(c){
        dashLine(c, 0.556,0, 0.556,1.556, {});
@@ -2433,7 +2494,7 @@ diff:"Challenging",
       const rows = [...stack.children];
       const spills = () => stack.scrollHeight > stack.clientHeight + 1 || rows.some(r => r.scrollWidth > stack.clientWidth + 1);
       const run = () => { let sc = 1.5; stack.style.setProperty('--boardScale', sc);
-        while(sc > 1.0 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
+        while(sc > 0.8 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
       /* pass 1: formulas unbroken; if that forces a small font, pass 2 lets long formulas wrap at operators */
       stack.classList.remove('wrap-ok');
       const tight = run();

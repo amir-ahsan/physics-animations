@@ -190,9 +190,9 @@
     .equation-stack.wrap-ok .katex .base{white-space:normal;width:auto}
     .equation-line.show{opacity:1;transform:none}
     .equation-line small{
-      display:block;margin-bottom:1px;
+      display:inline-block;margin:0 .8em 0 0;vertical-align:middle;max-width:10.5em;line-height:1.15;
       color:#91aa9b;font-family:Inter,ui-sans-serif,system-ui,sans-serif;
-      font-size:.56em;font-weight:850;letter-spacing:.13em;text-transform:uppercase;
+      font-size:.6em;font-weight:850;letter-spacing:.04em;text-transform:none;
     }
     .equation-line.key{border-color:var(--amber);background:linear-gradient(90deg,rgba(232,172,86,.13),transparent 85%);color:#fff8df}
     .equation-line.answer{border:1px solid rgba(142,210,155,.55);border-radius:5px;background:rgba(142,210,155,.1);color:#dcffe4}
@@ -1019,9 +1019,12 @@
           pose:"write", solo:true,
           say:"Most solids expand when heated, and for small temperature changes the fractional change in length is proportional to the change in temperature: delta L over L equals alpha delta T. What about volume? Take a cube of side L. Every side grows to L times one plus alpha delta T, so the volume becomes L cubed times one plus alpha delta T, cubed. Expand the cube: one plus three alpha delta T, plus terms in alpha squared and alpha cubed. Since alpha delta T is typically a thousandth or less, its square is a millionth, negligible. So delta V over V equals three alpha delta T, and the volume coefficient beta is three alpha. The shape did not matter: any solid is made of tiny cubes.",
           board:[
-            {label:"Linear", tex:"\\Delta L = \\alpha L_0\\,\\Delta T"},
-            {label:"Cube", tex:"V = L_0^3(1 + \\alpha\\Delta T)^3 = V_0\\left(1 + 3\\alpha\\Delta T + 3\\alpha^2\\Delta T^2 + \\dots\\right)"},
-            {tex:"\\Delta V \\approx 3\\alpha V_0\\,\\Delta T \\;\\Rightarrow\\; \\beta = 3\\alpha", kind:"key"}
+            {"label": "Linear", "tex": "\\Delta L = \\alpha L_0\\,\\Delta T \\Rightarrow L = L_0(1 + \\alpha\\Delta T)"},
+            {"label": "Cube of side L", "tex": "V = L^3 = L_0^3(1 + \\alpha\\Delta T)^3"},
+            {"label": "Binomial", "tex": "(1+x)^3 = 1 + 3x + 3x^2 + x^3,\\quad x = \\alpha\\Delta T"},
+            {"label": "So", "tex": "V = V_0\\left(1 + 3\\alpha\\Delta T + 3\\alpha^2\\Delta T^2 + \\alpha^3\\Delta T^3\\right)"},
+            {"label": "Size of terms", "tex": "\\alpha\\Delta T \\sim 10^{-3} \\Rightarrow \\alpha^2\\Delta T^2 \\sim 10^{-6}\\ \\text{(drop)}"},
+            {"label": "Result", "tex": "\\Delta V \\approx 3\\alpha V_0\\,\\Delta T \\;\\Rightarrow\\; \\beta = 3\\alpha", "kind": "key"}
           ],
           action(c){
        dPoly(c, [[2.0,1.0],[5.6,1.0],[5.6,4.6],[2.0,4.6]], {fill:'rgba(127,184,232,.35)', stroke:BLUE});
@@ -1037,9 +1040,12 @@
           pose:"write", solo:true,
           say:"Clamp a rod rigidly between two walls and heat it. It cannot expand, so the walls push on it. Find the force with a two-stage trick. First, imagine the rod free: it would grow by alpha L delta T. Second, imagine compressing it back to its original length. The strain needed is alpha delta T, and by Young's modulus the stress needed is Y times that strain. So the stress is Y alpha delta T, and the force is Y A alpha delta T. The length has cancelled: a short rod and a long one push equally hard. For steel, heating by forty degrees produces a stress near a hundred megapascals, which is why bridges and railways have expansion joints.",
           board:[
-            {label:"Free growth, then push back", tex:"\\text{strain} = \\frac{\\Delta L}{L_0} = \\alpha\\Delta T"},
-            {tex:"\\frac FA = Y\\alpha\\,\\Delta T", kind:"key"},
-            {label:"Steel, ΔT = 40 K", text:"≈ (2 × 10¹¹)(1.2 × 10⁻⁵)(40) ≈ 100 MPa.", kind:"note"}
+            {"label": "Free growth", "tex": "\\Delta L = \\alpha L_0\\Delta T"},
+            {"label": "Clamps push it back", "tex": "\\text{compression } \\Delta L \\text{ undone by force } F"},
+            {"label": "Young's modulus", "tex": "Y = \\frac{F/A}{\\Delta L/L_0} \\Rightarrow \\frac FA = Y\\frac{\\Delta L}{L_0}"},
+            {"label": "Strain", "tex": "\\frac{\\Delta L}{L_0} = \\frac{\\alpha L_0\\Delta T}{L_0} = \\alpha\\Delta T"},
+            {"label": "Stress", "tex": "\\frac FA = Y\\alpha\\,\\Delta T", "kind": "key"},
+            {"label": "Steel, ΔT = 40 K", "tex": "(2\\times10^{11})(1.2\\times10^{-5})(40) = 9.6\\times10^{7}\\ \\mathrm{Pa} \\approx 100\\ \\mathrm{MPa}", "kind": "note"}
           ],
           action(c){
        dLine(c, [[0.6,1.0],[0.6,5.6]], {color:DIMC, w:6}); dLine(c, [[9.4,1.0],[9.4,5.6]], {color:DIMC, w:6});
@@ -1055,9 +1061,12 @@
           pose:"write", solo:true,
           say:"Drop a hot object, mass m one, specific heat c one, temperature T one, into a cold liquid, m two, c two, T two, inside an insulated container. Energy is conserved and no heat leaves, so the total heat flowing into everything is zero. Each substance absorbs Q equals m c times its temperature change, which is negative for the hot one. So m one c one, T minus T one, plus m two c two, T minus T two, equals zero. Solve for T: the sum of m c T over the sum of m c. The final temperature is a weighted average of the starting temperatures, weighted by the heat capacities m c. Water, with its large specific heat, dominates, which is why the sea keeps coastal climates mild.",
           board:[
-            {label:"No heat escapes", tex:"\\sum Q = m_1c_1(T - T_1) + m_2c_2(T - T_2) = 0"},
-            {tex:"T = \\frac{m_1c_1T_1 + m_2c_2T_2}{m_1c_1 + m_2c_2}", kind:"key"},
-            {label:"Phase change", text:"Add ±mL for any mass that melts or boils.", kind:"warn"}
+            {"label": "No heat escapes", "tex": "Q_1 + Q_2 = 0"},
+            {"label": "Each", "tex": "m_1c_1(T - T_1) + m_2c_2(T - T_2) = 0"},
+            {"label": "Expand", "tex": "m_1c_1T - m_1c_1T_1 + m_2c_2T - m_2c_2T_2 = 0"},
+            {"label": "Collect T", "tex": "(m_1c_1 + m_2c_2)T = m_1c_1T_1 + m_2c_2T_2"},
+            {"label": "Result", "tex": "T = \\frac{m_1c_1T_1 + m_2c_2T_2}{m_1c_1 + m_2c_2}", "kind": "key"},
+            {"label": "Phase change", "text": "Add ±mL for any mass that melts or boils.", "kind": "warn"}
           ],
           action(c){
        dPoly(c, [[1.0,0.6],[9.0,0.6],[9.0,5.6],[1.0,5.6]], {stroke:DIMC, w:3});
@@ -1073,9 +1082,11 @@
           pose:"write", solo:true,
           say:"Heat flows by conduction from hot to cold through a slab of area A and thickness L. Experiment shows that the heat current, H, joules per second, is proportional to the area and to the temperature gradient: H equals minus k A d T d x, where k is the material's thermal conductivity. In a steady state, no heat accumulates anywhere, so H is the same at every depth. Then d T d x is constant: the temperature falls linearly through the slab. Integrating across the thickness gives H equals k A times T hot minus T cold, over L. Double the thickness and you halve the heat loss, which is the whole principle of insulation.",
           board:[
-            {label:"Fourier's law", tex:"H = -kA\\frac{dT}{dx}"},
-            {label:"Steady state: H constant", tex:"\\frac{dT}{dx} = \\text{const} \\;\\Rightarrow\\; T(x) \\text{ linear}"},
-            {tex:"H = \\frac{kA\\,(T_H - T_C)}{L}", kind:"key"}
+            {"label": "Fourier's law", "tex": "H = -kA\\frac{dT}{dx}"},
+            {"label": "Steady state", "tex": "H\\ \\text{same at every } x \\Rightarrow \\frac{dT}{dx} = -\\frac{H}{kA} = \\text{const}"},
+            {"label": "Integrate 0 → L", "tex": "\\int_{T_H}^{T_C}dT = -\\frac{H}{kA}\\int_0^L dx"},
+            {"label": "So", "tex": "T_C - T_H = -\\frac{HL}{kA}"},
+            {"label": "Result", "tex": "H = \\frac{kA\\,(T_H - T_C)}{L}", "kind": "key"}
           ],
           action(c){
        dAxes(c, 'x', 'T');
@@ -1092,9 +1103,11 @@
           pose:"write", solo:true,
           say:"A wall has two layers, say brick and foam, with thicknesses L one and L two and conductivities k one and k two. In a steady state the same heat current H flows through both, since heat cannot pile up at the boundary. Each layer's temperature drop is H times L over k A. Add the drops: the total temperature difference equals H times, L one over k one A plus L two over k two A. Define the thermal resistance of each layer as R equals L over k A. Then delta T equals H times R one plus R two: thermal resistances in series simply add, exactly like electrical resistors carrying the same current. Builders call R per unit area the R-value. The weakest insulator rarely matters; the best one dominates.",
           board:[
-            {label:"Same H, drops add", tex:"T_H - T_C = H\\frac{L_1}{k_1A} + H\\frac{L_2}{k_2A}"},
-            {tex:"H = \\frac{T_H - T_C}{R_1 + R_2},\\qquad R = \\frac{L}{kA}", kind:"key"},
-            {label:"Analogy", text:"H ↔ I, ΔT ↔ V, R_thermal ↔ R_electric.", kind:"note"}
+            {"label": "Slab 1", "tex": "T_H - T_m = H\\frac{L_1}{k_1A} = HR_1"},
+            {"label": "Slab 2, same H", "tex": "T_m - T_C = H\\frac{L_2}{k_2A} = HR_2"},
+            {"label": "Add (T_m cancels)", "tex": "T_H - T_C = H(R_1 + R_2)"},
+            {"label": "Result", "tex": "H = \\frac{T_H - T_C}{R_1 + R_2},\\qquad R = \\frac{L}{kA}", "kind": "key"},
+            {"label": "Analogy", "text": "H ↔ I, ΔT ↔ V, R_thermal ↔ R_electric.", "kind": "note"}
           ],
           action(c){
        dAxes(c, 'x', 'T');
@@ -1112,9 +1125,11 @@
           pose:"write", solo:true,
           say:"A cup of coffee cools by conduction and convection to the room. For modest temperature differences, the rate of heat loss is roughly proportional to the difference: H equals h A times T minus T environment. That heat comes out of the coffee's thermal energy, so m c d T d t equals minus h A times T minus T environment. Let theta be the temperature excess, T minus T environment. Then d theta d t equals minus theta over tau, with tau equal to m c over h A. Separate and integrate, exactly as for a discharging capacitor: theta equals theta nought e to the minus t over tau. The excess temperature decays exponentially. A big mug cools more slowly than a small one: m grows faster than the surface area A.",
           board:[
-            {label:"Energy balance", tex:"mc\\frac{dT}{dt} = -hA\\,(T - T_{\\rm env})"},
-            {tex:"T - T_{\\rm env} = (T_0 - T_{\\rm env})\\,e^{-t/\\tau},\\qquad \\tau = \\frac{mc}{hA}", kind:"key"},
-            {label:"Same maths", text:"As a discharging RC circuit.", kind:"note"}
+            {"label": "Energy balance", "tex": "mc\\frac{dT}{dt} = -hA\\,(T - T_{\\rm env})"},
+            {"label": "Let u = T − T_env", "tex": "\\frac{du}{dt} = -\\frac{hA}{mc}u = -\\frac{u}{\\tau},\\quad \\tau = \\frac{mc}{hA}"},
+            {"label": "Separate", "tex": "\\int_{u_0}^{u}\\frac{du'}{u'} = -\\frac1\\tau\\int_0^t dt' \\Rightarrow \\ln\\frac{u}{u_0} = -\\frac t\\tau"},
+            {"label": "Exponentiate", "tex": "T - T_{\\rm env} = (T_0 - T_{\\rm env})\\,e^{-t/\\tau}", "kind": "key"},
+            {"label": "Same maths", "text": "As a discharging RC circuit.", "kind": "note"}
           ],
           action(c){
        dAxes(c, 't', 'T');
@@ -1130,9 +1145,9 @@
           pose:"think", solo:true,
           say:"Checks. In the mixing formula, let the second body be enormous, the ocean: m two c two dominates both numerator and denominator, and T becomes T two. A hot rock thrown into the sea does not warm it. With equal heat capacities, T is the simple average. Units of k A delta T over L: watts per metre kelvin, times square metres, times kelvin, over metres: watts. Good. The thermal stress formula has no length in it, and the cooling time scales as mass over area. And the expansion result beta equals three alpha needed only that alpha delta T is small, which holds for every solid below its melting point.",
           board:[
-            {label:"Mixing limit", tex:"m_2c_2\\to\\infty:\\ T\\to T_2\\;\\checkmark"},
-            {label:"Units", tex:"\\left[\\frac{kA\\Delta T}{L}\\right] = \\frac{\\mathrm{W}}{\\mathrm{m\\,K}}\\cdot\\frac{\\mathrm{m^2\\,K}}{\\mathrm m} = \\mathrm W\\;\\checkmark"},
-            {label:"Chapter in one line", text:"Energy conservation + linear material laws ⇒ every result.", kind:"key"}
+            {"label": "Mixing limit", "tex": "m_2c_2\\to\\infty:\\ T \\to \\frac{m_2c_2T_2}{m_2c_2} = T_2\\;\\checkmark"},
+            {"label": "Units", "tex": "\\left[\\frac{kA\\Delta T}{L}\\right] = \\frac{\\mathrm{W}}{\\mathrm{m\\,K}}\\cdot\\frac{\\mathrm{m^2\\,K}}{\\mathrm m} = \\mathrm W\\;\\checkmark"},
+            {"label": "Chapter in one line", "text": "Energy conservation + linear material laws ⇒ every result.", "kind": "key"}
           ],
           action(c){
        dFlow(c, ['(1 + αΔT)³ ⇒ β = 3α','clamped rod: F/A = YαΔT','mixing: weighted average','slab: H = kAΔT/L','series: R = L/kA add','cooling: e^(−t/τ)']);
@@ -1171,7 +1186,9 @@ diff:"Basic",
           pose:"point",
           say:"For part a, symbol first, numbers second. Delta L equals alpha L-nought delta T: 1.2 ten-to-the-minus-5, times forty metres, times fifty kelvin — twenty-four millimetres. Watch the girder claim its extra length. Nearly two and a half centimetres sounds humble until you remember the bridge cannot negotiate with it.",
           board:[
-            {label:"The elongation", tex:"\\Delta L = (1.2\\times10^{-5})(40.0)(50) = 2.4\\times10^{-2}\\ \\mathrm m = 24\\ \\mathrm{mm}", kind:"answer"}
+            {"label": "Temperature change", "tex": "\\Delta T = 40 - (-10) = 50\\ \\mathrm K"},
+            {"label": "Substitute", "tex": "\\Delta L = (1.2\\times10^{-5})(40.0)(50)"},
+            {"label": "Arithmetic", "tex": "\\Delta L = (4.8\\times10^{-4})(50) = 2.4\\times10^{-2}\\ \\mathrm m = 24\\ \\mathrm{mm}", "kind": "answer"}
           ],
           action(c){
        const {M}=c;
@@ -1196,8 +1213,9 @@ diff:"Basic",
           pose:"write",
           say:"The numbers: 2 ten-to-the-eleventh pascals times 6 ten-to-the-minus-4 — one hundred and twenty megapascals of stress. Across the girder's cross-section of 250 square centimetres, that is three MILLION newtons on the clamps — the weight of some three hundred tonnes, leaning on your bolts, forever, every summer. Watch the clamps take the squeeze on the stage.",
           board:[
-            {label:"The stress", tex:"\\frac{F}{A} = (2.0\\times10^{11})(6.0\\times10^{-4}) = 1.2\\times10^{8}\\ \\mathrm{Pa} = 120\\ \\mathrm{MPa}", kind:"answer"},
-            {label:"The force", tex:"F = (1.2\\times10^{8})(2.5\\times10^{-2}) = 3.0\\times10^{6}\\ \\mathrm N", kind:"answer"}
+            {"label": "The stress", "tex": "\\frac{F}{A} = Y\\alpha\\Delta T = (2.0\\times10^{11})(6.0\\times10^{-4}) = 1.2\\times10^{8}\\ \\mathrm{Pa} = 120\\ \\mathrm{MPa}", "kind": "answer"},
+            {"label": "Times area", "tex": "F = \\frac FA\\cdot A = (1.2\\times10^{8})(2.5\\times10^{-2})"},
+            {"label": "The force", "tex": "F = 3.0\\times10^{6}\\ \\mathrm N", "kind": "answer"}
           ],
           action(c){
        const {M}=c;
@@ -1340,7 +1358,9 @@ diff:"Intermediate",
           pose:"write",
           say:"The two resistances, symbol then number. Foam: five centimetres over 0.035 — 1.429 square-metre-kelvin per watt. Brick: ten centimetres over 0.70 — just 0.143. Read that aloud and the story is already over: the thin foam resists TEN times harder than the thick brick, because resisting heat is what foam is for.",
           board:[
-            {label:"The pair", tex:"R_f = \\frac{L_f}{k_f} = \\frac{0.0500}{0.035} = 1.429\\ \\mathrm{m^2K/W}, \\qquad R_b = \\frac{L_b}{k_b} = \\frac{0.100}{0.70} = 0.143\\ \\mathrm{m^2K/W}", kind:"key"}
+            {"label": "Foam", "tex": "R_f = \\frac{L_f}{k_f} = \\frac{0.0500}{0.035} = 1.429\\ \\mathrm{m^2K/W}"},
+            {"label": "Brick", "tex": "R_b = \\frac{L_b}{k_b} = \\frac{0.100}{0.70} = 0.143\\ \\mathrm{m^2K/W}"},
+            {"label": "Series", "tex": "R_{\\rm tot} = 1.429 + 0.143 = 1.571\\ \\mathrm{m^2K/W}", "kind": "key"}
           ]
         },
         { map:2, title:"Part (a): the current",
@@ -1349,7 +1369,9 @@ diff:"Intermediate",
           pose:"write",
           say:"Let us take part a. The current: area times the full twenty-five-kelvin drop, over the total resistance 1.571 — two hundred and thirty-nine watts. Your wall leaks heat like two old light bulbs; without the foam it would leak ten times faster, and your heating bill would notice before you did.",
           board:[
-            {label:"The heat current", tex:"P = \\frac{(15.0)(25.0)}{1.429+0.143} = \\frac{375}{1.571} = 239\\ \\mathrm W", kind:"answer"}
+            {"label": "Temperature drop", "tex": "\\Delta T = 20.0 - (-5.0) = 25.0\\ \\mathrm K"},
+            {"label": "Substitute", "tex": "P = \\frac{A\\,\\Delta T}{R_{\\rm tot}} = \\frac{(15.0)(25.0)}{1.571} = \\frac{375}{1.571}"},
+            {"label": "The heat current", "tex": "P = 239\\ \\mathrm W", "kind": "answer"}
           ]
         },
         { map:3, title:"Part (b): walk the drop",
@@ -1358,7 +1380,9 @@ diff:"Intermediate",
           pose:"point",
           say:"For part b, the interface temperature — walk the temperature drop like walking voltage across resistors. The heat flux is P over A, about sixteen watts per square metre; crossing the foam costs q times R-f — nearly twenty-three degrees of the twenty-five available. Starting at twenty inside: minus two point seven at the interface. Watch the profile on the stage: steep through the foam, gentle through the brick — the slope in each layer inversely proportional to its conductivity.",
           board:[
-            {label:"The interface", tex:"q = \\frac{P}{A} = 15.9\\ \\mathrm{W/m^2}, \\qquad T_x = T_{\\rm in} - qR_f = 20.0 - (15.9)(1.429) = -2.7^{\\circ}\\mathrm C", kind:"answer"}
+            {"label": "Flux", "tex": "q = \\frac{P}{A} = \\frac{239}{15.0} = 15.9\\ \\mathrm{W/m^2}"},
+            {"label": "Drop across foam", "tex": "qR_f = (15.9)(1.429) = 22.7\\ \\mathrm K"},
+            {"label": "The interface", "tex": "T_x = T_{\\rm in} - qR_f = 20.0 - 22.7 = -2.7^{\\circ}\\mathrm C", "kind": "answer"}
           ],
           action(c){
        plotCurve(c, x=>[x, x<=5 ? 20-(22.7/5)*x : -2.7-(2.3/10)*(x-5)], 0, 15, {color:GOLD, w:3.5, dur:1500});
@@ -1624,8 +1648,9 @@ diff:"Challenging",
       think:"Multiply the three numbers — keep track of the powers of ten.",
       say:"Multiply: twelve millionths, times thirty metres, times forty kelvin. Fourteen millimetres. On a thirty-metre rail that seems harmless — until you remember the rail has neighbours on both ends with nowhere to go.",
       board:[
-        {label:"Expansion", tex:"\\Delta L = (1.2\\times10^{-5})(30.0)(40) = 1.44\\times10^{-2}\\ \\text{m} = 14\\ \\text{mm}", kind:"answer"}
-      ],
+            {"label": "Substitute", "tex": "\\Delta L = (1.2\\times10^{-5})(30.0)(40)"},
+            {"label": "Arithmetic", "tex": "\\Delta L = (3.6\\times10^{-4})(40) = 1.44\\times10^{-2}\\ \\text{m} = 14\\ \\text{mm}", "kind": "answer"}
+          ],
       action(c){
         boxAt(c, 4.75, 3.4, 8.7, 0.55, {fill:'none', stroke:GOLD});
         arrow(c, 8.85, 3.7, 9.5, 3.7, {color:GOLD, w:2});
@@ -1661,15 +1686,18 @@ diff:"Challenging",
       think:"Q = mcΔT — which ΔT, and in which units?",
       say:"First the energy bill. Two kilograms, water's specific heat of four thousand one hundred eighty-six joules per kilogram-kelvin, and a rise of eighty kelvin — remember, a Celsius difference is a kelvin difference. Six hundred seventy kilojoules. That is the energy of a small car at motorway speed, just to make tea.",
       board:[
-        {label:"Heat required", tex:"Q = mc\\,\\Delta T = (2.00)(4186)(80.0) = 6.70\\times10^{5}\\ \\text{J}", kind:"answer"}
-      ]
+            {"label": "Temperature rise", "tex": "\\Delta T = 100 - 20.0 = 80.0\\ \\text{K}"},
+            {"label": "Heat required", "tex": "Q = mc\\,\\Delta T = (2.00)(4186)(80.0)"},
+            {"label": "Arithmetic", "tex": "Q = (8372)(80.0) = 6.70\\times10^{5}\\ \\text{J}", "kind": "answer"}
+          ]
     },
     { map:1, title:"Time from power", pose:"write",
       think:"Power is energy per second — so time is what ratio?",
       say:"The kettle delivers fifteen hundred joules every second, so divide: four hundred forty-seven seconds, about seven and a half minutes. A real kettle takes slightly longer — some heat warms the element and leaks to the room — so 'no losses' makes our answer a clean lower bound.",
       board:[
-        {label:"Time", tex:"t = \\frac{Q}{P} = \\frac{6.70\\times10^{5}}{1500} = 447\\ \\text{s} \\approx 7.4\\ \\text{min}", kind:"answer", move:"P = Q/t inverted"}
-      ],
+            {"label": "P = Q/t, so", "tex": "t = \\frac{Q}{P} = \\frac{6.70\\times10^{5}}{1500}"},
+            {"label": "Time", "tex": "t = 447\\ \\text{s} = \\frac{447}{60}\\ \\text{min} \\approx 7.4\\ \\text{min}", "kind": "answer"}
+          ],
       action(c){
         arrow(c, 6.2, 3.2, 4.4, 3.2, {color:RED, w:2, label:'1500 J/s', fs:11});
       }
@@ -1710,16 +1738,20 @@ diff:"Challenging",
       think:"Both terms use (T_f − T_initial) — no sign guessing needed.",
       say:"Iron: half a kilogram times four fifty times T f minus three hundred. Water: two kilograms times four thousand one eighty-six times T f minus twenty. Sum to zero. Notice I never agonise over which loses and which gains — the algebra decides.",
       board:[
-        {label:"The equation", tex:"(0.500)(450)(T_f - 300) + (2.00)(4186)(T_f - 20.0) = 0", kind:"key"}
-      ]
+            {"label": "Iron loses", "tex": "Q_{\\rm Fe} = (0.500)(450)(T_f - 300) = 225(T_f - 300)"},
+            {"label": "Water gains", "tex": "Q_{\\rm w} = (2.00)(4186)(T_f - 20.0) = 8372(T_f - 20.0)"},
+            {"label": "The equation", "tex": "225(T_f - 300) + 8372(T_f - 20.0) = 0", "kind": "key"}
+          ]
     },
     { map:2, title:"Solve: a weighted average", pose:"write",
       think:"Rearrange — T_f is an average weighted by what quantity?",
       say:"Gather terms and T f is revealed as an average of the starting temperatures, weighted by heat capacity m c. The iron carries two hundred twenty-five joules per kelvin; the water eight thousand three hundred seventy-two. The water outweighs the iron thirty-seven to one, so the answer huddles near twenty: twenty-seven point three degrees.",
       board:[
-        {label:"Weighted average", tex:"T_f = \\frac{(225)(300) + (8372)(20.0)}{225 + 8372}", kind:"key", move:"gather T_f"},
-        {label:"Result", tex:"T_f = 27.3^\\circ\\text{C}", kind:"answer"}
-      ],
+            {"label": "Expand", "tex": "225T_f - 67\\,500 + 8372T_f - 167\\,440 = 0"},
+            {"label": "Collect", "tex": "8597\\,T_f = 234\\,940"},
+            {"label": "Weighted average", "tex": "T_f = \\frac{(225)(300) + (8372)(20.0)}{225 + 8372} = \\frac{234\\,940}{8597}", "kind": "key"},
+            {"label": "Result", "tex": "T_f = 27.3^\\circ\\text{C}", "kind": "answer"}
+          ],
       action(c){
         boxAt(c, 5.0, 1.6, 1.1, 0.9, {fill:'none', stroke:PURPLE});
         label(c, 5.0, 4.0, 'all at 27.3°C', {fs:12, color:PURPLE});
@@ -1729,10 +1761,11 @@ diff:"Challenging",
       think:"Two checks: is T_f between the extremes, and did any water boil?",
       say:"Two audits. First, twenty-seven point three sits between twenty and three hundred — pass. Second, the hidden assumption: no water boiled. The iron delivers at most sixty-one kilojoules on its way down, but boiling even a tenth of a kilogram of water demands two hundred twenty-six kilojoules — impossible. Assumption verified. Reusable method: sum of m c T f minus T i equals zero, then check the answer lies between the extremes and no phase change sneaked in.",
       board:[
-        {label:"Range check", tex:"20.0 < 27.3 < 300\\ \\checkmark", kind:"key"},
-        {label:"No boiling", tex:"Q_{\\text{iron}} \\approx 61\\ \\text{kJ} \\ll mL_v = 226\\ \\text{kJ for } 0.1\\ \\text{kg}\\ \\checkmark", kind:"key"},
-        {label:"Reusable method", text:"ΣQ = 0 with every Q as mc(T_f − T_i); T_f is the capacity-weighted mean. Always audit for phase changes.", kind:"answer"}
-      ]
+            {"label": "Range check", "tex": "20.0 < 27.3 < 300\\ \\checkmark", "kind": "key"},
+            {"label": "Heat from iron", "tex": "Q_{\\text{iron}} = 225(300 - 27.3) = 61\\ \\text{kJ}"},
+            {"label": "Boil 0.1 kg?", "tex": "mL_v = (0.1)(2.26\\times10^6) = 226\\ \\text{kJ} \\gg 61\\ \\text{kJ}\\ \\checkmark", "kind": "key"},
+            {"label": "Reusable method", "text": "ΣQ = 0 with every Q as mc(T_f − T_i); T_f is the capacity-weighted mean. Always audit for phase changes.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -1761,9 +1794,10 @@ diff:"Challenging",
       think:"Ice has its own c — and melting happens entirely at 0°C.",
       say:"Leg one: warm the ice ten degrees using ice's own specific heat — about two kilojoules. Leg two: melt it. Thirty-three point four kilojoules at exactly zero degrees — sixteen times the cost of the first leg, with the thermometer frozen at zero the whole time.",
       board:[
-        {label:"Warm ice", tex:"(0.100)(2090)(10.0) = 2.09\\ \\text{kJ}", kind:"answer"},
-        {label:"Melt", tex:"(0.100)(3.34\\times10^{5}) = 33.4\\ \\text{kJ}", kind:"answer"}
-      ],
+            {"label": "Warm ice −10 → 0 °C", "tex": "Q_1 = m c_{\\rm ice}\\Delta T = (0.100)(2090)(10.0)"},
+            {"label": "Value", "tex": "Q_1 = 2090\\ \\text{J} = 2.09\\ \\text{kJ}", "kind": "answer"},
+            {"label": "Melt at 0 °C", "tex": "Q_2 = mL_f = (0.100)(3.34\\times10^{5}) = 3.34\\times10^4\\ \\text{J} = 33.4\\ \\text{kJ}", "kind": "answer"}
+          ],
       action(c){
         plotCurve(c, t => [t, 1.6 + (t-0.9)*(0.8/0.35)], 0.9, 1.25, {color:BLUE, w:2.5});
         plotCurve(c, t => [t, 2.4], 1.25, 2.15, {color:GREEN, w:2.5});
@@ -1774,9 +1808,10 @@ diff:"Challenging",
       think:"Which leg do you expect to dominate the bill?",
       say:"Leg three: carry the water from zero to one hundred — forty-two kilojoules. Leg four: vaporise it. Two hundred twenty-five point six kilojoules — by far the giant. Boiling costs more than five times the entire hundred-degree climb that preceded it.",
       board:[
-        {label:"Warm water", tex:"(0.100)(4186)(100) = 41.9\\ \\text{kJ}", kind:"answer"},
-        {label:"Vaporize", tex:"(0.100)(2.256\\times10^{6}) = 225.6\\ \\text{kJ}", kind:"answer"}
-      ],
+            {"label": "Warm water 0 → 100 °C", "tex": "Q_3 = m c_{\\rm w}\\Delta T = (0.100)(4186)(100)"},
+            {"label": "Value", "tex": "Q_3 = 41\\,860\\ \\text{J} = 41.9\\ \\text{kJ}", "kind": "answer"},
+            {"label": "Boil at 100 °C", "tex": "Q_4 = mL_v = (0.100)(2.256\\times10^{6}) = 225.6\\ \\text{kJ}", "kind": "answer"}
+          ],
       action(c){
         plotCurve(c, t => [t, 2.4 + (t-2.15)*(2.8/1.1)], 2.15, 3.25, {color:BLUE, w:2.5});
         plotCurve(c, t => [t, 5.2], 3.25, 9.2, {color:RED, w:2.5});
@@ -1787,10 +1822,11 @@ diff:"Challenging",
       think:"What fraction of the total went into the single boiling step?",
       say:"Add the legs: three hundred three kilojoules, and three quarters of it disappeared into the one step where the temperature never moved. Now run the film backwards: steam condensing on your skin releases those twenty-two hundred joules per gram before it even begins to cool — which is why a steam burn is so much worse than boiling water. Reusable method: list every leg, sensible or latent, price each one, and expect the phase changes to dominate.",
       board:[
-        {label:"Total", tex:"Q = 2.09 + 33.4 + 41.9 + 225.6 = 303\\ \\text{kJ}", kind:"answer"},
-        {label:"The moral", tex:"\\tfrac{225.6}{303} \\approx 75\\%\\ \\text{spent at constant } T", kind:"key"},
-        {label:"Reusable method", text:"Stage the path: mcΔT for each temperature climb, mL at each phase change. Never let T cross a transition inside one mcΔT term.", kind:"answer"}
-      ]
+            {"label": "Total", "tex": "Q = Q_1+Q_2+Q_3+Q_4 = 2.09 + 33.4 + 41.9 + 225.6 = 303\\ \\text{kJ}", "kind": "answer"},
+            {"label": "Latent share", "tex": "\\frac{33.4 + 225.6}{303} = 85\\%\\ \\text{at constant } T"},
+            {"label": "Steam alone", "tex": "\\tfrac{225.6}{303} \\approx 75\\%\\ \\text{— why steam burns}", "kind": "key"},
+            {"label": "Reusable method", "text": "Stage the path: mcΔT for each temperature climb, mL at each phase change. Never let T cross a transition inside one mcΔT term.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -1827,9 +1863,12 @@ diff:"Challenging",
       think:"Kelvin, not Celsius, inside the fourth powers — why?",
       say:"Temperatures go in as kelvin — the fourth power magnifies any error savagely. Three-oh-seven to the fourth minus two ninety-three to the fourth, times emissivity, Stefan's constant and the area: one hundred twenty-five watts. Your body is a  hundred-watt heater, radiating away roughly its entire resting metabolic output.",
       board:[
-        {label:"Compute", tex:"P = (0.97)(5.67\\times10^{-8})(1.50)\\left[(307)^4 - (293)^4\\right]", kind:"key"},
-        {label:"Net loss", tex:"P_{\\text{net}} = 125\\ \\text{W}", kind:"answer"}
-      ]
+            {"label": "Fourth powers", "tex": "(307)^4 = 8.883\\times10^{9},\\quad (293)^4 = 7.370\\times10^{9}"},
+            {"label": "Difference", "tex": "T^4 - T_s^4 = 1.513\\times10^{9}\\ \\text{K}^4"},
+            {"label": "Prefactor", "tex": "e\\sigma A = (0.97)(5.67\\times10^{-8})(1.50) = 8.25\\times10^{-8}\\ \\text{W/K}^4"},
+            {"label": "Multiply", "tex": "P_{\\rm net} = (8.25\\times10^{-8})(1.513\\times10^{9})"},
+            {"label": "Net loss", "tex": "P_{\\text{net}} = 125\\ \\text{W}", "kind": "answer"}
+          ]
     },
     { map:2, title:"Audit: never subtract inside the power", pose:"think",
       think:"Is (T − T_s)⁴ anywhere close to T⁴ − T⁴ₛ?",
@@ -1867,9 +1906,10 @@ diff:"Challenging",
       think:"Same V₀ and ΔT — only β differs. By what factor?",
       say:"Same starting volume, same twenty-kelvin rise — only the betas differ, and they differ by a factor of twenty-six. The gasoline swells by one point one four litres; the tank's capacity by a mere forty-three millilitres.",
       board:[
-        {label:"Gasoline", tex:"\\Delta V_{\\text{gas}} = (9.5\\times10^{-4})(60.0)(20) = 1.14\\ \\text{L}", kind:"answer"},
-        {label:"Tank cavity", tex:"\\Delta V_{\\text{tank}} = (3.6\\times10^{-5})(60.0)(20) = 0.043\\ \\text{L}", kind:"answer"}
-      ]
+            {"label": "Temperature rise", "tex": "\\Delta T = 35 - 15 = 20\\ \\text{K}"},
+            {"label": "Gasoline", "tex": "\\Delta V_{\\text{gas}} = (9.5\\times10^{-4})(60.0)(20) = (0.057)(20) = 1.14\\ \\text{L}", "kind": "answer"},
+            {"label": "Tank cavity", "tex": "\\Delta V_{\\text{tank}} = (3.6\\times10^{-5})(60.0)(20) = (2.16\\times10^{-3})(20) = 0.043\\ \\text{L}", "kind": "answer"}
+          ]
     },
     { map:2, title:"The spill", pose:"write",
       think:"Which volume change helps, which hurts?",
@@ -1912,31 +1952,37 @@ diff:"Challenging",
       think:"Where is new ice born, and where must its latent heat go?",
       say:"New ice forms at the bottom of the sheet, where water touches ice at zero degrees. But freezing releases latent heat, and that heat must escape upward — conducted through the very ice already formed — to the cold air. The ice sheet is both the product and the obstacle. That feedback is the entire problem.",
       board:[
-        {label:"Conduction rate", tex:"\\frac{Q}{t}\\Big/A = \\frac{k\\,\\Delta T}{x}\\quad\\text{(thicker ice, slower flow)}", kind:"key"}
-      ]
+            {"label": "Ice thickness x", "tex": "\\text{top at } -10^\\circ\\text{C},\\ \\text{bottom at } 0^\\circ\\text{C} \\Rightarrow \\Delta T = 10\\ \\text{K}"},
+            {"label": "Conduction rate", "tex": "\\frac{H}{A} = \\frac{k\\,\\Delta T}{x}\\quad\\text{(thicker ice, slower flow)}", "kind": "key"}
+          ]
     },
     { map:1, title:"Balance the books in time dt", pose:"write",
       think:"In time dt, a layer dx freezes — what heat does that release per area?",
       say:"In a slice of time d t, a new layer d x freezes, releasing rho L f d x of heat per unit area. Conduction through thickness x removes k delta T over x, times d t. Set them equal — production equals export — and we have a differential equation for the thickness.",
       board:[
-        {label:"Energy balance", tex:"\\rho L_f\\,dx = \\frac{k\\,\\Delta T}{x}\\,dt", kind:"key"}
-      ]
+            {"label": "New ice dx on area A", "tex": "\\text{mass } \\rho A\\,dx \\Rightarrow \\text{heat released } \\rho A L_f\\,dx"},
+            {"label": "Must be conducted out", "tex": "\\rho AL_f\\,dx = \\frac{kA\\,\\Delta T}{x}\\,dt"},
+            {"label": "Cancel A", "tex": "\\rho L_f\\,dx = \\frac{k\\,\\Delta T}{x}\\,dt", "kind": "key"}
+          ]
     },
     { map:2, title:"Separate and integrate", pose:"write",
       think:"Get every x on the left, every t on the right — what integral appears?",
       say:"Separate: x d x on the left, constants times d t on the right. Integrate from a bare lake, x equals zero, at t equals zero. The left gives x squared over two — and out comes the square-root law. Thickness grows not linearly but as the square root of time.",
       board:[
-        {label:"Separate", tex:"\\int_0^x x'\\,dx' = \\frac{k\\,\\Delta T}{\\rho L_f}\\int_0^t dt'", kind:"key", move:"separate variables"},
-        {label:"Growth law", tex:"x = \\sqrt{\\frac{2k\\,\\Delta T\\,t}{\\rho L_f}}", kind:"answer"}
-      ]
+            {"label": "Separate", "tex": "x\\,dx = \\frac{k\\,\\Delta T}{\\rho L_f}\\,dt"},
+            {"label": "Integrate", "tex": "\\int_0^x x'\\,dx' = \\frac{k\\,\\Delta T}{\\rho L_f}\\int_0^t dt' \\Rightarrow \\frac{x^2}{2} = \\frac{k\\,\\Delta T\\,t}{\\rho L_f}"},
+            {"label": "Growth law", "tex": "x = \\sqrt{\\frac{2k\\,\\Delta T\\,t}{\\rho L_f}}", "kind": "answer"}
+          ]
     },
     { map:3, title:"A day, then a week", pose:"write",
       think:"A week is 7 days — how much thicker than one day's ice?",
       say:"One day is eighty-six thousand four hundred seconds: eleven centimetres of ice. A week multiplies t by seven, so x grows by root seven — twenty-nine centimetres. Safe to walk on after a hard-frozen day or two; but notice how the returns diminish.",
       board:[
-        {label:"After 1 day", tex:"x = \\sqrt{\\frac{2(2.2)(10)(8.64\\times10^{4})}{(917)(3.34\\times10^{5})}} = 0.11\\ \\text{m}", kind:"answer"},
-        {label:"After 1 week", tex:"x = \\sqrt{7}\\,(0.11) = 0.29\\ \\text{m}", kind:"answer"}
-      ],
+            {"label": "Numerator, 1 day", "tex": "2k\\,\\Delta T\\,t = 2(2.2)(10)(8.64\\times10^{4}) = 3.80\\times10^{6}"},
+            {"label": "Denominator", "tex": "\\rho L_f = (917)(3.34\\times10^{5}) = 3.06\\times10^{8}"},
+            {"label": "After 1 day", "tex": "x = \\sqrt{\\frac{3.80\\times10^6}{3.06\\times10^8}} = \\sqrt{0.0124} = 0.11\\ \\text{m}", "kind": "answer"},
+            {"label": "After 1 week", "tex": "x \\propto \\sqrt t \\Rightarrow x = \\sqrt{7}\\,(0.111) = 0.29\\ \\text{m}", "kind": "answer"}
+          ],
       action(c){
         axes2D(c, {x0:0, x1:10, y0:0, y1:7}, {x0:1.0, y0:0.6, xLab:'t', yLab:'x'});
         plotCurve(c, t => [t, 0.6 + 0.75*Math.sqrt(t-1.0)], 1.0, 8.8, {color:GREEN, w:2});
@@ -1988,16 +2034,20 @@ diff:"Challenging",
       think:"In equilibrium, what must equal what — and what cancels?",
       say:"Equilibrium means energy in equals energy out. Thirty per cent bounces away — the albedo — so seventy per cent of S times the disc equals sigma T fourth times the sphere. And watch: pi R squared cancels completely. The answer will not care how big the planet is.",
       board:[
-        {label:"Balance", tex:"(1-A)S\\,\\pi R^2 = \\sigma T^4\\, 4\\pi R^2", kind:"key"},
-        {label:"Radius gone", tex:"T = \\left[\\frac{(1-A)S}{4\\sigma}\\right]^{1/4}", kind:"answer", move:"cancel πR²"}
-      ]
+            {"label": "Balance", "tex": "(1-A)S\\,\\pi R^2 = \\sigma T^4\\, 4\\pi R^2", "kind": "key"},
+            {"label": "Cancel πR²", "tex": "(1-A)S = 4\\sigma T^4"},
+            {"label": "Solve", "tex": "T = \\left[\\frac{(1-A)S}{4\\sigma}\\right]^{1/4}", "kind": "answer"}
+          ]
     },
     { map:2, title:"Solve", pose:"write",
       think:"Estimate: (0.7×1361)/4 ≈ 238 W/m² must be radiated — what T does that need?",
       say:"Put in the numbers: zero point seven times thirteen sixty-one, over four sigma, fourth root: two hundred fifty-five kelvin. Minus eighteen Celsius. By pure radiative bookkeeping, Earth should be frozen pole to pole, oceans and all.",
       board:[
-        {label:"Equilibrium T", tex:"T = \\left[\\frac{(0.70)(1361)}{4(5.67\\times10^{-8})}\\right]^{1/4} = 255\\ \\text{K} = -18^\\circ\\text{C}", kind:"answer"}
-      ]
+            {"label": "Numerator", "tex": "(1-A)S = (0.70)(1361) = 953\\ \\text{W/m}^2"},
+            {"label": "Denominator", "tex": "4\\sigma = 4(5.67\\times10^{-8}) = 2.27\\times10^{-7}"},
+            {"label": "T⁴", "tex": "T^4 = \\frac{953}{2.27\\times10^{-7}} = 4.20\\times10^{9}\\ \\text{K}^4"},
+            {"label": "Fourth root", "tex": "T = (4.20\\times10^{9})^{1/4} = 255\\ \\text{K} = -18^\\circ\\text{C}", "kind": "answer"}
+          ]
     },
     { map:3, title:"Audit: the missing 33 kelvin", pose:"think",
       think:"The real mean surface is 288 K — what physics did our model leave out?",
@@ -2040,24 +2090,28 @@ diff:"Challenging",
       think:"If L grows by a tiny fraction f, by what fraction does √L grow?",
       say:"Here is the manoeuvre worth memorising: for small changes, the fractional change of a square root is half the fractional change of its argument. So the period's fractional shift is one half alpha delta theta. No differentiation tables needed — powers pull out as multipliers on fractional changes.",
       board:[
-        {label:"Fractional change", tex:"\\frac{\\Delta T}{T} = \\tfrac{1}{2}\\frac{\\Delta L}{L} = \\tfrac{1}{2}\\alpha\\,\\Delta\\theta", kind:"key", move:"√ ⇒ factor ½"}
-      ]
+            {"label": "T ∝ L^½", "tex": "T = 2\\pi g^{-1/2}L^{1/2}"},
+            {"label": "Log-differentiate", "tex": "\\frac{\\Delta T}{T} = \\tfrac12\\frac{\\Delta L}{L}"},
+            {"label": "Substitute expansion", "tex": "\\frac{\\Delta T}{T} = \\tfrac{1}{2}\\alpha\\,\\Delta\\theta", "kind": "key"}
+          ]
     },
     { map:2, title:"Brass: losing 8 seconds a day", pose:"write",
       think:"Scale the tiny fraction by the 86 400 s in a day.",
       say:"Brass, ten degrees warmer: the fraction is nine and a half parts per hundred thousand. Meaningless per swing — but a day contains eighty-six thousand four hundred seconds, and the fraction taxes every one of them. The clock loses eight point two seconds per day. Loses, mind you: longer pendulum, slower tick.",
       board:[
-        {label:"Brass", tex:"\\frac{\\Delta T}{T} = \\tfrac{1}{2}(1.9\\times10^{-5})(10) = 9.5\\times10^{-5}", kind:"answer"},
-        {label:"Per day", tex:"(9.5\\times10^{-5})(86\\,400) = 8.2\\ \\text{s/day lost}", kind:"answer"}
-      ]
+            {"label": "Brass", "tex": "\\frac{\\Delta T}{T} = \\tfrac{1}{2}(1.9\\times10^{-5})(10) = 9.5\\times10^{-5}", "kind": "answer"},
+            {"label": "Longer period", "tex": "\\text{each tick takes longer} \\Rightarrow \\text{the clock loses}"},
+            {"label": "Per day", "tex": "(9.5\\times10^{-5})(86\\,400\\ \\text{s}) = 8.2\\ \\text{s/day lost}", "kind": "answer"}
+          ]
     },
     { map:3, title:"Invar, and the compensation game", pose:"think",
       think:"Same formula, α sixteen times smaller — and why 'Invar'?",
       say:"Swap in Invar — the nickel-iron alloy whose thermal expansion is freakishly small — and the loss drops to half a second a day, sixteen times better. 'Invariable': its inventor, Guillaume, won the Nobel Prize for it, such was the value of clocks that kept time through the seasons. The perfectionists went further still — mercury-in-bob and gridiron pendulums whose second metal expands the other way and lifts the bob exactly as the rod drops it. Reusable method: propagate fractional changes — a power n multiplies delta x over x by n — then scale by the interval you care about.",
       board:[
-        {label:"Invar", tex:"\\tfrac{1}{2}(1.2\\times10^{-6})(10)\\times86\\,400 = 0.5\\ \\text{s/day}", kind:"answer"},
-        {label:"Reusable method", text:"For y = xⁿ, Δy/y = n·Δx/x. Chain expansion into any formula through fractional changes, then multiply by the timespan.", kind:"answer"}
-      ]
+            {"label": "Invar", "tex": "\\frac{\\Delta T}{T} = \\tfrac{1}{2}(1.2\\times10^{-6})(10) = 6.0\\times10^{-6}"},
+            {"label": "Per day", "tex": "(6.0\\times10^{-6})(86\\,400) = 0.5\\ \\text{s/day}", "kind": "answer"},
+            {"label": "Reusable method", "text": "For y = xⁿ, Δy/y = n·Δx/x. Chain expansion into any formula through fractional changes, then multiply by the timespan.", "kind": "answer"}
+          ]
     }
   ]
 }
@@ -2388,7 +2442,7 @@ diff:"Challenging",
       const rows = [...stack.children];
       const spills = () => stack.scrollHeight > stack.clientHeight + 1 || rows.some(r => r.scrollWidth > stack.clientWidth + 1);
       const run = () => { let sc = 1.5; stack.style.setProperty('--boardScale', sc);
-        while(sc > 1.0 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
+        while(sc > 0.8 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
       /* pass 1: formulas unbroken; if that forces a small font, pass 2 lets long formulas wrap at operators */
       stack.classList.remove('wrap-ok');
       const tight = run();

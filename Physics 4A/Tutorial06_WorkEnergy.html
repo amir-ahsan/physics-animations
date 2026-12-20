@@ -190,9 +190,9 @@
     .equation-stack.wrap-ok .katex .base{white-space:normal;width:auto}
     .equation-line.show{opacity:1;transform:none}
     .equation-line small{
-      display:block;margin-bottom:1px;
+      display:inline-block;margin:0 .8em 0 0;vertical-align:middle;max-width:10.5em;line-height:1.15;
       color:#91aa9b;font-family:Inter,ui-sans-serif,system-ui,sans-serif;
-      font-size:.56em;font-weight:850;letter-spacing:.13em;text-transform:uppercase;
+      font-size:.6em;font-weight:850;letter-spacing:.04em;text-transform:none;
     }
     .equation-line.key{border-color:var(--amber);background:linear-gradient(90deg,rgba(232,172,86,.13),transparent 85%);color:#fff8df}
     .equation-line.answer{border:1px solid rgba(142,210,155,.55);border-radius:5px;background:rgba(142,210,155,.1);color:#dcffe4}
@@ -1209,7 +1209,8 @@ diff:"Basic",
           pose:"point",
           say:"Constant speed means zero acceleration, so the student's upward force exactly matches the weight: 12 times 9.8 — about 118 newtons. The box rises serenely, a triumph of equilibrium over ambition. Equilibrium during motion strikes students as contradictory — surely lifting requires winning? — but no: constant velocity is a tie, and a tie needs only a matched force, not a superior one.",
           board:[
-            {label:"Constant speed ⇒ balance", tex:"\\text{Constant speed} \\Rightarrow F = mg = (12.0)(9.80) = 118\\ \\mathrm{N}", kind:"key"}
+            {"label": "Constant speed", "tex": "a = 0 \\Rightarrow F - mg = 0"},
+            {"tex": "F = mg = (12.0)(9.80) = 118\\ \\mathrm{N}", "kind": "key"}
           ],
           action(c){
        const b = boxAt(c, 0,0, 1.6,1.2, {});
@@ -1224,7 +1225,8 @@ diff:"Basic",
           pose:"write",
           say:"The student's force points up; the displacement points up; the angle between them is zero and cosine of zero is one. Work by the student: plus 176 joules. Honest labour, honestly counted. Work, note, cares nothing for effort, sweat, or moral character — only force, distance, and the angle between them. The student's biceps may file a complaint; the ledger will not read it.",
           board:[
-            {label:"Invoice 1", tex:"W_{\\rm student} = Fs\\cos 0^{\\circ} = +mgh = (12.0)(9.80)(1.50) = +176\\ \\mathrm{J}", kind:"answer"}
+            {"label": "Force ∥ displacement", "tex": "W_{\\rm student} = Fs\\cos 0^{\\circ} = mgh"},
+            {"tex": "W_{\\rm student} = (118\\ \\mathrm{N})(1.50\\ \\mathrm{m}) = +176\\ \\mathrm{J}", "kind": "answer"}
           ],
           action(c){ textAt(c, 1.75,2.5, '+176 J', {fs:14, color:GREEN, italic:true}); }
         },
@@ -1234,7 +1236,8 @@ diff:"Basic",
           pose:"write",
           say:"Gravity, meanwhile, points DOWN while the box moves UP — the angle is 180 degrees, cosine minus one. Work by gravity: minus 176 joules. Gravity is not being difficult; it is simply keeping accounts in the other column. Keep both entries: the plus 176 and the minus 176 cancel because the box neither sped up nor slowed down. Energy accounting balances to zero for any journey at constant speed — the first of many perfectly boring, perfectly correct audits.",
           board:[
-            {label:"Invoice 2", tex:"W_{\\rm grav} = mgh\\cos 180^{\\circ} = -mgh = -(12.0)(9.80)(1.50) = -176\\ \\mathrm{J}", kind:"answer"}
+            {"label": "Force opposite displacement", "tex": "W_{\\rm grav} = mgh\\cos 180^{\\circ} = -mgh"},
+            {"tex": "W_{\\rm grav} = -(118\\ \\mathrm{N})(1.50\\ \\mathrm{m}) = -176\\ \\mathrm{J}", "kind": "answer"}
           ],
           action(c){ textAt(c, -3.6,0.35, '−176 J', {fs:14, color:RED, italic:true}); }
         },
@@ -1244,9 +1247,9 @@ diff:"Basic",
           pose:"excited",
           say:"Net work: plus 176 minus 176 — zero. And the check, via the work-energy theorem: net work equals the CHANGE in kinetic energy, and at constant speed that change is zero. Perfect agreement. The student's energy was not wasted — it was deposited with gravity, retrievable on the way down. Gravity pays no interest, but it never loses the principal.",
           board:[
-            {label:"The verdict", tex:"W_{\\rm net} = 0 = \\Delta K \\;\\checkmark \\quad \\text{(constant speed)}", kind:"key"},
-            {text:"The 176 J is stored against gravity — potential energy, next tutorial’s star.", kind:"note"},
-            {label:"Reusable method", text:"pin the force from the motion → bill each force with its angle → net work must equal ΔK", kind:"answer"}
+            {"label": "Sum the invoices", "tex": "W_{\\rm net} = W_{\\rm student} + W_{\\rm grav} = 176 - 176 = 0"},
+            {"label": "Theorem", "tex": "W_{\\rm net} = \\Delta K = 0 \\;\\checkmark\\ \\text{(constant speed)}", "kind": "key"},
+            {"label": "Stored", "text": "The 176 J is stored against gravity as potential energy.", "kind": "note"}
           ]
         },
       ]
@@ -1295,8 +1298,10 @@ diff:"Intermediate",
           pose:"write",
           say:"Vertically nothing accelerates, so the normal force is the weight minus the rope's upward help, T sine phi — one hundred newtons times 0.600, sixty newtons of gentle lift — leaving 136 newtons for the floor to carry. The rope is quietly doing part of the floor's job, and friction, which feeds on the normal force, becomes correspondingly cheaper.",
           board:[
-            {label:"Newton, along y: a_y = 0", tex:"y:\\; n + T\\sin\\phi - mg = 0 \\;\\Rightarrow\\; n = mg - T\\sin\\phi = 196 - (100)(0.600) = 136\\ \\mathrm{N}", kind:"key"},
-            {text:"(the x-direction is handled by the work–energy theorem below)"}
+            {"label": "Newton, along y (a_y = 0)", "tex": "n + T\\sin\\phi - mg = 0"},
+            {"tex": "n = mg - T\\sin\\phi"},
+            {"tex": "n = (20.0)(9.80) - (100)(0.600) = 196 - 60.0"},
+            {"tex": "n = 136\\ \\mathrm{N}", "kind": "key"}
           ],
           action(c){ textAt(c, 0.2,4.35, 'n = 136 N < mg = 196 N', {fs:12, color:BLUE, italic:true}); }
         },
@@ -1306,9 +1311,10 @@ diff:"Intermediate",
           pose:"write",
           say:"Now the invoices. Tension: 100 times 5 times cosine 36.9 — plus 400 joules. Friction: minus mu-k n s — minus 136 joules. The normal force and gravity? Both perpendicular to the motion: zero. Perpendicular forces work hard at doing nothing. Do savour the zero-work entries: the normal force pushes all day and accomplishes nothing, like a doorman applauding traffic. Perpendicularity is the only force diet that always works.",
           board:[
-            {label:"Tension's bill", tex:"W_T = Ts\\cos\\phi = (100)(5.00)(0.800) = +400\\ \\mathrm{J}"},
-            {label:"Friction's bill", tex:"W_f = -\\mu_k n s = -(0.200)(136)(5.00) = -136\\ \\mathrm{J}"},
-            {label:"The abstainers", tex:"W_n = W_{\\rm grav} = 0 \\quad (\\perp\\ \\text{to motion})"}
+            {"label": "Tension", "tex": "W_T = Ts\\cos\\phi = (100)(5.00)(0.800) = +400\\ \\mathrm{J}"},
+            {"label": "Friction force", "tex": "f_k = \\mu_k n = (0.200)(136) = 27.2\\ \\mathrm{N}"},
+            {"label": "Friction work", "tex": "W_f = -f_k s = -(27.2)(5.00) = -136\\ \\mathrm{J}"},
+            {"label": "Perpendicular forces", "tex": "W_n = W_{\\rm grav} = 0"}
           ]
         },
         { map:4, title:"Part (b): the theorem pays out",
@@ -1317,8 +1323,10 @@ diff:"Intermediate",
           pose:"write",
           say:"Total work: 400 minus 136 — 264 joules, and every one of them became kinetic energy. Half m v squared equals 264, so v is root of 26.4 — 5.14 metres per second. Watch it go. Two hundred and sixty-four joules, gathered from a rope and taxed by a floor, now entirely resident in motion — energy bookkeeping at its most satisfying: every joule with a paper trail.",
           board:[
-            {label:"Total work", tex:"W_{\\rm tot} = 400 - 136 = 264\\ \\mathrm{J} = \\tfrac12mv^2"},
-            {label:"Final speed", tex:"v = \\sqrt{\\frac{2W_{\\rm tot}}{m}} = \\sqrt{\\frac{2(264)}{20.0}} = \\sqrt{26.4} = 5.14\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "Total work", "tex": "W_{\\rm tot} = 400 + (-136) + 0 + 0 = 264\\ \\mathrm{J}"},
+            {"label": "Theorem, from rest", "tex": "W_{\\rm tot} = \\tfrac12 mv^2 - 0"},
+            {"tex": "v = \\sqrt{\\frac{2W_{\\rm tot}}{m}} = \\sqrt{\\frac{2(264)}{20.0}} = \\sqrt{26.4}"},
+            {"tex": "v = 5.14\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){
        const b2 = boxAt(c, 2,0, 2.4,1.8, {fill:'rgba(201,143,82,.45)'});
@@ -1377,7 +1385,9 @@ diff:"Intermediate",
           pose:"write",
           say:"Integrate: 3 x squared integrates to x cubed. Evaluate from 0 to 2: eight minus nothing — 8 joules. The area of that curved sliver, computed without a single approximation. Newton and Leibniz argued for decades over who owned this trick; we get it for free.",
           board:[
-            {label:"The area, exactly", tex:"W = \\int_0^{2.00} 3.00\\,x^2\\,dx = \\Big[x^3\\Big]_0^{2.00} = 8.00\\ \\mathrm{J}", kind:"key", move:"integrate"}
+            {"label": "Work integral", "tex": "W = \\int_0^{2.00} 3.00\\,x^2\\,dx"},
+            {"label": "Antiderivative", "tex": "= 3.00\\left[\\frac{x^3}{3}\\right]_0^{2.00} = \\Big[x^3\\Big]_0^{2.00}"},
+            {"tex": "W = (2.00)^3 - 0 = 8.00\\ \\mathrm{J}", "kind": "key"}
           ],
           action(c){
        dashLine(c, 0,12, 2,12, {}); dashLine(c, 2,0, 2,12, {});
@@ -1390,7 +1400,9 @@ diff:"Intermediate",
           pose:"write",
           say:"The work-energy theorem does the rest: 8 joules equals half m v squared, so v equals root 8 — 2.83 metres per second. Notice how the theorem happily digested a VARIABLE force — it never asked whether F held still, only what total work arrived. Robust laws make no small talk.",
           board:[
-            {label:"Final speed", tex:"W_{\\rm tot} = \\Delta K = \\tfrac12mv^2 \\;\\Rightarrow\\; v = \\sqrt{\\frac{2W}{m}} = \\sqrt{\\frac{2(8.00)}{2.00}} = 2.83\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "Theorem, from rest", "tex": "W_{\\rm tot} = \\tfrac12 mv^2 - 0"},
+            {"tex": "v = \\sqrt{\\frac{2W}{m}} = \\sqrt{\\frac{2(8.00)}{2.00}} = \\sqrt{8.00}"},
+            {"tex": "v = 2.83\\ \\mathrm{m/s}", "kind": "answer"}
           ]
         },
         { map:4, title:"Check: why energy wins",
@@ -1433,7 +1445,9 @@ diff:"Intermediate",
           pose:"point",
           say:"The line on the stage is YOUR applied force, F equals 200 x — what you must supply to stretch quasi-statically. Your work from 0.1 to 0.2 metres is the shaded trapezoid under it — NOT a rectangle, because the force refuses to hold still. The spring, meanwhile, pulls against you the entire way, so ITS work is the same magnitude with the opposite sign: x-one squared minus x-two squared in the bracket. The spring is charging you an ever-steeper price for each centimetre, and the trapezoid is that rising tariff, drawn honestly.",
           board:[
-            {label:"The two works", tex:"W_{\\rm by\\ you} = \\tfrac12kx_2^2 - \\tfrac12kx_1^2, \\qquad W_{\\rm by\\ spring} = \\tfrac12kx_1^2 - \\tfrac12kx_2^2", kind:"key"}
+            {"label": "Your force", "tex": "F_{\\rm you} = +kx"},
+            {"tex": "W_{\\rm by\\ you} = \\int_{x_1}^{x_2} kx\\,dx = \\tfrac12kx_2^2 - \\tfrac12kx_1^2", "kind": "key"},
+            {"label": "Spring's force", "tex": "F_{\\rm spring} = -kx \\Rightarrow W_{\\rm by\\ spring} = -W_{\\rm by\\ you}"}
           ],
           action(c){
        plotCurve(c, t=>[t, 200*t], 0, 0.24, {color:BLUE, w:3.5, dur:1000});
@@ -1447,8 +1461,10 @@ diff:"Intermediate",
           pose:"write",
           say:"Your work: half k x-two squared minus half k x-one squared — 100 times, bracket, 0.04 minus 0.01, bracket — PLUS 3 joules. The spring's work: the same bracket reversed — MINUS 3 joules; it fought you for every millimetre, and the 3 joules you paid over its objection now sit banked in the coils as elastic potential energy. Note also the moral inside the subtraction: the SECOND centimetre of stretch costs three times the first. Springs, like tailors, charge quadratically for alterations.",
           board:[
-            {label:"Your bill", tex:"W_{\\rm by\\ you} = \\tfrac12(200)\\big[(0.200)^2 - (0.100)^2\\big] = 100(0.0300) = +3.00\\ \\mathrm{J}", kind:"answer"},
-            {label:"The spring's ledger", tex:"W_{\\rm by\\ spring} = \\tfrac12(200)\\big[(0.100)^2 - (0.200)^2\\big] = -3.00\\ \\mathrm{J}\\ \\text{(banked as elastic PE)}", kind:"answer"}
+            {"label": "Squares", "tex": "x_2^2 - x_1^2 = (0.200)^2 - (0.100)^2 = 0.0400 - 0.0100 = 0.0300\\ \\mathrm{m^2}"},
+            {"tex": "W_{\\rm by\\ you} = \\tfrac12(200)(0.0300) = 100(0.0300)"},
+            {"tex": "W_{\\rm by\\ you} = +3.00\\ \\mathrm{J}", "kind": "answer"},
+            {"tex": "W_{\\rm by\\ spring} = -3.00\\ \\mathrm{J}\\ \\text{(banked as elastic PE)}", "kind": "answer"}
           ],
           action(c){ textAt(c, 0.15,8, 'W_you = +3.00 J', {fs:13, color:GREEN, italic:true, anchor:'middle'}); }
         },
@@ -1467,7 +1483,9 @@ diff:"Intermediate",
           pose:"write",
           say:"For part b, the motor. Constant velocity: the pull balances the 150-newton resistance exactly. Power is force times velocity — 150 times 4 — 600 watts. Six hundred joules of effort every second, forever, just to keep the score at nil-nil. Six hundred watts to stand perfectly still, energetically speaking — welcome to the thermodynamic truth of transport, where most of the fuel bill is spent arguing with resistance rather than going anywhere.",
           board:[
-            {label:"Power", tex:"P = Fv = (150)(4.00) = 600\\ \\mathrm{W}", kind:"answer"}
+            {"label": "Steady speed", "tex": "F_{\\rm motor} = F_{\\rm resist} = 150\\ \\mathrm{N}"},
+            {"tex": "P = Fv = (150\\ \\mathrm{N})(4.00\\ \\mathrm{m/s})"},
+            {"tex": "P = 600\\ \\mathrm{W}", "kind": "answer"}
           ],
           action(c){
        boxAt(c, 0.05,37, 0.05,4.5, {});
@@ -1542,7 +1560,11 @@ diff:"Challenging",
           pose:"write",
           say:"Solve for d: v-nought squared over 2 g times sine theta plus mu-k cosine theta. Now we put in the numbers: 36 over 2 times 9.8 times 0.673 — 2.73 metres of slope. Then, for one suspended instant at the top, the block is at rest and considering its options. I do enjoy that instant of poise at the top: kinetic energy exhausted, the block motionless, gravity and friction pausing to renegotiate their alliance before the return leg.",
           board:[
-            {label:"The climb", tex:"d = \\frac{v_0^2}{2g(\\sin\\theta + \\mu_k\\cos\\theta)} = \\frac{36.0}{2(9.80)(0.500+0.173)} = \\frac{36.0}{13.19} = 2.73\\ \\mathrm{m}", kind:"answer"}
+            {"label": "Factor d", "tex": "\\tfrac12 v_0^2 = g(\\sin\\theta + \\mu_k\\cos\\theta)\\,d"},
+            {"tex": "d = \\frac{v_0^2}{2g(\\sin\\theta + \\mu_k\\cos\\theta)}"},
+            {"label": "Bracket", "tex": "\\sin30^\\circ + 0.200\\cos30^\\circ = 0.500 + 0.173 = 0.673"},
+            {"tex": "d = \\frac{(6.00)^2}{2(9.80)(0.673)} = \\frac{36.0}{13.19}"},
+            {"tex": "d = 2.73\\ \\mathrm{m}", "kind": "answer"}
           ],
           action(c){
        dashLine(c, 0.6,0.35, 2.96,1.71, {color:GREEN, dash:'7,5'});
@@ -1555,8 +1577,11 @@ diff:"Challenging",
           pose:"write",
           say:"Part b — the descent. Friction flips allegiance and now opposes the slide DOWN, so gravity's help is partially taxed: sine theta MINUS mu-k cosine theta. Friction has no loyalty, only a rule: oppose whatever motion presents itself. On the way up it conspired with gravity; on the way down it defects without a blush.",
           board:[
-            {label:"Descent ledger", tex:"\\tfrac12mv^2 = mg(\\sin\\theta - \\mu_k\\cos\\theta)\\,d", kind:"key"},
-            {label:"Return speed", tex:"v = \\sqrt{2g(\\sin\\theta - \\mu_k\\cos\\theta)\\,d} = \\sqrt{2(9.80)(0.327)(2.728)} = 4.18\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "Descent ledger (from rest)", "tex": "\\tfrac12mv^2 - 0 = mg\\sin\\theta\\,d - \\mu_k mg\\cos\\theta\\,d"},
+            {"tex": "v^2 = 2g(\\sin\\theta - \\mu_k\\cos\\theta)\\,d"},
+            {"label": "Bracket", "tex": "0.500 - 0.173 = 0.327"},
+            {"tex": "v^2 = 2(9.80)(0.327)(2.728) = 17.5"},
+            {"tex": "v = 4.18\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){
        const {M}=c;
@@ -1626,7 +1651,9 @@ diff:"Challenging",
           pose:"write",
           say:"The pull: one hundred twenty newtons, eight metres, cosine thirty — eight hundred thirty one joules delivered to the crate. The other component of the force is doing something too — but not work; hold that thought.",
           board:[
-            {tex:"W_{\\rm pull} = (120)(8.00)\\cos30.0^{\\circ} = 831\\ \\mathrm{J}", kind:"answer"}
+            {"tex": "W_{\\rm pull} = Fs\\cos\\phi = (120)(8.00)\\cos30.0^{\\circ}"},
+            {"tex": "W_{\\rm pull} = (960)(0.866)"},
+            {"tex": "W_{\\rm pull} = 831\\ \\mathrm{J}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 3.5,-1.1, 11.5,-1.1, {color:GREEN, dash:'7,5', w:2.5, label:'s = 8.00 m', fs:12, at:'mid'});
@@ -1638,7 +1665,8 @@ diff:"Challenging",
           pose:"point",
           say:"Gravity — nearly two hundred newtons of it — and the normal force both act at ninety degrees to this horizontal march, and the cosine of ninety is unimpressed by size: zero work each. A force can be enormous and unpaid; work is compensation for progress along the path, not for attendance.",
           board:[
-            {tex:"W_{\\rm grav} = W_{n} = Fs\\cos90^{\\circ} = 0", kind:"answer"}
+            {"label": "Both ⊥ to motion", "tex": "\\phi = 90^{\\circ} \\Rightarrow \\cos\\phi = 0"},
+            {"tex": "W_{\\rm grav} = W_{n} = 0", "kind": "answer"}
           ],
           action(c){
        arrow(c, 3.5,2.4, 3.5,5.2, {color:DIMC, w:2.5, label:'n', fs:12, side:-1});
@@ -1676,7 +1704,8 @@ diff:"Challenging",
           pose:"talk",
           say:"A family car at highway speed: one half times twelve hundred times twenty five squared — three hundred seventy five thousand joules. About the energy of a stick of dynamite, riding along in perfect silence.",
           board:[
-            {tex:"K = \\tfrac12mv^2 = \\tfrac12(1200)(25.0)^2 = 3.75\\times10^{5}\\ \\mathrm{J}", kind:"answer"}
+            {"tex": "K = \\tfrac12mv^2 = \\tfrac12(1200)(25.0)^2"},
+            {"tex": "K = (600)(625) = 3.75\\times10^{5}\\ \\mathrm{J}", "kind": "answer"}
           ],
           action(c){
        circleAt(c, 25,3.75, 0.9, {stroke:GOLD, w:3});
@@ -1689,7 +1718,8 @@ diff:"Challenging",
           pose:"write",
           say:"Double the speed and the square quadruples the energy: one and a half MILLION joules at fifty metres per second. The car is twice as fast and four times as dangerous — the square is not a technicality; it is the headline.",
           board:[
-            {tex:"v\\to2v: \\quad K\\to4K = 1.50\\times10^{6}\\ \\mathrm{J}", kind:"answer"}
+            {"tex": "K' = \\tfrac12m(2v)^2 = 4\\left(\\tfrac12mv^2\\right) = 4K"},
+            {"tex": "K' = 4(3.75\\times10^{5}) = 1.50\\times10^{6}\\ \\mathrm{J}", "kind": "answer"}
           ],
           action(c){
        circleAt(c, 50,15, 0.9, {stroke:RED, w:3});
@@ -1702,7 +1732,8 @@ diff:"Challenging",
           pose:"write",
           say:"Halve the speed and three quarters of the energy simply vanishes from the ledger: ninety four thousand joules at twelve and a half metres per second. Slowing down is the cheapest safety technology ever invented.",
           board:[
-            {tex:"v\\to v/2: \\quad K\\to K/4 = 9.4\\times10^{4}\\ \\mathrm{J}", kind:"answer"}
+            {"tex": "K'' = \\tfrac12m\\left(\\frac v2\\right)^2 = \\tfrac14\\left(\\tfrac12mv^2\\right) = \\frac K4"},
+            {"tex": "K'' = \\frac{3.75\\times10^{5}}{4} = 9.4\\times10^{4}\\ \\mathrm{J}", "kind": "answer"}
           ],
           action(c){
        circleAt(c, 12.5,0.94, 0.9, {stroke:GREEN, w:3});
@@ -1740,7 +1771,8 @@ diff:"Challenging",
           pose:"talk",
           say:"Constant speed upward means equilibrium: the motor pulls with exactly the load's weight — four hundred ninety newtons. Not a newton more; extra force would mean acceleration, and none was ordered.",
           board:[
-            {tex:"F = mg = (50.0)(9.80) = 490\\ \\mathrm{N}", kind:"key"}
+            {"label": "Constant speed", "tex": "F - mg = 0"},
+            {"tex": "F = mg = (50.0)(9.80) = 490\\ \\mathrm{N}", "kind": "key"}
           ]
         },
         { map:1, title:"The work",
@@ -1749,7 +1781,8 @@ diff:"Challenging",
           pose:"write",
           say:"Work: four hundred ninety newtons through ten metres, fully aligned — four thousand nine hundred joules, deposited into gravitational potential energy where a later tutorial will find it waiting.",
           board:[
-            {tex:"W = Fs = (490)(10.0) = 4.90\\times10^{3}\\ \\mathrm{J}", kind:"answer"}
+            {"tex": "W = Fs = (490\\ \\mathrm{N})(10.0\\ \\mathrm{m})"},
+            {"tex": "W = 4.90\\times10^{3}\\ \\mathrm{J}", "kind": "answer"}
           ],
           action(c){
        const b=boxAt(c, 5,0.2, 2.2,2.0, {fill:'rgba(138,68,68,.6)', stroke:'#5a2424'});
@@ -1763,8 +1796,10 @@ diff:"Challenging",
           pose:"write",
           say:"Power is the RATE: forty nine hundred joules in eight seconds — six hundred thirteen watts. Or, the elegant twin: P equals F v — four ninety times ten-over-eight — the same six thirteen. In horsepower, divide by seven forty six: point eight two horsepower. A strong pony, working steadily.",
           board:[
-            {tex:"P_{\\rm avg} = \\frac{W}{\\Delta t} = \\frac{4900}{8.00} = 613\\ \\mathrm{W} = 0.82\\ \\mathrm{hp}", kind:"answer"},
-            {tex:"P = Fv = (490)(1.25) = 613\\ \\mathrm{W}\\;\\checkmark", kind:"key"}
+            {"label": "Average", "tex": "P_{\\rm avg} = \\frac{W}{\\Delta t} = \\frac{4900\\ \\mathrm{J}}{8.00\\ \\mathrm{s}} = 613\\ \\mathrm{W}"},
+            {"label": "Horsepower", "tex": "\\frac{613\\ \\mathrm{W}}{746\\ \\mathrm{W/hp}} = 0.82\\ \\mathrm{hp}", "kind": "answer"},
+            {"label": "Speed", "tex": "v = \\frac{10.0\\ \\mathrm{m}}{8.00\\ \\mathrm{s}} = 1.25\\ \\mathrm{m/s}"},
+            {"label": "Second route", "tex": "P = Fv = (490)(1.25) = 613\\ \\mathrm{W}\\;\\checkmark", "kind": "key"}
           ]
         },
         { map:3, title:"Rate is not amount",
@@ -1806,7 +1841,9 @@ diff:"Challenging",
           pose:"write",
           say:"Only friction works here — gravity and the normal are perpendicular bystanders. Friction drags backward along all three metres: minus mu k m g s — minus twenty three point five joules. Negative work is energy leaving the motion, mostly as a slightly warmer floor.",
           board:[
-            {tex:"W_f = -\\mu_kmg\\,s = -(0.200)(4.00)(9.80)(3.00) = -23.5\\ \\mathrm{J}", kind:"answer"}
+            {"label": "Normal on level floor", "tex": "n = mg = (4.00)(9.80) = 39.2\\ \\mathrm{N}"},
+            {"tex": "f_k = \\mu_k n = (0.200)(39.2) = 7.84\\ \\mathrm{N}"},
+            {"tex": "W_f = -f_k s = -(7.84)(3.00) = -23.5\\ \\mathrm{J}", "kind": "answer"}
           ],
           action(c){
        const b=boxAt(c, 2,0.05, 2.2,1.6, {fill:'rgba(46,109,164,.55)', stroke:'#1D4568'});
@@ -1820,7 +1857,10 @@ diff:"Challenging",
           pose:"write",
           say:"Opening balance: half of four times twenty five — fifty joules. Withdrawal: twenty three point five. Remainder: twenty six point five joules, which converts back to speed as the root of two K over m — three point six four metres per second.",
           board:[
-            {tex:"K_2 = 50.0 - 23.5 = 26.5\\ \\mathrm{J} \\;\\Rightarrow\\; v_2 = \\sqrt{\\frac{2(26.5)}{4.00}} = 3.64\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "Initial", "tex": "K_1 = \\tfrac12(4.00)(5.00)^2 = 50.0\\ \\mathrm{J}"},
+            {"label": "Theorem", "tex": "K_2 = K_1 + W_f = 50.0 - 23.5 = 26.5\\ \\mathrm{J}"},
+            {"tex": "v_2 = \\sqrt{\\frac{2K_2}{m}} = \\sqrt{\\frac{2(26.5)}{4.00}} = \\sqrt{13.2}"},
+            {"tex": "v_2 = 3.64\\ \\mathrm{m/s}", "kind": "answer"}
           ]
         },
         { map:3, title:"How far could it go?",
@@ -1829,8 +1869,8 @@ diff:"Challenging",
           pose:"excited",
           say:"The natural encore: how far until the account is empty? Divide the opening fifty joules by friction's rate of seven point eight four joules per metre: six point three eight metres in total. Friction is a perfectly predictable creditor — a fixed fee per metre — and the work energy theorem is the fastest way to read its books.",
           board:[
-            {label:"Stopping range", tex:"d_{\\rm stop} = \\frac{K_1}{f_k} = \\frac{50.0}{7.84} = 6.38\\ \\mathrm{m}", kind:"answer"},
-            {label:"Reusable method", text:"list the working forces → total W_net → K₂ = K₁ + W_net → convert back to v; K/f gives the full range", kind:"answer"}
+            {"label": "Stops when K → 0", "tex": "0 - K_1 = -f_k\\,d_{\\rm stop}"},
+            {"tex": "d_{\\rm stop} = \\frac{K_1}{f_k} = \\frac{50.0}{7.84} = 6.38\\ \\mathrm{m}", "kind": "answer"}
           ]
         },
       ]
@@ -1863,7 +1903,10 @@ diff:"Challenging",
           pose:"write",
           say:"Integrate the spring force from zero to fifteen centimetres: minus one half k x squared — minus nine joules. The area is a triangle: half base times height, half of point one five times one hundred twenty newtons. The formula and the picture are the same fact.",
           board:[
-            {tex:"W_{\\rm spring} = \\int_0^{0.150}(-kx)\\,dx = -\\tfrac12(800)(0.150)^2 = -9.00\\ \\mathrm{J}", kind:"answer"}
+            {"label": "Compression: x from 0 to −0.150 m", "tex": "W_{\\rm spring} = \\int (-kx)\\,dx = -\\tfrac12k\\left(x_2^2 - x_1^2\\right)"},
+            {"tex": "W_{\\rm spring} = -\\tfrac12(800)\\left[(0.150)^2 - 0\\right]"},
+            {"tex": "= -(400)(0.0225)"},
+            {"tex": "W_{\\rm spring} = -9.00\\ \\mathrm{J}", "kind": "answer"}
           ],
           action(c){
        shadePoly(c, [[0,0],[0.15,0],[0.15,120]], {color:'rgba(232,172,86,.28)'});
@@ -1885,8 +1928,10 @@ diff:"Challenging",
           pose:"excited",
           say:"From ten to fifteen centimetres: the difference of the two triangle areas — half of eight hundred times the difference of squares — five joules. Compare: the FIRST ten centimetres cost only four. The last five centimetres cost more than the first ten, because you fight a stiffer opponent every step. Springs charge progressive rates; the x squared is the tax table.",
           board:[
-            {tex:"\\Delta W = \\tfrac12(800)\\left[(0.150)^2 - (0.100)^2\\right] = 5.00\\ \\mathrm{J} \\ \\ (> 4.00\\ \\mathrm{J}\\ \\text{for the first } 0.100\\ \\mathrm{m})", kind:"answer"},
-            {label:"Reusable method", text:"varying force → W = area under F(x) → signs from who opposes whom → increments = difference of ½kx² values", kind:"answer"}
+            {"label": "Your work", "tex": "\\Delta W = \\tfrac12k\\left(x_2^2 - x_1^2\\right)"},
+            {"tex": "= \\tfrac12(800)\\left[(0.150)^2 - (0.100)^2\\right] = 400\\,(0.0225 - 0.0100)"},
+            {"tex": "\\Delta W = 400\\,(0.0125) = 5.00\\ \\mathrm{J}", "kind": "answer"},
+            {"label": "First 0.100 m", "tex": "\\tfrac12(800)(0.100)^2 = 4.00\\ \\mathrm{J} < 5.00\\ \\mathrm{J}"}
           ],
           action(c){
        shadePoly(c, [[0.1,0],[0.15,0],[0.15,120],[0.1,80]], {color:'rgba(232,106,90,.35)'});
@@ -1923,7 +1968,9 @@ diff:"Challenging",
           pose:"write",
           say:"Gravity: m g times the distance times sine thirty — thirty nine point two joules. Equivalently m g h, with h the two metre vertical drop: gravity bills by ALTITUDE, never by route. The slope is merely gravity's payment plan.",
           board:[
-            {tex:"W_g = mgs\\sin30^{\\circ} = (2.00)(9.80)(4.00)(0.500) = 39.2\\ \\mathrm{J}", kind:"answer"}
+            {"label": "Gravity's along-slope part", "tex": "W_g = (mg\\sin30^{\\circ})\\,s"},
+            {"tex": "W_g = (2.00)(9.80)(0.500)(4.00)"},
+            {"tex": "W_g = 39.2\\ \\mathrm{J}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 7.2,4.6, 7.2,2.4, {color:RED, w:2.5, label:'mg', fs:12});
@@ -1936,7 +1983,9 @@ diff:"Challenging",
           pose:"write",
           say:"Friction leans on the incline's normal force — m g cosine thirty, seventeen newtons — takes fifteen percent, and charges it over four metres: minus ten point two joules. Note the choreography: sine for the driver, cosine for the brake.",
           board:[
-            {tex:"W_f = -\\mu_k(mg\\cos30^{\\circ})s = -(0.150)(16.97)(4.00) = -10.2\\ \\mathrm{J}", kind:"answer"}
+            {"label": "Normal force", "tex": "n = mg\\cos30^{\\circ} = (2.00)(9.80)(0.866) = 16.97\\ \\mathrm{N}"},
+            {"tex": "f_k = \\mu_k n = (0.150)(16.97) = 2.55\\ \\mathrm{N}"},
+            {"tex": "W_f = -f_k s = -(2.55)(4.00) = -10.2\\ \\mathrm{J}", "kind": "answer"}
           ]
         },
         { map:3, title:"Total and convert",
@@ -1945,7 +1994,9 @@ diff:"Challenging",
           pose:"write",
           say:"Net work: thirty nine point two minus ten point two — twenty nine joules, all of it now kinetic since we began at rest. Speed: root of two times twenty nine over two — five point three nine metres per second at the bottom.",
           board:[
-            {tex:"K = 39.2 - 10.2 = 29.0\\ \\mathrm{J} \\;\\Rightarrow\\; v = \\sqrt{\\frac{2(29.0)}{2.00}} = 5.39\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "From rest", "tex": "K = 0 + W_g + W_f = 39.2 - 10.2 = 29.0\\ \\mathrm{J}"},
+            {"tex": "v = \\sqrt{\\frac{2K}{m}} = \\sqrt{\\frac{2(29.0)}{2.00}} = \\sqrt{29.0}"},
+            {"tex": "v = 5.39\\ \\mathrm{m/s}", "kind": "answer"}
           ]
         },
         { map:4, title:"The frictionless twin",
@@ -1988,7 +2039,9 @@ diff:"Challenging",
           pose:"write",
           say:"The grade term: fifteen hundred times nine point eight times point zero eight seven two — twelve hundred eighty one newtons. Add the four hundred: sixteen hundred eighty one newtons of continuous drive force, merely to stand still on the speedometer.",
           board:[
-            {tex:"F = (1500)(9.80)(0.0872) + 400 = 1281 + 400 = 1681\\ \\mathrm{N}", kind:"answer"}
+            {"label": "Gravity's component", "tex": "mg\\sin5.00^{\\circ} = (1500)(9.80)(0.0872) = 1281\\ \\mathrm{N}"},
+            {"tex": "F = 1281 + 400"},
+            {"tex": "F = 1681\\ \\mathrm{N}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 7.2,1.9, 10.4,2.18, {color:GREEN, w:3, label:'F = 1681 N', fs:11, side:-1});
@@ -2001,7 +2054,9 @@ diff:"Challenging",
           pose:"write",
           say:"Power: force times velocity — sixteen eighty one times twenty — thirty three point six kilowatts, about forty five horsepower, delivered continuously to the wheels. A modest engine handles a five degree grade at highway speed; marketing sells the other two hundred horses for moments of drama.",
           board:[
-            {tex:"P = Fv = (1681)(20.0) = 3.36\\times10^{4}\\ \\mathrm{W} \\approx 45\\ \\mathrm{hp}", kind:"answer"}
+            {"tex": "P = Fv = (1681\\ \\mathrm{N})(20.0\\ \\mathrm{m/s})"},
+            {"tex": "P = 3.36\\times10^{4}\\ \\mathrm{W}", "kind": "answer"},
+            {"label": "Horsepower", "tex": "\\frac{33\\,600}{746} \\approx 45\\ \\mathrm{hp}"}
           ]
         },
         { map:3, title:"Where the power goes",
@@ -2043,8 +2098,10 @@ diff:"Challenging",
           pose:"write",
           say:"Work to five metres: integrate — twenty x minus two x squared, evaluated at five — fifty joules. Or geometrically: a triangle, half of five times twenty — fifty again. The speed: root of two times fifty over two — seven point zero seven metres per second.",
           board:[
-            {tex:"W = \\int_0^{5}(20.0-4.00x)dx = 100 - 50.0 = 50.0\\ \\mathrm{J}", kind:"answer"},
-            {tex:"v = \\sqrt{2(50.0)/2.00} = 7.07\\ \\mathrm{m/s}", kind:"answer"}
+            {"tex": "W = \\int_0^{5.00}(20.0 - 4.00x)\\,dx = \\Big[20.0x - 2.00x^2\\Big]_0^{5.00}"},
+            {"tex": "W = 20.0(5.00) - 2.00(5.00)^2 = 100 - 50.0 = 50.0\\ \\mathrm{J}", "kind": "answer"},
+            {"label": "From rest", "tex": "\\tfrac12mv^2 = W \\Rightarrow v = \\sqrt{\\frac{2(50.0)}{2.00}} = \\sqrt{50.0}"},
+            {"tex": "v = 7.07\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){
        shadePoly(c, [[0,0],[0,20],[5,0]], {color:'rgba(142,210,155,.3)'});
@@ -2057,7 +2114,8 @@ diff:"Challenging",
           pose:"think",
           say:"Where is the speed greatest? Wherever the force still pushes forward, the object still gains — so the peak arrives exactly where F crosses zero: five metres. No new computation; the answer to part a WAS the maximum. Forces vote on velocity's direction of change; zero force is the election's turning point.",
           board:[
-            {label:"The peak", tex:"v_{\\max}\\ \\text{at } F = 0: \\ x = 5.00\\ \\mathrm{m}, \\ v = 7.07\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "K grows while F > 0", "tex": "\\frac{dK}{dx} = F(x) = 0 \\Rightarrow 20.0 - 4.00x = 0"},
+            {"tex": "x = 5.00\\ \\mathrm{m},\\quad v_{\\max} = 7.07\\ \\mathrm{m/s}", "kind": "answer"}
           ]
         },
         { map:3, title:"Part (c): past the peak",
@@ -2066,7 +2124,9 @@ diff:"Challenging",
           pose:"write",
           say:"To eight metres: the antiderivative gives one sixty minus one twenty eight — thirty two joules net, LESS than at five, because the region beyond five contributes negative area — eighteen joules withdrawn. Speed: root thirty two — five point six six. The object coasts uphill against a growing headwind of force.",
           board:[
-            {tex:"W(0\\to8) = 160 - 128 = 32.0\\ \\mathrm{J} \\;\\Rightarrow\\; v = \\sqrt{32.0} = 5.66\\ \\mathrm{m/s}", kind:"answer"}
+            {"tex": "W(0\\to8) = \\Big[20.0x - 2.00x^2\\Big]_0^{8.00} = 160 - 2.00(64.0)"},
+            {"tex": "W = 160 - 128 = 32.0\\ \\mathrm{J}"},
+            {"tex": "v = \\sqrt{\\frac{2(32.0)}{2.00}} = \\sqrt{32.0} = 5.66\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){
        shadePoly(c, [[5,0],[8,0],[8,-12]], {color:'rgba(232,106,90,.32)'});
@@ -2113,7 +2173,9 @@ diff:"Challenging",
           pose:"write",
           say:"Along the diagonal, set x and y both equal to t: F x d x is three t d t, F y d y is two t d t — five t d t in all. Integrate from zero to two: ten joules.",
           board:[
-            {tex:"\\text{On } y=x: \\ W = \\int_0^2 5t\\,dt = 10.0\\ \\mathrm{J}", kind:"answer"}
+            {"label": "Parametrise", "tex": "x = y = t,\\ dx = dy = dt,\\ t: 0 \\to 2"},
+            {"label": "Integrand", "tex": "F_x\\,dx + F_y\\,dy = 3.00t\\,dt + 2.00t\\,dt = 5.00t\\,dt"},
+            {"tex": "W_{(a)} = \\int_0^{2} 5.00t\\,dt = \\Big[2.50t^2\\Big]_0^2 = 10.0\\ \\mathrm{J}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 0,0, 2,2, {color:GREEN, w:3, label:'path (a): 10 J', fs:11, at:'mid', side:-1});
@@ -2125,8 +2187,10 @@ diff:"Challenging",
           pose:"write",
           say:"The dog-leg: along the x axis, y is zero, so F x — three y — vanishes; the force works not at all. Then straight up at x equals two: F y is a constant four newtons over two metres — eight joules. Total: eight. A different route, and a different bill.",
           board:[
-            {tex:"\\text{Leg 1: } W_1 = 0; \\quad \\text{Leg 2: } W_2 = \\int_0^2 4.00\\,dy = 8.00\\ \\mathrm{J}", kind:"answer"},
-            {tex:"W_{(b)} = 8.00\\ \\mathrm{J} \\ne W_{(a)} = 10.0\\ \\mathrm{J}", kind:"warn"}
+            {"label": "Leg 1: y = 0, dy = 0", "tex": "W_1 = \\int_0^2 3.00(0)\\,dx = 0"},
+            {"label": "Leg 2: x = 2, dx = 0", "tex": "W_2 = \\int_0^2 2.00(2.00)\\,dy = \\Big[4.00y\\Big]_0^2 = 8.00\\ \\mathrm{J}"},
+            {"tex": "W_{(b)} = 0 + 8.00 = 8.00\\ \\mathrm{J}", "kind": "answer"},
+            {"tex": "W_{(b)} = 8.00\\ \\mathrm{J} \\ne W_{(a)} = 10.0\\ \\mathrm{J}", "kind": "warn"}
           ],
           action(c){
        arrow(c, 0,0, 2,0, {color:RED, w:3, label:'0 J', fs:11, at:'mid'});
@@ -2162,7 +2226,9 @@ diff:"Challenging",
           pose:"talk",
           say:"First, dynamics: accelerating upward, the cable must exceed the weight — T equals m times g plus a: ten thousand eight hundred newtons. The familiar elevator result; now we ask what it COSTS per second.",
           board:[
-            {tex:"T = m(g+a) = 1000(9.80 + 1.00) = 1.08\\times10^{4}\\ \\mathrm{N}", kind:"answer"}
+            {"label": "Up positive", "tex": "T - mg = ma"},
+            {"tex": "T = m(g + a) = 1000\\,(9.80 + 1.00)"},
+            {"tex": "T = 1.08\\times10^{4}\\ \\mathrm{N}", "kind": "answer"}
           ]
         },
         { map:1, title:"Part (b): instantaneous power",
@@ -2171,7 +2237,9 @@ diff:"Challenging",
           pose:"write",
           say:"Instantaneous power is force times CURRENT velocity. At three seconds the car moves at three metres per second, so P equals ten thousand eight hundred times three: thirty two point four kilowatts — and climbing, every instant, for the velocity keeps growing under constant tension.",
           board:[
-            {tex:"v = at = 3.00\\ \\mathrm{m/s}; \\quad P = Tv = 3.24\\times10^{4}\\ \\mathrm{W}", kind:"answer"}
+            {"label": "Speed at 3.00 s", "tex": "v = at = (1.00)(3.00) = 3.00\\ \\mathrm{m/s}"},
+            {"tex": "P = Tv = (1.08\\times10^{4})(3.00)"},
+            {"tex": "P = 3.24\\times10^{4}\\ \\mathrm{W}", "kind": "answer"}
           ],
           action(c){
        plotCurve(c, t=>10.8*t, 0, 3, {color:GOLD, w:3, N:30});
@@ -2185,8 +2253,10 @@ diff:"Challenging",
           pose:"write",
           say:"The average: the cable's work is T times the four and a half metres risen — forty eight point six kilojoules — over three seconds: sixteen point two kilowatts. EXACTLY half the final instantaneous power. No accident: P grows linearly from zero, and the average of a ramp is half its peak.",
           board:[
-            {tex:"\\Delta y = \\tfrac12at^2 = 4.50\\ \\mathrm{m}; \\quad W = 4.86\\times10^{4}\\ \\mathrm{J}", kind:"key"},
-            {tex:"P_{\\rm avg} = \\frac{W}{t} = 1.62\\times10^{4}\\ \\mathrm{W} = \\tfrac12P(3.00)", kind:"answer"}
+            {"label": "Distance", "tex": "\\Delta y = \\tfrac12at^2 = \\tfrac12(1.00)(3.00)^2 = 4.50\\ \\mathrm{m}"},
+            {"label": "Work", "tex": "W = T\\Delta y = (1.08\\times10^{4})(4.50) = 4.86\\times10^{4}\\ \\mathrm{J}", "kind": "key"},
+            {"tex": "P_{\\rm avg} = \\frac{W}{t} = \\frac{4.86\\times10^{4}}{3.00} = 1.62\\times10^{4}\\ \\mathrm{W}", "kind": "answer"},
+            {"label": "Note", "text": "P grows linearly with t, so the average is half the final value.", "kind": "note"}
           ]
         },
         { map:3, title:"Audit: where the joules went",
@@ -2528,7 +2598,7 @@ diff:"Challenging",
       const rows = [...stack.children];
       const spills = () => stack.scrollHeight > stack.clientHeight + 1 || rows.some(r => r.scrollWidth > stack.clientWidth + 1);
       const run = () => { let sc = 1.5; stack.style.setProperty('--boardScale', sc);
-        while(sc > 1.0 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
+        while(sc > 0.8 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
       /* pass 1: formulas unbroken; if that forces a small font, pass 2 lets long formulas wrap at operators */
       stack.classList.remove('wrap-ok');
       const tight = run();

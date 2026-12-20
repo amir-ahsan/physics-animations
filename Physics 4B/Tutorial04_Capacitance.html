@@ -190,9 +190,9 @@
     .equation-stack.wrap-ok .katex .base{white-space:normal;width:auto}
     .equation-line.show{opacity:1;transform:none}
     .equation-line small{
-      display:block;margin-bottom:1px;
+      display:inline-block;margin:0 .8em 0 0;vertical-align:middle;max-width:10.5em;line-height:1.15;
       color:#91aa9b;font-family:Inter,ui-sans-serif,system-ui,sans-serif;
-      font-size:.56em;font-weight:850;letter-spacing:.13em;text-transform:uppercase;
+      font-size:.6em;font-weight:850;letter-spacing:.04em;text-transform:none;
     }
     .equation-line.key{border-color:var(--amber);background:linear-gradient(90deg,rgba(232,172,86,.13),transparent 85%);color:#fff8df}
     .equation-line.answer{border:1px solid rgba(142,210,155,.55);border-radius:5px;background:rgba(142,210,155,.1);color:#dcffe4}
@@ -1046,9 +1046,11 @@
           pose:"write", solo:true,
           say:"Capacitance is defined as the charge on either conductor divided by the potential difference between them: C equals Q over V. To find it, always follow the same recipe: assume a charge Q, find the field, integrate to get V, and divide. For two large plates of area A, separation d, charges plus and minus Q: the surface charge density is Q over A, and the field between them, from the pillbox argument, is sigma over epsilon nought, which is Q over epsilon nought A. The field is uniform, so V equals E d, which is Q d over epsilon nought A. Divide: C equals epsilon nought A over d. The charge cancelled, as it always does: capacitance depends only on geometry.",
           board:[
-            {label:"Recipe", text:"Assume Q → find E (Gauss) → V = −∫E·dl → C = Q/V.", kind:"note"},
-            {label:"Field and voltage", tex:"E = \\frac{\\sigma}{\\varepsilon_0} = \\frac{Q}{\\varepsilon_0 A},\\qquad V = Ed = \\frac{Qd}{\\varepsilon_0 A}"},
-            {tex:"C = \\frac{Q}{V} = \\frac{\\varepsilon_0 A}{d}", kind:"key"}
+            {"label": "Recipe", "text": "Assume Q → find E (Gauss) → V = −∫E·dl → C = Q/V.", "kind": "note"},
+            {"label": "Gauss, pillbox on one plate", "tex": "E = \\frac{\\sigma}{\\varepsilon_0} = \\frac{Q}{\\varepsilon_0 A}"},
+            {"label": "Uniform E across the gap", "tex": "V = Ed = \\frac{Qd}{\\varepsilon_0 A}"},
+            {"label": "Divide", "tex": "C = \\frac{Q}{V} = \\frac{Q}{Qd/\\varepsilon_0A}"},
+            {"tex": "C = \\frac{\\varepsilon_0 A}{d}", "kind": "key"}
           ],
           action(c){
        dLine(c, [[2.6,0.6],[2.6,6.4]], {color:RED, w:5});
@@ -1065,9 +1067,12 @@
           pose:"write", solo:true,
           say:"Same recipe, curved geometry. Coaxial cylinders, inner radius a, outer radius b, length L, charge Q, so lambda equals Q over L. Gauss gives E equals lambda over two pi epsilon nought r between them. Integrate from a to b: V equals lambda over two pi epsilon nought times the natural log of b over a. Divide: C equals two pi epsilon nought L over the log of b over a. Concentric spheres: E equals k Q over r squared between them. Integrate from a to b: V equals k Q times one over a minus one over b, which is k Q times b minus a over a b. So C equals four pi epsilon nought a b over b minus a. Let b go to infinity and an isolated sphere has C equals four pi epsilon nought a.",
           board:[
-            {label:"Cylinders", tex:"V = \\int_a^b\\frac{\\lambda\\,dr}{2\\pi\\varepsilon_0 r} = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\frac ba \\;\\Rightarrow\\; C = \\frac{2\\pi\\varepsilon_0 L}{\\ln(b/a)}", kind:"key"},
-            {label:"Spheres", tex:"V = kQ\\left(\\frac1a - \\frac1b\\right) \\;\\Rightarrow\\; C = \\frac{4\\pi\\varepsilon_0\\,ab}{b - a}", kind:"key"},
-            {label:"Isolated sphere", tex:"b\\to\\infty:\\ C = 4\\pi\\varepsilon_0 a", kind:"answer"}
+            {"label": "Cylinders: Gauss", "tex": "E(2\\pi rL) = \\frac{\\lambda L}{\\varepsilon_0} \\Rightarrow E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}"},
+            {"tex": "V = \\int_a^b\\frac{\\lambda\\,dr}{2\\pi\\varepsilon_0 r} = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\frac ba"},
+            {"label": "λ = Q/L", "tex": "C = \\frac{Q}{V} = \\frac{2\\pi\\varepsilon_0 L}{\\ln(b/a)}", "kind": "key"},
+            {"label": "Spheres", "tex": "V = \\int_a^b\\frac{kQ}{r^2}dr = kQ\\left(\\frac1a - \\frac1b\\right) = kQ\\frac{b-a}{ab}"},
+            {"tex": "C = \\frac{ab}{k(b-a)} = \\frac{4\\pi\\varepsilon_0\\,ab}{b - a}", "kind": "key"},
+            {"label": "Isolated sphere, b → ∞", "tex": "\\frac{ab}{b-a} \\to a \\Rightarrow C = 4\\pi\\varepsilon_0 a", "kind": "answer"}
           ],
           action(c){
        circleAt(c, 2.6,3.3, 0.9, {stroke:RED, w:3});
@@ -1084,9 +1089,11 @@
           pose:"write", solo:true,
           say:"Capacitors in parallel are connected across the same two points, so they share the same voltage V. Their charges add: Q equals C one V plus C two V. Divide by V: the equivalent capacitance is C one plus C two. Effectively, the plate areas add. In series, the capacitors sit one after another. Charge flowing onto the first plate induces equal and opposite charge on each plate down the chain, so every capacitor carries the same Q. Their voltages add: V equals Q over C one plus Q over C two. Divide by Q: one over C equals one over C one plus one over C two. Effectively the gaps add, so the combination is smaller than either. Note these are the reverse of the rules for resistors.",
           board:[
-            {label:"Parallel: same V", tex:"Q = C_1V + C_2V \\Rightarrow C_{\\rm eq} = C_1 + C_2", kind:"key"},
-            {label:"Series: same Q", tex:"V = \\frac{Q}{C_1} + \\frac{Q}{C_2} \\Rightarrow \\frac{1}{C_{\\rm eq}} = \\frac{1}{C_1} + \\frac{1}{C_2}", kind:"key"},
-            {label:"Intuition", text:"Parallel adds area; series adds gap.", kind:"note"}
+            {"label": "Parallel: same V, charges add", "tex": "Q = Q_1 + Q_2 = C_1V + C_2V = (C_1 + C_2)V"},
+            {"tex": "C_{\\rm eq} = \\frac QV = C_1 + C_2", "kind": "key"},
+            {"label": "Series: same Q, voltages add", "tex": "V = V_1 + V_2 = \\frac{Q}{C_1} + \\frac{Q}{C_2}"},
+            {"tex": "\\frac{1}{C_{\\rm eq}} = \\frac VQ = \\frac{1}{C_1} + \\frac{1}{C_2}", "kind": "key"},
+            {"label": "Intuition", "text": "Parallel adds area; series adds gap.", "kind": "note"}
           ],
           action(c){
        const cap = (x,y) => { dLine(c, [[x-0.15,y-0.6],[x-0.15,y+0.6]], {color:CHALKC, w:3}); dLine(c, [[x+0.15,y-0.6],[x+0.15,y+0.6]], {color:CHALKC, w:3}); };
@@ -1105,9 +1112,11 @@
           pose:"write", solo:true,
           say:"How much energy does it take to charge a capacitor? Build up the charge gradually. At some intermediate stage the plates hold charge q and the voltage is q over C. Moving the next small charge d q from the negative plate to the positive one costs work v d q, which is q over C d q. Integrate from zero to the final charge Q: the work is Q squared over two C. That work is stored as potential energy in the capacitor. Using Q equals C V, it can also be written one half C V squared or one half Q V. Why the one half, when moving all the charge across V would cost Q V? Because the early charge crossed a much smaller voltage; the average voltage during charging is V over two.",
           board:[
-            {label:"Work for one dq", tex:"dW = v\\,dq = \\frac{q}{C}\\,dq"},
-            {tex:"U = \\int_0^Q\\frac{q}{C}\\,dq = \\frac{Q^2}{2C} = \\tfrac12 CV^2 = \\tfrac12 QV", kind:"key"},
-            {label:"Why ½", text:"The voltage grew from 0 to V: the average is V/2.", kind:"note"}
+            {"label": "Voltage when charge is q", "tex": "v = \\frac{q}{C}"},
+            {"label": "Work to move dq across", "tex": "dW = v\\,dq = \\frac{q}{C}\\,dq"},
+            {"label": "Integrate 0 → Q", "tex": "U = \\int_0^Q\\frac{q}{C}\\,dq = \\frac{1}{C}\\cdot\\frac{Q^2}{2}"},
+            {"label": "Use Q = CV", "tex": "U = \\frac{Q^2}{2C} = \\tfrac12 CV^2 = \\tfrac12 QV", "kind": "key"},
+            {"label": "Why ½", "text": "The voltage grew from 0 to V: the average is V/2.", "kind": "note"}
           ],
           action(c){
        dAxes(c, 'q', 'v');
@@ -1126,9 +1135,10 @@
           pose:"write", solo:true,
           say:"Where is the energy actually stored? Take the parallel-plate capacitor. Substitute C equals epsilon nought A over d and V equals E d into one half C V squared. We get one half epsilon nought A over d times E squared d squared, which is one half epsilon nought E squared, times A d. But A d is exactly the volume between the plates, where the field lives. So the energy per unit volume is one half epsilon nought E squared. We derived it for one geometry, but it turns out to be completely general: wherever there is an electric field, even in empty space, there is energy, one half epsilon nought E squared per cubic metre. That idea becomes essential when we reach electromagnetic waves, which carry energy through vacuum.",
           board:[
-            {label:"Substitute", tex:"U = \\tfrac12\\frac{\\varepsilon_0 A}{d}(Ed)^2 = \\tfrac12\\varepsilon_0E^2\\,(Ad)"},
-            {tex:"u_E = \\frac{U}{\\text{volume}} = \\tfrac12\\varepsilon_0 E^2", kind:"key"},
-            {label:"General", text:"The field itself stores energy, even in vacuum.", kind:"note"}
+            {"label": "Plates: C = ε₀A/d, V = Ed", "tex": "U = \\tfrac12CV^2 = \\tfrac12\\frac{\\varepsilon_0 A}{d}(Ed)^2"},
+            {"label": "Simplify", "tex": "U = \\tfrac12\\varepsilon_0E^2\\,(Ad)"},
+            {"label": "Volume of the gap", "tex": "\\text{volume} = Ad"},
+            {"tex": "u_E = \\frac{U}{Ad} = \\tfrac12\\varepsilon_0 E^2", "kind": "key"}
           ],
           action(c){
        dLine(c, [[2.6,0.6],[2.6,6.4]], {color:RED, w:5});
@@ -1145,9 +1155,10 @@
           pose:"point", solo:true,
           say:"Slide an insulating slab, a dielectric, between the plates while keeping the charge Q fixed. The field polarises the molecules: their negative ends shift toward the positive plate. That leaves a layer of induced negative charge facing the positive plate and positive charge facing the negative one. These induced charges produce a field opposing the original, so the net field is reduced by a factor kappa, the dielectric constant. The voltage, E d, is reduced by the same factor, so C, which is Q over V, increases by kappa: C equals kappa epsilon nought A over d. In practice, we just replace epsilon nought with epsilon equals kappa epsilon nought. Water has kappa near eighty; that is why it dissolves salts so well.",
           board:[
-            {label:"Induced charge weakens E", tex:"E = \\frac{E_0}{\\kappa},\\quad V = \\frac{V_0}{\\kappa}\\quad(Q \\text{ fixed})"},
-            {tex:"C = \\kappa C_0 = \\frac{\\kappa\\varepsilon_0 A}{d}", kind:"key"},
-            {label:"Rule", text:"Inside the material, replace ε₀ by ε = κε₀.", kind:"note"}
+            {"label": "Bound charge opposes the field", "tex": "E = \\frac{E_0}{\\kappa}"},
+            {"label": "Q fixed", "tex": "V = Ed = \\frac{E_0d}{\\kappa} = \\frac{V_0}{\\kappa}"},
+            {"tex": "C = \\frac{Q}{V} = \\frac{Q}{V_0/\\kappa} = \\kappa C_0 = \\frac{\\kappa\\varepsilon_0 A}{d}", "kind": "key"},
+            {"label": "Rule", "text": "Inside the material, replace ε₀ by ε = κε₀.", "kind": "note"}
           ],
           action(c){
        dLine(c, [[1.6,0.6],[1.6,6.4]], {color:RED, w:5});
@@ -1607,7 +1618,8 @@ diff:"Challenging",
           pose:"talk",
           say:"Capacitance is a device's appetite for charge per volt of persuasion: C equals Q over V. Twelve microcoulombs at six volts — two microfarads. The ratio, not either number alone, is the device.",
           board:[
-            {tex:"C = \\frac{Q}{V} = \\frac{12.0\\times10^{-6}}{6.00} = 2.00\\ \\mu\\mathrm{F}", kind:"answer"}
+            {"tex": "C = \\frac{Q}{V} = \\frac{12.0\\times10^{-6}\\ \\mathrm C}{6.00\\ \\mathrm V}"},
+            {"tex": "C = 2.00\\times10^{-6}\\ \\mathrm F = 2.00\\ \\mu\\mathrm{F}", "kind": "answer"}
           ]
         },
         { map:1, title:"The stored energy",
@@ -1616,7 +1628,8 @@ diff:"Challenging",
           pose:"write",
           say:"Energy: one half Q V — thirty six microjoules. The half, whose full biography a later example will write, records that the voltage GREW from zero during charging; the average volt was half the final one. Three equivalent costumes — half Q V, half C V squared, Q squared over two C — pick whichever matches your knowns.",
           board:[
-            {tex:"U = \\tfrac12QV = \\tfrac12CV^2 = \\frac{Q^2}{2C} = 36.0\\ \\mu\\mathrm{J}", kind:"answer"}
+            {"tex": "U = \\tfrac12QV = \\tfrac12(12.0\\times10^{-6})(6.00)"},
+            {"tex": "U = 36.0\\times10^{-6}\\ \\mathrm J = 36.0\\ \\mu\\mathrm{J}", "kind": "answer"}
           ]
         },
         { map:2, title:"Rescale to 9 V",
@@ -1625,7 +1638,8 @@ diff:"Challenging",
           pose:"write",
           say:"Raise the battery to nine volts: the capacitance — a property of metal and geometry — does not budge; the CHARGE scales linearly to eighteen microcoulombs, and the ENERGY quadratically to eighty one microjoules. One device, one C, obedient responses.",
           board:[
-            {tex:"Q(9.00\\ \\mathrm V) = CV = 18.0\\ \\mu\\mathrm C; \\qquad U = \\tfrac12CV^2 = 81.0\\ \\mu\\mathrm J", kind:"answer"}
+            {"tex": "Q = CV = (2.00\\ \\mu\\mathrm F)(9.00\\ \\mathrm V) = 18.0\\ \\mu\\mathrm C", "kind": "answer"},
+            {"tex": "U = \\tfrac12CV^2 = \\tfrac12(2.00\\times10^{-6})(9.00)^2 = 81.0\\ \\mu\\mathrm J", "kind": "answer"}
           ]
         },
         { map:3, title:"C belongs to the hardware",
@@ -1669,7 +1683,8 @@ diff:"Challenging",
           pose:"write",
           say:"Numbers: eight point eight five four ten to the minus twelve, times five hundredths, over five ten to the minus four — zero point eight eight five NANOfarads. A capacitor the size of a paperback, delivering under a billionth of a farad. The farad, we discover, is an enormous unit.",
           board:[
-            {tex:"C_0 = \\frac{(8.854\\times10^{-12})(0.0500)}{5.00\\times10^{-4}} = 8.85\\times10^{-10}\\ \\mathrm F = 0.885\\ \\mathrm{nF}", kind:"answer"}
+            {"tex": "C_0 = \\frac{(8.854\\times10^{-12})(0.0500)}{5.00\\times10^{-4}} = \\frac{4.43\\times10^{-13}}{5.00\\times10^{-4}}"},
+            {"tex": "C_0 = 8.85\\times10^{-10}\\ \\mathrm F = 0.885\\ \\mathrm{nF}", "kind": "answer"}
           ]
         },
         { map:2, title:"Insert the dielectric",
@@ -1678,7 +1693,8 @@ diff:"Challenging",
           pose:"write",
           say:"Slide in a dielectric of kappa four and the capacitance multiplies accordingly: three point five four nanofarads. The dielectric's polarised molecules partially cancel the field, so the same charge costs less voltage — more appetite per volt, by exactly the factor kappa.",
           board:[
-            {tex:"C = \\kappa C_0 = 4.00\\times0.885 = 3.54\\ \\mathrm{nF}", kind:"answer"}
+            {"tex": "C = \\kappa C_0 = (4.00)(0.885\\ \\mathrm{nF})"},
+            {"tex": "C = 3.54\\ \\mathrm{nF}", "kind": "answer"}
           ]
         },
         { map:3, title:"How real farads are built",
@@ -1713,7 +1729,8 @@ diff:"Challenging",
           pose:"talk",
           say:"In parallel, both capacitors enjoy the full battery voltage and each stores its own charge; the charges ADD, so the capacitances add: three plus six — nine microfarads. Parallel plates in parallel are simply more plate.",
           board:[
-            {tex:"\\text{parallel: } C_{\\rm eq} = 3.00 + 6.00 = 9.00\\ \\mu\\mathrm F", kind:"answer"}
+            {"label": "Same V, charges add", "tex": "C_{\\rm eq} = C_1 + C_2 = 3.00 + 6.00"},
+            {"tex": "C_{\\rm eq} = 9.00\\ \\mu\\mathrm F", "kind": "answer"}
           ]
         },
         { map:1, title:"Series: same Q, voltages add",
@@ -1722,7 +1739,8 @@ diff:"Challenging",
           pose:"write",
           say:"In series the capacitors share ONE charge — the isolated island between them can only rearrange, not create — while their voltages stack. Voltages are Q over C, so the RECIPROCALS add: one third plus one sixth is one half; C equivalent, two microfarads.",
           board:[
-            {tex:"\\text{series: } \\frac{1}{C_{\\rm eq}} = \\frac{1}{3.00}+\\frac{1}{6.00} \\Rightarrow C_{\\rm eq} = 2.00\\ \\mu\\mathrm F", kind:"answer"}
+            {"label": "Same Q, voltages add", "tex": "\\frac{1}{C_{\\rm eq}} = \\frac{1}{3.00}+\\frac{1}{6.00} = \\frac{2+1}{6.00} = \\frac{3}{6.00}"},
+            {"tex": "C_{\\rm eq} = 2.00\\ \\mu\\mathrm F", "kind": "answer"}
           ]
         },
         { map:2, title:"The bracket check",
@@ -1765,7 +1783,8 @@ diff:"Challenging",
           pose:"talk",
           say:"Half C V squared: half of ten to the minus four times ninety thousand — four and a half JOULES. Camera-flash territory, and precisely why disassembled electronics bite the unwary days after unplugging: capacitors are batteries with no patience.",
           board:[
-            {tex:"U = \\tfrac12CV^2 = \\tfrac12(100\\times10^{-6})(300)^2 = 4.50\\ \\mathrm J", kind:"answer"}
+            {"tex": "U = \\tfrac12CV^2 = \\tfrac12(100\\times10^{-6})(300)^2 = (5.00\\times10^{-5})(9.00\\times10^{4})"},
+            {"tex": "U = 4.50\\ \\mathrm J", "kind": "answer"}
           ]
         },
         { map:1, title:"The field in the gap",
@@ -1774,7 +1793,8 @@ diff:"Challenging",
           pose:"write",
           say:"The field: three hundred volts across a tenth of a millimetre — three MILLION volts per metre, at the edge of what air tolerates before sparking. Thin gaps buy capacitance at the price of ferocious fields.",
           board:[
-            {tex:"E = \\frac{V}{d} = \\frac{300}{1.00\\times10^{-4}} = 3.00\\times10^{6}\\ \\mathrm{V/m}", kind:"answer"}
+            {"tex": "E = \\frac{V}{d} = \\frac{300}{1.00\\times10^{-4}}"},
+            {"tex": "E = 3.00\\times10^{6}\\ \\mathrm{V/m}", "kind": "answer"}
           ]
         },
         { map:2, title:"Energy per cubic metre of field",
@@ -1783,7 +1803,8 @@ diff:"Challenging",
           pose:"write",
           say:"Now the profound reframing: energy DENSITY, one half epsilon nought E squared — thirty nine point eight joules per cubic metre. The claim is radical: the energy lives not 'in the capacitor' as a device but in the FIELD-FILLED SPACE between its plates, joule by joule, cubic metre by cubic metre.",
           board:[
-            {tex:"u = \\tfrac12\\varepsilon_0E^2 = \\tfrac12(8.854\\times10^{-12})(3.00\\times10^{6})^2 = 39.8\\ \\mathrm{J/m^3}", kind:"answer"}
+            {"tex": "u = \\tfrac12\\varepsilon_0E^2 = \\tfrac12(8.854\\times10^{-12})(9.00\\times10^{12})"},
+            {"tex": "u = 39.8\\ \\mathrm{J/m^3}", "kind": "answer"}
           ]
         },
         { map:3, title:"The volume audit",
@@ -1792,8 +1813,9 @@ diff:"Challenging",
           pose:"excited",
           say:"The audit requires the plate area: C d over epsilon nought — one THOUSAND ONE HUNDRED thirty square metres, a soccer pitch of foil, which is why the real device is a rolled cylinder you can palm. Volume: area times gap, zero point one one three cubic metres; times thirty nine point eight joules each — four and a half joules. The books close exactly, and the field-energy picture earns its keep. It will earn far more when fields leave the plates entirely and carry sunlight.",
           board:[
-            {tex:"A = \\frac{Cd}{\\varepsilon_0} = 1.13\\times10^{3}\\ \\mathrm{m^2}; \\quad uAd = (39.8)(0.113) = 4.50\\ \\mathrm J\\;\\checkmark", kind:"key"},
-            {label:"Reusable method", text:"U = ½CV² → E = V/d → u = ½ε₀E² → verify u·(volume) = U: energy lives in the field", kind:"answer"}
+            {"label": "From C = ε₀A/d", "tex": "A = \\frac{Cd}{\\varepsilon_0} = \\frac{(100\\times10^{-6})(1.00\\times10^{-4})}{8.854\\times10^{-12}} = 1.13\\times10^{3}\\ \\mathrm{m^2}"},
+            {"label": "Gap volume", "tex": "Ad = (1.13\\times10^{3})(1.00\\times10^{-4}) = 0.113\\ \\mathrm{m^3}"},
+            {"tex": "u\\,(Ad) = (39.8)(0.113) = 4.50\\ \\mathrm J\\;\\checkmark", "kind": "key"}
           ]
         },
       ]
@@ -1820,7 +1842,9 @@ diff:"Challenging",
           pose:"talk",
           say:"Strategy for every network: REDUCE inward, then EXPAND back out. The parallel pair adds: eight microfarads. That eight in series with the four: reciprocals add to three eighths — two point six seven microfarads facing the battery. The whole circuit, folded to a point.",
           board:[
-            {tex:"C_{23} = 2+6 = 8.00\\ \\mu\\mathrm F; \\quad C_{\\rm eq} = \\left(\\tfrac14+\\tfrac18\\right)^{-1} = 2.67\\ \\mu\\mathrm F", kind:"key"}
+            {"label": "Parallel pair", "tex": "C_{23} = 2.00 + 6.00 = 8.00\\ \\mu\\mathrm F"},
+            {"label": "Series with C₁", "tex": "\\frac{1}{C_{\\rm eq}} = \\frac{1}{4.00} + \\frac{1}{8.00} = \\frac{3}{8.00}"},
+            {"tex": "C_{\\rm eq} = 2.67\\ \\mu\\mathrm F", "kind": "key"}
           ]
         },
         { map:1, title:"The total charge",
@@ -1829,7 +1853,8 @@ diff:"Challenging",
           pose:"write",
           say:"The folded capacitor draws Q equals C V: sixty four microcoulombs. And here is the expansion's master key: everything in the SERIES backbone carries this same sixty four.",
           board:[
-            {tex:"Q = C_{\\rm eq}V = (2.67)(24.0) = 64.0\\ \\mu\\mathrm C", kind:"answer"}
+            {"tex": "Q = C_{\\rm eq}V = (2.67\\ \\mu\\mathrm F)(24.0\\ \\mathrm V)"},
+            {"tex": "Q = 64.0\\ \\mu\\mathrm C\\ \\text{(on } C_1 \\text{ and on the pair)}", "kind": "answer"}
           ]
         },
         { map:2, title:"Expand the series link",
@@ -1838,7 +1863,9 @@ diff:"Challenging",
           pose:"write",
           say:"C one, in the backbone, holds all sixty four microcoulombs: voltage sixteen. The parallel pair receives what remains of the battery's twenty four: eight volts — confirmed independently by sixty four over their joint eight microfarads. Two roads, one voltage; the expansion is self-auditing.",
           board:[
-            {tex:"V_1 = \\frac{64.0}{4.00} = 16.0\\ \\mathrm V; \\quad V_{23} = 24.0-16.0 = 8.00\\ \\mathrm V\\;\\checkmark", kind:"answer"}
+            {"tex": "V_1 = \\frac{Q}{C_1} = \\frac{64.0}{4.00} = 16.0\\ \\mathrm V", "kind": "answer"},
+            {"tex": "V_{23} = \\frac{Q}{C_{23}} = \\frac{64.0}{8.00} = 8.00\\ \\mathrm V", "kind": "answer"},
+            {"label": "Loop", "tex": "16.0 + 8.00 = 24.0\\ \\mathrm V\\;\\checkmark"}
           ]
         },
         { map:3, title:"Expand the parallel pair",
@@ -1847,8 +1874,9 @@ diff:"Challenging",
           pose:"excited",
           say:"Within the pair, both members feel the eight volts: Q two is sixteen microcoulombs, Q three is forty eight. Their sum: sixty four — precisely the charge that arrived through the backbone, not a microcoulomb misplaced. Reduce, expand, audit at every junction: the algorithm that tames any capacitor labyrinth, and next tutorial, every resistor one.",
           board:[
-            {tex:"Q_2 = (2.00)(8.00) = 16.0; \\quad Q_3 = (6.00)(8.00) = 48.0\\ \\mu\\mathrm C\\ \\ (16+48 = 64\\checkmark)", kind:"answer"},
-            {label:"Reusable method", text:"reduce (parallel adds, series reciprocals) → total Q → series share Q, parallel share V → audit sums", kind:"answer"}
+            {"tex": "Q_2 = C_2V_{23} = (2.00)(8.00) = 16.0\\ \\mu\\mathrm C", "kind": "answer"},
+            {"tex": "Q_3 = C_3V_{23} = (6.00)(8.00) = 48.0\\ \\mu\\mathrm C", "kind": "answer"},
+            {"label": "Node", "tex": "16.0 + 48.0 = 64.0\\ \\mu\\mathrm C\\;\\checkmark"}
           ]
         },
       ]
@@ -1882,7 +1910,10 @@ diff:"Challenging",
           pose:"write",
           say:"Kappa triples the capacitance to six nanofarads; at the pinned hundred volts the charge triples to six hundred nanocoulombs, and the stored energy — half C V squared — triples to thirty microjoules. Everything up: the dielectric, with the battery's backing, is pure gain. Or is it? Audit the battery.",
           board:[
-            {tex:"C = 6.00\\ \\mathrm{nF}; \\quad Q: 200\\to600\\ \\mathrm{nC}; \\quad U: 10.0\\to30.0\\ \\mu\\mathrm J", kind:"answer"}
+            {"tex": "C = \\kappa C_0 = (3.00)(2.00\\ \\mathrm{nF}) = 6.00\\ \\mathrm{nF}"},
+            {"label": "V fixed at 100 V", "tex": "Q_0 = C_0V = 200\\ \\mathrm{nC} \\to Q = CV = 600\\ \\mathrm{nC}", "kind": "answer"},
+            {"tex": "U_0 = \\tfrac12(2.00\\times10^{-9})(100)^2 = 10.0\\ \\mu\\mathrm J", "kind": "answer"},
+            {"tex": "U = \\tfrac12(6.00\\times10^{-9})(100)^2 = 30.0\\ \\mu\\mathrm J", "kind": "answer"}
           ]
         },
         { map:2, title:"The battery's invoice",
@@ -1891,7 +1922,9 @@ diff:"Challenging",
           pose:"write",
           say:"The battery drove four hundred fresh nanocoulombs through its full hundred volts: forty microjoules of work performed. Yet the capacitor's account grew by only TWENTY. Half the invoice is unaccounted for — and energy audits do not tolerate unaccounted halves.",
           board:[
-            {tex:"W_{\\rm battery} = \\Delta Q\\cdot V = (400\\times10^{-9})(100) = 40.0\\ \\mu\\mathrm J \\ne \\Delta U = 20.0\\ \\mu\\mathrm J", kind:"warn"}
+            {"label": "Extra charge pushed", "tex": "\\Delta Q = 600 - 200 = 400\\ \\mathrm{nC}"},
+            {"tex": "W_{\\rm battery} = \\Delta Q\\cdot V = (400\\times10^{-9})(100) = 40.0\\ \\mu\\mathrm J"},
+            {"tex": "\\Delta U = 30.0 - 10.0 = 20.0\\ \\mu\\mathrm J \\ne 40.0\\ \\mu\\mathrm J", "kind": "warn"}
           ]
         },
         { map:3, title:"The missing twenty",
@@ -1934,7 +1967,9 @@ diff:"Challenging",
           pose:"write",
           say:"Joined in parallel they form nine microfarads sharing thirty six microcoulombs: four volts across both. The charge splits by capacitance — twelve on the small, twenty four on the large — summing, as the law demands, to the original thirty six.",
           board:[
-            {tex:"V_f = \\frac{36.0}{9.00} = 4.00\\ \\mathrm V; \\quad Q_1 = 12.0, \\ Q_2 = 24.0\\ \\mu\\mathrm C", kind:"answer"}
+            {"label": "Parallel: common V", "tex": "V_f = \\frac{Q_{\\rm tot}}{C_1 + C_2} = \\frac{36.0}{3.00 + 6.00}"},
+            {"tex": "V_f = 4.00\\ \\mathrm V", "kind": "answer"},
+            {"tex": "Q_1 = (3.00)(4.00) = 12.0\\ \\mu\\mathrm C,\\quad Q_2 = (6.00)(4.00) = 24.0\\ \\mu\\mathrm C", "kind": "answer"}
           ]
         },
         { map:2, title:"The energy audit",
@@ -1943,7 +1978,9 @@ diff:"Challenging",
           pose:"write",
           say:"Now audit: before, half of three microfarads times one forty four — two hundred sixteen microjoules. After, half of nine times sixteen — seventy two. TWO THIRDS of the energy has vanished, though not a wire was warm to plan for it. The books demand a culprit.",
           board:[
-            {tex:"U_i = 216\\ \\mu\\mathrm J \\to U_f = 72.0\\ \\mu\\mathrm J: \\ \\tfrac23\\ \\text{lost}", kind:"warn"}
+            {"label": "Before", "tex": "U_i = \\tfrac12(3.00\\times10^{-6})(12.0)^2 = 216\\ \\mu\\mathrm J"},
+            {"label": "After", "tex": "U_f = \\tfrac12(9.00\\times10^{-6})(4.00)^2 = 72.0\\ \\mu\\mathrm J"},
+            {"tex": "\\frac{U_i - U_f}{U_i} = \\frac{144}{216} = \\tfrac23\\ \\text{lost}", "kind": "warn"}
           ]
         },
         { map:3, title:"The loss that resistance cannot cure",
@@ -1991,7 +2028,9 @@ diff:"Challenging",
           pose:"write",
           say:"Half the area at kappa five, half at one, added: C equals kappa plus one over two, times C nought — the ARITHMETIC mean of five and one — three nanofarads. Parallel arrangements average like optimists.",
           board:[
-            {tex:"C_a = \\frac{\\kappa\\varepsilon_0(A/2)}{d}+\\frac{\\varepsilon_0(A/2)}{d} = \\frac{\\kappa+1}{2}C_0 = 3.00\\ \\mathrm{nF}", kind:"answer"}
+            {"label": "Two halves share V: parallel", "tex": "C_a = \\frac{\\kappa\\varepsilon_0(A/2)}{d}+\\frac{\\varepsilon_0(A/2)}{d}"},
+            {"tex": "C_a = \\frac{\\kappa + 1}{2}\\cdot\\frac{\\varepsilon_0A}{d} = \\frac{\\kappa+1}{2}C_0"},
+            {"tex": "C_a = \\frac{5.00 + 1}{2}(1.00\\ \\mathrm{nF}) = 3.00\\ \\mathrm{nF}", "kind": "answer"}
           ]
         },
         { map:2, title:"(b) Stacked: series",
@@ -2000,7 +2039,9 @@ diff:"Challenging",
           pose:"write",
           say:"Stacked: each layer has half the gap; reciprocals add. C equals two kappa over kappa plus one, times C nought — the HARMONIC mean — one point six seven nanofarads. Same volume of dielectric as case a, notably less benefit: the series empty layer bottlenecks the storage as a soft spring bottlenecks a chain.",
           board:[
-            {tex:"C_b = \\frac{2\\kappa}{\\kappa+1}C_0 = \\frac{10}{6}(1.00) = 1.67\\ \\mathrm{nF}", kind:"answer"}
+            {"label": "Each layer d/2", "tex": "C_{\\rm diel} = \\frac{\\kappa\\varepsilon_0A}{d/2} = 2\\kappa C_0,\\quad C_{\\rm air} = 2C_0"},
+            {"label": "Series", "tex": "\\frac{1}{C_b} = \\frac{1}{2\\kappa C_0} + \\frac{1}{2C_0} = \\frac{1 + \\kappa}{2\\kappa C_0}"},
+            {"tex": "C_b = \\frac{2\\kappa}{\\kappa+1}C_0 = \\frac{10.0}{6.00}(1.00) = 1.67\\ \\mathrm{nF}", "kind": "answer"}
           ]
         },
         { map:3, title:"Interrogate the limits",
@@ -2042,7 +2083,8 @@ diff:"Challenging",
           pose:"write",
           say:"Integrate from empty to full: Q squared over two C — equivalently half Q V. And there stands the famous half, explained at last: the voltage RAMPED from zero to V during charging, so the average dribble paid half fare. Graphically, our board: the area of the triangle under the charging line, half the enclosing rectangle Q V.",
           board:[
-            {tex:"U = \\int_0^Q\\frac{q}{C}dq = \\frac{Q^2}{2C} = \\tfrac12QV\\ \\text{— the ramp's triangle}", kind:"answer"}
+            {"tex": "U = \\int_0^Q\\frac{q}{C}dq = \\frac{1}{C}\\left[\\frac{q^2}{2}\\right]_0^Q = \\frac{Q^2}{2C}"},
+            {"tex": "U = \\frac{Q^2}{2C} = \\tfrac12QV", "kind": "answer"}
           ],
           action(c){
        shadePoly(c, [[0,0],[1,0],[1,1]], {color:'rgba(232,172,86,.3)'});
@@ -2055,7 +2097,10 @@ diff:"Challenging",
           pose:"write",
           say:"Now put the derivation to work. Isolated plates at separation x store Q squared x over two epsilon nought A — energy LINEAR in the gap. Force is minus the slope: Q squared over two epsilon nought A, attractive, and — mark this — utterly independent of the separation. Numbers: five point six five newtons squeezing our little plates together.",
           board:[
-            {tex:"F = -\\frac{dU}{dx} = \\frac{Q^2}{2\\varepsilon_0A} = \\frac{(10^{-6})^2}{2(8.854\\times10^{-12})(10^{-2})} = 5.65\\ \\mathrm N", kind:"answer"}
+            {"label": "Gap x, Q fixed", "tex": "U(x) = \\frac{Q^2}{2C} = \\frac{Q^2x}{2\\varepsilon_0A}"},
+            {"tex": "|F| = \\left|\\frac{dU}{dx}\\right| = \\frac{Q^2}{2\\varepsilon_0A}"},
+            {"tex": "F = \\frac{(1.00\\times10^{-6})^2}{2(8.854\\times10^{-12})(1.00\\times10^{-2})} = \\frac{1.00\\times10^{-12}}{1.77\\times10^{-13}}"},
+            {"tex": "F = 5.65\\ \\mathrm N", "kind": "answer"}
           ]
         },
         { map:3, title:"Why ½QE, not QE",
@@ -2090,7 +2135,9 @@ diff:"Challenging",
           pose:"talk",
           say:"Fix the plate charge and take a walking tour across the gap, metering the field: in the empty stretches, sigma over epsilon nought; inside the dielectric, the same, discounted by kappa. The voltage is the tour's total — field times thickness, region by region — and the slab's POSITION never enters, only its thickness. C is Q over that V.",
           board:[
-            {tex:"V = E_0(d-t) + \\frac{E_0}{\\kappa}t\\ \\text{— position-independent}", kind:"key"}
+            {"label": "σ fixed: air field", "tex": "E_0 = \\frac{\\sigma}{\\varepsilon_0}"},
+            {"label": "In the slab", "tex": "E = \\frac{E_0}{\\kappa}"},
+            {"label": "Sum E × thickness", "tex": "V = E_0(d-t) + \\frac{E_0}{\\kappa}t", "kind": "key"}
           ]
         },
         { map:1, title:"(b) The dielectric slab",
@@ -2099,7 +2146,9 @@ diff:"Challenging",
           pose:"write",
           say:"Collect: C equals epsilon nought A over d minus t plus t over kappa — as if the slab SHRANK its own thickness by the factor kappa. Numbers: two over one point six two five — one point two three. A quarter of the gap upgraded, a twenty three percent raise.",
           board:[
-            {tex:"\\frac{C}{C_0} = \\frac{d}{d-t+t/\\kappa} = \\frac{2.00}{1.50+0.125} = 1.23", kind:"answer"}
+            {"label": "Q fixed, C ∝ 1/V", "tex": "\\frac{C}{C_0} = \\frac{V_0}{V} = \\frac{E_0d}{E_0(d - t + t/\\kappa)} = \\frac{d}{d-t+t/\\kappa}"},
+            {"tex": "\\frac{C}{C_0} = \\frac{2.00}{1.50 + 0.500/4.00} = \\frac{2.00}{1.625}"},
+            {"tex": "\\frac{C}{C_0} = 1.23", "kind": "answer"}
           ]
         },
         { map:2, title:"(a) The conducting slab",
@@ -2108,7 +2157,8 @@ diff:"Challenging",
           pose:"write",
           say:"Swap in a CONDUCTOR: inside it the field is zero, so its half-millimetre contributes nothing to the walking tour — the slab simply deletes itself from the gap. C over C nought: two over one and a half — one point three three. Push t toward d and C diverges: the plates are shorted, capacitance without limit and without use.",
           board:[
-            {tex:"\\text{conductor: } \\frac{C}{C_0} = \\frac{d}{d-t} = \\frac{2.00}{1.50} = 1.33", kind:"answer"}
+            {"label": "E = 0 inside the metal", "tex": "V = E_0(d - t)"},
+            {"tex": "\\frac{C}{C_0} = \\frac{d}{d-t} = \\frac{2.00}{1.50} = 1.33", "kind": "answer"}
           ]
         },
         { map:3, title:"(c) The limit that unifies",
@@ -2450,7 +2500,7 @@ diff:"Challenging",
       const rows = [...stack.children];
       const spills = () => stack.scrollHeight > stack.clientHeight + 1 || rows.some(r => r.scrollWidth > stack.clientWidth + 1);
       const run = () => { let sc = 1.5; stack.style.setProperty('--boardScale', sc);
-        while(sc > 1.0 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
+        while(sc > 0.8 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
       /* pass 1: formulas unbroken; if that forces a small font, pass 2 lets long formulas wrap at operators */
       stack.classList.remove('wrap-ok');
       const tight = run();

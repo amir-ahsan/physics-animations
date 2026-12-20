@@ -190,9 +190,9 @@
     .equation-stack.wrap-ok .katex .base{white-space:normal;width:auto}
     .equation-line.show{opacity:1;transform:none}
     .equation-line small{
-      display:block;margin-bottom:1px;
+      display:inline-block;margin:0 .8em 0 0;vertical-align:middle;max-width:10.5em;line-height:1.15;
       color:#91aa9b;font-family:Inter,ui-sans-serif,system-ui,sans-serif;
-      font-size:.56em;font-weight:850;letter-spacing:.13em;text-transform:uppercase;
+      font-size:.6em;font-weight:850;letter-spacing:.04em;text-transform:none;
     }
     .equation-line.key{border-color:var(--amber);background:linear-gradient(90deg,rgba(232,172,86,.13),transparent 85%);color:#fff8df}
     .equation-line.answer{border:1px solid rgba(142,210,155,.55);border-radius:5px;background:rgba(142,210,155,.1);color:#dcffe4}
@@ -1031,9 +1031,10 @@
           pose:"write", solo:true,
           say:"Everything in rotation rests on the definition of the radian: the angle in radians is the arc length divided by the radius. So s equals r theta, exactly, but only in radians; in degrees there is a stray factor of pi over one-eighty. For a rigid body, r is fixed for each point, so differentiate with respect to time: the speed along the arc is v equals r omega, where omega is d theta d t. Differentiate again: the tangential acceleration is r alpha. And from circular motion we already know the radial acceleration, v squared over r, which becomes omega squared r. Each point of a spinning body has the same omega but a speed proportional to its distance from the axis.",
           board:[
-            {label:"Radian definition", tex:"\\theta = \\frac{s}{r} \\;\\Rightarrow\\; s = r\\theta"},
-            {label:"Differentiate (r fixed)", tex:"v = r\\omega,\\qquad a_t = r\\alpha", kind:"key"},
-            {label:"Radial", tex:"a_c = \\frac{v^2}{r} = \\omega^2 r"}
+            {"label": "Radian definition", "tex": "\\theta = \\frac{s}{r} \\;\\Rightarrow\\; s = r\\theta"},
+            {"label": "Differentiate (r fixed)", "tex": "\\frac{ds}{dt} = r\\frac{d\\theta}{dt} \\Rightarrow v = r\\omega", "kind": "key"},
+            {"label": "Again", "tex": "\\frac{dv}{dt} = r\\frac{d\\omega}{dt} \\Rightarrow a_t = r\\alpha", "kind": "key"},
+            {"label": "Radial", "tex": "a_c = \\frac{v^2}{r} = \\frac{(r\\omega)^2}{r} = \\omega^2 r"}
           ],
           action(c){
        circleAt(c, 3.5,3.3, 3.0, {dash:'6,5'});
@@ -1051,9 +1052,11 @@
           pose:"write", solo:true,
           say:"A spinning wheel has kinetic energy even though its centre is still. Add up the kinetic energy of every particle: the sum of one half m i v i squared. Each particle's speed is r i omega, with the same omega for all. So the sum becomes one half, times the sum of m i r i squared, times omega squared. The bracket depends only on how the mass is arranged relative to the axis. We call it the moment of inertia, I. So rotational kinetic energy is one half I omega squared, the perfect twin of one half m v squared, with I playing the role of mass. Mass far from the axis counts heavily, because of the r squared.",
           board:[
-            {label:"Add up particles", tex:"K = \\sum\\tfrac12 m_i v_i^2 = \\sum\\tfrac12 m_i (r_i\\omega)^2 = \\tfrac12\\Big(\\sum m_i r_i^2\\Big)\\omega^2"},
-            {label:"Define I", tex:"I = \\sum m_i r_i^2 \\;\\to\\; \\int r^2\\,dm", kind:"key"},
-            {tex:"K_{\\rm rot} = \\tfrac12 I\\omega^2", kind:"key"}
+            {"label": "Add up particles", "tex": "K = \\sum\\tfrac12 m_i v_i^2"},
+            {"label": "Same ω, v_i = r_iω", "tex": "K = \\sum\\tfrac12 m_i (r_i\\omega)^2"},
+            {"label": "Factor ω²", "tex": "K = \\tfrac12\\Big(\\sum m_i r_i^2\\Big)\\omega^2"},
+            {"label": "Define I", "tex": "I = \\sum m_i r_i^2 \\;\\to\\; \\int r^2\\,dm", "kind": "key"},
+            {"tex": "K_{\\rm rot} = \\tfrac12 I\\omega^2", "kind": "key"}
           ],
           action(c){
        circleAt(c, 4.5,3.3, 0.12, {fill:CHALKC});
@@ -1072,9 +1075,10 @@
           pose:"write", solo:true,
           say:"For a continuous body, the sum becomes an integral of r squared d m. Take a thin uniform rod, mass M, length L, rotating about its centre. Slice it into pieces of width d x; each has mass M over L times d x. Its distance from the axis is x, from minus L over two to plus L over two. So I is the integral of x squared times M over L, d x. The antiderivative is x cubed over three: evaluated at the limits it gives two times L over two cubed over three, which is L cubed over twelve. Times M over L: I equals M L squared over twelve. About one end, integrate from zero to L instead: L cubed over three, so M L squared over three, four times larger.",
           board:[
-            {label:"Mass element", tex:"dm = \\frac{M}{L}\\,dx"},
-            {label:"About the centre", tex:"I_{\\rm cm} = \\int_{-L/2}^{L/2} x^2\\frac{M}{L}\\,dx = \\frac{M}{L}\\cdot\\frac{L^3}{12} = \\frac{1}{12}ML^2", kind:"key"},
-            {label:"About an end", tex:"I_{\\rm end} = \\int_0^L x^2\\frac{M}{L}\\,dx = \\frac13 ML^2", kind:"answer"}
+            {"label": "Mass element", "tex": "\\lambda = \\frac{M}{L},\\quad dm = \\frac{M}{L}\\,dx"},
+            {"label": "About the centre", "tex": "I_{\\rm cm} = \\int_{-L/2}^{L/2} x^2\\frac{M}{L}\\,dx = \\frac{M}{L}\\left[\\frac{x^3}{3}\\right]_{-L/2}^{L/2}"},
+            {"tex": "= \\frac{M}{L}\\cdot\\frac{1}{3}\\left(\\frac{L^3}{8} + \\frac{L^3}{8}\\right) = \\frac{M}{L}\\cdot\\frac{L^3}{12} = \\frac{1}{12}ML^2", "kind": "key"},
+            {"label": "About an end", "tex": "I_{\\rm end} = \\frac{M}{L}\\left[\\frac{x^3}{3}\\right]_0^L = \\frac13 ML^2", "kind": "answer"}
           ],
           action(c){
        dPoly(c, [[0.5,3.0],[9.5,3.0],[9.5,3.6],[0.5,3.6]], {fill:'rgba(201,143,82,.55)', stroke:'#8a5a24'});
@@ -1093,10 +1097,12 @@
           pose:"write", solo:true,
           say:"Is there a shortcut from the centre to the end? Yes. Place a new axis parallel to one through the centre of mass, at distance d. In the plane perpendicular to the axes, each particle's position from the new axis is the vector d plus its position r prime from the centre of mass. Square it: d squared plus r prime squared plus two d dot r prime. Multiply by m i and sum. The first term gives M d squared. The second gives I c m. The third is two d dotted into the sum of m i r prime i, and that sum is exactly zero, because it is M times the position of the centre of mass relative to itself. So I equals I c m plus M d squared. For the rod: M L squared over twelve plus M times L over two squared gives M L squared over three. It matches the integral.",
           board:[
-            {label:"Expand", tex:"\\sum m_i|\\vec d + \\vec r_i'|^2 = Md^2 + \\sum m_i r_i'^2 + 2\\vec d\\cdot\\sum m_i\\vec r_i'"},
-            {label:"cm definition", tex:"\\sum m_i\\vec r_i' = 0"},
-            {tex:"I = I_{\\rm cm} + Md^2", kind:"key"},
-            {label:"Rod check", tex:"\\tfrac1{12}ML^2 + M\\left(\\tfrac L2\\right)^2 = \\tfrac13ML^2\\;\\checkmark", kind:"answer"}
+            {"label": "Position from axis", "tex": "\\vec r_i = \\vec d + \\vec r_i'\\ (\\vec r_i' \\text{ from the cm})"},
+            {"label": "Square", "tex": "|\\vec r_i|^2 = d^2 + r_i'^2 + 2\\vec d\\cdot\\vec r_i'"},
+            {"label": "Sum with m_i", "tex": "I = Md^2 + \\sum m_i r_i'^2 + 2\\vec d\\cdot\\sum m_i\\vec r_i'"},
+            {"label": "cm definition", "tex": "\\sum m_i\\vec r_i' = 0"},
+            {"tex": "I = I_{\\rm cm} + Md^2", "kind": "key"},
+            {"label": "Rod check", "tex": "\\tfrac1{12}ML^2 + M\\left(\\tfrac L2\\right)^2 = \\left(\\tfrac1{12} + \\tfrac3{12}\\right)ML^2 = \\tfrac13ML^2\\;\\checkmark", "kind": "answer"}
           ],
           action(c){
        dPoly(c, [[1.0,2.0],[7.5,2.0],[8.6,5.2],[2.2,5.6]], {fill:'rgba(201,143,82,.3)', stroke:'#8a5a24'});
@@ -1113,9 +1119,11 @@
           pose:"point", solo:true,
           say:"Finally, the rotational second law. A force on a particle at distance r from the axis has a tangential component F t, which changes its speed, and a radial component, which does not turn it. Newton says F t equals m a t, and a t is r alpha. Multiply both sides by r: r F t equals m r squared alpha. The left side is the torque, tau. Now sum over all particles of a rigid body, all sharing the same alpha. The internal forces between particles come in pairs along the line joining them, so their torques cancel. What remains: the net external torque equals the sum of m r squared, which is I, times alpha. Torque is to rotation what force is to translation.",
           board:[
-            {label:"One particle", tex:"F_t = m a_t = m r\\alpha \\;\\xrightarrow{\\times r}\\; rF_t = mr^2\\alpha"},
-            {label:"Torque", tex:"\\tau = rF_t = rF\\sin\\phi"},
-            {tex:"\\sum\\tau_{\\rm ext} = I\\alpha", kind:"key"}
+            {"label": "One particle, tangential", "tex": "F_t = m a_t = m r\\alpha"},
+            {"label": "Multiply by r", "tex": "rF_t = mr^2\\alpha"},
+            {"label": "Torque", "tex": "\\tau = rF_t = rF\\sin\\phi"},
+            {"label": "Sum over particles", "tex": "\\sum\\tau_i = \\Big(\\sum m_ir_i^2\\Big)\\alpha\\quad(\\text{internal torques cancel})"},
+            {"tex": "\\sum\\tau_{\\rm ext} = I\\alpha", "kind": "key"}
           ],
           action(c){
        circleAt(c, 2.0,3.0, 0.15, {fill:CHALKC});
@@ -1176,7 +1184,9 @@ diff:"Basic",
           pose:"write",
           say:"Let us take part a. Alpha equals the change in omega over time: zero minus 12.57, over 10 — minus 1.26 radians per second squared. Negative, of course: the wheel is losing enthusiasm. On the stage: omega still points counter-clockwise, but alpha curls the other way, fighting it — negative alpha with positive omega is the rotational signature of braking, the same sign grammar as the decelerating car.",
           board:[
-            {label:"Angular acceleration", tex:"\\alpha = \\frac{0 - \\omega_0}{t} = \\frac{-12.57}{10.0} = -1.26\\ \\mathrm{rad/s^2}", kind:"answer"}
+            {"tex": "\\omega = \\omega_0 + \\alpha t,\\ \\omega = 0"},
+            {"tex": "\\alpha = \\frac{0 - \\omega_0}{t} = \\frac{-12.57}{10.0}"},
+            {"tex": "\\alpha = -1.26\\ \\mathrm{rad/s^2}", "kind": "answer"}
           ],
           action(c){
        arc(c, 0,0, 2.65, 20, 105, {color:PURPLE, w:2.8, label:'ω', head:true, hs:10});
@@ -1189,7 +1199,9 @@ diff:"Basic",
           pose:"write",
           say:"On we go to part b. The angle turned: average omega times time — half of 12.57 times 10 — 62.8 radians. Divide by 2 pi to translate back into revolutions: exactly 10 turns before dignity runs out. Ten turns to a standstill — and notice we obtained it from the AVERAGE angular velocity, the same triangle-area trick as linear motion. The analogies are not decorative; they are load-bearing.",
           board:[
-            {label:"Revolutions", tex:"\\theta = \\tfrac12(\\omega_0 + 0)t = \\tfrac12(12.57)(10.0) = 62.8\\ \\mathrm{rad} = 10.0\\ \\mathrm{rev}", kind:"answer"}
+            {"label": "Average ω × time", "tex": "\\theta = \\tfrac12(\\omega_0 + \\omega)t = \\tfrac12(12.57 + 0)(10.0)"},
+            {"tex": "\\theta = 62.8\\ \\mathrm{rad}"},
+            {"label": "To revolutions", "tex": "\\frac{62.8}{2\\pi} = 10.0\\ \\mathrm{rev}", "kind": "answer"}
           ]
         },
         { map:4, title:"Check by averages",
@@ -1228,7 +1240,8 @@ diff:"Basic",
           pose:"point",
           say:"Let us take part a. Omega equals alpha t: 3 times 4 — 12 radians per second. Nearly two revolutions each second by the end. Watch it gather conviction. Angular kinematics deals in radians per second, but intuition deals in revolutions — translate freely between the two, and always know which currency your answer is quoted in.",
           board:[
-            {label:"Angular speed", tex:"\\omega = \\alpha t = (3.00)(4.00) = 12.0\\ \\mathrm{rad/s}", kind:"answer"}
+            {"label": "From rest", "tex": "\\omega = \\omega_0 + \\alpha t = 0 + (3.00)(4.00)"},
+            {"tex": "\\omega = 12.0\\ \\mathrm{rad/s}", "kind": "answer"}
           ],
           action(c){ spinDisk(c, 0,0, 2.2, u=>24*u*u, 3500); }
         },
@@ -1238,7 +1251,9 @@ diff:"Basic",
           pose:"write",
           say:"On we go to part b. Theta equals half alpha t squared: half of 3 times 16 — 24 radians, which is 3.82 revolutions. From rest, the angle grows as t squared — slow start, strong finish, like most good lectures. The t-squared growth means the FIRST second contributed a mere one and a half radians while the fourth contributed ten and a half — accumulation favours the patient.",
           board:[
-            {label:"Angle turned", tex:"\\theta = \\tfrac12\\alpha t^2 = \\tfrac12(3.00)(16.0) = 24.0\\ \\mathrm{rad} = 3.82\\ \\mathrm{rev}", kind:"answer"}
+            {"tex": "\\theta = \\omega_0t + \\tfrac12\\alpha t^2 = \\tfrac12(3.00)(4.00)^2 = \\tfrac12(3.00)(16.0)"},
+            {"tex": "\\theta = 24.0\\ \\mathrm{rad}"},
+            {"tex": "\\frac{24.0}{2\\pi} = 3.82\\ \\mathrm{rev}", "kind": "answer"}
           ]
         },
         { map:3, title:"Part (c): the rim point's ordeal",
@@ -1247,7 +1262,8 @@ diff:"Basic",
           pose:"write",
           say:"And now, part c. A point 0.2 metres out rides a circle at speed omega r. Its radial acceleration is omega squared r: 144 times 0.2 — 28.8 metres per second squared, nearly 3 g, pointed at the axis. Every point of a rigid body shares the same omega but rides its own radius — angular quantities are communal property, linear ones are strictly personal.",
           board:[
-            {label:"Radial acceleration", tex:"a_{\\rm rad} = \\omega^2 r = (12.0)^2(0.200) = 28.8\\ \\mathrm{m/s^2} \\;(\\approx 3g)", kind:"answer"}
+            {"tex": "a_{\\rm rad} = \\omega^2 r = (12.0)^2(0.200) = (144)(0.200)"},
+            {"tex": "a_{\\rm rad} = 28.8\\ \\mathrm{m/s^2} \\;(\\approx 3g)", "kind": "answer"}
           ],
           action(c){ arrow(c, 1.8,0, 0.5,0, {color:PURPLE, w:3.5, label:'a_rad', fs:15, at:'mid', side:1}); }
         },
@@ -1292,7 +1308,9 @@ diff:"Challenging",
           pose:"write",
           say:"Road one — honest integration. Slice the rod into crumbs of mass lambda dx, each a distance x from the pivot; sum x squared dm from 0 to L. Out comes one third M L squared. The x-squared inside the integral is the whole story of moment of inertia: distant mass counts quadratically, so the rod's far tip contributes more than all its middle third combined.",
           board:[
-            {label:"Road one", tex:"I_{\\rm end} = \\int_0^L x^2\\,\\lambda\\,dx = \\frac{M}{L}\\cdot\\frac{L^3}{3} = \\tfrac13ML^2", kind:"key", move:"integrate"}
+            {"label": "Mass element", "tex": "dm = \\lambda\\,dx = \\frac{M}{L}dx"},
+            {"tex": "I_{\\rm end} = \\int_0^L x^2\\,\\frac{M}{L}\\,dx = \\frac{M}{L}\\left[\\frac{x^3}{3}\\right]_0^L"},
+            {"tex": "I_{\\rm end} = \\frac{M}{L}\\cdot\\frac{L^3}{3} = \\tfrac13ML^2", "kind": "key"}
           ]
         },
         { map:2, title:"I by parallel axis",
@@ -1310,7 +1328,10 @@ diff:"Challenging",
           pose:"point",
           say:"Part a — energy conservation. The centre of mass falls L over 2, and that potential energy becomes rotational kinetic energy, half I omega squared. We solve: omega is root of 3 g over L — 4.95 radians per second. Watch the swing. Energy methods handle the falling rod without once mentioning the messy, position-dependent torque — the ledger only asks where the centre of mass started and ended, not how anxious the journey was.",
           board:[
-            {label:"The balance → ω", tex:"Mg\\frac{L}{2} = \\frac12\\left(\\tfrac13ML^2\\right)\\omega^2 \\;\\Rightarrow\\; \\omega = \\sqrt{\\frac{3g}{L}} = \\sqrt{\\frac{3(9.80)}{1.20}} = \\sqrt{24.5} = 4.95\\ \\mathrm{rad/s}", kind:"answer", move:"cancel M"}
+            {"label": "Energy: cm falls L/2", "tex": "Mg\\frac{L}{2} = \\frac12 I\\omega^2 = \\frac12\\left(\\tfrac13ML^2\\right)\\omega^2"},
+            {"label": "Cancel M", "tex": "\\frac{gL}{2} = \\frac{L^2\\omega^2}{6} \\Rightarrow \\omega^2 = \\frac{3g}{L}"},
+            {"tex": "\\omega = \\sqrt{\\frac{3(9.80)}{1.20}} = \\sqrt{24.5}"},
+            {"tex": "\\omega = 4.95\\ \\mathrm{rad/s}", "kind": "answer"}
           ],
           action(c){
        const {M}=c; const cx=M.X(0), cy=M.Y(0);
@@ -1382,7 +1403,10 @@ diff:"Intermediate",
           pose:"write",
           say:"The disk next. The axle force and the disk's own weight act AT the axis — zero lever arm, zero torque, zero say in the matter. Only the tension torques, at radius R — see it marked on the stage: T R equals I alpha, and with I equal to half M R squared and alpha equal to a over R, the radii cancel beautifully: T equals half M a.",
           board:[
-            {label:"Torque about the axle", tex:"TR = \\left(\\tfrac12MR^2\\right)\\frac{a}{R} \\;\\Rightarrow\\; T = \\tfrac12Ma", kind:"key"}
+            {"label": "Torque about the axle", "tex": "\\tau = TR = I\\alpha"},
+            {"label": "Disk + no slip", "tex": "I = \\tfrac12MR^2,\\quad \\alpha = \\frac{a}{R}"},
+            {"tex": "TR = \\tfrac12MR^2\\cdot\\frac{a}{R} = \\tfrac12MRa"},
+            {"tex": "T = \\tfrac12Ma", "kind": "key"}
           ],
           action(c){
        arrow(c, 0,0, 0.6,0, {color:GREEN, w:2.5, label:'R', fs:13, dash:'5,4', head:7});
@@ -1395,8 +1419,10 @@ diff:"Intermediate",
           pose:"write",
           say:"Substitute: m g equals m a plus half M a. We solve: a equals g over 1 plus M over 2 m — 9.8 over 2 — 4.90 metres per second squared. Exactly half of g! And the tension: half of 2 times 4.9 — 4.90 newtons. The numbers rhyme; the examiners planned it.",
           board:[
-            {label:"The acceleration", tex:"a = \\frac{g}{1 + M/2m} = \\frac{9.80}{1 + 2.00/(2\\cdot 1.00)} = \\frac{9.80}{2.00} = 4.90\\ \\mathrm{m/s^2}", kind:"answer"},
-            {label:"The tension", tex:"T = \\tfrac12Ma = \\tfrac12(2.00)(4.90) = 4.90\\ \\mathrm{N}", kind:"answer"}
+            {"label": "Into block", "tex": "mg - \\tfrac12Ma = ma"},
+            {"tex": "mg = \\left(m + \\tfrac12M\\right)a \\Rightarrow a = \\frac{mg}{m + \\tfrac12M}"},
+            {"tex": "a = \\frac{(1.00)(9.80)}{1.00 + 1.00} = \\frac{9.80}{2.00} = 4.90\\ \\mathrm{m/s^2}", "kind": "answer"},
+            {"tex": "T = \\tfrac12(2.00)(4.90) = 4.90\\ \\mathrm{N}", "kind": "answer"}
           ]
         },
         { map:4, title:"Checks: vanish the disk",
@@ -1460,10 +1486,11 @@ diff:"Challenging",
           pose:"write",
           say:"Now the algebra. The torque equation hands us the friction: f-s equals I a over R squared. Feed that back into the translation equation and behold: a equals g sine theta over 1 plus I over M R squared. Mass gone. Radius gone. Only the SHAPE FACTOR survives — two fifths for a solid sphere, a full 1 for a hoop, which keeps every gram at maximum distance like a miser hiding coins in the walls.",
           board:[
-            {label:"Eliminate friction", tex:"f_s = \\frac{I_{\\rm cm}}{R^2}a_{\\rm cm} \\;\\Rightarrow\\; Mg\\sin\\theta - \\frac{I_{\\rm cm}}{R^2}a_{\\rm cm} = Ma_{\\rm cm}", move:"substitute"},
-            {label:"The universal result", tex:"a_{\\rm cm} = \\frac{g\\sin\\theta}{1 + I_{\\rm cm}/MR^2}", kind:"key"},
-            {label:"Sphere", tex:"\\text{sphere } (I=\\tfrac25MR^2):\\ a = \\frac{g\\sin\\theta}{1+\\frac25} = \\frac{4.90}{1.40} = 3.50\\ \\mathrm{m/s^2}"},
-            {label:"Hoop", tex:"\\text{hoop } (I=MR^2):\\ a = \\frac{g\\sin\\theta}{1+1} = \\frac{4.90}{2.00} = 2.45\\ \\mathrm{m/s^2}"}
+            {"label": "From torque", "tex": "f_s = \\frac{I_{\\rm cm}}{R^2}a_{\\rm cm}"},
+            {"label": "Into slope eq.", "tex": "Mg\\sin\\theta - \\frac{I_{\\rm cm}}{R^2}a_{\\rm cm} = Ma_{\\rm cm}"},
+            {"tex": "a_{\\rm cm} = \\frac{g\\sin\\theta}{1 + I_{\\rm cm}/MR^2}", "kind": "key"},
+            {"label": "Sphere", "tex": "a = \\frac{(9.80)(0.500)}{1 + 0.4} = \\frac{4.90}{1.40} = 3.50\\ \\mathrm{m/s^2}"},
+            {"label": "Hoop", "tex": "a = \\frac{4.90}{1 + 1} = \\frac{4.90}{2.00} = 2.45\\ \\mathrm{m/s^2}"}
           ]
         },
         { map:3, title:"Run the race",
@@ -1472,9 +1499,10 @@ diff:"Challenging",
           pose:"point",
           say:"Race time, from L equals half a t squared: the sphere arrives in 1.17 seconds, the hoop in 1.40. The sphere wins by nearly a quarter second — watch it happen. The hoop, carrying ALL its mass at full radius, pays the maximum rotational tax; the sphere, with its mass huddled toward the centre, keeps more of gravity's grant as forward speed. Body plans matter — ask any sprinter.",
           board:[
-            {tex:"L = \\tfrac12at^2 \\;\\Rightarrow\\; t = \\sqrt{\\frac{2L}{a}}"},
-            {label:"The times", tex:"t_{\\rm sphere} = \\sqrt{\\tfrac{2(2.40)}{3.50}} = 1.17\\ \\mathrm{s}, \\qquad t_{\\rm hoop} = \\sqrt{\\tfrac{2(2.40)}{2.45}} = 1.40\\ \\mathrm{s}"},
-            {label:"The verdict", tex:"\\Delta t = 1.40 - 1.17 = 0.23\\ \\mathrm{s}\\ \\text{(sphere first)}", kind:"answer"}
+            {"label": "From rest", "tex": "L = \\tfrac12at^2 \\;\\Rightarrow\\; t = \\sqrt{\\frac{2L}{a}}"},
+            {"label": "Sphere", "tex": "t = \\sqrt{\\frac{2(2.40)}{3.50}} = \\sqrt{1.371} = 1.17\\ \\mathrm{s}"},
+            {"label": "Hoop", "tex": "t = \\sqrt{\\frac{2(2.40)}{2.45}} = \\sqrt{1.959} = 1.40\\ \\mathrm{s}"},
+            {"tex": "\\Delta t = 1.40 - 1.17 = 0.23\\ \\mathrm{s}\\ \\text{(sphere first)}", "kind": "answer"}
           ],
           action(c){
        const {M}=c; const th=Math.PI/6;
@@ -1520,7 +1548,9 @@ diff:"Challenging",
           pose:"talk",
           say:"Five hundred revolutions per minute — marketing units. Physics wants radians per second: multiply by two pi radians per revolution, divide by sixty seconds per minute. Fifty two point four radians per second. The radian is the natural currency of rotation; everything downstream assumes it.",
           board:[
-            {tex:"\\omega = 500\\,\\frac{\\mathrm{rev}}{\\mathrm{min}}\\times\\frac{2\\pi\\ \\mathrm{rad}}{\\mathrm{rev}}\\times\\frac{1\\ \\mathrm{min}}{60\\ \\mathrm{s}} = 52.4\\ \\mathrm{rad/s}", kind:"answer"}
+            {"label": "Conversion factors", "tex": "1\\ \\mathrm{rev} = 2\\pi\\ \\mathrm{rad},\\quad 1\\ \\mathrm{min} = 60\\ \\mathrm{s}"},
+            {"tex": "\\omega = 500\\times\\frac{2\\pi}{60}\\ \\mathrm{rad/s} = \\frac{3142}{60}"},
+            {"tex": "\\omega = 52.4\\ \\mathrm{rad/s}", "kind": "answer"}
           ]
         },
         { map:1, title:"Linear speed at 6 cm",
@@ -1529,7 +1559,8 @@ diff:"Challenging",
           pose:"write",
           say:"A point six centimetres out rides at v equals r omega: point zero six times fifty two point four — three point one four metres per second. A brisk walking pace, executed in circles a thousand times a minute.",
           board:[
-            {tex:"v = r\\omega = (0.0600)(52.4) = 3.14\\ \\mathrm{m/s}", kind:"answer"}
+            {"tex": "v = r\\omega = (0.0600\\ \\mathrm{m})(52.4\\ \\mathrm{rad/s})"},
+            {"tex": "v = 3.14\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){
        circleAt(c, 1.56,0, 0.1, {stroke:GOLD, w:3});
@@ -1589,7 +1620,8 @@ diff:"Challenging",
           pose:"write",
           say:"Alpha: fifteen minus three, over four — three radians per second squared, steady as promised. The angular speedometer climbs three marks each second.",
           board:[
-            {tex:"\\alpha = \\frac{\\Delta\\omega}{\\Delta t} = \\frac{15.0-3.00}{4.00} = 3.00\\ \\mathrm{rad/s^2}", kind:"answer"}
+            {"tex": "\\alpha = \\frac{\\omega - \\omega_0}{\\Delta t} = \\frac{15.0 - 3.00}{4.00} = \\frac{12.0}{4.00}"},
+            {"tex": "\\alpha = 3.00\\ \\mathrm{rad/s^2}", "kind": "answer"}
           ]
         },
         { map:2, title:"The angle turned",
@@ -1598,7 +1630,9 @@ diff:"Challenging",
           pose:"write",
           say:"The angle: with uniform alpha, average the endpoints — nine radians per second — for four seconds: thirty six radians. The same endpoint-averaging that measured our merging car's ramp, now wrapped around an axis.",
           board:[
-            {tex:"\\theta = \\tfrac12(\\omega_0+\\omega)t = \\tfrac12(18.0)(4.00) = 36.0\\ \\mathrm{rad}", kind:"answer"}
+            {"label": "Average ω × time", "tex": "\\theta = \\tfrac12(\\omega_0+\\omega)t = \\tfrac12(3.00 + 15.0)(4.00)"},
+            {"tex": "\\theta = \\tfrac12(18.0)(4.00) = 36.0\\ \\mathrm{rad}", "kind": "answer"},
+            {"label": "Check", "tex": "\\omega_0t + \\tfrac12\\alpha t^2 = 12.0 + 24.0 = 36.0\\ \\mathrm{rad}\\;\\checkmark"}
           ],
           action(c){
        shadePoly(c, [[0,0],[0,3],[4,15],[4,0]], {color:'rgba(232,172,86,.28)'});
@@ -1649,7 +1683,9 @@ diff:"Challenging",
           pose:"write",
           say:"Thirty centimetres, fifty newtons, sine of sixty — thirteen point zero newton metres about the bolt. Adequate for a stubborn nut; short of its potential, as the next line will show.",
           board:[
-            {tex:"\\tau = (0.300)(50.0)\\sin60.0^{\\circ} = 13.0\\ \\mathrm{N\\cdot m}", kind:"answer"}
+            {"tex": "\\tau = rF\\sin\\phi = (0.300)(50.0)\\sin60.0^{\\circ}"},
+            {"tex": "\\tau = (15.0)(0.866)"},
+            {"tex": "\\tau = 13.0\\ \\mathrm{N\\cdot m}", "kind": "answer"}
           ]
         },
         { map:2, title:"The lever-arm view",
@@ -1658,7 +1694,8 @@ diff:"Challenging",
           pose:"point",
           say:"The same torque wears a second costume: extend the force's line of action and drop a perpendicular from the bolt — the LEVER ARM, r sine sixty, twenty six centimetres. Torque is force times lever arm. The two views always agree; use whichever makes the geometry cleaner.",
           board:[
-            {label:"Lever arm", tex:"\\ell = r\\sin60^{\\circ} = 0.260\\ \\mathrm{m}; \\quad \\tau = F\\ell = 13.0\\ \\mathrm{N\\cdot m}", kind:"key"}
+            {"label": "Lever arm", "tex": "\\ell = r\\sin60^{\\circ} = (0.300)(0.866) = 0.260\\ \\mathrm{m}"},
+            {"tex": "\\tau = F\\ell = (50.0)(0.260) = 13.0\\ \\mathrm{N\\cdot m}", "kind": "key"}
           ],
           action(c){
        dashLine(c, 7.5,2, 5.8,-0.9, {});
@@ -1708,7 +1745,8 @@ diff:"Challenging",
           pose:"write",
           say:"Each sphere: mass times distance squared — two times a quarter — half a kilogram metre squared; two of them, one point zero zero. The definition in its purest form: m r squared, no geometry factors, because points have no shape to argue about.",
           board:[
-            {tex:"I_{\\rm spheres} = 2(2.00)(0.500)^2 = 1.00\\ \\mathrm{kg\\cdot m^2}", kind:"answer"}
+            {"label": "Each sphere at r = L/2", "tex": "I = mr^2 = (2.00)(0.500)^2 = 0.500\\ \\mathrm{kg\\cdot m^2}"},
+            {"label": "Two spheres", "tex": "I_{\\rm spheres} = 2(0.500) = 1.00\\ \\mathrm{kg\\cdot m^2}", "kind": "answer"}
           ]
         },
         { map:2, title:"The rod",
@@ -1717,7 +1755,8 @@ diff:"Challenging",
           pose:"write",
           say:"The rod about its centre: one twelfth M L squared — one twelfth of one — point zero eight three. Total: one point zero eight kilogram metres squared. The twelfth is the badge of mass spread evenly and mostly CLOSE to the axis.",
           board:[
-            {tex:"I_{\\rm rod} = \\tfrac{1}{12}(1.00)(1.00)^2 = 0.083; \\quad I = 1.08\\ \\mathrm{kg\\cdot m^2}", kind:"answer"}
+            {"tex": "I_{\\rm rod} = \\tfrac{1}{12}ML^2 = \\tfrac{1}{12}(1.00)(1.00)^2 = 0.083\\ \\mathrm{kg\\cdot m^2}"},
+            {"tex": "I = 1.00 + 0.083 = 1.08\\ \\mathrm{kg\\cdot m^2}", "kind": "answer"}
           ]
         },
         { map:3, title:"20% of the mass, 8% of the inertia",
@@ -1750,7 +1789,8 @@ diff:"Challenging",
           pose:"talk",
           say:"The rotational cast: the disk's inertia, one half M R squared — point zero eight kilogram metres squared — and the string's torque. A wrapped string pulls TANGENT, always at full lever arm R: torque equals ten times point two — two newton metres, steady as the pull.",
           board:[
-            {tex:"I = \\tfrac12MR^2 = 0.0800\\ \\mathrm{kg\\cdot m^2}; \\qquad \\tau = FR = 2.00\\ \\mathrm{N\\cdot m}", kind:"key"}
+            {"tex": "I = \\tfrac12MR^2 = \\tfrac12(4.00)(0.200)^2 = 0.0800\\ \\mathrm{kg\\cdot m^2}"},
+            {"tex": "\\tau = FR = (10.0)(0.200) = 2.00\\ \\mathrm{N\\cdot m}", "kind": "key"}
           ],
           action(c){
        arrow(c, 1.8,0, 1.8,-2.4, {color:GOLD, w:3, label:'F = 10 N', fs:12});
@@ -1771,7 +1811,9 @@ diff:"Challenging",
           pose:"write",
           say:"After three seconds: omega is alpha t — seventy five radians per second, about twelve revolutions per second. Kinetic energy: half I omega squared — half of point zero eight times five thousand six hundred twenty five — two hundred twenty five joules of pure spin.",
           board:[
-            {tex:"\\omega = \\alpha t = 75.0\\ \\mathrm{rad/s}; \\qquad K = \\tfrac12I\\omega^2 = 225\\ \\mathrm{J}", kind:"answer"}
+            {"tex": "\\omega = \\alpha t = (25.0)(3.00) = 75.0\\ \\mathrm{rad/s}", "kind": "answer"},
+            {"tex": "K = \\tfrac12I\\omega^2 = \\tfrac12(0.0800)(75.0)^2 = (0.0400)(5625)"},
+            {"tex": "K = 225\\ \\mathrm{J}", "kind": "answer"}
           ]
         },
         { map:3, title:"Audit via the unwound string",
@@ -1816,7 +1858,10 @@ diff:"Challenging",
           pose:"write",
           say:"Our pivot sits a quarter length from the end — hence a quarter length from the CENTRE as well: d equals L over four. One twelfth plus one sixteenth: common denominator forty eight — four forty-eighths plus three — seven forty-eighths M L squared. Point one four six, for the decimal-minded.",
           board:[
-            {tex:"I = \\frac{ML^2}{12} + M\\left(\\frac{L}{4}\\right)^2 = ML^2\\left(\\frac{1}{12}+\\frac{1}{16}\\right) = \\frac{7}{48}ML^2", kind:"answer"}
+            {"label": "Offset from the cm", "tex": "d = \\frac{L}{2} - \\frac{L}{4} = \\frac{L}{4}"},
+            {"tex": "I = \\frac{ML^2}{12} + M\\left(\\frac{L}{4}\\right)^2 = ML^2\\left(\\frac{1}{12}+\\frac{1}{16}\\right)"},
+            {"label": "Common denominator 48", "tex": "\\frac{4}{48} + \\frac{3}{48} = \\frac{7}{48}"},
+            {"tex": "I = \\frac{7}{48}ML^2", "kind": "answer"}
           ]
         },
         { map:2, title:"Place it on the spectrum",
@@ -1860,7 +1905,8 @@ diff:"Challenging",
           pose:"talk",
           say:"A rolling body leads a double life — translating AND spinning — and rolling without slipping chains the two: omega equals v over R. Total kinetic energy becomes one half M v squared times one plus I over M R squared. That bracketed number — the shape factor — decides today's race.",
           board:[
-            {label:"Rolling energy", tex:"K = \\tfrac12Mv^2 + \\tfrac12I\\omega^2 = \\tfrac12Mv^2\\left(1 + \\frac{I}{MR^2}\\right)", kind:"key"}
+            {"label": "Rolling: ω = v/R", "tex": "K = \\tfrac12Mv^2 + \\tfrac12I\\left(\\frac{v}{R}\\right)^2"},
+            {"tex": "K = \\tfrac12Mv^2\\left(1 + \\frac{I}{MR^2}\\right)", "kind": "key"}
           ]
         },
         { map:1, title:"The master formula",
@@ -1869,7 +1915,8 @@ diff:"Challenging",
           pose:"write",
           say:"Energy conservation: M g h equals the rolling package. Solve: v equals root of two g h over one plus the shape factor. Mass gone, radius gone — a bowling ball and a marble of the same SHAPE tie exactly. Only geometry survives.",
           board:[
-            {tex:"v = \\sqrt{\\frac{2gh}{1 + I/MR^2}}", kind:"answer", move:"cancel M, R"}
+            {"label": "Energy", "tex": "Mgh = \\tfrac12Mv^2\\left(1 + \\frac{I}{MR^2}\\right)"},
+            {"tex": "v = \\sqrt{\\frac{2gh}{1 + I/MR^2}}", "kind": "answer"}
           ]
         },
         { map:2, title:"Run the race",
@@ -1878,8 +1925,8 @@ diff:"Challenging",
           pose:"write",
           say:"The solid cylinder, shape factor one half: v equals root of four thirds g h — six point two six metres per second. The hollow shell, factor one: root g h — five point four two. The solid wins, every time, on any hill — less of its energy is mortgaged to spin.",
           board:[
-            {tex:"\\text{solid: } v = \\sqrt{\\tfrac43(9.80)(3.00)} = 6.26\\ \\mathrm{m/s}", kind:"answer"},
-            {tex:"\\text{hollow: } v = \\sqrt{(9.80)(3.00)} = 5.42\\ \\mathrm{m/s}", kind:"answer"}
+            {"label": "Solid, I/MR² = ½", "tex": "v = \\sqrt{\\frac{2(9.80)(3.00)}{1.5}} = \\sqrt{39.2} = 6.26\\ \\mathrm{m/s}", "kind": "answer"},
+            {"label": "Hollow, I/MR² = 1", "tex": "v = \\sqrt{\\frac{2(9.80)(3.00)}{2}} = \\sqrt{29.4} = 5.42\\ \\mathrm{m/s}", "kind": "answer"}
           ],
           action(c){
        arrow(c, 3.2,1.2, 6.4,1.2, {color:GOLD, w:3, label:'solid: 6.26', fs:11});
@@ -1932,7 +1979,8 @@ diff:"Challenging",
           pose:"write",
           say:"The third equation is geometry: the string pays out exactly as fast as the cylinder descends, so a equals R alpha. Insert it into the spin equation and the tension confesses: T equals one half m a.",
           board:[
-            {tex:"a = R\\alpha \\;\\Rightarrow\\; T = \\tfrac12ma", kind:"key"}
+            {"label": "No slip", "tex": "a = R\\alpha \\Rightarrow \\alpha = \\frac{a}{R}"},
+            {"label": "Into spin", "tex": "TR = \\tfrac12mR^2\\cdot\\frac{a}{R} \\Rightarrow T = \\tfrac12ma", "kind": "key"}
           ]
         },
         { map:2, title:"Solve the pair",
@@ -1941,8 +1989,10 @@ diff:"Challenging",
           pose:"write",
           say:"Substitute: m g minus half m a equals m a — three halves a equals g — a equals two thirds g, six point five three metres per second squared. And T is one third m g. Notice what vanished: the mass, the radius. Every solid-cylinder yo-yo that ever descended a string did so at two thirds g, from the toy shop to the physics final.",
           board:[
-            {tex:"mg - \\tfrac12ma = ma \\;\\Rightarrow\\; a = \\tfrac23g = 6.53\\ \\mathrm{m/s^2}", kind:"answer"},
-            {tex:"T = \\tfrac13mg", kind:"answer"}
+            {"label": "Into fall", "tex": "mg - \\tfrac12ma = ma"},
+            {"tex": "mg = \\tfrac32ma \\Rightarrow a = \\tfrac23g"},
+            {"tex": "a = \\tfrac23(9.80) = 6.53\\ \\mathrm{m/s^2}", "kind": "answer"},
+            {"tex": "T = \\tfrac12m\\left(\\tfrac23g\\right) = \\tfrac13mg", "kind": "answer"}
           ],
           action(c){
        const g=circleAt(c, 3.1,3.9, 1.55, {stroke:'rgba(232,172,86,.5)', w:3});
@@ -1994,7 +2044,9 @@ diff:"Challenging",
           pose:"write",
           say:"Three actors, three statements. The heavy hanger: three g minus T two equals three a. The light one: T one minus two g equals two a. The pulley: the tension difference times R equals I alpha — and with the no-slip constraint alpha equals a over R, that tidies to T two minus T one equals half M a.",
           board:[
-            {tex:"m_2g - T_2 = m_2a; \\quad T_1 - m_1g = m_1a; \\quad T_2 - T_1 = \\tfrac12Ma", kind:"key"}
+            {"label": "m₂ (down +)", "tex": "m_2g - T_2 = m_2a"},
+            {"label": "m₁ (up +)", "tex": "T_1 - m_1g = m_1a"},
+            {"label": "Pulley, α = a/R", "tex": "(T_2 - T_1)R = \\tfrac12MR^2\\frac{a}{R} \\Rightarrow T_2 - T_1 = \\tfrac12Ma", "kind": "key"}
           ]
         },
         { map:2, title:"Add all three",
@@ -2003,8 +2055,10 @@ diff:"Challenging",
           pose:"write",
           say:"Add all three equations: the tensions annihilate, leaving the driving weight difference — one kilogram's worth of g — against an effective mass of two plus three plus HALF the pulley. a equals nine point eight over six: one point six three. Back-substitute: T one is m one g plus a — twenty two point nine; T two is m two g minus a — twenty four point five newtons.",
           board:[
-            {tex:"a = \\frac{(m_2-m_1)g}{m_1+m_2+\\tfrac12M} = \\frac{9.80}{6.00} = 1.63\\ \\mathrm{m/s^2}", kind:"answer", move:"add: T's cancel"},
-            {tex:"T_1 = m_1(g+a) = 22.9\\ \\mathrm{N}; \\quad T_2 = m_2(g-a) = 24.5\\ \\mathrm{N}", kind:"answer"}
+            {"label": "Add all three", "tex": "(m_2 - m_1)g = \\left(m_1 + m_2 + \\tfrac12M\\right)a"},
+            {"tex": "a = \\frac{(3.00 - 2.00)(9.80)}{2.00 + 3.00 + 1.00} = \\frac{9.80}{6.00} = 1.63\\ \\mathrm{m/s^2}", "kind": "answer"},
+            {"tex": "T_1 = m_1(g+a) = 2.00(11.43) = 22.9\\ \\mathrm{N}", "kind": "answer"},
+            {"tex": "T_2 = m_2(g-a) = 3.00(8.17) = 24.5\\ \\mathrm{N}", "kind": "answer"}
           ]
         },
         { map:3, title:"Close the loop",
@@ -2048,7 +2102,8 @@ diff:"Challenging",
           pose:"write",
           say:"Mass first: the integral of x from zero to L is L squared over two, so M equals one half lambda nought L. Sensible — a linear ramp averages half its summit.",
           board:[
-            {tex:"M = \\frac{\\lambda_0}{L}\\int_0^Lx\\,dx = \\tfrac12\\lambda_0L", kind:"answer"}
+            {"tex": "M = \\int_0^L\\frac{\\lambda_0x}{L}\\,dx = \\frac{\\lambda_0}{L}\\left[\\frac{x^2}{2}\\right]_0^L"},
+            {"tex": "M = \\frac{\\lambda_0}{L}\\cdot\\frac{L^2}{2} = \\tfrac12\\lambda_0L", "kind": "answer"}
           ]
         },
         { map:2, title:"Integrate x² dm",
@@ -2057,7 +2112,8 @@ diff:"Challenging",
           pose:"write",
           say:"Now the inertia: each sliver pays x squared d m — an x cubed integrand, since the mass itself carries an x. Integrate: L to the fourth over four, times lambda nought over L — lambda nought L cubed over four.",
           board:[
-            {tex:"I = \\int_0^Lx^2\\,\\frac{\\lambda_0x}{L}\\,dx = \\frac{\\lambda_0}{L}\\cdot\\frac{L^4}{4} = \\frac{\\lambda_0L^3}{4}", kind:"answer"}
+            {"tex": "I = \\int_0^Lx^2\\,\\frac{\\lambda_0x}{L}\\,dx = \\frac{\\lambda_0}{L}\\left[\\frac{x^4}{4}\\right]_0^L"},
+            {"tex": "I = \\frac{\\lambda_0}{L}\\cdot\\frac{L^4}{4} = \\frac{\\lambda_0L^3}{4}", "kind": "answer"}
           ]
         },
         { map:3, title:"Express in M and L",
@@ -2066,7 +2122,9 @@ diff:"Challenging",
           pose:"write",
           say:"Trade lambda nought for two M over L: I equals ONE HALF M L squared. Compare the uniform rod about its end: one third. Our rod is lazier to spin, kilogram for kilogram, because its mass conspires to sit far from the axis — exactly where the x squared exchange rate is dearest.",
           board:[
-            {tex:"I = \\frac{(2M/L)L^3}{4} = \\tfrac12ML^2 \\ \\ (>\\tfrac13ML^2\\ \\text{uniform})", kind:"answer"}
+            {"label": "From M", "tex": "\\lambda_0 = \\frac{2M}{L}"},
+            {"tex": "I = \\frac{(2M/L)L^3}{4} = \\frac{2ML^2}{4} = \\tfrac12ML^2", "kind": "answer"},
+            {"label": "Compare uniform", "tex": "\\tfrac12ML^2 > \\tfrac13ML^2"}
           ]
         },
         { map:4, title:"Bracket with limits",
@@ -2408,7 +2466,7 @@ diff:"Challenging",
       const rows = [...stack.children];
       const spills = () => stack.scrollHeight > stack.clientHeight + 1 || rows.some(r => r.scrollWidth > stack.clientWidth + 1);
       const run = () => { let sc = 1.5; stack.style.setProperty('--boardScale', sc);
-        while(sc > 1.0 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
+        while(sc > 0.8 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
       /* pass 1: formulas unbroken; if that forces a small font, pass 2 lets long formulas wrap at operators */
       stack.classList.remove('wrap-ok');
       const tight = run();

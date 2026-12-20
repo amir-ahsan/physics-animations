@@ -190,9 +190,9 @@
     .equation-stack.wrap-ok .katex .base{white-space:normal;width:auto}
     .equation-line.show{opacity:1;transform:none}
     .equation-line small{
-      display:block;margin-bottom:1px;
+      display:inline-block;margin:0 .8em 0 0;vertical-align:middle;max-width:10.5em;line-height:1.15;
       color:#91aa9b;font-family:Inter,ui-sans-serif,system-ui,sans-serif;
-      font-size:.56em;font-weight:850;letter-spacing:.13em;text-transform:uppercase;
+      font-size:.6em;font-weight:850;letter-spacing:.04em;text-transform:none;
     }
     .equation-line.key{border-color:var(--amber);background:linear-gradient(90deg,rgba(232,172,86,.13),transparent 85%);color:#fff8df}
     .equation-line.answer{border:1px solid rgba(142,210,155,.55);border-radius:5px;background:rgba(142,210,155,.1);color:#dcffe4}
@@ -1021,9 +1021,11 @@
           pose:"write", solo:true,
           say:"A heat engine takes heat Q H from a hot reservoir, converts some of it to work W, and dumps the rest, Q C, into a cold reservoir, returning to its starting state each cycle. Over a full cycle the internal energy returns to its starting value, so the first law says the net heat in equals the work out: W equals Q H minus the magnitude of Q C. The efficiency is what you get divided by what you pay for: W over Q H, which is one minus the magnitude of Q C over Q H. An efficiency of one would require Q C equal to zero, turning heat completely into work. The second law says that is impossible; our task now is to find how close one can get.",
           board:[
-            {label:"One full cycle", tex:"\\Delta U = 0 \\Rightarrow W = Q_H - |Q_C|"},
-            {tex:"e = \\frac{W}{Q_H} = 1 - \\frac{|Q_C|}{Q_H}", kind:"key"},
-            {label:"Second law (Kelvin)", text:"No cycle can turn heat entirely into work: |Q_C| > 0.", kind:"warn"}
+            {"label": "One full cycle", "tex": "\\text{back to start} \\Rightarrow \\Delta U = 0"},
+            {"label": "First law", "tex": "0 = Q_{\\rm net} - W \\Rightarrow W = Q_{\\rm net}"},
+            {"label": "Heat in and out", "tex": "Q_{\\rm net} = Q_H - |Q_C| \\Rightarrow W = Q_H - |Q_C|"},
+            {"label": "Efficiency", "tex": "e = \\frac{W}{Q_H} = \\frac{Q_H - |Q_C|}{Q_H} = 1 - \\frac{|Q_C|}{Q_H}", "kind": "key"},
+            {"label": "Second law (Kelvin)", "text": "No cycle can turn heat entirely into work: |Q_C| > 0.", "kind": "warn"}
           ],
           action(c){
        dPoly(c, [[2.0,5.6],[8.0,5.6],[8.0,7.0],[2.0,7.0]], {fill:'rgba(232,106,90,.4)', stroke:RED}); label(c, 5.0,6.1, 'hot reservoir T_H', {fs:12, color:CHALKC, anchor:'middle'});
@@ -1040,9 +1042,10 @@
           pose:"write", solo:true,
           say:"Carnot's engine is the most efficient possible between two temperatures, because every step is reversible. Its cycle has four steps on an ideal gas: an isothermal expansion at T H from a to b, an adiabatic expansion cooling it to T C, an isothermal compression at T C from c to d, and an adiabatic compression back to a. Heat flows only on the isotherms. On the hot one, the gas absorbs Q H equals n R T H ln of V b over V a, from last tutorial. On the cold one, it gives out the magnitude of Q C equals n R T C ln of V c over V d. Their ratio is T C over T H, times the ratio of the two logarithms. The adiabats will tell us those logarithms are equal.",
           board:[
-            {label:"Hot isotherm a → b", tex:"Q_H = nRT_H\\ln\\frac{V_b}{V_a}"},
-            {label:"Cold isotherm c → d", tex:"|Q_C| = nRT_C\\ln\\frac{V_c}{V_d}"},
-            {tex:"\\frac{|Q_C|}{Q_H} = \\frac{T_C}{T_H}\\cdot\\frac{\\ln(V_c/V_d)}{\\ln(V_b/V_a)}", kind:"key"}
+            {"label": "Isotherm: ΔU = 0", "tex": "Q = W = nRT\\ln\\frac{V_{\\rm end}}{V_{\\rm start}}"},
+            {"label": "Hot isotherm a → b", "tex": "Q_H = nRT_H\\ln\\frac{V_b}{V_a}"},
+            {"label": "Cold isotherm c → d", "tex": "|Q_C| = nRT_C\\ln\\frac{V_c}{V_d}"},
+            {"label": "Ratio", "tex": "\\frac{|Q_C|}{Q_H} = \\frac{T_C}{T_H}\\cdot\\frac{\\ln(V_c/V_d)}{\\ln(V_b/V_a)}", "kind": "key"}
           ],
           action(c){
        dAxes(c, 'V', 'p');
@@ -1062,9 +1065,11 @@
           pose:"write", solo:true,
           say:"Apply the adiabatic relation, T V to the gamma minus one is constant, to the two adiabats. From b to c: T H V b to the gamma minus one equals T C V c to the gamma minus one. From d to a: T C V d to the gamma minus one equals T H V a to the gamma minus one. Divide the first by the second: V b over V a, to the gamma minus one, equals V c over V d, to the gamma minus one. So V b over V a equals V c over V d, and the two logarithms are equal. The heat ratio is simply T C over T H, and the efficiency is one minus T C over T H. With reservoirs at five hundred and three hundred kelvin, no engine of any design can exceed forty percent. Only a cold reservoir at absolute zero would allow perfect efficiency.",
           board:[
-            {label:"Two adiabats", tex:"T_HV_b^{\\gamma-1} = T_CV_c^{\\gamma-1},\\qquad T_HV_a^{\\gamma-1} = T_CV_d^{\\gamma-1}"},
-            {label:"Divide", tex:"\\frac{V_b}{V_a} = \\frac{V_c}{V_d} \\;\\Rightarrow\\; \\frac{|Q_C|}{Q_H} = \\frac{T_C}{T_H}"},
-            {tex:"e_{\\rm Carnot} = 1 - \\frac{T_C}{T_H}", kind:"key"}
+            {"label": "Adiabat b → c", "tex": "T_HV_b^{\\gamma-1} = T_CV_c^{\\gamma-1}"},
+            {"label": "Adiabat d → a", "tex": "T_HV_a^{\\gamma-1} = T_CV_d^{\\gamma-1}"},
+            {"label": "Divide", "tex": "\\Big(\\frac{V_b}{V_a}\\Big)^{\\gamma-1} = \\Big(\\frac{V_c}{V_d}\\Big)^{\\gamma-1} \\Rightarrow \\frac{V_b}{V_a} = \\frac{V_c}{V_d}"},
+            {"label": "Logs cancel", "tex": "\\frac{|Q_C|}{Q_H} = \\frac{T_C}{T_H}"},
+            {"label": "Result", "tex": "e_{\\rm Carnot} = 1 - \\frac{T_C}{T_H}", "kind": "key"}
           ],
           action(c){
        dAxes(c, 'T_C/T_H', 'e');
@@ -1080,9 +1085,11 @@
           pose:"write", solo:true,
           say:"Run any engine backward and it becomes a refrigerator: work W drives heat Q C out of the cold space and dumps Q H into the warm room. Its figure of merit, the coefficient of performance K, is what you want, Q C, divided by what you pay, W. Energy conservation gives W equals Q H minus Q C. For a reversible Carnot refrigerator the heats are still in the ratio of the temperatures, so K equals Q C over Q H minus Q C, which is T C over T H minus T C. A kitchen fridge with T C at two hundred seventy and T H at three hundred could, ideally, move nine joules of heat for every joule of work. The closer the temperatures, the easier the job; cooling toward absolute zero gets ever harder.",
           board:[
-            {label:"Definition", tex:"K = \\frac{|Q_C|}{W} = \\frac{|Q_C|}{|Q_H| - |Q_C|}"},
-            {tex:"K_{\\rm Carnot} = \\frac{T_C}{T_H - T_C}", kind:"key"},
-            {label:"Kitchen fridge", text:"T_C = 270 K, T_H = 300 K ⇒ K ≤ 9.", kind:"note"}
+            {"label": "Definition", "tex": "K = \\frac{|Q_C|}{W}"},
+            {"label": "First law", "tex": "W = |Q_H| - |Q_C| \\Rightarrow K = \\frac{|Q_C|}{|Q_H| - |Q_C|}"},
+            {"label": "Divide by |Q_C|", "tex": "K = \\frac{1}{|Q_H|/|Q_C| - 1}"},
+            {"label": "Carnot: |Q_H|/|Q_C| = T_H/T_C", "tex": "K_{\\rm Carnot} = \\frac{1}{T_H/T_C - 1} = \\frac{T_C}{T_H - T_C}", "kind": "key"},
+            {"label": "Kitchen fridge", "tex": "\\frac{270}{300 - 270} = \\frac{270}{30} = 9 \\Rightarrow K \\le 9", "kind": "note"}
           ],
           action(c){
        dPoly(c, [[2.0,5.6],[8.0,5.6],[8.0,7.0],[2.0,7.0]], {fill:'rgba(232,106,90,.4)', stroke:RED}); label(c, 5.0,6.1, 'room T_H', {fs:12, color:CHALKC, anchor:'middle'});
@@ -1099,9 +1106,10 @@
           pose:"write", solo:true,
           say:"Look again at the Carnot result: the magnitude of Q C over Q H equals T C over T H. Rearrange: Q H over T H equals the magnitude of Q C over T C. Now count heat into the gas as positive: Q H over T H plus Q C over T C equals zero. The sum of Q over T around the reversible cycle vanishes. Any reversible cycle can be built from many thin Carnot cycles, whose inner steps cancel, so the integral of d Q reversible over T around any reversible cycle is zero. A quantity whose integral around every closed loop is zero is a state function, just like potential energy. Clausius named it entropy, S, with d S equals d Q reversible over T. For a real, irreversible process the total entropy of system plus surroundings always increases.",
           board:[
-            {label:"Carnot", tex:"\\frac{Q_H}{T_H} + \\frac{Q_C}{T_C} = 0\\quad(Q_C < 0)"},
-            {label:"Any reversible cycle", tex:"\\oint\\frac{dQ_{\\rm rev}}{T} = 0"},
-            {tex:"dS = \\frac{dQ_{\\rm rev}}{T},\\qquad \\Delta S_{\\rm universe} \\ge 0", kind:"key"}
+            {"label": "Carnot", "tex": "\\frac{|Q_C|}{Q_H} = \\frac{T_C}{T_H} \\Rightarrow \\frac{Q_H}{T_H} = \\frac{|Q_C|}{T_C}"},
+            {"label": "Signed Q_C < 0", "tex": "\\frac{Q_H}{T_H} + \\frac{Q_C}{T_C} = 0"},
+            {"label": "Any reversible cycle", "tex": "\\text{many thin Carnot cycles} \\Rightarrow \\oint\\frac{dQ_{\\rm rev}}{T} = 0"},
+            {"label": "So Q/T is a state function", "tex": "dS = \\frac{dQ_{\\rm rev}}{T},\\qquad \\Delta S_{\\rm universe} \\ge 0", "kind": "key"}
           ],
           action(c){
        dAxes(c, 'V', 'p');
@@ -1116,9 +1124,11 @@
           pose:"write", solo:true,
           say:"For an isothermal reversible expansion, T is constant, so delta S is Q over T, and Q equals n R T ln of V two over V one. So delta S equals n R ln of V two over V one: positive for an expansion. Now a puzzle. Let the same gas expand freely, by breaking a membrane into an evacuated chamber. No heat flows, no work is done, and the temperature of an ideal gas stays the same. Is delta S zero, since Q is zero? No. The formula needs a reversible path, and free expansion is violently irreversible. But S is a state function, so we may compute it along any reversible path between the same two states: the isothermal one. Delta S is n R ln of V two over V one, positive, with no compensating decrease anywhere. The universe's entropy has risen; the process can never reverse by itself.",
           board:[
-            {label:"Reversible isothermal", tex:"\\Delta S = \\frac QT = nR\\ln\\frac{V_2}{V_1}", kind:"key"},
-            {label:"Free expansion: Q = 0, but…", text:"Use any reversible path between the same states.", kind:"warn"},
-            {label:"Result", tex:"\\Delta S_{\\rm free} = nR\\ln\\frac{V_2}{V_1} > 0\\ \\ (\\text{irreversible})", kind:"answer"}
+            {"label": "Isothermal", "tex": "\\Delta U = 0 \\Rightarrow Q = W = nRT\\ln\\frac{V_2}{V_1}"},
+            {"label": "Divide by T", "tex": "\\Delta S = \\frac QT = nR\\ln\\frac{V_2}{V_1}", "kind": "key"},
+            {"label": "Free expansion: Q = 0, but…", "text": "Use any reversible path between the same states.", "kind": "warn"},
+            {"label": "Same end states", "tex": "T_2 = T_1,\\ V_1\\to V_2 \\Rightarrow \\text{use the isotherm}"},
+            {"label": "Result", "tex": "\\Delta S_{\\rm free} = nR\\ln\\frac{V_2}{V_1} > 0\\ \\ (\\text{irreversible})", "kind": "answer"}
           ],
           action(c){
        dPoly(c, [[1.0,1.4],[5.0,1.4],[5.0,5.4],[1.0,5.4]], {fill:'rgba(127,184,232,.35)', stroke:BLUE});
@@ -1134,9 +1144,9 @@
           pose:"think", solo:true,
           say:"Checks. With both reservoirs at the same temperature, the Carnot efficiency is zero: no temperature difference, no engine. As T C approaches zero, the efficiency approaches one, but the third law says absolute zero cannot be reached, so neither can perfect efficiency. The refrigerator's K grows without bound as T C approaches T H: moving heat across no temperature difference is free. Units of entropy: n R ln of a ratio is moles times joules per mole kelvin: joules per kelvin, matching Q over T. And the Carnot efficiency, though derived using an ideal gas, applies to every reversible engine whatever its working substance; otherwise two reversible engines could be combined to violate the second law.",
           board:[
-            {label:"Limits", tex:"T_C = T_H:\\ e = 0\\;\\checkmark\\qquad T_C\\to 0:\\ e\\to 1\\;\\checkmark"},
-            {label:"Units", tex:"[nR\\ln(V_2/V_1)] = \\mathrm{J/K} = \\left[\\frac QT\\right]\\;\\checkmark"},
-            {label:"Universal", text:"e_Carnot holds for every reversible engine, not just ideal gases.", kind:"key"}
+            {"label": "Limits", "tex": "T_C = T_H:\\ e = 1 - 1 = 0\\;\\checkmark\\qquad T_C\\to 0:\\ e\\to 1\\;\\checkmark"},
+            {"label": "Units", "tex": "[nR\\ln(V_2/V_1)] = \\mathrm{mol}\\cdot\\frac{\\mathrm J}{\\mathrm{mol\\,K}} = \\mathrm{J/K} = \\left[\\frac QT\\right]\\;\\checkmark"},
+            {"label": "Universal", "text": "e_Carnot holds for every reversible engine, not just ideal gases.", "kind": "key"}
           ],
           action(c){
        dFlow(c, ['e = 1 − |Q_C|/Q_H','Carnot heats on isotherms','adiabats: V_b/V_a = V_c/V_d','e = 1 − T_C/T_H','∮dQ/T = 0 ⇒ entropy S','free expansion: ΔS = nR ln(V₂/V₁)']);
@@ -1172,8 +1182,10 @@ diff:"Basic",
           pose:"write",
           say:"Let us take part a. The fuel bill: Q-H-dot equals P over e — 525 over 0.36 — one thousand four hundred and fifty-eight megawatts of heat input. The rejection follows from conservation: 1458 minus 525 — nine hundred and thirty-three megawatts, poured continuously into the river.",
           board:[
-            {label:"The fuel bill", tex:"\\dot Q_H = \\frac{P}{e} = \\frac{525}{0.360} = 1458\\ \\mathrm{MW}", kind:"answer"},
-            {label:"The rejection", tex:"\\dot Q_C = \\dot Q_H - P = 1458 - 525 = 933\\ \\mathrm{MW}", kind:"answer"}
+            {"label": "Solve e = P/Q̇_H", "tex": "\\dot Q_H = \\frac{P}{e} = \\frac{525\\ \\mathrm{MW}}{0.360}"},
+            {"label": "The fuel bill", "tex": "\\dot Q_H = 1458\\ \\mathrm{MW}", "kind": "answer"},
+            {"label": "First law", "tex": "\\dot Q_H = P + \\dot Q_C \\Rightarrow \\dot Q_C = \\dot Q_H - P"},
+            {"label": "The rejection", "tex": "\\dot Q_C = 1458 - 525 = 933\\ \\mathrm{MW}", "kind": "answer"}
           ]
         },
         { map:2, title:"Pause on the tithe",
@@ -1191,8 +1203,9 @@ diff:"Basic",
           pose:"write",
           say:"For part b, the ceiling. Carnot, with kelvins: one minus 300 over 800 — sixty-two point five per cent. Our plant's thirty-six achieves about fifty-eight per cent of its Carnot allowance — respectable, with the gap paid to finite speed, real turbines, and the stubborn irreversibility of everything that actually happens.",
           board:[
-            {label:"The ceiling", tex:"e_C = 1 - \\frac{T_C}{T_H} = 1 - \\frac{300}{800} = 0.625", kind:"answer"},
-            {label:"The fraction", tex:"\\frac{e}{e_C} = \\frac{0.360}{0.625} \\approx 58\\%\\ \\text{of the ceiling}"}
+            {"label": "Ratio", "tex": "\\frac{T_C}{T_H} = \\frac{300}{800} = 0.375"},
+            {"label": "The ceiling", "tex": "e_C = 1 - 0.375 = 0.625 = 62.5\\%", "kind": "answer"},
+            {"label": "The fraction", "tex": "\\frac{e}{e_C} = \\frac{0.360}{0.625} = 0.576 \\approx 58\\%\\ \\text{of the ceiling}"}
           ]
         },
         { map:4, title:"Both laws, one power bill",
@@ -1244,8 +1257,9 @@ diff:"Intermediate",
           pose:"write",
           say:"Kelvin first, as always: 255.15 inside, 299.15 in the kitchen — a gap of forty-four kelvin. The best conceivable COP: 255.15 over 44 — five point eight. Every joule of electrical work can, at the reversible limit, haul nearly six joules of heat out of the box.",
           board:[
-            {label:"Kelvins first", tex:"T_C = 255.15\\ \\mathrm K, \\quad T_H = 299.15\\ \\mathrm K", kind:"warn"},
-            {label:"The ceiling", tex:"\\mathrm{COP^{C}_{ref}} = \\frac{255.15}{44.0} = 5.80", kind:"answer"}
+            {"label": "Kelvins first", "tex": "T_C = -18.0 + 273.15 = 255.15\\ \\mathrm K, \\quad T_H = 26.0 + 273.15 = 299.15\\ \\mathrm K", "kind": "warn"},
+            {"label": "Gap", "tex": "T_H - T_C = 299.15 - 255.15 = 44.0\\ \\mathrm K"},
+            {"label": "The ceiling", "tex": "\\mathrm{COP^{C}_{ref}} = \\frac{255.15}{44.0} = 5.80", "kind": "answer"}
           ]
         },
         { map:2, title:"The freezing bill",
@@ -1254,8 +1268,9 @@ diff:"Intermediate",
           pose:"point",
           say:"Freezing 600 grams of water releases the latent heat: m L-f — 0.6 times 3.34 ten-to-the-fifth — two ten-to-the-fifth joules that must be pumped out. Minimum work: Q-C over the COP — thirty-five kilojoules. A real freezer, with a COP nearer one and a half, pays roughly four times that. The second law sets the price floor; engineering haggles above it.",
           board:[
-            {label:"The heat to move", tex:"Q_C = mL_f = (0.600)(3.34\\times10^{5}) = 2.00\\times10^{5}\\ \\mathrm J"},
-            {label:"Minimum work", tex:"W_{\\min} = \\frac{Q_C}{\\mathrm{COP}} = \\frac{2.00\\times10^{5}}{5.80} = 3.5\\times10^{4}\\ \\mathrm J", kind:"answer"}
+            {"label": "The heat to move", "tex": "Q_C = mL_f = (0.600)(3.34\\times10^{5}) = 2.00\\times10^{5}\\ \\mathrm J"},
+            {"label": "COP = Q_C/W", "tex": "W_{\\min} = \\frac{Q_C}{\\mathrm{COP}} = \\frac{2.00\\times10^{5}}{5.80}"},
+            {"label": "Minimum work", "tex": "W_{\\min} = 3.5\\times10^{4}\\ \\mathrm J", "kind": "answer"}
           ]
         },
         { map:3, title:"Part (b): the heat pump",
@@ -1264,8 +1279,9 @@ diff:"Intermediate",
           pose:"write",
           say:"For part b, the heat pump — same machine, opposite allegiance: now we prize the heat DELIVERED to the house. Kelvins 294.15 and 275.15, a nineteen-kelvin gap: COP equals 294.15 over 19 — fifteen and a half. At the ideal limit, one joule of electricity delivers fifteen and a half joules of warmth; the minimum work per delivered joule is a mere six and a half hundredths.",
           board:[
-            {label:"The pump's ceiling", tex:"\\mathrm{COP^{C}_{hp}} = \\frac{T_H}{T_H-T_C} = \\frac{294.15}{19.0} = 15.5", kind:"answer"},
-            {label:"Per joule", tex:"W_{\\min} = \\frac{1}{15.5} = 0.065\\ \\mathrm{J\\ per\\ joule\\ delivered}"}
+            {"label": "Kelvins", "tex": "T_H = 294.15\\ \\mathrm K,\\quad T_C = 275.15\\ \\mathrm K,\\quad T_H - T_C = 19.0\\ \\mathrm K"},
+            {"label": "The pump's ceiling", "tex": "\\mathrm{COP^{C}_{hp}} = \\frac{T_H}{T_H-T_C} = \\frac{294.15}{19.0} = 15.5", "kind": "answer"},
+            {"label": "Per joule", "tex": "W_{\\min} = \\frac{Q_H}{\\mathrm{COP}} = \\frac{1\\ \\mathrm J}{15.5} = 0.065\\ \\mathrm{J\\ per\\ joule\\ delivered}"}
           ]
         },
         { map:4, title:"The bill-paying moral",
@@ -1295,8 +1311,10 @@ diff:"Intermediate",
           pose:"talk",
           say:"Mix hot and cold water and the outcome is banal — lukewarm. The INTERESTING question is the one the second law asks: what happened to the entropy? The mixing itself is hopelessly irreversible, but entropy is a state function, so we may carry each kilogram along a polite, reversible path of gradual temperature change and integrate d-Q over T along THAT.",
           board:[
-            {label:"Given", text:"1.00 kg at 90.0 °C + 1.00 kg at 10.0 °C, insulated: T_f = 50.0 °C = 323.15 K."},
-            {label:"The tool", tex:"\\Delta S = \\int_{T_i}^{T_f}\\frac{mc\\,dT}{T} = mc\\ln\\frac{T_f}{T_i}", kind:"key"}
+            {"label": "Given", "text": "1.00 kg at 90.0 °C + 1.00 kg at 10.0 °C, insulated."},
+            {"label": "Equal masses", "tex": "T_f = \\frac{90.0 + 10.0}{2} = 50.0^\\circ\\mathrm C = 323.15\\ \\mathrm K"},
+            {"label": "Reversible heating", "tex": "dS = \\frac{dQ}{T} = \\frac{mc\\,dT}{T}"},
+            {"label": "The tool", "tex": "\\Delta S = \\int_{T_i}^{T_f}\\frac{mc\\,dT}{T} = mc\\ln\\frac{T_f}{T_i}", "kind": "key"}
           ]
         },
         { map:1, title:"The hot kilogram's loss",
@@ -1305,7 +1323,9 @@ diff:"Intermediate",
           pose:"write",
           say:"The hot kilogram cools from 363.15 to 323.15 kelvin. Its entropy change: m c times the log of the ratio — 4186 times log of 323 over 363, which is minus 0.1167 — minus four hundred and eighty-eight joules per kelvin. Negative, as cooling must be: it is surrendering disorder.",
           board:[
-            {label:"The withdrawal", tex:"\\Delta S_{\\rm hot} = (1.00)(4186)\\ln\\frac{323.15}{363.15} = (4186)(-0.11669) = -488\\ \\mathrm{J/K}", kind:"answer"}
+            {"label": "Kelvin", "tex": "T_i = 90.0 + 273.15 = 363.15\\ \\mathrm K"},
+            {"label": "Ratio", "tex": "\\ln\\frac{323.15}{363.15} = \\ln(0.8899) = -0.11669"},
+            {"label": "The withdrawal", "tex": "\\Delta S_{\\rm hot} = (1.00)(4186)(-0.11669) = -488\\ \\mathrm{J/K}", "kind": "answer"}
           ],
           action(c){
        const {M}=c;
@@ -1320,7 +1340,9 @@ diff:"Intermediate",
           pose:"write",
           say:"The cold kilogram warms from 283.15 to 323.15: 4186 times log of 323 over 283 — plus 0.1322 — PLUS five hundred and fifty-three joules per kelvin. Larger in magnitude than the hot water's loss, and the whole second law hides in that asymmetry.",
           board:[
-            {label:"The deposit", tex:"\\Delta S_{\\rm cold} = (4186)\\ln\\frac{323.15}{283.15} = (4186)(+0.13216) = +553\\ \\mathrm{J/K}", kind:"answer"}
+            {"label": "Kelvin", "tex": "T_i = 10.0 + 273.15 = 283.15\\ \\mathrm K"},
+            {"label": "Ratio", "tex": "\\ln\\frac{323.15}{283.15} = \\ln(1.1413) = +0.13216"},
+            {"label": "The deposit", "tex": "\\Delta S_{\\rm cold} = (1.00)(4186)(0.13216) = +553\\ \\mathrm{J/K}", "kind": "answer"}
           ],
           action(c){
        const {M}=c;
@@ -1398,7 +1420,9 @@ diff:"Challenging",
           pose:"write",
           say:"The isotherms first. Along one-to-two the temperature is pinned, so delta E-int is zero and the heat absorbed equals the work — the logarithmic integral: Q-H equals n R T-H log V-two over V-one. Likewise the heat REJECTED along three-to-four has magnitude n R T-C log V-three over V-four. Two heats, two logarithms — and an apparent dependence on four volumes.",
           board:[
-            {label:"The two heats", tex:"Q_H = nRT_H\\ln\\frac{V_2}{V_1}, \\qquad Q_C = nRT_C\\ln\\frac{V_3}{V_4}", kind:"key"}
+            {"label": "Isotherm: ΔU = 0, Q = W", "tex": "Q = \\int p\\,dV = nRT\\int\\frac{dV}{V}"},
+            {"label": "1 → 2 at T_H", "tex": "Q_H = nRT_H\\ln\\frac{V_2}{V_1}"},
+            {"label": "3 → 4 at T_C (out)", "tex": "Q_C = nRT_C\\ln\\frac{V_3}{V_4}", "kind": "key"}
           ],
           action(c){
        arrow(c, 2.3,330, 1.62,250, {color:RED, w:3});
@@ -1413,7 +1437,8 @@ diff:"Challenging",
           pose:"point",
           say:"Now the adiabats, carrying T V to the gamma-minus-one as their passport: T-H V-two to the gamma-minus-one equals T-C V-three to the same power, and identically for the other connector with V-one and V-four. Two equations, and one delicious division.",
           board:[
-            {label:"The passports", tex:"T_HV_2^{\\gamma-1} = T_CV_3^{\\gamma-1}, \\qquad T_HV_1^{\\gamma-1} = T_CV_4^{\\gamma-1}", kind:"key"}
+            {"label": "Adiabat 2 → 3", "tex": "T_HV_2^{\\gamma-1} = T_CV_3^{\\gamma-1}"},
+            {"label": "Adiabat 4 → 1", "tex": "T_HV_1^{\\gamma-1} = T_CV_4^{\\gamma-1}", "kind": "key"}
           ]
         },
         { map:3, title:"Divide — the logs align",
@@ -1422,8 +1447,10 @@ diff:"Challenging",
           pose:"write",
           say:"Divide the first by the second — the temperatures cancel wholesale — leaving V-two over V-one equals V-three over V-four. The two logarithms in our heats are therefore EQUAL, and in the ratio Q-C over Q-H they cancel completely, bequeathing the purest result in thermodynamics: Q-C over Q-H equals T-C over T-H.",
           board:[
-            {label:"The alignment", tex:"\\Big(\\frac{V_2}{V_1}\\Big)^{\\gamma-1} = \\Big(\\frac{V_3}{V_4}\\Big)^{\\gamma-1} \\;\\Rightarrow\\; \\frac{V_2}{V_1} = \\frac{V_3}{V_4}", move:"divide"},
-            {label:"The efficiency", tex:"\\frac{Q_C}{Q_H} = \\frac{T_C\\ln(V_3/V_4)}{T_H\\ln(V_2/V_1)} = \\frac{T_C}{T_H} \\;\\Rightarrow\\; e = 1 - \\frac{T_C}{T_H}", kind:"answer"}
+            {"label": "Divide the two", "tex": "\\frac{T_HV_2^{\\gamma-1}}{T_HV_1^{\\gamma-1}} = \\frac{T_CV_3^{\\gamma-1}}{T_CV_4^{\\gamma-1}}"},
+            {"label": "Cancel T's", "tex": "\\Big(\\frac{V_2}{V_1}\\Big)^{\\gamma-1} = \\Big(\\frac{V_3}{V_4}\\Big)^{\\gamma-1} \\;\\Rightarrow\\; \\frac{V_2}{V_1} = \\frac{V_3}{V_4}"},
+            {"label": "Ratio of heats", "tex": "\\frac{Q_C}{Q_H} = \\frac{T_C\\ln(V_3/V_4)}{T_H\\ln(V_2/V_1)} = \\frac{T_C}{T_H}"},
+            {"label": "The efficiency", "tex": "e = 1 - \\frac{Q_C}{Q_H} = 1 - \\frac{T_C}{T_H}", "kind": "answer"}
           ],
           action(c){
        for(const [v,n] of [[1,'V₁'],[2,'V₂'],[3.6,'V₃'],[1.8,'V₄']]){
@@ -1482,8 +1509,10 @@ diff:"Challenging",
           pose:"write",
           say:"Let us take part a. Along any reversible path, the first law reads d-Q-rev equals n C-V d-T plus n R T over V, d-V. Now the crucial move — divide by T. Watch what happens: EACH term becomes a perfect differential, d-T over T and d-V over V, integrable on sight. That division is why entropy exists at all; one over T is the integrating factor that turns the path-dependent d-Q into the state function d-S.",
           board:[
-            {label:"The reversible heat", tex:"dQ_{\\rm rev} = nC_V\\,dT + \\frac{nRT}{V}dV"},
-            {label:"The crucial move", tex:"dS = \\frac{dQ_{\\rm rev}}{T} = nC_V\\frac{dT}{T} + nR\\frac{dV}{V}\\quad(\\text{dividing by }T\\text{: the integrating factor})", kind:"key", move:"÷T"}
+            {"label": "First law, reversible", "tex": "dQ_{\\rm rev} = dE_{\\rm int} + p\\,dV"},
+            {"label": "Ideal gas", "tex": "dE_{\\rm int} = nC_V\\,dT,\\quad p = \\frac{nRT}{V}"},
+            {"label": "The reversible heat", "tex": "dQ_{\\rm rev} = nC_V\\,dT + \\frac{nRT}{V}dV"},
+            {"label": "Divide by T", "tex": "dS = \\frac{dQ_{\\rm rev}}{T} = nC_V\\frac{dT}{T} + nR\\frac{dV}{V}", "kind": "key"}
           ]
         },
         { map:2, title:"Integrate",
@@ -1492,7 +1521,8 @@ diff:"Challenging",
           pose:"point",
           say:"Integrate each term between its own limits, and there it is — two logarithms, depending on the endpoints ALONE: n C-V log T-f over T-i, plus n R log V-f over V-i. Any path between the same endpoints, however tortured, yields the same delta S. A state function, built before your eyes.",
           board:[
-            {label:"The state function", tex:"\\Delta S = nC_V\\ln\\frac{T_f}{T_i} + nR\\ln\\frac{V_f}{V_i}", kind:"answer"}
+            {"label": "Integrate each term", "tex": "\\int_{T_i}^{T_f}\\frac{dT}{T} = \\ln\\frac{T_f}{T_i},\\qquad \\int_{V_i}^{V_f}\\frac{dV}{V} = \\ln\\frac{V_f}{V_i}"},
+            {"label": "The state function", "tex": "\\Delta S = nC_V\\ln\\frac{T_f}{T_i} + nR\\ln\\frac{V_f}{V_i}", "kind": "answer"}
           ]
         },
         { map:3, title:"Part (b): the sly expansion",
@@ -1501,8 +1531,10 @@ diff:"Challenging",
           pose:"write",
           say:"For part b, the puzzle. Rupture the partition: the gas rushes into vacuum. No piston, so no work; insulated, so no heat; the first law then insists the internal energy — and hence the temperature — is unchanged. The temperature logarithm dies, and only the volume term speaks: n R log 2 — plus five point seven six joules per kelvin.",
           board:[
-            {label:"The setup", tex:"Q = 0,\\ W = 0 \\Rightarrow \\Delta E_{\\rm int} = 0 \\Rightarrow T_f = T_i"},
-            {label:"The entropy", tex:"\\Delta S_{\\rm gas} = nR\\ln 2 = (1.00)(8.314)(0.6931) = +5.76\\ \\mathrm{J/K}", kind:"answer"}
+            {"label": "The setup", "tex": "Q = 0,\\ W = 0 \\Rightarrow \\Delta E_{\\rm int} = 0 \\Rightarrow T_f = T_i"},
+            {"label": "First term", "tex": "nC_V\\ln\\frac{T_f}{T_i} = nC_V\\ln1 = 0"},
+            {"label": "Second term", "tex": "nR\\ln\\frac{2V}{V} = nR\\ln 2"},
+            {"label": "The entropy", "tex": "\\Delta S_{\\rm gas} = (1.00)(8.314)(0.6931) = +5.76\\ \\mathrm{J/K}", "kind": "answer"}
           ],
           action(c){
        const {M}=c;
@@ -1581,8 +1613,10 @@ diff:"Challenging",
           pose:"point",
           say:"Both adiabats span the SAME volume ratio r, so T V to the gamma-minus-one constant gives T-two equals T-one times r to the gamma-minus-one, and T-three equals T-four times the same factor. Substitute: the whole bracket T-four minus T-one factors out of the denominator, cancels against the numerator, and the efficiency depends on r ALONE: e equals one minus r to the one-minus-gamma.",
           board:[
-            {label:"The passports", tex:"T_2 = T_1r^{\\gamma-1}, \\qquad T_3 = T_4r^{\\gamma-1}"},
-            {label:"The formula", tex:"e = 1 - \\frac{T_4-T_1}{r^{\\gamma-1}(T_4-T_1)} = 1 - r^{1-\\gamma}", kind:"answer", move:"factor"}
+            {"label": "Adiabat 1 → 2", "tex": "T_1V_1^{\\gamma-1} = T_2V_2^{\\gamma-1} \\Rightarrow T_2 = T_1r^{\\gamma-1}"},
+            {"label": "Adiabat 3 → 4", "tex": "T_4V_1^{\\gamma-1} = T_3V_2^{\\gamma-1} \\Rightarrow T_3 = T_4r^{\\gamma-1}"},
+            {"label": "Denominator", "tex": "T_3 - T_2 = r^{\\gamma-1}(T_4 - T_1)"},
+            {"label": "The formula", "tex": "e = 1 - \\frac{T_4-T_1}{r^{\\gamma-1}(T_4-T_1)} = 1 - r^{1-\\gamma}", "kind": "answer"}
           ],
           action(c){
        dashLine(c, 1.2,0, 1.2,300, {}); dashLine(c, 5.7,0, 5.7,60, {});
@@ -1596,8 +1630,9 @@ diff:"Challenging",
           pose:"write",
           say:"For part b, the numbers. Compression ratio nine and a half, gamma one point four: e equals one minus 9.5 to the minus 0.4 — one minus 0.406 — fifty-nine per cent, ideally. Your actual car delivers twenty-five to thirty, the difference devoured by friction, heat loss, incomplete combustion, and strokes taken at speed rather than quasi-statically. The formula is the engine's ambition; the dashboard is its confession.",
           board:[
-            {label:"Ideal", tex:"e = 1 - (9.5)^{-0.40} = 1 - 0.406 = 0.594 \\approx 59\\%\\ \\text{(ideal)}", kind:"answer"},
-            {label:"Reality", text:"Real engines: 25–30% — friction, heat loss, finite speed."}
+            {"label": "Exponent", "tex": "(9.5)^{-0.40} = e^{-0.40\\ln9.5} = e^{-0.40(2.251)} = e^{-0.900} = 0.406"},
+            {"label": "Ideal", "tex": "e = 1 - 0.406 = 0.594 \\approx 59\\%\\ \\text{(ideal)}", "kind": "answer"},
+            {"label": "Reality", "text": "Real engines: 25–30% — friction, heat loss, finite speed."}
           ]
         },
         { map:4, title:"The deepest check: versus Carnot",
@@ -1659,8 +1694,9 @@ diff:"Challenging",
       think:"Fifty cycles a second, 240 J each — power is just the product.",
       say:"Power is work per time: two hundred forty joules, fifty times a second — twelve kilowatts. A small car engine's worth, from bookkeeping alone.",
       board:[
-        {label:"Power", tex:"P = (240)(50) = 12.0\\ \\text{kW}", kind:"answer"}
-      ]
+            {"label": "Work per second", "tex": "P = W\\times(\\text{cycles per second}) = (240\\ \\text{J})(50\\ \\text{s}^{-1})"},
+            {"label": "Power", "tex": "P = 12\\,000\\ \\text{W} = 12.0\\ \\text{kW}", "kind": "answer"}
+          ]
     },
     { map:3, title:"Audit: the mandatory waste", pose:"think",
       think:"Is the 70% rejection a design flaw — or a law?",
@@ -1697,15 +1733,17 @@ diff:"Challenging",
       think:"300/500 = 0.6 — so the best possible e is?",
       say:"Five hundred and three hundred kelvin: one minus zero point six — forty per cent. Even a perfect, frictionless, infinitely careful engine must discard sixty per cent of its heat between these reservoirs. That is the law's price, not the engineer's failure.",
       board:[
-        {label:"(a)", tex:"e_C = 1 - \\frac{300}{500} = 0.400", kind:"answer"}
-      ]
+            {"label": "Ratio", "tex": "\\frac{T_C}{T_H} = \\frac{300}{500} = 0.600"},
+            {"label": "(a)", "tex": "e_C = 1 - 0.600 = 0.400 = 40\\%", "kind": "answer"}
+          ]
     },
     { map:2, title:"(b) Raise the hot side", pose:"write",
       think:"T_H 500 → 600 with T_C fixed — how much does the ceiling lift?",
       say:"Push the hot reservoir to six hundred kelvin and the ceiling rises to fifty per cent — a hundred kelvin buys ten percentage points. This is why power stations chase ever-hotter steam and gas turbines flirt with the melting points of their own blades: temperature at the top is worth money.",
       board:[
-        {label:"(b)", tex:"e_C = 1 - \\frac{300}{600} = 0.500\\ \\text{(+10 points)}", kind:"answer"}
-      ]
+            {"label": "Ratio", "tex": "\\frac{300}{600} = 0.500"},
+            {"label": "(b)", "tex": "e_C = 1 - 0.500 = 0.500\\ \\text{(+10 points)}", "kind": "answer"}
+          ]
     },
     { map:3, title:"(c) Sit in judgment", pose:"think",
       think:"30% claimed, 40% ceiling — legal? What about a 45% claim?",
@@ -1798,16 +1836,18 @@ diff:"Challenging",
       think:"293 K over a 20 K gap — a big number is coming.",
       say:"Two ninety-three over twenty: a Carnot COP of fourteen point seven. In the ideal world, one joule of electricity would usher nearly fifteen joules of warmth into the house — because most of that warmth is not made, merely moved from the winter air outside.",
       board:[
-        {label:"(a) Ideal", tex:"\\text{COP}_C = \\frac{293}{20} = 14.7", kind:"answer"}
-      ]
+            {"label": "Kelvins", "tex": "T_H = 293\\ \\text{K},\\quad T_C = 273\\ \\text{K},\\quad T_H - T_C = 20\\ \\text{K}"},
+            {"label": "(a) Ideal", "tex": "\\text{COP}_C = \\frac{T_H}{T_H - T_C} = \\frac{293}{20} = 14.7", "kind": "answer"}
+          ]
     },
     { map:2, title:"(b) The real machine's bill", pose:"write",
       think:"COP 3.5 delivering 10 kW — what power is drawn from the grid?",
       say:"A real pump manages three point five — far below Carnot, as real machines are, yet still handsome. To deliver ten kilowatts of heat it draws ten over three point five: two point eight six kilowatts from the grid. The remaining seven point one kilowatts are quietly extracted from the cold outdoor air — yes, zero-Celsius air is a rich energy mine.",
       board:[
-        {label:"(b) Electrical", tex:"P = \\frac{10.0}{3.5} = 2.86\\ \\text{kW}", kind:"answer"},
-        {label:"From outdoors", tex:"10.0 - 2.86 = 7.1\\ \\text{kW pumped in free}", kind:"note"}
-      ]
+            {"label": "COP = Q_H/W", "tex": "P = \\frac{\\dot Q_H}{\\text{COP}} = \\frac{10.0\\ \\text{kW}}{3.5}"},
+            {"label": "(b) Electrical", "tex": "P = 2.86\\ \\text{kW}", "kind": "answer"},
+            {"label": "From outdoors", "tex": "\\dot Q_C = \\dot Q_H - P = 10.0 - 2.86 = 7.1\\ \\text{kW pumped in free}", "kind": "note"}
+          ]
     },
     { map:3, title:"(c) The resistance heater's shame", pose:"write",
       think:"A resistance heater's COP is exactly what — and why?",
@@ -1853,15 +1893,17 @@ diff:"Challenging",
       think:"167 kJ absorbed at 273 K — positive or negative ΔS?",
       say:"The ice absorbs one hundred sixty-seven kilojoules at two hundred seventy-three kelvin: plus six hundred eleven joules per kelvin. Physically sensible — melting turns a rigid crystal into a liquid free-for-all; disorder, and entropy, jump.",
       board:[
-        {label:"Ice", tex:"\\Delta S_{\\text{ice}} = \\frac{1.67\\times10^{5}}{273.15} = +611\\ \\text{J/K}", kind:"answer"}
-      ]
+            {"label": "Ice at 273.15 K", "tex": "\\Delta S_{\\text{ice}} = \\frac{+Q}{T_{\\rm ice}} = \\frac{1.67\\times10^{5}}{273.15}"},
+            {"label": "Ice", "tex": "\\Delta S_{\\text{ice}} = +611\\ \\text{J/K}", "kind": "answer"}
+          ]
     },
     { map:2, title:"The room's loss", pose:"write",
       think:"Same Q leaves the room — but divided by which temperature?",
       say:"The room surrenders the identical heat, but at its own temperature, two ninety-three: minus five hundred seventy joules per kelvin. Same joules, smaller entropy — because a kelvin-warmer reservoir counts each departing joule more cheaply. That asymmetry is where the story hides.",
       board:[
-        {label:"Room", tex:"\\Delta S_{\\text{room}} = \\frac{-1.67\\times10^{5}}{293.15} = -570\\ \\text{J/K}", kind:"answer"}
-      ]
+            {"label": "Room at 293.15 K", "tex": "\\Delta S_{\\text{room}} = \\frac{-Q}{T_{\\rm room}} = \\frac{-1.67\\times10^{5}}{293.15}"},
+            {"label": "Room", "tex": "\\Delta S_{\\text{room}} = -570\\ \\text{J/K}", "kind": "answer"}
+          ]
     },
     { map:3, title:"The universe's verdict", pose:"write",
       think:"Sum the two — sign and size?",
@@ -1906,15 +1948,18 @@ diff:"Challenging",
       think:"Two reservoirs, two Q/T terms — which dominates?",
       say:"The hot reservoir loses a thousand joules at five hundred kelvin: minus two joules per kelvin. The cold one gains the same thousand at three hundred: plus three and a third. Net: plus one point three three joules per kelvin. The gain wins because the receiving temperature is lower — every downhill flow of heat manufactures entropy.",
       board:[
-        {label:"Total", tex:"\\Delta S = -\\frac{1000}{500} + \\frac{1000}{300} = +1.33\\ \\text{J/K}", kind:"answer"}
-      ]
+            {"label": "Hot loses", "tex": "\\Delta S_H = -\\frac{1000}{500} = -2.00\\ \\text{J/K}"},
+            {"label": "Cold gains", "tex": "\\Delta S_C = +\\frac{1000}{300} = +3.33\\ \\text{J/K}"},
+            {"label": "Total", "tex": "\\Delta S = -2.00 + 3.33 = +1.33\\ \\text{J/K}", "kind": "answer"}
+          ]
     },
     { map:2, title:"What Carnot would have earned", pose:"write",
       think:"Same 1000 J through an ideal engine — how much work comes out?",
       say:"Now the counterfactual. Route the same thousand joules through a Carnot engine between these reservoirs: efficiency forty per cent, so four hundred joules of work, with six hundred delivered below. The leak produced the same final warming of the cold reservoir's neighbourhood — minus the four hundred joules of work, which simply never came to exist.",
       board:[
-        {label:"Carnot", tex:"W = e_C Q_H = \\left(1 - \\tfrac{300}{500}\\right)(1000) = 400\\ \\text{J}", kind:"answer"}
-      ]
+            {"label": "Carnot efficiency", "tex": "e_C = 1 - \\frac{300}{500} = 0.400"},
+            {"label": "Carnot", "tex": "W = e_C Q_H = (0.400)(1000) = 400\\ \\text{J}", "kind": "answer"}
+          ]
     },
     { map:3, title:"Audit: the exchange rate of waste", pose:"excited",
       think:"Compare 400 J with T_C × ΔS = 300 × 1.33 — coincidence?",
@@ -1954,24 +1999,27 @@ diff:"Challenging",
       think:"Which C? And ln 2 ≈ 0.693 does the rest.",
       say:"Constant pressure takes C p — seven halves R for nitrogen. Two moles, log of two: forty point three joules per kelvin.",
       board:[
-        {label:"(a)", tex:"\\Delta S_p = nC_p\\ln\\frac{600}{300} = (2.00)\\left(\\tfrac{7}{2}\\cdot8.314\\right)\\ln 2 = 40.3\\ \\text{J/K}", kind:"answer"}
-      ]
+            {"label": "C_p", "tex": "C_p = \\tfrac72(8.314) = 29.10\\ \\text{J/mol·K}"},
+            {"label": "(a)", "tex": "\\Delta S_p = nC_p\\ln\\frac{600}{300} = (2.00)(29.10)(0.6931) = 40.3\\ \\text{J/K}", "kind": "answer"}
+          ]
     },
     { map:2, title:"(b) At constant volume", pose:"write",
       think:"Same ΔT, smaller C — so ΔS must be…?",
       say:"Constant volume takes C V, five halves R: twenty-eight point eight joules per kelvin. Same temperatures, same gas, same doubling — yet a smaller entropy change. If entropy is a state function, how dare the answers differ?",
       board:[
-        {label:"(b)", tex:"\\Delta S_V = nC_V\\ln\\frac{600}{300} = (2.00)\\left(\\tfrac{5}{2}\\cdot8.314\\right)\\ln 2 = 28.8\\ \\text{J/K}", kind:"answer"}
-      ]
+            {"label": "C_V", "tex": "C_V = \\tfrac52(8.314) = 20.79\\ \\text{J/mol·K}"},
+            {"label": "(b)", "tex": "\\Delta S_V = nC_V\\ln2 = (2.00)(20.79)(0.6931) = 28.8\\ \\text{J/K}", "kind": "answer"}
+          ]
     },
     { map:3, title:"Audit: different destinations", pose:"think",
       think:"Do the two processes actually end in the same state?",
       say:"Resolution: the two processes do not end in the same state. Both reach six hundred kelvin, but the constant-pressure gas also doubled its volume; the rigid one did not. Their difference — eleven point five joules per kelvin — is precisely n R log two, the entropy of an isothermal doubling. The general state-function formula carries both a temperature term and a volume term, and it reproduces each answer exactly. Entropy is a state function; it is the states that differed. Reusable method: n C log T-ratio plus n R log V-ratio covers every ideal-gas path — check which state variables actually changed before comparing entropies.",
       board:[
-        {label:"The gap", tex:"\\Delta S_p - \\Delta S_V = nR\\ln 2 = 11.5\\ \\text{J/K (the expansion)}", kind:"key"},
-        {label:"Master formula", tex:"\\Delta S = nC_V\\ln\\frac{T_2}{T_1} + nR\\ln\\frac{V_2}{V_1}", kind:"key"},
-        {label:"Reusable method", text:"ΔS differs only if final states differ. Use the two-term formula; the C_p shortcut silently bundles the volume term.", kind:"answer"}
-      ]
+            {"label": "The gap", "tex": "\\Delta S_p - \\Delta S_V = n(C_p - C_V)\\ln2 = nR\\ln 2"},
+            {"label": "Value", "tex": "(2.00)(8.314)(0.6931) = 11.5\\ \\text{J/K (the expansion)}", "kind": "key"},
+            {"label": "Master formula", "tex": "\\Delta S = nC_V\\ln\\frac{T_2}{T_1} + nR\\ln\\frac{V_2}{V_1}", "kind": "key"},
+            {"label": "Reusable method", "text": "ΔS differs only if final states differ. Use the two-term formula; the C_p shortcut silently bundles the volume term.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -2002,8 +2050,10 @@ diff:"Challenging",
       think:"Best COP = T_C/ΔT with T_C = 255 K, gap 40 K.",
       say:"The best conceivable COP is T C over the gap: two fifty-five over forty — six point four. Dividing the fifty-watt task by it: seven point eight watts minimum. A nightlight's worth of power is all the second law strictly demands for this freezer.",
       board:[
-        {label:"(a) Ideal", tex:"\\text{COP}_C = \\frac{255}{295-255} = 6.38 \\Rightarrow P_{\\min} = \\frac{50.0}{6.38} = 7.8\\ \\text{W}", kind:"answer"}
-      ]
+            {"label": "Kelvins", "tex": "T_C = 255\\ \\text{K},\\quad T_H = 295\\ \\text{K}"},
+            {"label": "Carnot COP", "tex": "\\text{COP}_C = \\frac{255}{295-255} = \\frac{255}{40} = 6.38"},
+            {"label": "(a) Ideal", "tex": "P_{\\min} = \\frac{\\dot Q_C}{\\text{COP}_C} = \\frac{50.0}{6.38} = 7.8\\ \\text{W}", "kind": "answer"}
+          ]
     },
     { map:2, title:"(b) Reality at COP 2", pose:"write",
       think:"Same 50 W task, COP 2.0 — the bill triples.",
@@ -2016,9 +2066,12 @@ diff:"Challenging",
       think:"A warmer kitchen changes TWO things — which two?",
       say:"Now warm the kitchen to thirty-two and watch the second law double-charge. First, the gap widens to fifty kelvin, dragging the ideal COP down to five point one. Second, the leak itself grows with the gap — roughly to sixty-two watts. Bigger task, weaker tool: the minimum climbs to twelve watts, the real unit to about thirty-one. That is why the coils belong in cool, ventilated air, and why a freezer in a hot garage costs more than its twin in a cellar. Reusable method: steady state means pump rate equals leak rate; divide by COP for power; and remember a hotter environment inflates both the numerator and the denominator's misery.",
       board:[
-        {label:"(c) At 32°C", tex:"\\text{COP}_C = \\frac{255}{50} = 5.1;\\ \\dot{Q} \\approx 62\\ \\text{W} \\Rightarrow P_{\\min} = 12\\ \\text{W}", kind:"answer"},
-        {label:"Reusable method", text:"Freezer power = leak/COP. Ambient warming raises the leak AND lowers the COP — always recompute both.", kind:"answer"}
-      ]
+            {"label": "New gap", "tex": "T_H = 305\\ \\text{K}:\\ T_H - T_C = 50\\ \\text{K}"},
+            {"label": "COP drops", "tex": "\\text{COP}_C = \\frac{255}{50} = 5.1"},
+            {"label": "Leak grows ∝ ΔT", "tex": "\\dot{Q} = 50.0\\times\\frac{50}{40} = 62.5\\ \\text{W}"},
+            {"label": "(c) At 32°C", "tex": "P_{\\min} = \\frac{62.5}{5.1} = 12\\ \\text{W}", "kind": "answer"},
+            {"label": "Reusable method", "text": "Freezer power = leak/COP. Ambient warming raises the leak AND lowers the COP — always recompute both.", "kind": "answer"}
+          ]
     }
   ]
 },
@@ -2051,17 +2104,21 @@ diff:"Challenging",
       think:"How many ways to be all heads? To be 50–50?",
       say:"All heads: exactly one arrangement — W is one, log is zero, entropy zero. Perfect order. Fifty heads: one hundred choose fifty — ten to the twenty-nine arrangements. The entropy, in joules per kelvin, is laughably small. But the ratio of the two W's is ten to the twenty-nine: toss the coins and the fifty-fifty macrostate outvotes all-heads by twenty-nine orders of magnitude. The second law is the law of large numbers wearing a uniform.",
       board:[
-        {label:"All heads", tex:"W = 1 \\Rightarrow S = 0", kind:"answer"},
-        {label:"Fifty heads", tex:"W = \\binom{100}{50} = 1.01\\times10^{29} \\Rightarrow S = 9.2\\times10^{-22}\\ \\text{J/K}", kind:"answer"}
-      ]
+            {"label": "All heads", "tex": "W = 1 \\Rightarrow S = k_B\\ln1 = 0", "kind": "answer"},
+            {"label": "Fifty heads", "tex": "W = \\binom{100}{50} = \\frac{100!}{50!\\,50!} = 1.01\\times10^{29}"},
+            {"label": "Logarithm", "tex": "\\ln(1.01\\times10^{29}) = 66.8"},
+            {"label": "Entropy", "tex": "S = (1.381\\times10^{-23})(66.8) = 9.2\\times10^{-22}\\ \\text{J/K}", "kind": "answer"}
+          ]
     },
     { map:2, title:"(b) A mole of molecules doubles its room", pose:"write",
       think:"Each molecule now has twice the places to be — and there are N_A of them.",
       say:"Now the gas. Double the volume and each molecule has twice as many places to be — a factor of two in W, per molecule. For a mole of them, the factors multiply: two to the Avogadro power. Take the log: N A times k B times log two — and N A k B is exactly R. Five point seven six joules per kelvin.",
       board:[
-        {label:"Counting", tex:"\\frac{W_2}{W_1} = 2^{N_A}", kind:"key"},
-        {label:"Entropy", tex:"\\Delta S = k_B\\ln 2^{N_A} = N_Ak_B\\ln 2 = R\\ln 2 = 5.76\\ \\text{J/K}", kind:"answer", move:"N_A k_B = R"}
-      ]
+            {"label": "One molecule", "tex": "\\text{twice the room} \\Rightarrow 2\\times\\ \\text{the positions}"},
+            {"label": "N_A molecules", "tex": "\\frac{W_2}{W_1} = 2\\times2\\times\\cdots = 2^{N_A}", "kind": "key"},
+            {"label": "Entropy", "tex": "\\Delta S = k_B\\ln 2^{N_A} = N_Ak_B\\ln 2"},
+            {"label": "N_A k_B = R", "tex": "\\Delta S = R\\ln 2 = (8.314)(0.6931) = 5.76\\ \\text{J/K}", "kind": "answer"}
+          ]
     },
     { map:3, title:"The bridge holds", pose:"excited",
       think:"Compare with the thermodynamic nR ln(V₂/V₁) — do the two definitions agree?",
@@ -2111,16 +2168,19 @@ diff:"Challenging",
       think:"Both adiabats span the same pressure ratio — what do they do to T?",
       say:"On an adiabat, T times p to the one minus gamma over gamma is constant. Both our adiabats span the same pressure ratio r p, so each multiplies temperature by the same factor: T two is T one times r p to the gamma-minus-one over gamma, and T three is T four times the identical factor. The hot pair is the cold pair, uniformly magnified.",
       board:[
-        {label:"Same factor", tex:"T_2 = T_1\\,r_p^{(\\gamma-1)/\\gamma},\\qquad T_3 = T_4\\,r_p^{(\\gamma-1)/\\gamma}", kind:"key"}
-      ]
+            {"label": "Adiabat in T, p", "tex": "TV^{\\gamma-1} = \\text{const},\\ V \\propto \\frac Tp \\Rightarrow T p^{-(\\gamma-1)/\\gamma} = \\text{const}"},
+            {"label": "Same factor", "tex": "T_2 = T_1\\,r_p^{(\\gamma-1)/\\gamma},\\qquad T_3 = T_4\\,r_p^{(\\gamma-1)/\\gamma}", "kind": "key"}
+          ]
     },
     { map:3, title:"The efficiency collapses", pose:"write",
       think:"Factor the numerator's twin out of the denominator.",
       say:"Then T three minus T two is the whole cold difference times that factor — and in the ratio, the temperature differences cancel completely, leaving pure pressure ratio. For r p of ten and gamma one point four: one minus ten to the minus zero point two eight six — forty-eight per cent. Note what vanished: the fuel burn, the absolute temperatures, everything but the compression.",
       board:[
-        {label:"Result", tex:"e = 1 - r_p^{-(\\gamma-1)/\\gamma}", kind:"answer", move:"differences cancel"},
-        {label:"At r_p = 10", tex:"e = 1 - 10^{-0.286} = 0.482", kind:"answer"}
-      ]
+            {"label": "Denominator", "tex": "T_3 - T_2 = r_p^{(\\gamma-1)/\\gamma}(T_4 - T_1)"},
+            {"label": "Result", "tex": "e = 1 - \\frac{T_4-T_1}{r_p^{(\\gamma-1)/\\gamma}(T_4-T_1)} = 1 - r_p^{-(\\gamma-1)/\\gamma}", "kind": "answer"},
+            {"label": "Exponent", "tex": "\\frac{\\gamma-1}{\\gamma} = \\frac{0.40}{1.40} = 0.286"},
+            {"label": "At r_p = 10", "tex": "e = 1 - 10^{-0.286} = 1 - 0.518 = 0.482", "kind": "answer"}
+          ]
     },
     { map:4, title:"Audit: below Carnot, and why", pose:"think",
       think:"Compare with 1 − T₁/T₃ — why must Brayton fall short?",
@@ -2459,7 +2519,7 @@ diff:"Challenging",
       const rows = [...stack.children];
       const spills = () => stack.scrollHeight > stack.clientHeight + 1 || rows.some(r => r.scrollWidth > stack.clientWidth + 1);
       const run = () => { let sc = 1.5; stack.style.setProperty('--boardScale', sc);
-        while(sc > 1.0 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
+        while(sc > 0.8 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
       /* pass 1: formulas unbroken; if that forces a small font, pass 2 lets long formulas wrap at operators */
       stack.classList.remove('wrap-ok');
       const tight = run();

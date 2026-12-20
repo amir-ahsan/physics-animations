@@ -190,9 +190,9 @@
     .equation-stack.wrap-ok .katex .base{white-space:normal;width:auto}
     .equation-line.show{opacity:1;transform:none}
     .equation-line small{
-      display:block;margin-bottom:1px;
+      display:inline-block;margin:0 .8em 0 0;vertical-align:middle;max-width:10.5em;line-height:1.15;
       color:#91aa9b;font-family:Inter,ui-sans-serif,system-ui,sans-serif;
-      font-size:.56em;font-weight:850;letter-spacing:.13em;text-transform:uppercase;
+      font-size:.6em;font-weight:850;letter-spacing:.04em;text-transform:none;
     }
     .equation-line.key{border-color:var(--amber);background:linear-gradient(90deg,rgba(232,172,86,.13),transparent 85%);color:#fff8df}
     .equation-line.answer{border:1px solid rgba(142,210,155,.55);border-radius:5px;background:rgba(142,210,155,.1);color:#dcffe4}
@@ -998,9 +998,12 @@
           pose:"write", solo:true,
           say:"Drive a sinusoidal current i equals I cos omega t through each element and find its voltage. A resistor: v equals i R, in phase, with amplitude I R. An inductor: v equals L d i d t, which is minus I omega L sin omega t, or I omega L cos of omega t plus ninety degrees. The voltage leads the current by a quarter cycle, with amplitude I times omega L. The capacitor: its charge is the integral of the current, I over omega sin omega t, and v equals q over C, which is I over omega C cos of omega t minus ninety degrees. The voltage lags by a quarter cycle, with amplitude I over omega C. The quantities omega L and one over omega C act like frequency-dependent resistances: the reactances.",
           board:[
-            {label:"Inductor", tex:"v_L = L\\frac{di}{dt} = I\\omega L\\cos(\\omega t + 90^\\circ) \\;\\Rightarrow\\; X_L = \\omega L", kind:"key"},
-            {label:"Capacitor", tex:"v_C = \\frac{1}{C}\\int i\\,dt = \\frac{I}{\\omega C}\\cos(\\omega t - 90^\\circ) \\;\\Rightarrow\\; X_C = \\frac{1}{\\omega C}", kind:"key"},
-            {label:"Mnemonic", text:"ELI the ICE man: voltage leads in L, current leads in C.", kind:"note"}
+            {"label": "Drive", "tex": "i = I\\cos\\omega t"},
+            {"label": "Inductor", "tex": "v_L = L\\frac{di}{dt} = -I\\omega L\\sin\\omega t = I\\omega L\\cos(\\omega t + 90^\\circ)"},
+            {"label": "Peak ratio", "tex": "\\frac{V_L}{I} = \\omega L \\Rightarrow X_L = \\omega L", "kind": "key"},
+            {"label": "Capacitor", "tex": "v_C = \\frac qC = \\frac1C\\int I\\cos\\omega t\\,dt = \\frac{I}{\\omega C}\\sin\\omega t"},
+            {"label": "Rewrite", "tex": "v_C = \\frac{I}{\\omega C}\\cos(\\omega t - 90^\\circ) \\Rightarrow X_C = \\frac{1}{\\omega C}", "kind": "key"},
+            {"label": "Mnemonic", "text": "ELI the ICE man: voltage leads in L, current leads in C.", "kind": "note"}
           ],
           action(c){
        el('line',{x1:c.M.X(-0.5),y1:c.M.Y(3.3),x2:c.M.X(10.6),y2:c.M.Y(3.3),stroke:DIMC,'stroke-width':2},c.svg);
@@ -1016,9 +1019,11 @@
           pose:"write", solo:true,
           say:"Put R, L and C in series, so the same current flows through all three. Represent each voltage as a rotating arrow, a phasor, whose projection gives the instantaneous value. Draw the current phasor along the horizontal. The resistor's voltage, I R, lies along it. The inductor's, I X L, points straight up, ninety degrees ahead. The capacitor's, I X C, points straight down. The source voltage is their vector sum. The vertical parts combine to I times X L minus X C, and Pythagoras gives the total: V equals I times the square root of R squared plus X L minus X C squared. That square root is the impedance Z. The source voltage leads the current by an angle phi with tan phi equals X L minus X C over R.",
           board:[
-            {label:"Add the phasors", tex:"V^2 = (IR)^2 + (IX_L - IX_C)^2"},
-            {tex:"Z = \\sqrt{R^2 + (X_L - X_C)^2},\\qquad V = IZ", kind:"key"},
-            {label:"Phase", tex:"\\tan\\phi = \\frac{X_L - X_C}{R}"}
+            {"label": "Same I through all", "tex": "V_R = IR\\ (\\text{along } I),\\quad V_L = IX_L\\ (+90^\\circ),\\quad V_C = IX_C\\ (-90^\\circ)"},
+            {"label": "L and C opposite", "tex": "\\text{net reactive phasor } I(X_L - X_C)"},
+            {"label": "Right-angle sum", "tex": "V^2 = (IR)^2 + (IX_L - IX_C)^2 = I^2\\big[R^2 + (X_L-X_C)^2\\big]"},
+            {"label": "Impedance", "tex": "Z = \\sqrt{R^2 + (X_L - X_C)^2},\\qquad V = IZ", "kind": "key"},
+            {"label": "Phase", "tex": "\\tan\\phi = \\frac{I(X_L - X_C)}{IR} = \\frac{X_L - X_C}{R}"}
           ],
           action(c){
        arrow(c, 1.0,2.0, 7.0,2.0, {color:GREEN, w:3.5, label:'IR', fs:13, side:-1});
@@ -1034,9 +1039,11 @@
           pose:"point", solo:true,
           say:"With a fixed source amplitude V, the current amplitude is V over Z. Z is smallest when the reactances cancel, X L equals X C, leaving just R. So the current peaks when omega L equals one over omega C, which gives omega nought equals one over the square root of L C: the very frequency at which the LC circuit oscillates on its own. Drive any oscillator at its natural frequency and it responds most strongly. At resonance the current is V over R, in phase with the voltage. The smaller R is, the taller and narrower the resonance peak. That sharpness is how a radio picks out one station from all the others filling the air.",
           board:[
-            {label:"Smallest Z", tex:"X_L = X_C \\;\\Rightarrow\\; \\omega_0 L = \\frac{1}{\\omega_0 C}"},
-            {tex:"\\omega_0 = \\frac{1}{\\sqrt{LC}},\\qquad I_{\\max} = \\frac VR,\\ \\phi = 0", kind:"key"},
-            {label:"Tuning", text:"Smaller R ⇒ sharper peak ⇒ better selectivity.", kind:"note"}
+            {"label": "Z smallest when", "tex": "X_L - X_C = 0"},
+            {"label": "So", "tex": "\\omega_0 L = \\frac{1}{\\omega_0 C} \\Rightarrow \\omega_0^2 = \\frac{1}{LC}"},
+            {"label": "Resonance", "tex": "\\omega_0 = \\frac{1}{\\sqrt{LC}}", "kind": "key"},
+            {"label": "Then", "tex": "Z = R \\Rightarrow I_{\\max} = \\frac VR,\\quad \\tan\\phi = 0 \\Rightarrow \\phi = 0", "kind": "answer"},
+            {"label": "Tuning", "text": "Smaller R ⇒ sharper peak ⇒ better selectivity.", "kind": "note"}
           ],
           action(c){
        dAxes(c, 'ω', 'I');
@@ -1054,9 +1061,12 @@
           pose:"write", solo:true,
           say:"An AC current is zero on average, but it still heats a resistor, because the heating goes as i squared. Average the instantaneous power I squared R cos squared omega t over a cycle. Use the identity cos squared equals one half plus one half cos two omega t. The second term averages to zero over a full cycle, so the average of cos squared is one half. The average power is one half I squared R. Define the root mean square current as the steady current that would give the same heating: I r m s squared R equals one half I squared R, so I r m s equals I over root two. The same holds for voltage. Household voltage of a hundred and twenty volts r m s means a peak of about a hundred and seventy.",
           board:[
-            {label:"Average of cos²", tex:"\\cos^2\\omega t = \\tfrac12 + \\tfrac12\\cos 2\\omega t \\;\\Rightarrow\\; \\langle\\cos^2\\rangle = \\tfrac12"},
-            {tex:"\\langle P\\rangle = \\tfrac12 I^2R = I_{\\rm rms}^2R,\\qquad I_{\\rm rms} = \\frac{I}{\\sqrt2}", kind:"key"},
-            {label:"Wall socket", text:"120 V rms ⇒ peak ≈ 170 V.", kind:"note"}
+            {"label": "Power in R", "tex": "p = i^2R = I^2R\\cos^2\\omega t"},
+            {"label": "Identity", "tex": "\\cos^2\\omega t = \\tfrac12 + \\tfrac12\\cos 2\\omega t"},
+            {"label": "Average over a cycle", "tex": "\\langle\\cos 2\\omega t\\rangle = 0 \\Rightarrow \\langle\\cos^2\\rangle = \\tfrac12"},
+            {"label": "So", "tex": "\\langle P\\rangle = \\tfrac12 I^2R"},
+            {"label": "Define rms", "tex": "\\langle P\\rangle = I_{\\rm rms}^2R \\Rightarrow I_{\\rm rms} = \\frac{I}{\\sqrt2}", "kind": "key"},
+            {"label": "Wall socket", "text": "120 V rms ⇒ peak = 120√2 ≈ 170 V.", "kind": "note"}
           ],
           action(c){
        el('line',{x1:c.M.X(-0.5),y1:c.M.Y(0.6),x2:c.M.X(10.6),y2:c.M.Y(0.6),stroke:DIMC,'stroke-width':2},c.svg);
@@ -1072,9 +1082,12 @@
           pose:"write", solo:true,
           say:"In general the voltage and current are out of phase by phi. The instantaneous power is V cos of omega t plus phi times I cos omega t. Expand the first cosine: cos omega t cos phi minus sin omega t sin phi. Multiply by I cos omega t and average. The cos squared term averages to one half; the sin times cos term averages to zero. So the average power is one half V I cos phi, or V r m s I r m s cos phi. Cos phi is called the power factor. In a pure inductor or capacitor, phi is ninety degrees and the average power is zero: energy flows in and back out each cycle. Only the resistor actually consumes energy, and cos phi equals R over Z says exactly that.",
           board:[
-            {label:"Expand and average", tex:"\\langle VI\\cos(\\omega t + \\phi)\\cos\\omega t\\rangle = VI\\left[\\cos\\phi\\,\\langle\\cos^2\\rangle - \\sin\\phi\\,\\langle\\sin\\cos\\rangle\\right]"},
-            {tex:"\\langle P\\rangle = \\tfrac12 VI\\cos\\phi = V_{\\rm rms}I_{\\rm rms}\\cos\\phi", kind:"key"},
-            {label:"Power factor", tex:"\\cos\\phi = \\frac RZ", kind:"answer"}
+            {"label": "Product", "tex": "p = vi = VI\\cos(\\omega t + \\phi)\\cos\\omega t"},
+            {"label": "Expand cos(ωt + φ)", "tex": "\\cos\\omega t\\cos\\phi - \\sin\\omega t\\sin\\phi"},
+            {"label": "So", "tex": "p = VI\\left[\\cos\\phi\\cos^2\\omega t - \\sin\\phi\\sin\\omega t\\cos\\omega t\\right]"},
+            {"label": "Averages", "tex": "\\langle\\cos^2\\rangle = \\tfrac12,\\quad \\langle\\sin\\cos\\rangle = \\tfrac12\\langle\\sin2\\omega t\\rangle = 0"},
+            {"label": "Result", "tex": "\\langle P\\rangle = \\tfrac12 VI\\cos\\phi = V_{\\rm rms}I_{\\rm rms}\\cos\\phi", "kind": "key"},
+            {"label": "Power factor", "tex": "\\cos\\phi = \\frac{IR}{IZ} = \\frac RZ", "kind": "answer"}
           ],
           action(c){
        dFlow(c, ['p = v·i, out of phase by φ','expand cos(ωt + φ)','⟨cos²⟩ = ½, ⟨sin·cos⟩ = 0','⟨P⟩ = ½VI cos φ','pure L or C: no net power']);
@@ -1086,9 +1099,11 @@
           pose:"write", solo:true,
           say:"A transformer wraps two coils, with N one and N two turns, around a shared iron core that guides essentially all the flux through both. Each turn sees the same changing flux Phi. By Faraday's law, the primary's EMF is N one d Phi d t and the secondary's is N two d Phi d t. Divide: the voltage ratio equals the turns ratio, V two over V one equals N two over N one. For an ideal transformer with no losses, the power in equals the power out, V one I one equals V two I two. So the currents go the other way: I two over I one equals N one over N two. Step the voltage up a hundredfold and the current drops a hundredfold, slashing the I squared R loss in long transmission lines by a factor of ten thousand.",
           board:[
-            {label:"Same flux per turn", tex:"\\mathcal E_1 = N_1\\frac{d\\Phi}{dt},\\quad \\mathcal E_2 = N_2\\frac{d\\Phi}{dt}"},
-            {tex:"\\frac{V_2}{V_1} = \\frac{N_2}{N_1},\\qquad \\frac{I_2}{I_1} = \\frac{N_1}{N_2}", kind:"key"},
-            {label:"Why the grid uses high voltage", text:"×100 in V ⇒ ÷100 in I ⇒ ÷10⁴ in I²R loss.", kind:"answer"}
+            {"label": "Same flux per turn", "tex": "\\mathcal E_1 = N_1\\frac{d\\Phi}{dt},\\quad \\mathcal E_2 = N_2\\frac{d\\Phi}{dt}"},
+            {"label": "Divide", "tex": "\\frac{\\mathcal E_2}{\\mathcal E_1} = \\frac{N_2}{N_1} \\Rightarrow \\frac{V_2}{V_1} = \\frac{N_2}{N_1}", "kind": "key"},
+            {"label": "Ideal: no loss", "tex": "V_1I_1 = V_2I_2"},
+            {"label": "So", "tex": "\\frac{I_2}{I_1} = \\frac{V_1}{V_2} = \\frac{N_1}{N_2}", "kind": "key"},
+            {"label": "Line loss", "tex": "P_{\\rm loss} = I^2R:\\ \\ V\\times100 \\Rightarrow I\\div100 \\Rightarrow I^2R\\div10^4", "kind": "answer"}
           ],
           action(c){
        dPoly(c, [[2.0,0.8],[8.0,0.8],[8.0,5.8],[2.0,5.8]], {stroke:DIMC, w:8});
@@ -1104,9 +1119,9 @@
           pose:"think", solo:true,
           say:"Checks. At zero frequency, steady DC, X L is zero, so an inductor is just a wire, and X C is infinite, so a capacitor blocks current: exactly what we found for DC circuits after a long time. At very high frequency the roles swap: the inductor blocks and the capacitor conducts. Units: omega L is per second times volt seconds per amp, volts per amp, ohms. One over omega C is ohms too. At resonance Z equals R and the power factor is one, so the source delivers maximum power. And for R equals zero at resonance, Z would be zero and the current infinite, a reminder that real circuits always have some resistance.",
           board:[
-            {label:"Low frequency", tex:"\\omega\\to 0:\\ X_L\\to 0,\\ X_C\\to\\infty\\;\\checkmark"},
-            {label:"Units", tex:"[\\omega L] = \\mathrm{s^{-1}}\\cdot\\mathrm{V\\,s/A} = \\Omega\\;\\checkmark"},
-            {label:"Chapter in one line", text:"v = L di/dt and q = Cv, plus phasor addition, give every AC result.", kind:"key"}
+            {"label": "Low frequency", "tex": "\\omega\\to 0:\\ X_L = \\omega L\\to 0,\\ X_C = \\frac{1}{\\omega C}\\to\\infty\\;\\checkmark"},
+            {"label": "Units", "tex": "[\\omega L] = \\mathrm{s^{-1}}\\cdot\\frac{\\mathrm{V\\,s}}{\\mathrm A} = \\frac{\\mathrm V}{\\mathrm A} = \\Omega\\;\\checkmark"},
+            {"label": "Chapter in one line", "text": "v = L di/dt and q = Cv, plus phasor addition, give every AC result.", "kind": "key"}
           ],
           action(c){
        dFlow(c, ['X_L = ωL (leads), X_C = 1/ωC (lags)','Z = √(R² + (X_L − X_C)²)','resonance: ω₀ = 1/√(LC)','rms = peak/√2','⟨P⟩ = V_rms I_rms cos φ','transformer: V₂/V₁ = N₂/N₁']);
@@ -1139,7 +1154,9 @@ diff:"Basic",
           pose:"point",
           say:"Part a: 170 over root 2 — 120 volts. There is the number on the socket, and note what it is NOT: not the peak, which is 170. Frequency: 377 over 2 pi — 60 hertz. Watch the wave, with its rms level ruled across it like a tide mark. The socket's 120 is thus a diplomatic average of a wave that spends its life swinging between plus and minus 170 — modesty enforced by the mathematics of heating.",
           board:[
-            {label:"Both answers", tex:"V_{\\rm rms} = \\frac{170}{\\sqrt2} = 1.2\\times10^{2}\\ \\mathrm V, \\qquad f = \\frac{377}{2\\pi} = 60\\ \\mathrm{Hz}", kind:"answer"}
+            {"label": "Peak, ω from the sine", "tex": "V_0 = 170\\ \\mathrm V,\\quad \\omega = 377\\ \\mathrm{rad/s}"},
+            {"label": "rms", "tex": "V_{\\rm rms} = \\frac{170}{\\sqrt2} = \\frac{170}{1.414} = 120\\ \\mathrm V", "kind": "answer"},
+            {"label": "Frequency", "tex": "f = \\frac{377}{2\\pi} = \\frac{377}{6.283} = 60\\ \\mathrm{Hz}", "kind": "answer"}
           ],
           action(c){
        plotCurve(c, t=>[t, 170*Math.sin(377*t)], 0, 0.04, {color:GOLD, w:3.5, dur:2200});
@@ -1155,7 +1172,7 @@ diff:"Basic",
           pose:"write",
           say:"On we go to part b. A heater is a pure resistor, and for resistors the rms values obey Ohm exactly as DC would: 120 over 45 — 2.7 amperes rms. Resistors are the one element that never learned about phase — watch the current wave slide onto the stage exactly on top of the voltage's rhythm, cresting and diving in the same instant. For them, AC is merely DC that keeps changing its mind, and Ohm's law follows along obligingly.",
           board:[
-            {label:"The current", tex:"I_{\\rm rms} = \\frac{V_{\\rm rms}}{R} = \\frac{120}{45} = 2.7\\ \\mathrm A", kind:"answer"}
+            {"label": "Ohm with rms", "tex": "I_{\\rm rms} = \\frac{V_{\\rm rms}}{R} = \\frac{120}{45} = 2.67 = 2.7\\ \\mathrm A", "kind": "answer"}
           ],
           action(c){
        /* current in phase with v — drawn to its own scale so it is visible on the volt axis */
@@ -1169,7 +1186,8 @@ diff:"Basic",
           pose:"write",
           say:"And now, part c. Average power: V-rms times I-rms — 320 watts. That is the entire point of rms: it makes AC power arithmetic look like DC. No phase factor needed here, because in a resistor voltage and current rise and fall in perfect step. Perfect step means every volt delivered does honest work every instant — resistors are the only members of the AC orchestra who never play out of time.",
           board:[
-            {label:"The power", tex:"P = V_{\\rm rms}I_{\\rm rms} = I_{\\rm rms}^2R = (2.67)^2(45) = 3.2\\times10^{2}\\ \\mathrm W", kind:"answer"}
+            {"label": "Resistor: cos φ = 1", "tex": "P = V_{\\rm rms}I_{\\rm rms} = (120)(2.67) = 320\\ \\mathrm W"},
+            {"label": "Same via I²R", "tex": "P = (2.67)^2(45) = (7.11)(45) = 3.2\\times10^{2}\\ \\mathrm W", "kind": "answer"}
           ]
         },
         { map:4, title:"The launching caveat",
@@ -1209,8 +1227,10 @@ diff:"Intermediate",
           pose:"write",
           say:"For part a, the capacitor: one over 377 times 15 micro — 177 ohms. Current: 120 over that — 0.68 amperes rms. And the phase: the current LEADS the voltage by 90 degrees — the mnemonic is ICE: I before E, in a C. Watch the stage: the blue current crests a quarter cycle before the dashed voltage does. Charge must flow IN before the voltage can build; the current is always one step ahead of the argument.",
           board:[
-            {label:"The capacitor", tex:"X_C = \\frac{1}{(377)(15\\times10^{-6})} = 1.8\\times10^{2}\\ \\Omega, \\qquad I = \\frac{120}{176.8} = 0.68\\ \\mathrm A", kind:"answer"},
-            {label:"ICE", text:"Current LEADS by 90° — “ICE”.", kind:"key"}
+            {"label": "ωC", "tex": "\\omega C = (377)(15\\times10^{-6}) = 5.66\\times10^{-3}\\ \\mathrm{S}"},
+            {"label": "Reactance", "tex": "X_C = \\frac{1}{5.66\\times10^{-3}} = 177\\ \\Omega = 1.8\\times10^{2}\\ \\Omega"},
+            {"label": "Current", "tex": "I = \\frac{V}{X_C} = \\frac{120}{176.8} = 0.68\\ \\mathrm A", "kind": "answer"},
+            {"label": "ICE", "text": "Current LEADS by 90° — “ICE”.", "kind": "key"}
           ],
           action(c){
        plotCurve(c, t=>[t, 1.6*Math.sin(377*t)], 0, 0.04, {color:'#8A7D60', w:2.5, dash:'6,5', dur:1800});
@@ -1225,8 +1245,9 @@ diff:"Intermediate",
           pose:"point",
           say:"For part b, the inductor: 377 times 0.25 — 94 ohms. Current: 1.3 amperes rms — but now LAGGING the voltage by 90 degrees: ELI, E before I, in an L. The back-emf resists every change, so the current arrives fashionably late. Watch both waves against the voltage: one ahead, one behind, perfectly symmetric sins.",
           board:[
-            {label:"The inductor", tex:"X_L = (377)(0.25) = 94\\ \\Omega, \\qquad I = \\frac{120}{94.2} = 1.3\\ \\mathrm A", kind:"answer"},
-            {label:"ELI", text:"Current LAGS by 90° — “ELI”.", kind:"key"}
+            {"label": "Reactance", "tex": "X_L = \\omega L = (377)(0.25) = 94.2\\ \\Omega"},
+            {"label": "Current", "tex": "I = \\frac{V}{X_L} = \\frac{120}{94.2} = 1.3\\ \\mathrm A", "kind": "answer"},
+            {"label": "ELI", "text": "Current LAGS by 90° — “ELI”.", "kind": "key"}
           ],
           action(c){
        plotCurve(c, t=>[t, 1.0*Math.sin(377*t-Math.PI/2)], 0, 0.04, {color:PURPLE, w:3, dur:1800});
@@ -1282,8 +1303,11 @@ diff:"Challenging",
           pose:"write",
           say:"The reactances first. X-L: 377 times 0.3 — 113 ohms. X-C: one over 377 times 8 micro — 332 ohms. The capacitor dominates heavily: this circuit, at 60 hertz, is capacitive territory. The impedance: root of 60 squared plus the difference, minus 218, squared — 227 ohms. Current: 120 over that — 0.53 amperes.",
           board:[
-            {label:"The reactances", tex:"X_L = 113\\ \\Omega, \\qquad X_C = \\frac{1}{(377)(8.0\\times10^{-6})} = 332\\ \\Omega"},
-            {label:"Z and I", tex:"Z = \\sqrt{60^2 + (113-332)^2} = 227\\ \\Omega, \\qquad I_{\\rm rms} = \\frac{120}{226.6} = 0.53\\ \\mathrm A", kind:"answer"}
+            {"label": "Inductor", "tex": "X_L = \\omega L = (377)(0.30) = 113\\ \\Omega"},
+            {"label": "Capacitor", "tex": "X_C = \\frac{1}{(377)(8.0\\times10^{-6})} = \\frac{1}{3.02\\times10^{-3}} = 332\\ \\Omega"},
+            {"label": "Net reactance", "tex": "X_L - X_C = 113 - 332 = -218.5\\ \\Omega"},
+            {"label": "Impedance", "tex": "Z = \\sqrt{60^2 + 218.5^2} = \\sqrt{3600 + 47\\,740} = 227\\ \\Omega", "kind": "answer"},
+            {"label": "Current", "tex": "I_{\\rm rms} = \\frac{V}{Z} = \\frac{120}{226.6} = 0.53\\ \\mathrm A", "kind": "answer"}
           ]
         },
         { map:2, title:"Part (b): the phase",
@@ -1292,7 +1316,8 @@ diff:"Challenging",
           pose:"write",
           say:"For part b, the phase: arctangent of the reactance difference over R — arctangent of minus 218 over 60 — minus 75 degrees. The voltage LAGS the current by three quarters of a right angle: deeply capacitive, exactly as the reactances warned. A negative phase angle is the circuit telling you its personality: capacitive, current-led, starved of inductance — diagnosis by arctangent.",
           board:[
-            {label:"The phase", tex:"\\varphi = \\tan^{-1}\\frac{X_L - X_C}{R} = \\tan^{-1}\\frac{-218.5}{60} = -75^{\\circ}\\ (\\text{V lags I — capacitive})", kind:"answer"}
+            {"label": "Ratio", "tex": "\\tan\\varphi = \\frac{X_L - X_C}{R} = \\frac{-218.5}{60} = -3.64"},
+            {"label": "The phase", "tex": "\\varphi = \\tan^{-1}(-3.64) = -75^{\\circ}\\ (\\text{V lags I — capacitive})", "kind": "answer"}
           ]
         },
         { map:3, title:"Part (c): 176 V from a 120 V source?!",
@@ -1301,8 +1326,10 @@ diff:"Challenging",
           pose:"point",
           say:"For part c, each element's share: V-R is I R — 32 volts; V-L is I X-L — 60 volts; V-C is I X-C — 176 volts. Yes: ONE HUNDRED SEVENTY-SIX volts across the capacitor, from a 120-volt source — perfectly legal, because phasors add as vectors, not as arithmetic. Watch the diagram: V-L up, V-C down, their difference teaming with V-R to close on exactly 120.",
           board:[
-            {label:"The shares", tex:"V_R = 32\\ \\mathrm V, \\quad V_L = 60\\ \\mathrm V, \\quad V_C = 176\\ \\mathrm V\\ (!)", kind:"answer"},
-            {label:"The phasor audit", tex:"\\sqrt{V_R^2 + (V_L - V_C)^2} = \\sqrt{31.8^2 + 115.7^2} = 120\\ \\mathrm V\\ \\checkmark", kind:"key"}
+            {"label": "Resistor", "tex": "V_R = IR = (0.5297)(60) = 32\\ \\mathrm V"},
+            {"label": "Inductor", "tex": "V_L = IX_L = (0.5297)(113.1) = 60\\ \\mathrm V"},
+            {"label": "Capacitor", "tex": "V_C = IX_C = (0.5297)(331.6) = 176\\ \\mathrm V\\ (!)", "kind": "answer"},
+            {"label": "The phasor audit", "tex": "\\sqrt{V_R^2 + (V_L - V_C)^2} = \\sqrt{31.8^2 + 115.7^2} = \\sqrt{1011 + 13\\,390} = 120\\ \\mathrm V\\ \\checkmark", "kind": "key"}
           ],
           action(c){
        /* phasors to scale (volts): VR along +x, VL +y, VC −y, source = sum */
@@ -1320,9 +1347,12 @@ diff:"Challenging",
           pose:"excited",
           say:"Part d, the power, audited twice. I squared R: 0.53 squared times 60 — 17 watts. And V I cosine phi: 120 times 0.53 times cosine 75 — 17 watts again. Only 17 watts from a circuit boasting '120 volts, half an ampere' — because the power factor, cosine phi, is a dismal 0.27. Most of the current is just sloshing energy in and out of the reactances, billing nobody. Utilities despise circuits like this one; the fix is called resonance, and it is the next example.",
           board:[
-            {label:"Two roads", tex:"P = I^2R = (0.5297)^2(60) = 17\\ \\mathrm W = VI\\cos\\varphi = (120)(0.5297)(0.266)\\ \\checkmark", kind:"key"},
-            {label:"The cliffhanger", text:"Power factor 0.27 — dreadful. The cure: drive it at resonance → Example 4."},
-            {label:"Reusable method", text:"reactances → Z → I → phase sign names the personality → phasor-sum audit → power two ways", kind:"answer"}
+            {"label": "Road 1", "tex": "P = I^2R = (0.5297)^2(60) = (0.2806)(60) = 16.8\\ \\mathrm W"},
+            {"label": "Power factor", "tex": "\\cos\\varphi = \\frac RZ = \\frac{60}{226.6} = 0.265"},
+            {"label": "Road 2", "tex": "P = VI\\cos\\varphi = (120)(0.5297)(0.265) = 16.8\\ \\mathrm W\\ \\checkmark"},
+            {"label": "Both", "tex": "P = 17\\ \\mathrm W", "kind": "key"},
+            {"label": "The cliffhanger", "text": "Power factor 0.27 — dreadful. The cure: drive it at resonance → Example 4."},
+            {"label": "Reusable method", "text": "reactances → Z → I → phase sign names the personality → phasor-sum audit → power two ways", "kind": "answer"}
           ]
         },
       ]
@@ -1352,7 +1382,9 @@ diff:"Intermediate",
           pose:"write",
           say:"Part a: one over 2 pi root of 0.3 times 8 micro — 103 hertz, call it 1.0 times ten squared. Just above the 60 hertz where Example 3 was suffering. Resonant frequencies are where the circuit's private preferences and the source's demands finally coincide — above it the inductor rules, below it the capacitor, and precisely at it, neither.",
           board:[
-            {label:"f₀", tex:"f_0 = \\frac{1}{2\\pi\\sqrt{(0.30)(8.0\\times10^{-6})}} = 1.0\\times10^{2}\\ \\mathrm{Hz}\\ (102.7\\ \\mathrm{Hz})", kind:"answer"}
+            {"label": "LC", "tex": "LC = (0.30)(8.0\\times10^{-6}) = 2.4\\times10^{-6}\\ \\mathrm{s^2}"},
+            {"label": "Root", "tex": "\\sqrt{LC} = 1.55\\times10^{-3}\\ \\mathrm s \\Rightarrow \\omega_0 = \\frac{1}{1.55\\times10^{-3}} = 645\\ \\mathrm{rad/s}"},
+            {"label": "f₀", "tex": "f_0 = \\frac{\\omega_0}{2\\pi} = \\frac{645}{6.283} = 102.7\\ \\mathrm{Hz} \\approx 1.0\\times10^{2}\\ \\mathrm{Hz}", "kind": "answer"}
           ]
         },
         { map:2, title:"Part (b): the circuit awake",
@@ -1361,7 +1393,10 @@ diff:"Intermediate",
           pose:"point",
           say:"On we go to part b. At resonance Z equals R — 60 ohms, nothing more — so the current leaps to 120 over 60: TWO amperes, nearly four times the off-resonance value. Phase: zero — voltage and current in lockstep. Power: I squared R — 240 watts, every watt the source can give, at power factor one. Watch the resonance curve: the current peaks precisely at f-nought.",
           board:[
-            {label:"At resonance", tex:"Z = R = 60\\ \\Omega, \\quad I = 2.0\\ \\mathrm A, \\quad \\varphi = 0, \\quad P = I^2R = 2.4\\times10^{2}\\ \\mathrm W", kind:"answer"}
+            {"label": "X_L = X_C", "tex": "Z = \\sqrt{R^2 + 0} = R = 60\\ \\Omega"},
+            {"label": "Current", "tex": "I = \\frac{V}{Z} = \\frac{120}{60} = 2.0\\ \\mathrm A", "kind": "answer"},
+            {"label": "Phase", "tex": "\\tan\\varphi = \\frac{0}{R} = 0 \\Rightarrow \\varphi = 0", "kind": "answer"},
+            {"label": "Power", "tex": "P = I^2R = (2.0)^2(60) = 2.4\\times10^{2}\\ \\mathrm W", "kind": "answer"}
           ],
           action(c){
        plotCurve(c, f=>{ const w=2*Math.PI*f, XL=w*0.3, XC=1/(w*8e-6);
@@ -1379,8 +1414,9 @@ diff:"Intermediate",
           pose:"write",
           say:"For part c, the shock. At resonance, X-L equals X-C equals 194 ohms, so V-L and V-C are each 2 amps times 194 — THREE HUNDRED NINETY volts apiece, across elements fed by a 120-volt source. Legal, again: the two phasors point in exactly opposite directions and cancel to the volt in the loop sum, leaving the resistor holding a clean 120. Resonance hides kilovolt-scale drama inside a polite exterior — respect capacitor ratings.",
           board:[
-            {label:"The reactances there", tex:"\\omega_0 = 645\\ \\mathrm{rad/s}, \\quad X_L = X_C = 194\\ \\Omega"},
-            {label:"390 V each, cancelling", tex:"V_L = V_C = (2.0)(193.6) = 3.9\\times10^{2}\\ \\mathrm V\\ \\text{each — opposite phases, cancelling}\\ \\checkmark", kind:"key"}
+            {"label": "Reactances", "tex": "X_L = \\omega_0L = (645)(0.30) = 194\\ \\Omega,\\quad X_C = \\frac{1}{(645)(8.0\\times10^{-6})} = 194\\ \\Omega"},
+            {"label": "Each voltage", "tex": "V_L = V_C = IX = (2.0)(193.6) = 3.9\\times10^{2}\\ \\mathrm V", "kind": "key"},
+            {"label": "Opposite phases", "text": "The two 390 V phasors point opposite ways and cancel ✓."}
           ]
         },
         { map:4, title:"Part (d): the quality factor",
@@ -1389,9 +1425,10 @@ diff:"Intermediate",
           pose:"excited",
           say:"Part d, the quality factor: omega-nought L over R — 645 times 0.3 over 60 — 3.2. Q measures how sharp the resonant peak is: the half-power width is f-nought over Q, about 32 hertz — I have marked it on the curve at the level where the current falls to 1.4 amperes. Ours is a modest hill; a radio tuner wants Q near a hundred, a needle sharp enough to pick one station from the crowded dial. Now comes the check: V-L over V-source — 390 over 120 — is 3.2. Q, measured two ways, agreeing: the resonance is certified.",
           board:[
-            {label:"Q and bandwidth", tex:"Q = \\frac{\\omega_0 L}{R} = \\frac{(645)(0.30)}{60} = 3.2, \\qquad \\Delta f = \\frac{f_0}{Q} \\approx 32\\ \\mathrm{Hz}", kind:"answer"},
-            {label:"The echo", text:"Check: V_L/V = 390/120 = 3.2 = Q ✓. Radio tuners: Q ~ 100.", kind:"key"},
-            {label:"Reusable method", text:"f₀ from LC → Z = R at peak → internal voltages = Q × source → Q sets the bandwidth", kind:"answer"}
+            {"label": "Quality factor", "tex": "Q = \\frac{\\omega_0 L}{R} = \\frac{(645)(0.30)}{60} = \\frac{193.6}{60} = 3.2", "kind": "answer"},
+            {"label": "Bandwidth", "tex": "\\Delta f = \\frac{f_0}{Q} = \\frac{102.7}{3.23} \\approx 32\\ \\mathrm{Hz}", "kind": "answer"},
+            {"label": "The echo", "text": "Check: V_L/V = 390/120 = 3.2 = Q ✓. Radio tuners: Q ~ 100.", "kind": "key"},
+            {"label": "Reusable method", "text": "f₀ from LC → Z = R at peak → internal voltages = Q × source → Q sets the bandwidth", "kind": "answer"}
           ],
           action(c){
        /* half-power bandwidth: I = I_max/√2 = 1.41 A between f ≈ 88 and 120 Hz */
@@ -1438,8 +1475,9 @@ diff:"Challenging",
           pose:"write",
           say:"Case a: 120 volts. The current: 50 thousand over 120 — 417 amperes. The line loss: 417 squared times 10 — 1.7 MEGAWATTS. To deliver 0.05 megawatts. The line burns 34 times what the town receives; the delivery is not inefficient, it is a bonfire with a billing department.",
           board:[
-            {label:"The current", tex:"I = \\frac{50\\,000}{120} = 417\\ \\mathrm A"},
-            {label:"The catastrophe", tex:"P_{\\rm loss} = (416.7)^2(10) = 1.7\\times10^{6}\\ \\mathrm W\\ (34\\times\\ \\text{the delivered power!})", kind:"warn"}
+            {"label": "The current", "tex": "I = \\frac{P}{V} = \\frac{50\\,000}{120} = 417\\ \\mathrm A"},
+            {"label": "The loss", "tex": "P_{\\rm loss} = I^2R = (416.7)^2(10) = (1.736\\times10^5)(10) = 1.7\\times10^{6}\\ \\mathrm W", "kind": "warn"},
+            {"label": "Compare", "tex": "\\frac{1.7\\times10^6}{5.0\\times10^4} = 34\\times\\ \\text{the delivered power!}", "kind": "warn"}
           ],
           action(c){
        vBarLoss(c, 30, 52, RED, '1.7 MW lost');
@@ -1457,8 +1495,10 @@ diff:"Challenging",
           pose:"point",
           say:"Case b: step up to 12 kilovolts with a transformer. Same 50 kilowatts, but now the current is 50 thousand over 12 thousand — 4.2 amperes. The loss: 4.2 squared times 10 — 170 WATTS. A third of one percent. Raising the voltage a hundredfold cut the loss by a hundred SQUARED — ten thousand — because the current enters the loss twice.",
           board:[
-            {label:"The cure", tex:"I = \\frac{50\\,000}{12\\,000} = 4.2\\ \\mathrm A, \\qquad P_{\\rm loss} = (4.167)^2(10) = 1.7\\times10^{2}\\ \\mathrm W", kind:"answer"},
-            {label:"The scaling", tex:"P_{\\rm loss} \\propto \\frac{1}{V^2}:\\ \\ 100\\times V \\Rightarrow 10^{4}\\times \\text{ smaller loss}", kind:"key"}
+            {"label": "The current", "tex": "I = \\frac{50\\,000}{12\\,000} = 4.17\\ \\mathrm A"},
+            {"label": "The loss", "tex": "P_{\\rm loss} = (4.167)^2(10) = (17.36)(10) = 1.7\\times10^{2}\\ \\mathrm W", "kind": "answer"},
+            {"label": "Fraction", "tex": "\\frac{174}{50\\,000} = 0.35\\%"},
+            {"label": "The scaling", "tex": "P_{\\rm loss} = \\frac{P^2R}{V^2} \\propto \\frac{1}{V^2}:\\ \\ 100\\times V \\Rightarrow 10^{4}\\times \\text{ smaller loss}", "kind": "key"}
           ],
           action(c){
        const {M}=c;
@@ -1521,7 +1561,7 @@ diff:"Challenging",
           pose:"talk",
           say:"The socket's label is an rms average; the wire's truth is a sinusoid peaking root-two higher: three hundred thirty nine volts, twice per cycle, in each direction. Anyone probing 'two-forty-volt' mains meets three-forty at the crests — a fact best learned from a chalkboard rather than a screwdriver.",
           board:[
-            {tex:"V_0 = \\sqrt2\\,V_{\\rm rms} = \\sqrt2(240) = 339\\ \\mathrm V", kind:"answer"}
+            {"label": "Peak", "tex": "V_0 = \\sqrt2\\,V_{\\rm rms} = (1.414)(240) = 339\\ \\mathrm V", "kind": "answer"}
           ]
         },
         { map:1, title:"The currents",
@@ -1530,7 +1570,8 @@ diff:"Challenging",
           pose:"write",
           say:"For the purely resistive heater, power is rms volts times rms amps: two thousand over two forty — eight point three three amperes rms, peaking at root two times that, eleven point eight. In-phase and obedient, as resistors always are.",
           board:[
-            {tex:"I_{\\rm rms} = \\frac{2000}{240} = 8.33\\ \\mathrm A; \\qquad I_0 = \\sqrt2\\,I_{\\rm rms} = 11.8\\ \\mathrm A", kind:"answer"}
+            {"label": "Resistive", "tex": "P = V_{\\rm rms}I_{\\rm rms} \\Rightarrow I_{\\rm rms} = \\frac{2000}{240} = 8.33\\ \\mathrm A", "kind": "answer"},
+            {"label": "Peak current", "tex": "I_0 = \\sqrt2\\,I_{\\rm rms} = (1.414)(8.33) = 11.8\\ \\mathrm A", "kind": "answer"}
           ]
         },
         { map:2, title:"Power that flickers",
@@ -1539,7 +1580,8 @@ diff:"Challenging",
           pose:"point",
           say:"The instantaneous power is no constant: it pulses from ZERO — at every voltage crossing — up to TWICE the average, four kilowatts, a hundred times per second. The heater's thermal inertia laughs at the flicker; incandescent filaments barely dimmed with it, and only high-speed cameras and hum-sensitive audio gear ever catch the grid blinking.",
           board:[
-            {tex:"p(t): 0 \\leftrightarrow 2P = 4.00\\ \\mathrm{kW}\\ \\text{at } 100\\ \\mathrm{Hz}", kind:"key"}
+            {"label": "Instantaneous", "tex": "p(t) = V_0I_0\\cos^2\\omega t = 2P\\cos^2\\omega t = P(1+\\cos2\\omega t)"},
+            {"label": "So", "tex": "p(t): 0 \\leftrightarrow 2P = 4.00\\ \\mathrm{kW}\\ \\text{at } 2f = 100\\ \\mathrm{Hz}", "kind": "key"}
           ]
         },
         { map:3, title:"The reason rms exists",
@@ -1575,7 +1617,9 @@ diff:"Challenging",
           pose:"talk",
           say:"Reactance is opposition without dissipation, priced in ohms. The inductor's: omega L — three seventy seven times fifty millihenries — eighteen point eight ohms, and rising in strict proportion to frequency: ask for faster current changes, pay a steeper toll.",
           board:[
-            {tex:"X_L = \\omega L = (377)(0.0500) = 18.8\\ \\Omega\\ (\\propto f)", kind:"answer"}
+            {"label": "ω", "tex": "\\omega = 2\\pi(60.0) = 377\\ \\mathrm{rad/s}"},
+            {"label": "Inductor", "tex": "X_L = \\omega L = (377)(0.0500) = 18.8\\ \\Omega\\ (\\propto f)", "kind": "answer"},
+            {"label": "Double f", "text": "X_L doubles to 37.7 Ω."}
           ]
         },
         { map:1, title:"Capacitive reactance",
@@ -1584,7 +1628,9 @@ diff:"Challenging",
           pose:"write",
           say:"The capacitor's: one over omega C — one hundred thirty three ohms — and FALLING with frequency: rapid reversals never let the plates fill, so the current flows freely. Double the frequency, halve the opposition. The two reactances slope opposite ways, and every filter ever built lives in their disagreement.",
           board:[
-            {tex:"X_C = \\frac{1}{\\omega C} = \\frac{1}{(377)(20.0\\times10^{-6})} = 133\\ \\Omega\\ (\\propto1/f)", kind:"answer"}
+            {"label": "ωC", "tex": "\\omega C = (377)(20.0\\times10^{-6}) = 7.54\\times10^{-3}\\ \\mathrm S"},
+            {"label": "Capacitor", "tex": "X_C = \\frac{1}{7.54\\times10^{-3}} = 133\\ \\Omega\\ (\\propto1/f)", "kind": "answer"},
+            {"label": "Double f", "text": "X_C halves to 66.3 Ω."}
           ]
         },
         { map:2, title:"The DC extremes",
@@ -1622,7 +1668,7 @@ diff:"Challenging",
           pose:"talk",
           say:"Plot the two reactances against frequency — one climbing, one diving — and they must cross somewhere. At that crossing, omega L equals one over omega C, inductor and capacitor cancel each other's protest entirely, and the circuit RESONATES: omega nought equals one over root L C, the L C oscillator's own frequency, rediscovered from the AC side.",
           board:[
-            {tex:"\\omega_0 = \\frac{1}{\\sqrt{LC}}", kind:"key"}
+            {"label": "Resonance", "tex": "X_L = X_C \\Rightarrow \\omega_0L = \\frac{1}{\\omega_0C} \\Rightarrow \\omega_0 = \\frac{1}{\\sqrt{LC}}", "kind": "key"}
           ]
         },
         { map:1, title:"Evaluate",
@@ -1631,7 +1677,9 @@ diff:"Challenging",
           pose:"write",
           say:"For our pair: one over two pi root of ten to the minus six — one hundred fifty nine hertz. The circuit will pass or ring at this frequency and shoulder aside its neighbours; selectivity is resonance's day job.",
           board:[
-            {tex:"f_0 = \\frac{1}{2\\pi\\sqrt{(0.200)(5.00\\times10^{-6})}} = 159\\ \\mathrm{Hz}", kind:"answer"}
+            {"label": "LC", "tex": "LC = (0.200)(5.00\\times10^{-6}) = 1.00\\times10^{-6}\\ \\mathrm{s^2}"},
+            {"label": "ω₀", "tex": "\\omega_0 = \\frac{1}{1.00\\times10^{-3}} = 1000\\ \\mathrm{rad/s}"},
+            {"label": "f₀", "tex": "f_0 = \\frac{1000}{2\\pi} = 159\\ \\mathrm{Hz}", "kind": "answer"}
           ]
         },
         { map:2, title:"Retune to double",
@@ -1640,7 +1688,8 @@ diff:"Challenging",
           pose:"write",
           say:"To DOUBLE the resonant frequency, consult the square root: f nought scales as one over root C, so the capacitance must fall to a QUARTER — one point two five microfarads. Frequency is bought from capacitance at a quadratic exchange rate.",
           board:[
-            {tex:"f_0\\propto\\frac{1}{\\sqrt C}: \\ 2f_0 \\Rightarrow C\\to\\frac{C}{4} = 1.25\\ \\mu\\mathrm F", kind:"answer"}
+            {"label": "Ratio", "tex": "\\frac{f_0'}{f_0} = \\sqrt{\\frac{C}{C'}} = 2 \\Rightarrow \\frac{C}{C'} = 4"},
+            {"label": "New C", "tex": "C' = \\frac{C}{4} = \\frac{5.00\\ \\mu\\mathrm F}{4} = 1.25\\ \\mu\\mathrm F", "kind": "answer"}
           ]
         },
         { map:3, title:"The tuning knob",
@@ -1674,7 +1723,9 @@ diff:"Challenging",
           pose:"talk",
           say:"Resistance and reactance oppose the current in different PHASES — the resistor in step with it, the inductor a quarter cycle ahead — so they add not along a line but at right angles: Z equals the root of R squared plus X L squared. Forty and thirty seven point seven, hypotenused: fifty five ohms. The phasor triangle on our board IS the arithmetic.",
           board:[
-            {tex:"X_L = \\omega L = 37.7\\ \\Omega; \\quad Z = \\sqrt{R^2+X_L^2} = 55.0\\ \\Omega", kind:"answer"}
+            {"label": "Reactance", "tex": "X_L = \\omega L = (377)(0.100) = 37.7\\ \\Omega"},
+            {"label": "Right-angle sum", "tex": "Z = \\sqrt{R^2+X_L^2} = \\sqrt{40.0^2 + 37.7^2} = \\sqrt{1600 + 1421}"},
+            {"label": "Impedance", "tex": "Z = \\sqrt{3021} = 55.0\\ \\Omega", "kind": "answer"}
           ]
         },
         { map:1, title:"The current",
@@ -1683,7 +1734,7 @@ diff:"Challenging",
           pose:"write",
           say:"Ohm's law survives with Z in the driver's seat: one twenty over fifty five — two point one eight amperes rms, threading both elements in series.",
           board:[
-            {tex:"I_{\\rm rms} = \\frac{V_{\\rm rms}}{Z} = \\frac{120}{55.0} = 2.18\\ \\mathrm A", kind:"answer"}
+            {"label": "Current", "tex": "I_{\\rm rms} = \\frac{V_{\\rm rms}}{Z} = \\frac{120}{55.0} = 2.18\\ \\mathrm A", "kind": "answer"}
           ]
         },
         { map:2, title:"The phase",
@@ -1692,7 +1743,8 @@ diff:"Challenging",
           pose:"write",
           say:"The triangle's angle: inverse tangent of thirty seven point seven over forty — forty three point three degrees — with the VOLTAGE leading, as inductive circuits insist: the coil delays the current's response. Mnemonic of generations: ELI — E before I in an L circuit.",
           board:[
-            {tex:"\\phi = \\tan^{-1}\\frac{X_L}{R} = 43.3^{\\circ}\\ \\text{(voltage leads)}", kind:"answer"}
+            {"label": "Ratio", "tex": "\\tan\\phi = \\frac{X_L}{R} = \\frac{37.7}{40.0} = 0.943"},
+            {"label": "Phase", "tex": "\\phi = \\tan^{-1}(0.943) = 43.3^{\\circ}\\ \\text{(voltage leads)}", "kind": "answer"}
           ]
         },
         { map:3, title:"The power",
@@ -1701,7 +1753,9 @@ diff:"Challenging",
           pose:"write",
           say:"Average power: only the resistor spends — I squared R, one hundred ninety one watts. The equivalent formula, V I cosine phi, agrees, with the POWER FACTOR cosine phi equal to R over Z: point seven two eight. That cosine is the fraction of the traffic doing useful work.",
           board:[
-            {tex:"P = I^2R = 191\\ \\mathrm W = V_{\\rm rms}I_{\\rm rms}\\cos\\phi, \\quad \\cos\\phi = \\frac{R}{Z} = 0.728", kind:"answer"}
+            {"label": "Real power", "tex": "P = I^2R = (2.18)^2(40.0) = (4.77)(40.0) = 191\\ \\mathrm W", "kind": "answer"},
+            {"label": "Power factor", "tex": "\\cos\\phi = \\frac{R}{Z} = \\frac{40.0}{55.0} = 0.728", "kind": "answer"},
+            {"label": "Check", "tex": "V_{\\rm rms}I_{\\rm rms}\\cos\\phi = (120)(2.18)(0.728) = 191\\ \\mathrm W\\;\\checkmark"}
           ]
         },
         { map:4, title:"Apparent versus real",
@@ -1710,8 +1764,9 @@ diff:"Challenging",
           pose:"excited",
           say:"Multiply volts by amps naively and you get two hundred sixty two — VOLT-AMPERES, the 'apparent power' — while the true wattage is one ninety one. The missing quarter is current that sloshes to the inductor and back, doing no work yet occupying the wires, heating the utility's cables, demanding thicker copper. That is why industrial electricity bills police the power factor — and why a later example will hire a capacitor to fix one. In AC, amperes and watts are different careers.",
           board:[
-            {tex:"V_{\\rm rms}I_{\\rm rms} = 262\\ \\mathrm{VA} > P = 191\\ \\mathrm W\\ \\text{— the power-factor gap}", kind:"key"},
-            {label:"Reusable method", text:"Z by right-angle addition → I = V/Z → φ from the triangle → P = I²R = VI cos φ", kind:"answer"}
+            {"label": "Apparent power", "tex": "V_{\\rm rms}I_{\\rm rms} = (120)(2.18) = 262\\ \\mathrm{VA}"},
+            {"label": "Gap", "tex": "262\\ \\mathrm{VA} > P = 191\\ \\mathrm W\\ \\text{— the power-factor gap}", "kind": "key"},
+            {"label": "Reusable method", "text": "Z by right-angle addition → I = V/Z → φ from the triangle → P = I²R = VI cos φ", "kind": "answer"}
           ]
         },
       ]
@@ -1737,7 +1792,8 @@ diff:"Challenging",
           pose:"talk",
           say:"A resistor and capacitor in series form a voltage divider whose lower leg changes with FREQUENCY: the capacitor's share shrinks as f grows. The two voltages break even where the reactance equals the resistance — R equals one over omega C. One condition, one landmark frequency.",
           board:[
-            {tex:"V_R = V_C \\iff R = X_C = \\frac{1}{\\omega C}", kind:"key"}
+            {"label": "Same current", "tex": "V_R = IR,\\quad V_C = IX_C"},
+            {"label": "Equal when", "tex": "V_R = V_C \\iff R = X_C = \\frac{1}{\\omega C}", "kind": "key"}
           ]
         },
         { map:1, title:"The corner",
@@ -1746,7 +1802,9 @@ diff:"Challenging",
           pose:"write",
           say:"Solve: f equals one over two pi R C — one point five nine kilohertz for our kilohm and tenth-microfarad. Engineers call it the CORNER, and specify every filter by it; note it is the RC time constant's reciprocal wearing a two-pi.",
           board:[
-            {tex:"f_c = \\frac{1}{2\\pi RC} = \\frac{1}{2\\pi(1000)(10^{-7})} = 1.59\\ \\mathrm{kHz}", kind:"answer"}
+            {"label": "Solve for ω", "tex": "\\omega_c = \\frac{1}{RC} \\Rightarrow f_c = \\frac{1}{2\\pi RC}"},
+            {"label": "RC", "tex": "RC = (1000)(1.00\\times10^{-7}) = 1.00\\times10^{-4}\\ \\mathrm s"},
+            {"label": "Corner", "tex": "f_c = \\frac{1}{2\\pi(1.00\\times10^{-4})} = 1.59\\times10^{3}\\ \\mathrm{Hz} = 1.59\\ \\mathrm{kHz}", "kind": "answer"}
           ]
         },
         { map:2, title:"Each carries 1/√2, not 1/2",
@@ -1755,7 +1813,8 @@ diff:"Challenging",
           pose:"point",
           say:"A subtlety that separates the initiated: at the corner each element carries not HALF the input but one over root two of it — seventy one percent apiece — because the two voltages stand ninety degrees apart and add as a right triangle, not a sum. Audio engineers name this the minus-three-decibel point; the hypotenuse bookkeeping of AC strikes again.",
           board:[
-            {tex:"\\text{at } f_c: \\ V_R = V_C = \\frac{V_{\\rm in}}{\\sqrt2}\\ \\text{(quadrature, the −3 dB point)}", kind:"key"}
+            {"label": "At f_c", "tex": "Z = \\sqrt{R^2 + R^2} = \\sqrt2\\,R \\Rightarrow I = \\frac{V_{\\rm in}}{\\sqrt2 R}"},
+            {"label": "Each", "tex": "V_R = V_C = IR = \\frac{V_{\\rm in}}{\\sqrt2}\\ \\text{(quadrature, the −3 dB point)}", "kind": "key"}
           ]
         },
         { map:3, title:"Two outputs, two filters",
@@ -1790,7 +1849,10 @@ diff:"Challenging",
           pose:"talk",
           say:"At one hundred hertz: the inductor charges sixty two point eight ohms, the capacitor a heavier one fifty nine. The capacitor outweighs — we are BELOW the resonance these two would share at one fifty nine hertz — and the circuit will behave capacitively, a fact the phase will shortly announce.",
           board:[
-            {tex:"X_L = 62.8\\ \\Omega, \\quad X_C = 159\\ \\Omega\\ \\text{(below resonance: capacitive)}", kind:"key"}
+            {"label": "ω", "tex": "\\omega = 2\\pi(100) = 628\\ \\mathrm{rad/s}"},
+            {"label": "Inductor", "tex": "X_L = (628)(0.100) = 62.8\\ \\Omega"},
+            {"label": "Capacitor", "tex": "X_C = \\frac{1}{(628)(10.0\\times10^{-6})} = \\frac{1}{6.28\\times10^{-3}} = 159\\ \\Omega"},
+            {"label": "Verdict", "tex": "X_C > X_L\\ \\text{(below resonance: capacitive)}", "kind": "key"}
           ]
         },
         { map:1, title:"Impedance and current",
@@ -1799,7 +1861,9 @@ diff:"Challenging",
           pose:"write",
           say:"The two reactances, pulling opposite ways in phase, SUBTRACT before squaring: Z equals root of fifty squared plus minus ninety six point three squared — one hundred nine ohms. Current: one hundred over that — point nine two one amperes through the chain.",
           board:[
-            {tex:"Z = \\sqrt{R^2+(X_L-X_C)^2} = 109\\ \\Omega; \\quad I = \\frac{100}{109} = 0.921\\ \\mathrm A", kind:"answer"}
+            {"label": "Net reactance", "tex": "X_L - X_C = 62.8 - 159.2 = -96.3\\ \\Omega"},
+            {"label": "Impedance", "tex": "Z = \\sqrt{50.0^2 + 96.3^2} = \\sqrt{2500 + 9274} = 109\\ \\Omega", "kind": "answer"},
+            {"label": "Current", "tex": "I = \\frac{100}{108.5} = 0.921\\ \\mathrm A", "kind": "answer"}
           ]
         },
         { map:2, title:"The phase verdict",
@@ -1808,7 +1872,8 @@ diff:"Challenging",
           pose:"write",
           say:"Phase: inverse tangent of minus ninety six over fifty — minus sixty two point six degrees, the CURRENT leading the voltage, as capacitor-dominated circuits require. ICE, the mnemonic's other half: I before E in a C circuit.",
           board:[
-            {tex:"\\phi = \\tan^{-1}\\frac{X_L-X_C}{R} = -62.6^{\\circ}\\ \\text{(current leads)}", kind:"answer"}
+            {"label": "Ratio", "tex": "\\tan\\phi = \\frac{-96.3}{50.0} = -1.93"},
+            {"label": "Phase", "tex": "\\phi = \\tan^{-1}(-1.93) = -62.6^{\\circ}\\ \\text{(current leads)}", "kind": "answer"}
           ]
         },
         { map:3, title:"Voltages that 'exceed' the source",
@@ -1817,7 +1882,10 @@ diff:"Challenging",
           pose:"point",
           say:"Now the voltmeter tour: forty six across the resistor, fifty eight across the coil, and one hundred FORTY SEVEN across the capacitor — from a hundred-volt source! Add them like a DC student: two hundred fifty one volts. Either Kirchhoff has fallen, or these numbers refuse plain addition. And note well the isolated scandal: a series element bearing MORE voltage than the entire supply — routine near resonance, and hard on underrated capacitors.",
           board:[
-            {tex:"V_R = 46.1, \\ V_L = 57.9, \\ V_C = 147\\ \\mathrm V\\ \\text{— arithmetic sum } 251 \\ne 100!", kind:"warn"}
+            {"label": "Resistor", "tex": "V_R = IR = (0.921)(50.0) = 46.1\\ \\mathrm V"},
+            {"label": "Inductor", "tex": "V_L = IX_L = (0.921)(62.8) = 57.9\\ \\mathrm V"},
+            {"label": "Capacitor", "tex": "V_C = IX_C = (0.921)(159.2) = 147\\ \\mathrm V"},
+            {"label": "Arithmetic sum", "tex": "46.1 + 57.9 + 147 = 251 \\ne 100!", "kind": "warn"}
           ]
         },
         { map:4, title:"Phasors restore the law",
@@ -1826,8 +1894,9 @@ diff:"Challenging",
           pose:"excited",
           say:"The reconciliation: these voltages are not simultaneous maxima but phasors — the inductor's and capacitor's stand back-to-back and largely cancel, leaving minus eighty nine, while the resistor's stands at right angles. Root of forty six squared plus eighty nine squared: one hundred volts, to the decimal. Kirchhoff never wavered; he merely speaks vector in AC. Add voltmeter readings by triangle, or not at all.",
           board:[
-            {tex:"\\sqrt{V_R^2+(V_L-V_C)^2} = \\sqrt{46.1^2+(-89.1)^2} = 100\\ \\mathrm V\\;\\checkmark", kind:"key"},
-            {label:"Reusable method", text:"X's subtract in Z → I = V/Z → element voltages IX each → verify by quadrature, never arithmetic", kind:"answer"}
+            {"label": "L, C opposite", "tex": "V_L - V_C = 57.9 - 146.7 = -88.8\\ \\mathrm V"},
+            {"label": "Quadrature sum", "tex": "\\sqrt{V_R^2+(V_L-V_C)^2} = \\sqrt{46.1^2+88.8^2} = \\sqrt{2125 + 7885} = 100\\ \\mathrm V\\;\\checkmark", "kind": "key"},
+            {"label": "Reusable method", "text": "X's subtract in Z → I = V/Z → element voltages IX each → verify by quadrature, never arithmetic", "kind": "answer"}
           ]
         },
       ]
@@ -1853,7 +1922,7 @@ diff:"Challenging",
           pose:"talk",
           say:"Inside an ideal transformer one changing flux threads every winding, so each TURN, primary or secondary, receives the same volts. The voltages therefore stand in the ratio of the turn counts: eight thousand to two forty — thirty three and a third primary turns for every secondary turn.",
           board:[
-            {tex:"\\frac{N_p}{N_s} = \\frac{V_p}{V_s} = \\frac{8000}{240} = 33.3", kind:"answer"}
+            {"label": "Turns ratio", "tex": "\\frac{N_p}{N_s} = \\frac{V_p}{V_s} = \\frac{8000}{240} = 33.3", "kind": "answer"}
           ]
         },
         { map:1, title:"The house's current",
@@ -1862,7 +1931,7 @@ diff:"Challenging",
           pose:"write",
           say:"The household side: twelve kilowatts at two forty volts — fifty amperes, which is why the cable dropping to your meter is as thick as a thumb.",
           board:[
-            {tex:"I_s = \\frac{P}{V_s} = \\frac{12000}{240} = 50.0\\ \\mathrm A", kind:"answer"}
+            {"label": "House side", "tex": "I_s = \\frac{P}{V_s} = \\frac{12\\,000}{240} = 50.0\\ \\mathrm A", "kind": "answer"}
           ]
         },
         { map:2, title:"The line's current",
@@ -1871,7 +1940,8 @@ diff:"Challenging",
           pose:"write",
           say:"The ideal transformer creates no energy, only re-denominates it: the primary carries the same twelve kilowatts at eight thousand volts — one and a half amperes, manageable by a wire of pencil-lead thinness. Fifty amps in, one and a half out... no: same POWER, traded between volts and amps at the turns ratio.",
           board:[
-            {tex:"I_p = \\frac{P}{V_p} = \\frac{12000}{8000} = 1.50\\ \\mathrm A\\ \\ (= I_s\\frac{N_s}{N_p}\\checkmark)", kind:"answer"}
+            {"label": "Line side", "tex": "I_p = \\frac{P}{V_p} = \\frac{12\\,000}{8000} = 1.50\\ \\mathrm A", "kind": "answer"},
+            {"label": "Check", "tex": "I_s\\frac{N_s}{N_p} = \\frac{50.0}{33.3} = 1.50\\ \\mathrm A\\;\\checkmark"}
           ]
         },
         { map:3, title:"Voltage for current: the great trade",
@@ -1905,7 +1975,8 @@ diff:"Challenging",
           pose:"talk",
           say:"The motor draws ten amperes, but at a power factor of point seven only that fraction works: P equals two forty times ten times point seven — one point six eight kilowatts of honest shaft-turning power, the current lagging the voltage by forty five point six degrees, as motors' windings — big inductors — make inevitable.",
           board:[
-            {tex:"P = VI\\cos\\phi = (240)(10.0)(0.700) = 1.68\\ \\mathrm{kW}; \\quad \\phi = 45.6^{\\circ}", kind:"answer"}
+            {"label": "Real power", "tex": "P = VI\\cos\\phi = (240)(10.0)(0.700) = 1680\\ \\mathrm W = 1.68\\ \\mathrm{kW}", "kind": "answer"},
+            {"label": "Phase", "tex": "\\phi = \\cos^{-1}(0.700) = 45.6^{\\circ}"}
           ]
         },
         { map:1, title:"Anatomize the ten amperes",
@@ -1914,7 +1985,9 @@ diff:"Challenging",
           pose:"write",
           say:"Dissect the current: seven amperes flow in phase, doing the work; seven point one four lag a full quarter cycle — pure magnetizing slosh, borrowing energy for the motor's field each half cycle and returning it, occupying the line without pay.",
           board:[
-            {tex:"I_{\\parallel} = I\\cos\\phi = 7.00\\ \\mathrm A; \\quad I_{\\perp} = I\\sin\\phi = 7.14\\ \\mathrm A\\ \\text{(lagging)}", kind:"key"}
+            {"label": "In-phase part", "tex": "I_{\\parallel} = I\\cos\\phi = (10.0)(0.700) = 7.00\\ \\mathrm A"},
+            {"label": "sin φ", "tex": "\\sin\\phi = \\sqrt{1 - 0.700^2} = \\sqrt{0.510} = 0.714"},
+            {"label": "Quadrature part", "tex": "I_{\\perp} = I\\sin\\phi = (10.0)(0.714) = 7.14\\ \\mathrm A\\ \\text{(lagging)}", "kind": "key"}
           ]
         },
         { map:2, title:"(b) Hire a capacitor",
@@ -1923,7 +1996,9 @@ diff:"Challenging",
           pose:"write",
           say:"Now the elegant fix: a capacitor across the motor draws current that LEADS by ninety — the exact mirror of the lagging slosh. Size it to draw seven point one four amperes: X C equals two forty over that, thirty three point six ohms — seventy eight point nine microfarads. The two reactive currents now circulate privately between motor and capacitor, an energy pas-de-deux the utility never sees.",
           board:[
-            {tex:"X_C = \\frac{240}{7.14} = 33.6\\ \\Omega \\Rightarrow C = \\frac{1}{2\\pi(60)(33.6)} = 78.9\\ \\mu\\mathrm F", kind:"answer"}
+            {"label": "C must supply", "tex": "I_C = I_\\perp = 7.14\\ \\mathrm A\\ \\text{(leading)}"},
+            {"label": "Reactance", "tex": "X_C = \\frac{V}{I_C} = \\frac{240}{7.14} = 33.6\\ \\Omega"},
+            {"label": "Capacitance", "tex": "C = \\frac{1}{\\omega X_C} = \\frac{1}{(377)(33.6)} = \\frac{1}{12\\,670} = 78.9\\ \\mu\\mathrm F", "kind": "answer"}
           ]
         },
         { map:3, title:"The line exhales",
@@ -1932,8 +2007,10 @@ diff:"Challenging",
           pose:"excited",
           say:"After the correction: the LINE carries only the working seven amperes — down from ten — while the motor, still receiving its full ten, notices nothing. Real power unchanged, but the supply wiring's I squared R losses fall by HALF, and the utility's transformers breathe easier. This is why industrial plants bristle with capacitor banks and why utilities surcharge poor power factors: reactive current is traffic without freight, and one well-chosen capacitor takes it off the road.",
           board:[
-            {tex:"I_{\\rm line}: 10.0\\to7.00\\ \\mathrm A; \\ \\ I^2R\\ \\text{supply losses} \\downarrow 51\\%", kind:"key"},
-            {label:"Reusable method", text:"split I by cos/sin φ → parallel C cancels the quadrature part → line carries only the working current", kind:"answer"}
+            {"label": "Line current", "tex": "I_{\\rm line} = I_\\parallel = 7.00\\ \\mathrm A\\ \\ (\\text{was } 10.0\\ \\mathrm A)"},
+            {"label": "Loss ratio", "tex": "\\frac{I^2R\\ \\text{after}}{I^2R\\ \\text{before}} = \\Big(\\frac{7.00}{10.0}\\Big)^2 = 0.49"},
+            {"label": "So", "tex": "I^2R\\ \\text{supply losses} \\downarrow 51\\%", "kind": "key"},
+            {"label": "Reusable method", "text": "split I by cos/sin φ → parallel C cancels the quadrature part → line carries only the working current", "kind": "answer"}
           ]
         },
       ]
@@ -1959,7 +2036,9 @@ diff:"Challenging",
           pose:"talk",
           say:"Instantaneous power is the raw product v times i. Expand the shifted cosine and the product splits into two characters: a cosine-SQUARED term escorted by cosine phi, and a cosine-times-sine term escorted by sine phi. Their cycle averages will decide everything.",
           board:[
-            {tex:"p(t) = V_0I_0\\left[\\cos^2\\omega t\\cos\\phi + \\cos\\omega t\\sin\\omega t\\sin\\phi\\right]", kind:"key"}
+            {"label": "Product", "tex": "p(t) = vi = V_0I_0\\cos\\omega t\\cos(\\omega t - \\phi)"},
+            {"label": "Expand", "tex": "\\cos(\\omega t - \\phi) = \\cos\\omega t\\cos\\phi + \\sin\\omega t\\sin\\phi"},
+            {"label": "So", "tex": "p(t) = V_0I_0\\left[\\cos^2\\omega t\\cos\\phi + \\cos\\omega t\\sin\\omega t\\sin\\phi\\right]", "kind": "key"}
           ]
         },
         { map:1, title:"Average each character",
@@ -1968,7 +2047,8 @@ diff:"Challenging",
           pose:"write",
           say:"Over a full cycle: cosine squared averages to one HALF — its old faithful value — while cosine times sine, being half of sine two omega t, averages to ZERO exactly. The second character was the reactive energy, flowing out and back in perfect balance; the average forgets it completely.",
           board:[
-            {tex:"\\langle\\cos^2\\omega t\\rangle = \\tfrac12; \\quad \\langle\\cos\\omega t\\sin\\omega t\\rangle = 0", kind:"key"}
+            {"label": "First", "tex": "\\langle\\cos^2\\omega t\\rangle = \\big\\langle\\tfrac12 + \\tfrac12\\cos2\\omega t\\big\\rangle = \\tfrac12"},
+            {"label": "Second", "tex": "\\langle\\cos\\omega t\\sin\\omega t\\rangle = \\tfrac12\\langle\\sin2\\omega t\\rangle = 0", "kind": "key"}
           ]
         },
         { map:2, title:"The master formula",
@@ -1977,7 +2057,9 @@ diff:"Challenging",
           pose:"write",
           say:"What survives: one half V nought I nought cosine phi — equivalently rms volts times rms amps times the power factor, the very formula we have been trusting, now derived rather than decreed. Numbers: half of one seventy times three, times cosine thirty — two hundred twenty one watts.",
           board:[
-            {tex:"P_{\\rm avg} = \\tfrac12V_0I_0\\cos\\phi = \\tfrac12(170)(3.00)\\cos30^{\\circ} = 221\\ \\mathrm W", kind:"answer"}
+            {"label": "Average", "tex": "P_{\\rm avg} = V_0I_0\\big[\\tfrac12\\cos\\phi + 0\\big] = \\tfrac12V_0I_0\\cos\\phi"},
+            {"label": "Substitute", "tex": "P_{\\rm avg} = \\tfrac12(170)(3.00)\\cos30.0^{\\circ} = (255)(0.866)"},
+            {"label": "Value", "tex": "P_{\\rm avg} = 221\\ \\mathrm W", "kind": "answer"}
           ]
         },
         { map:3, title:"Interrogate the limits",
@@ -2022,7 +2104,9 @@ diff:"Challenging",
           pose:"write",
           say:"At five hundred kilovolts: two hundred amperes suffice, and the five ohms collect two hundred squared times five — a fifth of a megawatt. Two tenths of one percent of the cargo, spent on delivery. Excellent freight rates.",
           board:[
-            {tex:"I = 200\\ \\mathrm A; \\quad P_{\\rm loss} = (200)^2(5.00) = 0.2\\ \\mathrm{MW}\\ (0.2\\%)", kind:"answer"}
+            {"label": "Current", "tex": "I = \\frac{P}{V} = \\frac{100\\times10^6}{500\\times10^3} = 200\\ \\mathrm A"},
+            {"label": "Loss", "tex": "P_{\\rm loss} = (200)^2(5.00) = (4.00\\times10^4)(5.00) = 2.0\\times10^5\\ \\mathrm W"},
+            {"label": "Fraction", "tex": "\\frac{0.2\\ \\mathrm{MW}}{100\\ \\mathrm{MW}} = 0.2\\%", "kind": "answer"}
           ]
         },
         { map:2, title:"(b) At a tenth the voltage",
@@ -2031,7 +2115,9 @@ diff:"Challenging",
           pose:"write",
           say:"Drop to fifty kilovolts and the same cargo demands two THOUSAND amperes: loss, two thousand squared times five — TWENTY megawatts, a full fifth of the shipment burned as line heat. Same wire, same power, ruinous freight.",
           board:[
-            {tex:"I = 2000\\ \\mathrm A; \\quad P_{\\rm loss} = 20\\ \\mathrm{MW}\\ (20\\%)", kind:"answer"}
+            {"label": "Current", "tex": "I = \\frac{100\\times10^6}{50\\times10^3} = 2000\\ \\mathrm A"},
+            {"label": "Loss", "tex": "P_{\\rm loss} = (2000)^2(5.00) = (4.00\\times10^6)(5.00) = 2.0\\times10^7\\ \\mathrm W"},
+            {"label": "Fraction", "tex": "\\frac{20\\ \\mathrm{MW}}{100\\ \\mathrm{MW}} = 20\\%", "kind": "answer"}
           ]
         },
         { map:3, title:"The quadratic law",
@@ -2040,7 +2126,8 @@ diff:"Challenging",
           pose:"point",
           say:"Extract the law: loss equals P squared R over V SQUARED. Tenfold voltage, hundredfold savings — a quadratic bargain no engineering committee could refuse. The only alternative — fattening the conductor a hundredfold — would hang unliftable copper from unaffordable towers.",
           board:[
-            {tex:"P_{\\rm loss} = \\frac{P^2R}{V^2}\\ \\text{— the } 1/V^2\\ \\text{bargain}", kind:"key"}
+            {"label": "Substitute I = P/V", "tex": "P_{\\rm loss} = \\Big(\\frac PV\\Big)^2R = \\frac{P^2R}{V^2}\\ \\text{— the } 1/V^2\\ \\text{bargain}", "kind": "key"},
+            {"label": "Check", "tex": "\\frac{V_a}{V_b} = 10 \\Rightarrow \\frac{20\\ \\mathrm{MW}}{0.2\\ \\mathrm{MW}} = 100 = 10^2\\;\\checkmark"}
           ]
         },
         { map:4, title:"Why AC won the war",
@@ -2382,7 +2469,7 @@ diff:"Challenging",
       const rows = [...stack.children];
       const spills = () => stack.scrollHeight > stack.clientHeight + 1 || rows.some(r => r.scrollWidth > stack.clientWidth + 1);
       const run = () => { let sc = 1.5; stack.style.setProperty('--boardScale', sc);
-        while(sc > 1.0 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
+        while(sc > 0.8 && spills()){ sc = Math.round((sc - 0.1)*10)/10; stack.style.setProperty('--boardScale', sc); } return sc; };
       /* pass 1: formulas unbroken; if that forces a small font, pass 2 lets long formulas wrap at operators */
       stack.classList.remove('wrap-ok');
       const tight = run();
