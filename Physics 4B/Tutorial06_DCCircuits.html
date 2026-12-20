@@ -1064,9 +1064,11 @@
           pose:"write", solo:true,
           say:"A battery's EMF, epsilon, is the work per unit charge done by its chemistry to push charge from the negative to the positive terminal. A real battery also has some internal resistance r. Model it as an ideal EMF in series with r. Walk through it from the negative to the positive terminal, in the direction of the current I: the EMF raises the potential by epsilon, and the internal resistance lowers it by I r. So the terminal voltage is epsilon minus I r. With no current, the terminals show the full EMF. With a heavy load, the terminal voltage sags, which is why the headlights dim when you start the car.",
           board:[
-            {label:"Walk across the battery", tex:"V_{ab} = \\varepsilon - Ir", kind:"key"},
-            {label:"With an external R", tex:"\\varepsilon - Ir - IR = 0 \\;\\Rightarrow\\; I = \\frac{\\varepsilon}{R + r}"},
-            {label:"Open circuit", text:"I = 0 ⇒ terminals read the full EMF.", kind:"note"}
+            {"label": "Walk across the battery, − to +", "tex": "+\\varepsilon\\ \\text{(chemistry)},\\quad -Ir\\ \\text{(internal resistance)}"},
+            {"tex": "V_{ab} = \\varepsilon - Ir", "kind": "key"},
+            {"label": "Loop with external R", "tex": "\\varepsilon - Ir - IR = 0"},
+            {"tex": "I = \\frac{\\varepsilon}{R + r}"},
+            {"label": "Open circuit", "text": "I = 0 ⇒ terminals read the full EMF.", "kind": "note"}
           ],
           action(c){
        dPoly(c, [[0.6,1.6],[6.0,1.6],[6.0,5.4],[0.6,5.4]], {stroke:DIMC, dash:'6,4'});
@@ -1085,9 +1087,11 @@
           pose:"point", solo:true,
           say:"Kirchhoff's two rules are not new physics; they are conservation laws in circuit clothing. The junction rule: in a steady state, charge cannot pile up at a junction, so the total current flowing in must equal the total flowing out. That is conservation of charge. The loop rule: go around any closed loop and add up the potential changes: rises across EMFs, drops across resistors in the direction of current. You return to the same point, and the potential is a single-valued function of position because the electrostatic field is conservative. So the sum must be zero, which is energy conservation per unit charge. With these two rules, any network of batteries and resistors can be solved.",
           board:[
-            {label:"Junction (charge conservation)", tex:"\\sum I_{\\rm in} = \\sum I_{\\rm out}", kind:"key"},
-            {label:"Loop (V single-valued)", tex:"\\oint dV = \\sum\\varepsilon - \\sum IR = 0", kind:"key"},
-            {label:"Sign rule", text:"Crossing R along I: −IR. Crossing a battery − to +: +ε.", kind:"warn"}
+            {"label": "Charge is conserved at a node", "tex": "\\frac{dQ_{\\rm node}}{dt} = \\sum I_{\\rm in} - \\sum I_{\\rm out} = 0\\ \\text{(steady)}"},
+            {"label": "Junction rule", "tex": "\\sum I_{\\rm in} = \\sum I_{\\rm out}", "kind": "key"},
+            {"label": "E is conservative: V single-valued", "tex": "\\oint \\vec E\\cdot d\\vec l = 0"},
+            {"label": "Loop rule", "tex": "\\sum\\varepsilon - \\sum IR = 0", "kind": "key"},
+            {"label": "Sign rule", "text": "Crossing R along I: −IR. Crossing a battery − to +: +ε.", "kind": "warn"}
           ],
           action(c){
        circleAt(c, 2.6,3.4, 0.2, {fill:GOLD, stroke:GOLD});
@@ -1104,9 +1108,12 @@
           model:"One loop: I = ε/ΣR. Branches across the battery: I = ε Σ(1/Rₖ). So series R add and parallel 1/R add, derived from the rules.",
           pose:"write", solo:true,
           say:"Watch the two rules at work on the simplest layouts. Resistors one after another around a single loop: there are no junctions, so the same current flows through each, and the loop rule gives epsilon minus I R one minus I R two equals zero, so I equals epsilon over R one plus R two. Resistors each connected across the battery: each forms its own loop, so the loop rule gives each branch current as epsilon over its resistance, and the junction rule adds them. So the series and parallel combination rules are not new physics: they are consequences of Kirchhoff's rules. Now that they are established, we may use them to combine resistors whenever a network allows it.",
-          board:[{"label": "One loop", "tex": "\\varepsilon - IR_1 - IR_2 = 0 \\Rightarrow I = \\frac{\\varepsilon}{R_1 + R_2}", "kind": "key"},
-            {"label": "Branches across ε", "tex": "\\varepsilon - I_kR_k = 0,\\quad I = I_1 + I_2 = \\varepsilon\\left(\\frac{1}{R_1} + \\frac{1}{R_2}\\right)", "kind": "key"},
-            {"label": "Established from the rules", "tex": "R_{\\rm series} = R_1 + R_2,\\qquad \\frac{1}{R_{\\rm par}} = \\frac{1}{R_1} + \\frac{1}{R_2}", "kind": "note"}
+          board:[
+            {"label": "One loop, two resistors", "tex": "\\varepsilon - IR_1 - IR_2 = 0"},
+            {"tex": "I = \\frac{\\varepsilon}{R_1 + R_2} \\Rightarrow R_{\\rm series} = R_1 + R_2", "kind": "key"},
+            {"label": "Each branch loop", "tex": "\\varepsilon - I_kR_k = 0 \\Rightarrow I_k = \\frac{\\varepsilon}{R_k}"},
+            {"label": "Junction", "tex": "I = I_1 + I_2 = \\varepsilon\\left(\\frac{1}{R_1} + \\frac{1}{R_2}\\right)"},
+            {"tex": "\\frac{1}{R_{\\rm par}} = \\frac{I}{\\varepsilon} = \\frac{1}{R_1} + \\frac{1}{R_2}", "kind": "key"}
           ],
           action(c){
        const res = (x0,y,len) => { const z = [[x0,y]]; for(let i=1;i<=6;i++) z.push([x0 + i*len/7, y + (i%2 ? 0.3 : -0.3)]); z.push([x0+len,y]); dLine(c, z, {color:GOLD, w:2.5}); };
@@ -1124,9 +1131,11 @@
           pose:"write", solo:true,
           say:"Connect a load R to a battery with EMF epsilon and internal resistance r. The current is epsilon over R plus r, so the power delivered to the load is I squared R: epsilon squared R over R plus r squared. Too small an R and the load gets a big current but little voltage; too large and the current starves. Find the optimum by differentiating with respect to R. Using the quotient rule, the numerator of the derivative is epsilon squared times, R plus r squared minus two R times R plus r. Set it to zero and divide by R plus r: R plus r equals two R, so R equals r. The load should match the internal resistance. Then the maximum power is epsilon squared over four r, and the efficiency is only fifty percent.",
           board:[
-            {label:"Power in the load", tex:"P(R) = I^2R = \\frac{\\varepsilon^2R}{(R + r)^2}"},
-            {label:"Maximise", tex:"\\frac{dP}{dR} = \\varepsilon^2\\frac{(R + r) - 2R}{(R + r)^3} = 0"},
-            {tex:"R = r,\\qquad P_{\\max} = \\frac{\\varepsilon^2}{4r}", kind:"key"}
+            {"label": "Loop rule gives I", "tex": "I = \\frac{\\varepsilon}{R + r}"},
+            {"label": "Power in the load", "tex": "P(R) = I^2R = \\frac{\\varepsilon^2R}{(R + r)^2}"},
+            {"label": "Quotient rule", "tex": "\\frac{dP}{dR} = \\varepsilon^2\\frac{(R + r)^2 - 2R(R + r)}{(R + r)^4} = \\varepsilon^2\\frac{r - R}{(R + r)^3}"},
+            {"label": "Set to zero", "tex": "R = r"},
+            {"tex": "P_{\\max} = \\frac{\\varepsilon^2r}{(2r)^2} = \\frac{\\varepsilon^2}{4r}", "kind": "key"}
           ],
           action(c){
        dAxes(c, 'R', 'P');
@@ -1142,9 +1151,11 @@
           pose:"write", solo:true,
           say:"Close a switch connecting an EMF epsilon, a resistor R, and an uncharged capacitor C in series. Apply the loop rule at any instant: epsilon minus i R minus q over C equals zero, and the current is the rate at which charge builds up, d q d t. Rearrange: d q d t equals, C epsilon minus q, over R C. Separate: d q over C epsilon minus q equals d t over R C. Integrate from zero charge at time zero: minus the natural log of, C epsilon minus q over C epsilon, equals t over R C. Exponentiate: q equals C epsilon times one minus e to the minus t over R C. Differentiate for the current: epsilon over R times e to the minus t over R C. The time constant R C sets the scale; after five of them the capacitor is over ninety-nine percent charged.",
           board:[
-            {label:"Loop rule", tex:"\\varepsilon - R\\frac{dq}{dt} - \\frac qC = 0 \\;\\Rightarrow\\; \\frac{dq}{C\\varepsilon - q} = \\frac{dt}{RC}"},
-            {label:"Integrate, q(0) = 0", tex:"q(t) = C\\varepsilon\\left(1 - e^{-t/RC}\\right)", kind:"key"},
-            {label:"Current", tex:"i(t) = \\frac{dq}{dt} = \\frac{\\varepsilon}{R}e^{-t/RC},\\qquad \\tau = RC", kind:"key"}
+            {"label": "Loop rule, i = dq/dt", "tex": "\\varepsilon - R\\frac{dq}{dt} - \\frac qC = 0"},
+            {"label": "Rearrange", "tex": "R\\frac{dq}{dt} = \\frac{C\\varepsilon - q}{C} \\Rightarrow \\frac{dq}{C\\varepsilon - q} = \\frac{dt}{RC}"},
+            {"label": "Integrate, q(0) = 0", "tex": "-\\ln\\frac{C\\varepsilon - q}{C\\varepsilon} = \\frac{t}{RC}"},
+            {"tex": "q(t) = C\\varepsilon\\left(1 - e^{-t/RC}\\right)", "kind": "key"},
+            {"label": "Differentiate", "tex": "i(t) = \\frac{dq}{dt} = \\frac{\\varepsilon}{R}e^{-t/RC},\\qquad \\tau = RC", "kind": "key"}
           ],
           action(c){
        dAxes(c, 't', '');
@@ -1163,9 +1174,12 @@
           pose:"write", solo:true,
           say:"Now remove the battery and let the charged capacitor discharge through R. The loop rule becomes minus i R minus q over C equals zero, with i equals d q d t. Separating, d q over q equals minus d t over R C, so q equals Q nought e to the minus t over R C: a pure exponential decay with the same time constant. One more derivation, an energy audit of charging. The battery pushed total charge C epsilon through its EMF, doing work C epsilon squared. The capacitor ends with one half C epsilon squared. The difference, one half C epsilon squared, became heat in the resistor: integrate i squared R over all time and you get exactly that, whatever the value of R. Charging through a resistor always wastes half.",
           board:[
-            {label:"Discharge", tex:"R\\frac{dq}{dt} = -\\frac qC \\;\\Rightarrow\\; q = Q_0\\,e^{-t/RC}", kind:"key"},
-            {label:"Energy audit (charging)", tex:"W_{\\rm batt} = C\\varepsilon^2,\\quad U_C = \\tfrac12C\\varepsilon^2,\\quad \\int_0^\\infty i^2R\\,dt = \\tfrac12C\\varepsilon^2"},
-            {label:"Surprise", text:"Exactly half is lost as heat, for any R.", kind:"warn"}
+            {"label": "Loop rule, no battery; i = −dq/dt", "tex": "\\frac qC - iR = 0 \\Rightarrow R\\frac{dq}{dt} = -\\frac qC"},
+            {"tex": "\\frac{dq}{q} = -\\frac{dt}{RC} \\Rightarrow q = Q_0\\,e^{-t/RC}", "kind": "key"},
+            {"label": "Battery's work (charging)", "tex": "W_{\\rm batt} = \\varepsilon Q_f = C\\varepsilon^2"},
+            {"label": "Stored", "tex": "U_C = \\tfrac12C\\varepsilon^2"},
+            {"label": "Heat", "tex": "\\int_0^\\infty i^2R\\,dt = \\frac{\\varepsilon^2}{R}\\int_0^\\infty e^{-2t/RC}dt = \\frac{\\varepsilon^2}{R}\\cdot\\frac{RC}{2} = \\tfrac12C\\varepsilon^2"},
+            {"label": "Surprise", "text": "Exactly half is lost as heat, for any R.", "kind": "warn"}
           ],
           action(c){
        dAxes(c, 't', 'q');
@@ -1221,7 +1235,10 @@ diff:"Basic",
           model:"I = 2.0 A from the loop equation.",
           pose:"point",
           say:"Let us take part a. Solve the loop equation for the current: 12 minus 0.5 I minus 5.5 I equals zero, so 6 I equals 12, and I is 2 amperes. Watch it circulate: one loop, so the same current flows everywhere around it. A single loop gives a single equation, and the whole circuit surrenders in one line.",
-          board:[{"label": "Solve the loop equation", "tex": "12.0 - 0.50I - 5.5I = 0 \\;\\Rightarrow\\; I = \\frac{12.0}{6.0} = 2.0\\ \\mathrm A", "kind": "answer"}
+          board:[
+            {"label": "Collect I", "tex": "12.0 - (0.50 + 5.5)\\,I = 0"},
+            {"tex": "6.0\\,I = 12.0"},
+            {"tex": "I = 2.0\\ \\mathrm A", "kind": "answer"}
           ],
           action(c){
        currentDots(c, [[0,3.6],[6,3.6],[6,0],[0,0],[0,3.6]], 8, 4000);
@@ -1296,8 +1313,9 @@ diff:"Intermediate",
           pose:"write",
           say:"Collapse. The parallel pair: product over sum — 6 times 12 over 18 — 4 ohms. Note it is smaller than EITHER resistor, as parallel must be. Then series: 4 plus 4 — 8 ohms for the whole circuit. Parallel resistance below the smallest member surprises everyone once: adding a second path can only ease the traffic, never worsen it. Highways, checkout queues, and resistors agree on this.",
           board:[
-            {label:"Parallel pair", tex:"R_{23} = \\frac{(6.0)(12.0)}{6.0+12.0} = 4.0\\ \\Omega\\quad(<6\\ \\Omega\\ \\checkmark)", kind:"key"},
-            {label:"Then series", tex:"R_{\\rm eq} = R_1 + R_{23} = 4.0 + 4.0 = 8.0\\ \\Omega"}
+            {"label": "Parallel rule (derived)", "tex": "\\frac{1}{R_{23}} = \\frac{1}{6.0} + \\frac{1}{12.0} = \\frac{2 + 1}{12.0} = \\frac{3}{12.0}"},
+            {"tex": "R_{23} = 4.0\\ \\Omega\\quad(<6\\ \\Omega\\ \\checkmark)", "kind": "key"},
+            {"label": "Series rule (derived)", "tex": "R_{\\rm eq} = R_1 + R_{23} = 4.0 + 4.0 = 8.0\\ \\Omega"}
           ]
         },
         { map:2, title:"The main-line current",
@@ -1320,8 +1338,9 @@ diff:"Intermediate",
           pose:"write",
           say:"Expand. R-one drops I R: 3 times 4 — 12 volts, leaving 12 of the battery's 24 for the parallel pair — and parallel means BOTH feel the full 12. Their currents follow Ohm individually: 12 over 6 is 2 amperes through R-two; 12 over 12 is 1 ampere through R-three. The smaller resistor takes the larger share — current, like students, prefers the easier path.",
           board:[
-            {label:"The voltages", tex:"V_1 = I_1R_1 = 12\\ \\mathrm V, \\qquad V_{23} = 24 - 12 = 12\\ \\mathrm V"},
-            {label:"The branch currents", tex:"I_2 = \\frac{12}{6.0} = 2.0\\ \\mathrm A, \\qquad I_3 = \\frac{12}{12.0} = 1.0\\ \\mathrm A", kind:"answer"}
+            {"tex": "V_1 = I_1R_1 = (3.0)(4.0) = 12\\ \\mathrm V"},
+            {"label": "Loop rule", "tex": "V_{23} = 24 - 12 = 12\\ \\mathrm V"},
+            {"tex": "I_2 = \\frac{12}{6.0} = 2.0\\ \\mathrm A, \\qquad I_3 = \\frac{12}{12.0} = 1.0\\ \\mathrm A", "kind": "answer"}
           ]
         },
         { map:4, title:"Double audit",
@@ -1401,9 +1420,11 @@ diff:"Challenging",
           pose:"write",
           say:"Step three, solve — by substitution, every step shown. L-one gives I-one equals 8 minus 4 I-three. L-two gives I-two equals 4 minus 3 I-three. Feed both into the junction rule: 8 minus 4 I-three, plus 4 minus 3 I-three, equals I-three — 12 equals 8 I-three — I-three is 1.5 amperes. Back-substitute: I-one is 2 amperes... and I-two is MINUS one half.",
           board:[
-            {label:"Isolate", tex:"I_1 = 8.0 - 4.0I_3, \\qquad I_2 = 4.0 - 3.0I_3"},
-            {label:"Substitute", tex:"(8.0-4.0I_3)+(4.0-3.0I_3) = I_3 \\Rightarrow 12.0 = 8.0I_3 \\Rightarrow I_3 = 1.5\\ \\mathrm A", move:"substitute"},
-            {label:"All three", tex:"I_1 = 2.0\\ \\mathrm A, \\qquad I_2 = -0.50\\ \\mathrm A", kind:"answer"}
+            {"label": "From L1", "tex": "1.5\\,I_1 = 12.0 - 6.0\\,I_3 \\Rightarrow I_1 = 8.0 - 4.0\\,I_3"},
+            {"label": "From L2", "tex": "2.0\\,I_2 = 8.0 - 6.0\\,I_3 \\Rightarrow I_2 = 4.0 - 3.0\\,I_3"},
+            {"label": "Into J", "tex": "(8.0 - 4.0I_3) + (4.0 - 3.0I_3) = I_3"},
+            {"tex": "12.0 = 8.0\\,I_3 \\Rightarrow I_3 = 1.5\\ \\mathrm A", "kind": "answer"},
+            {"label": "Back-substitute", "tex": "I_1 = 8.0 - 6.0 = 2.0\\ \\mathrm A, \\qquad I_2 = 4.0 - 4.5 = -0.50\\ \\mathrm A", "kind": "answer"}
           ]
         },
         { map:4, title:"The minus sign is the story",
@@ -1494,9 +1515,10 @@ diff:"Challenging",
           pose:"excited",
           say:"Part c — solve for time, with the logarithm doing the honours. Set q equal to 90 percent of Q-f: 0.9 equals 1 minus e to the minus t over tau. So e to the minus t over tau equals 0.1; take the log of both sides: t equals tau log 10 — 3 times 2.303 — 6.9 seconds. Now comes the check: that is a bit past two tau, where the charge sits at 86 percent — perfectly consistent. Exponentials never rush; they negotiate.",
           board:[
-            {label:"Solve for t", tex:"0.90 = 1 - e^{-t/\\tau} \\Rightarrow e^{-t/\\tau} = 0.10 \\Rightarrow t = \\tau\\ln 10 = (3.0)(2.303) = 6.9\\ \\mathrm s", kind:"answer", move:"take ln"},
-            {label:"Position check", text:"Check: q(2τ) = 0.86 Q_f, so 90% lands just past 2τ ✓", kind:"key"},
-            {label:"Reusable method", text:"τ = RC → endpoints (wire/open) → exponential in between → invert with logarithms", kind:"answer"}
+            {"label": "Set q = 0.90 Q_f", "tex": "0.90 = 1 - e^{-t/\\tau}"},
+            {"tex": "e^{-t/\\tau} = 0.10"},
+            {"label": "Take ln", "tex": "-\\frac{t}{\\tau} = \\ln 0.10 \\Rightarrow t = \\tau\\ln 10"},
+            {"tex": "t = (3.0)(2.303) = 6.9\\ \\mathrm s", "kind": "answer"}
           ],
           action(c){
        dashLine(c, 6.9,0, 6.9,162, {color:GREEN});
@@ -1620,7 +1642,10 @@ diff:"Challenging",
           model:"ε − Ir − IR = 0 ⇒ I = 12.0/6.00 = 2.00 A.",
           pose:"write",
           say:"Walk once around the loop: the emf raises the potential by 12 volts, the internal resistance lowers it by I times a half, the load by I times five and a half. The loop rule says the total is zero, so 6 I equals twelve and the current is two amperes. The internal half-ohm counts exactly like any other; the battery taxes itself.",
-          board:[{"label": "Loop rule", "tex": "\\mathcal{E} - Ir - IR = 0 \\Rightarrow I = \\frac{12.0}{0.500 + 5.50} = 2.00\\ \\mathrm A", "kind": "answer"}
+          board:[
+            {"label": "Loop rule", "tex": "\\mathcal{E} - Ir - IR = 0"},
+            {"tex": "I = \\frac{\\mathcal{E}}{r + R} = \\frac{12.0}{0.500 + 5.50} = \\frac{12.0}{6.00}"},
+            {"tex": "I = 2.00\\ \\mathrm A", "kind": "answer"}
           ],
         },
         { map:2, title:"The terminal voltage",
@@ -1629,7 +1654,8 @@ diff:"Challenging",
           pose:"write",
           say:"At the terminals a voltmeter reads the emf MINUS the internal drop: twelve minus two times a half — eleven volts, which is also I R across the load, as consistency demands. Only an idle battery shows its full emf; under load, the terminals always sag.",
           board:[
-            {tex:"V_{\\rm term} = \\mathcal{E} - Ir = 12.0 - 1.00 = 11.0\\ \\mathrm V", kind:"answer"}
+            {"tex": "V_{\\rm term} = \\mathcal{E} - Ir = 12.0 - (2.00)(0.500)"},
+            {"tex": "V_{\\rm term} = 11.0\\ \\mathrm V", "kind": "answer"}
           ]
         },
         { map:3, title:"The power ledger",
@@ -1637,8 +1663,10 @@ diff:"Challenging",
           model:"22.0 W to the load + 2.00 W internal heat = 24.0 W = Iε ✓. Big loads sag V: the starter-motor dim.",
           pose:"excited",
           say:"Audit the power: twenty two watts reach the load, two are lost warming the battery's own innards, and the chemistry's total output — I times emf — is twenty four. The books close. And the everyday exhibit: crank a car's starter — hundreds of amperes — and I r swells until the terminals sag by volts; the headlights dim in sympathy. Your dashboard is performing this example every cold morning.",
-          board:[{"tex": "I^2R = 22.0 + I^2r = 2.00 \\Rightarrow I\\mathcal{E} = 24.0\\ \\mathrm W\\;\\checkmark", "kind": "key"},
-            {"label": "Reusable method", "text": "loop rule ε − Ir − IR = 0 → I → V_term = ε − Ir → audit Iε = I²R + I²r", "kind": "answer"}
+          board:[
+            {"label": "Load", "tex": "I^2R = (2.00)^2(5.50) = 22.0\\ \\mathrm W", "kind": "answer"},
+            {"label": "Inside", "tex": "I^2r = (2.00)^2(0.500) = 2.00\\ \\mathrm W", "kind": "answer"},
+            {"label": "Battery", "tex": "I\\mathcal{E} = (2.00)(12.0) = 24.0\\ \\mathrm W = 22.0 + 2.00\\;\\checkmark", "kind": "key"}
           ],
         },
       ]
@@ -1663,7 +1691,8 @@ diff:"Challenging",
           pose:"talk",
           say:"In series the current has ONE road and pays every toll in turn: resistances add. Two plus three plus six — eleven ohms. Nothing subtle; the subtlety is reserved for parallel.",
           board:[
-            {tex:"\\text{series: } R_{\\rm eq} = 2.00+3.00+6.00 = 11.0\\ \\Omega", kind:"answer"}
+            {"label": "One loop: drops add", "tex": "R_{\\rm eq} = R_1 + R_2 + R_3"},
+            {"tex": "R_{\\rm eq} = 2.00+3.00+6.00 = 11.0\\ \\Omega", "kind": "answer"}
           ]
         },
         { map:1, title:"Parallel: many roads, conductances add",
@@ -1672,7 +1701,9 @@ diff:"Challenging",
           pose:"write",
           say:"In parallel all three feel the same voltage and each conducts its own share: the RECIPROCALS add. One half plus one third plus one sixth — three sixths plus two plus one — exactly one. R equivalent: one ohm, a number so tidy the examiners could not resist it.",
           board:[
-            {tex:"\\text{parallel: } \\frac{1}{R_{\\rm eq}} = \\frac12+\\frac13+\\frac16 = 1 \\Rightarrow R_{\\rm eq} = 1.00\\ \\Omega", kind:"answer"}
+            {"label": "Same V, currents add", "tex": "\\frac{1}{R_{\\rm eq}} = \\frac{1}{2.00}+\\frac{1}{3.00}+\\frac{1}{6.00}"},
+            {"label": "Common denominator 6", "tex": "= \\frac{3 + 2 + 1}{6.00} = \\frac{6}{6.00} = 1.00\\ \\Omega^{-1}"},
+            {"tex": "R_{\\rm eq} = 1.00\\ \\Omega", "kind": "answer"}
           ]
         },
         { map:2, title:"The brackets",
@@ -1715,7 +1746,8 @@ diff:"Challenging",
           pose:"talk",
           say:"Every RC circuit carries its own clock: tau equals R times C — ten kilohms times a hundred microfarads — one full second. And relish the units: ohms times farads is volts-per-amp times coulombs-per-volt — coulombs per amp — SECONDS. The dimensional analysis practically charges the capacitor itself.",
           board:[
-            {tex:"\\tau = RC = (10^4)(10^{-4}) = 1.00\\ \\mathrm s", kind:"answer"}
+            {"tex": "\\tau = RC = (10.0\\times10^{3}\\ \\Omega)(100\\times10^{-6}\\ \\mathrm F)"},
+            {"tex": "\\tau = 1.00\\ \\mathrm s", "kind": "answer"}
           ]
         },
         { map:1, title:"The charging law",
@@ -1733,7 +1765,10 @@ diff:"Challenging",
           pose:"write",
           say:"At two seconds — two tau — v C reads ten point four volts. The current is whatever voltage REMAINS for the resistor, divided by R: one point six volts over ten kilohms — zero point one six two milliamps, down from the opening surge of one point two. As the capacitor fills, it backs its voltage against the battery and throttles its own supply.",
           board:[
-            {tex:"v_C = 12.0(1-e^{-2}) = 10.4\\ \\mathrm V; \\quad i = \\frac{\\mathcal{E}-v_C}{R} = 0.162\\ \\mathrm{mA}", kind:"answer"}
+            {"label": "t/τ = 2", "tex": "v_C = 12.0(1-e^{-2}) = 12.0(1 - 0.135) = 12.0(0.865)"},
+            {"tex": "v_C = 10.4\\ \\mathrm V", "kind": "answer"},
+            {"label": "Loop rule", "tex": "i = \\frac{\\mathcal{E}-v_C}{R} = \\frac{12.0 - 10.38}{10.0\\times10^{3}} = \\frac{1.62}{10^{4}}"},
+            {"tex": "i = 1.62\\times10^{-4}\\ \\mathrm A = 0.162\\ \\mathrm{mA}", "kind": "answer"}
           ],
           action(c){
        circleAt(c, 2,10.38, 0.1, {stroke:GOLD, w:3});
@@ -1772,7 +1807,9 @@ diff:"Challenging",
           pose:"talk",
           say:"Reduce first, always: the six and three in parallel give product over sum — eighteen over nine — two ohms; in series with the four, six ohms total. The circuit, folded flat for the battery's inspection.",
           board:[
-            {tex:"R_{63} = \\frac{(6.00)(3.00)}{9.00} = 2.00\\ \\Omega; \\quad R_{\\rm tot} = 6.00\\ \\Omega", kind:"key"}
+            {"label": "Parallel rule", "tex": "\\frac{1}{R_{63}} = \\frac{1}{6.00} + \\frac{1}{3.00} = \\frac{1 + 2}{6.00} = \\frac{3}{6.00}"},
+            {"tex": "R_{63} = 2.00\\ \\Omega"},
+            {"label": "Series rule", "tex": "R_{\\rm tot} = 4.00 + 2.00 = 6.00\\ \\Omega", "kind": "key"}
           ]
         },
         { map:1, title:"The trunk current",
@@ -1781,7 +1818,8 @@ diff:"Challenging",
           pose:"write",
           say:"Twelve volts across six ohms: two amperes from the battery, ALL of it marching through the series four-ohm — the trunk of the ladder — before any parting of ways.",
           board:[
-            {tex:"I = \\frac{12.0}{6.00} = 2.00\\ \\mathrm A\\ \\text{(the 4 Ω carries it all)}", kind:"answer"}
+            {"tex": "I = \\frac{\\mathcal{E}}{R_{\\rm tot}} = \\frac{12.0}{6.00}"},
+            {"tex": "I = 2.00\\ \\mathrm A\\ \\text{(the 4 Ω carries it all)}", "kind": "answer"}
           ]
         },
         { map:2, title:"Expand: split at the fork",
@@ -1790,7 +1828,9 @@ diff:"Challenging",
           pose:"write",
           say:"Expanding: the four-ohm consumes eight volts, leaving four across the fork. The six-ohm branch takes two thirds of an amp; the three-ohm, one and a third — the SMALLER resistor claiming the LARGER share, as parallel etiquette dictates. Sum: two amperes, the trunk's full delivery, reconciled.",
           board:[
-            {tex:"V_{\\rm pair} = 12.0-8.00 = 4.00\\ \\mathrm V; \\quad I_6 = 0.667, \\ I_3 = 1.33\\ \\mathrm A\\ (\\Sigma = 2.00\\checkmark)", kind:"answer"}
+            {"label": "Loop rule", "tex": "V_{\\rm pair} = 12.0 - (2.00)(4.00) = 12.0 - 8.00 = 4.00\\ \\mathrm V"},
+            {"tex": "I_6 = \\frac{4.00}{6.00} = 0.667\\ \\mathrm A, \\qquad I_3 = \\frac{4.00}{3.00} = 1.33\\ \\mathrm A", "kind": "answer"},
+            {"label": "Junction", "tex": "0.667 + 1.33 = 2.00\\ \\mathrm A\\;\\checkmark"}
           ]
         },
         { map:3, title:"Power: two ledgers, one total",
@@ -1825,7 +1865,7 @@ diff:"Challenging",
           pose:"talk",
           say:"Two batteries face off in one loop. Guess the current's direction — bet on the stronger emf — and take Kirchhoff's walk: up twelve through the big battery, DOWN six through the opposing one, down I R at every resistor, returning to zero. The loop rule is conservation of energy, worn as a stroll.",
           board:[
-            {tex:"+12.0 - 6.00 - I(2.00+3.00+1.00) = 0", kind:"key"}
+            {"label": "Walk the loop along the guess", "tex": "+12.0 - 6.00 - 2.00I - 3.00I - 1.00I = 0", "kind": "key"}
           ]
         },
         { map:1, title:"Solve",
@@ -1834,7 +1874,8 @@ diff:"Challenging",
           pose:"write",
           say:"Six volts of net drive across six ohms of toll: one ampere, positive, confirming our bet on the twelve-volt battery. A negative answer would merely have reversed the arrow — Kirchhoff forgives wrong guesses and corrects them by sign.",
           board:[
-            {tex:"I = \\frac{12.0-6.00}{6.00} = 1.00\\ \\mathrm A", kind:"answer"}
+            {"tex": "6.00 = 6.00\\,I"},
+            {"tex": "I = 1.00\\ \\mathrm A\\ \\text{(guess confirmed)}", "kind": "answer"}
           ]
         },
         { map:2, title:"Read each battery's role",
@@ -1843,7 +1884,9 @@ diff:"Challenging",
           pose:"point",
           say:"Now the roles, read from the terminals: the current leaves the twelve-volt battery by its positive terminal — a SUPPLIER, delivering twelve watts. But it enters the six-volt battery AT its positive terminal — driven backward through its own chemistry — an ABSORBER, banking six watts as chemical energy. The weaker battery is being CHARGED by the stronger.",
           board:[
-            {tex:"P_{12} = +12.0\\ \\mathrm W\\ \\text{(delivers)}; \\quad P_6 = -6.00\\ \\mathrm W\\ \\text{(charging)}", kind:"answer"}
+            {"label": "Current out of + terminal", "tex": "P_{12} = \\mathcal{E}I = (12.0)(1.00) = +12.0\\ \\mathrm W\\ \\text{(delivers)}", "kind": "answer"},
+            {"label": "Current into + terminal", "tex": "P_6 = -(6.00)(1.00) = -6.00\\ \\mathrm W\\ \\text{(charging)}", "kind": "answer"},
+            {"label": "Heat", "tex": "I^2\\sum R = (1.00)^2(6.00) = 6.00\\ \\mathrm W"}
           ]
         },
         { map:3, title:"Balance the books; start the car",
@@ -1929,7 +1972,8 @@ diff:"Challenging",
           pose:"talk",
           say:"Discharge is charging's mirror: the capacitor bleeds through the resistor along a falling exponential, v equals V nought e to the minus t over tau, with tau equal to R C — four tenths of a second here. Same clock, opposite direction.",
           board:[
-            {tex:"\\tau = RC = 0.400\\ \\mathrm s; \\qquad v(t) = 50.0\\,e^{-t/\\tau}", kind:"key"}
+            {"tex": "\\tau = RC = (2.00\\times10^{3})(200\\times10^{-6}) = 0.400\\ \\mathrm s"},
+            {"tex": "v(t) = 50.0\\,e^{-t/\\tau}", "kind": "key"}
           ]
         },
         { map:1, title:"(a) Solve for the time",
@@ -1938,7 +1982,9 @@ diff:"Challenging",
           pose:"write",
           say:"When has v fallen to a FIFTH? Invert: t equals tau times the NATURAL log of five — one point six one tau — zero point six four four seconds. The natural log, mind: punching log-base-ten instead is the oldest self-inflicted wound in the exponential business.",
           board:[
-            {tex:"t = \\tau\\ln5 = (0.400)(1.609) = 0.644\\ \\mathrm s", kind:"answer"}
+            {"tex": "10.0 = 50.0\\,e^{-t/\\tau} \\Rightarrow e^{-t/\\tau} = 0.200"},
+            {"tex": "\\frac{t}{\\tau} = \\ln 5 = 1.609"},
+            {"tex": "t = (0.400)(1.609) = 0.644\\ \\mathrm s", "kind": "answer"}
           ],
           action(c){
        circleAt(c, 0.644,10, 0.035, {stroke:GOLD, w:3});
@@ -1951,7 +1997,9 @@ diff:"Challenging",
           pose:"write",
           say:"The total heat needs no integral if you think in ledgers: the capacitor begins with half C V nought squared — a quarter joule — and ends empty; the resistor is the only exit. A quarter joule of warmth, delivered on an exponential schedule. The doubting may integrate i squared R and find, after two lines, exactly the same number.",
           board:[
-            {tex:"W_R = \\tfrac12CV_0^2 = \\tfrac12(200\\times10^{-6})(50.0)^2 = 0.250\\ \\mathrm J", kind:"answer"}
+            {"label": "All stored energy becomes heat", "tex": "W_R = \\tfrac12CV_0^2"},
+            {"tex": "W_R = \\tfrac12(200\\times10^{-6})(50.0)^2 = (1.00\\times10^{-4})(2500)"},
+            {"tex": "W_R = 0.250\\ \\mathrm J", "kind": "answer"}
           ]
         },
         { map:3, title:"What R controls — and what it can't",
@@ -1990,7 +2038,8 @@ diff:"Challenging",
           pose:"talk",
           say:"A genuine two-loop network, solved with Kirchhoff's full protocol: name a current per branch with a GUESSED direction — both batteries pushing up, the six-ohm draining down — and let the junction rule bind them: what flows in must flow out.",
           board:[
-            {tex:"I_1 + I_2 = I_3", kind:"key"}
+            {"label": "Assume all three currents flow up into the top node …", "tex": "\\text{then out through } R_3"},
+            {"label": "Junction at the top node", "tex": "I_1 + I_2 = I_3", "kind": "key"}
           ]
         },
         { map:1, title:"Two loop equations",
@@ -1999,7 +2048,8 @@ diff:"Challenging",
           pose:"write",
           say:"Two independent loops, each pairing a battery with the shared middle branch: ten minus two I one minus six I three equals zero; four minus four I two minus six I three equals zero. Three equations, three unknowns — the network is cornered.",
           board:[
-            {tex:"10.0 - 2.00I_1 - 6.00I_3 = 0; \\qquad 4.00 - 4.00I_2 - 6.00I_3 = 0", kind:"key"}
+            {"label": "Loop 1 (branch 1, branch 3)", "tex": "10.0 - 2.00I_1 - 6.00I_3 = 0"},
+            {"label": "Loop 2 (branch 2, branch 3)", "tex": "4.00 - 4.00I_2 - 6.00I_3 = 0", "kind": "key"}
           ]
         },
         { map:2, title:"Solve the system",
@@ -2008,7 +2058,10 @@ diff:"Challenging",
           pose:"write",
           say:"Express each battery current in terms of I three and feed the junction: six minus four and a half I three equals I three — I three is one point zero nine amperes. Back-substitute: I one, one point seven three; I two, MINUS zero point six three six. A minus sign has arrived, and it is not an error but a message.",
           board:[
-            {tex:"I_3 = 1.09\\ \\mathrm A; \\quad I_1 = 1.73\\ \\mathrm A; \\quad I_2 = -0.636\\ \\mathrm A", kind:"answer"}
+            {"label": "Isolate", "tex": "I_1 = 5.00 - 3.00I_3,\\qquad I_2 = 1.00 - 1.50I_3"},
+            {"label": "Into the junction", "tex": "(5.00 - 3.00I_3) + (1.00 - 1.50I_3) = I_3"},
+            {"tex": "6.00 = 5.50\\,I_3 \\Rightarrow I_3 = 1.09\\ \\mathrm A", "kind": "answer"},
+            {"tex": "I_1 = 5.00 - 3.27 = 1.73\\ \\mathrm A, \\qquad I_2 = 1.00 - 1.64 = -0.636\\ \\mathrm A", "kind": "answer"}
           ]
         },
         { map:3, title:"Decode the minus sign",
@@ -2026,8 +2079,10 @@ diff:"Challenging",
           pose:"excited",
           say:"Close the books: the ten-volt battery supplies seventeen point three watts. Destinations: two point five five absorbed into the charging battery's chemistry, and fourteen point seven across the three resistors as heat. Seventeen point three equals seventeen point three — to the decimal. Kirchhoff plus a power audit is a self-grading examination; hand in nothing that fails its own arithmetic.",
           board:[
-            {tex:"17.3 = 2.55 + (5.97+1.62+7.14)\\;\\checkmark", kind:"key"},
-            {label:"Reusable method", text:"name branch currents → junction + independent loops → solve; minus signs are findings → audit the watts", kind:"answer"}
+            {"label": "Supplied", "tex": "\\mathcal{E}_1I_1 = (10.0)(1.73) = 17.3\\ \\mathrm W"},
+            {"label": "Into battery 2", "tex": "(4.00)(0.636) = 2.55\\ \\mathrm W"},
+            {"label": "Heat", "tex": "(1.73)^2(2.00) + (0.636)^2(4.00) + (1.09)^2(6.00) = 5.97 + 1.62 + 7.14"},
+            {"tex": "17.3 = 2.55 + 14.7\\;\\checkmark", "kind": "key"}
           ]
         },
       ]
@@ -2075,7 +2130,10 @@ diff:"Challenging",
           pose:"write",
           say:"Divide one equation by the other and both currents — whose values we never knew nor needed — cancel: R one over R two equals R three over R x. The unknown: R two R three over R one — two hundred times one fifty over one hundred — three hundred ohms. Ratios in, ratios out.",
           board:[
-            {tex:"R_x = \\frac{R_2R_3}{R_1} = \\frac{(200)(150)}{100} = 300\\ \\Omega", kind:"answer", move:"divide: currents cancel"}
+            {"label": "Upper loop", "tex": "I_LR_1 = I_RR_3"},
+            {"label": "Lower loop", "tex": "I_LR_2 = I_RR_x"},
+            {"label": "Divide lower by upper", "tex": "\\frac{R_2}{R_1} = \\frac{R_x}{R_3}"},
+            {"tex": "R_x = \\frac{R_2R_3}{R_1} = \\frac{(200)(150)}{100} = 300\\ \\Omega", "kind": "answer"}
           ]
         },
         { map:3, title:"Why null methods rule the lab",
@@ -2108,7 +2166,8 @@ diff:"Challenging",
           pose:"talk",
           say:"Charge a capacitor through a resistor and audit the source: the battery lifts every one of its Q equals C emf coulombs through its FULL, constant emf — total outlay C emf squared. The capacitor, though, will bank only half that. The other half has a story.",
           board:[
-            {tex:"W_{\\rm batt} = Q\\mathcal{E} = C\\mathcal{E}^2", kind:"key"}
+            {"label": "Charge delivered", "tex": "Q = C\\mathcal{E}"},
+            {"label": "Each coulomb gains ε", "tex": "W_{\\rm batt} = Q\\mathcal{E} = C\\mathcal{E}^2", "kind": "key"}
           ]
         },
         { map:1, title:"What the capacitor keeps",
@@ -2126,7 +2185,9 @@ diff:"Challenging",
           pose:"write",
           say:"Confirm forensically: the charging current is emf over R times a decaying exponential; square it, multiply by R, integrate over all time — emf squared over R, times R C over two. HALF C emf squared, to the joule: the resistor received precisely the missing half.",
           board:[
-            {tex:"W_R = \\int_0^{\\infty}i^2R\\,dt = \\frac{\\mathcal{E}^2}{R}\\cdot\\frac{RC}{2} = \\tfrac12C\\mathcal{E}^2", kind:"answer"}
+            {"label": "Current", "tex": "i = \\frac{\\mathcal{E}}{R}e^{-t/RC} \\Rightarrow i^2R = \\frac{\\mathcal{E}^2}{R}e^{-2t/RC}"},
+            {"tex": "W_R = \\frac{\\mathcal{E}^2}{R}\\int_0^{\\infty}e^{-2t/RC}dt = \\frac{\\mathcal{E}^2}{R}\\cdot\\frac{RC}{2}"},
+            {"tex": "W_R = \\tfrac12C\\mathcal{E}^2", "kind": "answer"}
           ]
         },
         { map:3, title:"R canceled — the loss is a law",
@@ -2135,7 +2196,8 @@ diff:"Challenging",
           pose:"point",
           say:"Stare at the derivation's quiet scandal: R CANCELED. A tiny resistor burns hot and briefly, a large one cool and long — the integral is indifferent, always half. Numbers for our case: fourteen point four millijoules from the battery, seven point two stored, seven point two heat, whatever resistor you solder. Even with superconducting wire the half reappears as sparks and radiation. The tax is structural.",
           board:[
-            {tex:"\\text{Battery } 14.4 = \\text{stored } 7.20 + \\text{heat } 7.20\\ \\mathrm{mJ, for ANY } R", kind:"warn"}
+            {"label": "Numbers", "tex": "C\\mathcal{E}^2 = (100\\times10^{-6})(12.0)^2 = 14.4\\ \\mathrm{mJ}"},
+            {"tex": "\\text{Battery } 14.4 = \\text{stored } 7.20 + \\text{heat } 7.20\\ \\mathrm{mJ, for ANY } R", "kind": "warn"}
           ]
         },
         { map:4, title:"The escape clauses",
