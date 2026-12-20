@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -839,6 +840,32 @@
       return pl;
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -974,6 +1001,133 @@
        plotCurve(c, x=>[x, -1.6-0.8*Math.sin(Math.PI*(x-6.4)/1.9)], 6.4, 10.2, {color:RED, w:2, dur:800});
        for(const x of [6.4,8.3,10.2]) el('circle',{cx:M.X(x),cy:M.Y(-1.6),r:4,fill:'#5C4B30'},c.svg);
        textAt(c, 8.3,-2.95, 'nodes pinned; antinodes swing 2A', {fs:11, italic:true, anchor:'middle'});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving the physics of mechanical waves",
+      problem:"Professor Ahsan derives the speed of a sinusoidal wave v = ω/k, the wave equation for a stretched string and its speed √(F/μ), the power carried by a wave, standing waves from superposition, and the allowed frequencies of a string fixed at both ends.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Wave speed","Wave equation","String speed","Power","Standing waves","Harmonics","Checks"],
+      steps:[
+        { map:0, title:"How fast does a sinusoid travel?",
+          think:"y = A sin(kx − ωt). Follow a crest: what keeps the phase kx − ωt constant?",
+          model:"x = (ω/k)t + const ⇒ v = ω/k = λf.",
+          pose:"write", solo:true,
+          say:"A sinusoidal wave moving in the positive x direction is y equals A sin of k x minus omega t, where k is two pi over lambda, the wave number, and omega is two pi f. Follow one crest. A crest is a point of fixed phase: k x minus omega t equals a constant. Differentiate with respect to time: k d x d t minus omega equals zero. So the crest moves at d x d t equals omega over k. Substitute the definitions: two pi f over two pi over lambda, which is lambda f. The wave speed is wavelength times frequency: in one period the pattern advances one wavelength. The plus sign, k x plus omega t, describes the same shape moving in the negative direction.",
+          board:[
+            {label:"Wave function", tex:"y(x,t) = A\\sin(kx - \\omega t),\\quad k = \\frac{2\\pi}{\\lambda},\\ \\omega = 2\\pi f"},
+            {label:"Fixed phase", tex:"kx - \\omega t = \\text{const} \\Rightarrow k\\frac{dx}{dt} = \\omega"},
+            {tex:"v = \\frac{\\omega}{k} = \\lambda f", kind:"key"}
+          ],
+          action(c){
+       el('line',{x1:c.M.X(-0.5),y1:c.M.Y(3.3),x2:c.M.X(10.6),y2:c.M.Y(3.3),stroke:DIMC,'stroke-width':2},c.svg);
+       plotCurve(c, x => 3.3 + 2.0*Math.sin(x*1.0), 0, 10, {color:DIMC, w:2, dash:'5,4', N:100});
+       plotCurve(c, x => 3.3 + 2.0*Math.sin(x*1.0 - 0.9), 0, 10, {color:GOLD, w:3.5, N:100});
+       arrow(c, 1.57,5.6, 2.47,5.6, {color:GREEN, w:3, label:'v', fs:13});
+       dLine(c, [[2.47,0.9],[8.75,0.9]], {color:CHALKC, w:1.5}); label(c, 5.6,0.3, 'λ', {fs:14, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:1, title:"The wave equation for a string",
+          think:"A small segment of string with tension F and mass per length μ. The net vertical force comes from the change in slope.",
+          model:"F ∂²y/∂x² = μ ∂²y/∂t².",
+          pose:"write", solo:true,
+          say:"Why does a disturbance on a string travel at all? Take a short segment of length d x, mass mu d x, where mu is the mass per unit length. The tension F pulls along the string at each end. For small displacements, the vertical component of tension is F times the slope, the partial derivative of y with respect to x. The segment's two ends have slightly different slopes, so the net vertical force is F times the change in slope across d x: F times the second partial of y with respect to x, times d x. Newton's second law: that force equals the mass, mu d x, times the vertical acceleration, the second partial of y with respect to t. Cancel d x. The result relates the curvature of the string to its acceleration: the wave equation.",
+          board:[
+            {label:"Net vertical force", tex:"F\\left[\\frac{\\partial y}{\\partial x}\\Big|_{x+dx} - \\frac{\\partial y}{\\partial x}\\Big|_x\\right] = F\\frac{\\partial^2y}{\\partial x^2}\\,dx"},
+            {label:"Newton", tex:"F\\frac{\\partial^2y}{\\partial x^2}\\,dx = (\\mu\\,dx)\\frac{\\partial^2y}{\\partial t^2}"},
+            {tex:"\\frac{\\partial^2y}{\\partial x^2} = \\frac{\\mu}{F}\\frac{\\partial^2y}{\\partial t^2}", kind:"key"}
+          ],
+          action(c){
+       plotCurve(c, x => 3.0 + 2.2*Math.sin(x*0.5), 0, 10, {color:GOLD, w:3.5});
+       const p1 = [3.4, 3.0 + 2.2*Math.sin(1.7)], p2 = [5.4, 3.0 + 2.2*Math.sin(2.7)];
+       circleAt(c, p1[0],p1[1], 0.14, {fill:CHALKC}); circleAt(c, p2[0],p2[1], 0.14, {fill:CHALKC});
+       arrow(c, p1[0],p1[1], p1[0]-1.8,p1[1]+0.2, {color:RED, w:3, label:'F', fs:13, side:-1});
+       arrow(c, p2[0],p2[1], p2[0]+1.6,p2[1]-0.9, {color:RED, w:3, label:'F', fs:13});
+       label(c, 4.4,6.6, 'different slopes ⇒ net force', {fs:12, color:CHALKC, italic:true, anchor:'middle'});
+     }
+        },
+        { map:2, title:"Speed of a wave on a string",
+          think:"Substitute y = A sin(kx − ωt) into the wave equation. What must ω/k be?",
+          model:"k² = (μ/F)ω² ⇒ v = √(F/μ).",
+          pose:"write", solo:true,
+          say:"Test the sinusoid in the wave equation. Differentiating twice with respect to x brings down minus k squared; twice with respect to t brings down minus omega squared. So minus k squared y equals mu over F times minus omega squared y. Cancel: omega squared over k squared equals F over mu. But omega over k is the wave speed. So v equals the square root of F over mu. Tighten the string and waves run faster; use a heavier string and they slow down. That is how a guitarist tunes, and why the bass strings are thick. Any shape, not just a sine, satisfies the equation if it moves at this speed; the wave equation's general solution is any function of x minus v t, plus any function of x plus v t.",
+          board:[
+            {label:"Substitute", tex:"-k^2 y = \\frac{\\mu}{F}(-\\omega^2 y)"},
+            {tex:"v = \\frac{\\omega}{k} = \\sqrt{\\frac{F}{\\mu}}", kind:"key"},
+            {label:"General solution", tex:"y = f(x - vt) + g(x + vt)", kind:"answer"}
+          ],
+          action(c){
+       dFlow(c, ['wave equation: y_xx = (μ/F) y_tt','try y = A sin(kx − ωt)','−k² = −(μ/F)ω²','ω/k = √(F/μ)','tighter: faster; heavier: slower']);
+     }
+        },
+        { map:3, title:"Power carried by a wave",
+          think:"The left part of the string does work on the right part: P = F_y · ∂y/∂t. Average over a cycle.",
+          model:"P_av = ½√(μF) ω²A².",
+          pose:"write", solo:true,
+          say:"A wave carries energy along the string. At any point, the string to the left pulls on the string to the right with a vertical force minus F times the slope, and that point moves with vertical velocity d y d t. Power is force times velocity. For y equals A sin of k x minus omega t, the slope is k A cos, and the velocity is minus omega A cos. Multiply: the power is F k omega A squared cos squared, always positive: energy flows only forward. Average cos squared to one half, and write F k as F omega over v, which is omega times the square root of mu F. So the average power is one half the square root of mu F, times omega squared, times A squared. Doubling the amplitude quadruples the power.",
+          board:[
+            {label:"Force × velocity", tex:"P = \\left(-F\\frac{\\partial y}{\\partial x}\\right)\\frac{\\partial y}{\\partial t} = Fk\\omega A^2\\cos^2(kx - \\omega t)"},
+            {label:"Fk = ω√(μF)", tex:"P_{\\rm av} = \\tfrac12\\sqrt{\\mu F}\\,\\omega^2A^2", kind:"key"},
+            {label:"Scaling", text:"P ∝ ω²A²: true for every kind of wave.", kind:"note"}
+          ],
+          action(c){
+       el('line',{x1:c.M.X(-0.5),y1:c.M.Y(3.3),x2:c.M.X(10.6),y2:c.M.Y(3.3),stroke:DIMC,'stroke-width':2},c.svg);
+       plotCurve(c, x => 3.3 + 2.2*Math.sin(x*0.9), 0, 10, {color:GOLD, w:3.5, N:100});
+       arrow(c, 3.0,6.3, 8.0,6.3, {color:GREEN, w:3.5, label:'energy flow', fs:13});
+     }
+        },
+        { map:4, title:"Standing waves from superposition",
+          think:"Add A sin(kx − ωt) and A sin(kx + ωt). Use sin a + sin b = 2 sin½(a+b) cos½(a−b).",
+          model:"y = 2A sin kx cos ωt: fixed nodes where sin kx = 0.",
+          pose:"write", solo:true,
+          say:"When a wave reflects from a fixed end, the incident and reflected waves overlap. Since the wave equation is linear, displacements simply add. Add a wave moving right, A sin of k x minus omega t, to one moving left, A sin of k x plus omega t. The sum-to-product identity turns this into two A sin k x times cos omega t. The pattern no longer travels: every point oscillates in time with cos omega t, with an amplitude two A sin k x that depends on position. Where sin k x is zero, at x equals zero, lambda over two, lambda, and so on, the string never moves: these are nodes. Halfway between, the amplitude is largest, two A: the antinodes. Nodes are half a wavelength apart.",
+          board:[
+            {label:"Add", tex:"A\\sin(kx - \\omega t) + A\\sin(kx + \\omega t)"},
+            {tex:"y = 2A\\sin kx\\,\\cos\\omega t", kind:"key"},
+            {label:"Nodes", tex:"\\sin kx = 0 \\Rightarrow x = 0,\\ \\tfrac{\\lambda}{2},\\ \\lambda,\\ \\dots", kind:"answer"}
+          ],
+          action(c){
+       el('line',{x1:c.M.X(-0.5),y1:c.M.Y(3.3),x2:c.M.X(10.6),y2:c.M.Y(3.3),stroke:DIMC,'stroke-width':2},c.svg);
+       [1,0.5,-0.5,-1].forEach((s,i) => plotCurve(c, x => 3.3 + 2.6*s*Math.sin(x*Math.PI/3.3), 0, 9.9, {color:i%3===0 ? GOLD : DIMC, w:i%3===0 ? 3 : 1.6, N:100}));
+       [0,3.3,6.6,9.9].forEach(x => circleAt(c, x,3.3, 0.16, {fill:RED, stroke:RED}));
+       label(c, 3.3,2.5, 'node', {fs:12, color:RED, anchor:'middle'});
+       label(c, 1.65,6.4, 'antinode', {fs:12, color:GOLD, anchor:'middle'});
+     }
+        },
+        { map:5, title:"Harmonics of a string fixed at both ends",
+          think:"Both ends must be nodes. How many half-wavelengths fit in L?",
+          model:"L = nλ/2 ⇒ fₙ = nv/(2L) = (n/2L)√(F/μ).",
+          pose:"write", solo:true,
+          say:"A string of length L is fixed at both ends, so both ends must be nodes. Nodes are half a wavelength apart, so a whole number of half-wavelengths must fit exactly: L equals n lambda over two, with n equal to one, two, three and so on. The allowed wavelengths are two L over n. Each has frequency v over lambda: f n equals n v over two L. Substitute the string speed: f n equals n over two L times the square root of F over mu. The lowest, n equals one, is the fundamental; the rest are whole-number multiples, the harmonics, which is why a plucked string sounds musical. Halve the length, by pressing a fret at the middle, and the pitch rises an octave.",
+          board:[
+            {label:"Both ends nodes", tex:"L = n\\frac{\\lambda_n}{2} \\Rightarrow \\lambda_n = \\frac{2L}{n}"},
+            {tex:"f_n = \\frac{n}{2L}\\sqrt{\\frac F\\mu} = nf_1,\\qquad n = 1, 2, 3, \\dots", kind:"key"},
+            {label:"Octave", text:"Fret at L/2 ⇒ frequency doubles.", kind:"note"}
+          ],
+          action(c){
+       [[6.0,1],[3.6,2],[1.2,3]].forEach(([y0,n]) => {
+         plotCurve(c, x => y0 + 0.9*Math.sin(n*Math.PI*x/9.6), 0, 9.6, {color:GOLD, w:2.5, N:100});
+         plotCurve(c, x => y0 - 0.9*Math.sin(n*Math.PI*x/9.6), 0, 9.6, {color:DIMC, w:1.4, dash:'4,4', N:100});
+         label(c, 10.2,y0, 'n = '+n, {fs:12, color:CHALKC});
+       });
+     }
+        },
+        { map:6, title:"Checks",
+          think:"Check the units of √(F/μ) and of the power formula.",
+          model:"√(N/(kg/m)) = m/s ✓; √(kg·N/m)·s⁻²·m² = W ✓.",
+          pose:"think", solo:true,
+          say:"Checks. Units of F over mu: newtons divided by kilograms per metre, which is kilogram metres per second squared times metres per kilogram, metres squared per second squared. Its square root is metres per second. Units of the power: the square root of mu F is the square root of kilograms per metre times newtons, which is kilograms per second. Times omega squared and A squared: kilograms metres squared per second cubed, which is watts. Limits: a string with no tension, F equals zero, carries no waves at all. And the standing wave is just two travelling waves: at the nodes they always cancel, and the energy sloshes between kinetic and potential without flowing anywhere on average.",
+          board:[
+            {label:"Speed", tex:"\\sqrt{\\frac{\\mathrm N}{\\mathrm{kg/m}}} = \\mathrm{m/s}\\;\\checkmark"},
+            {label:"Power", tex:"\\sqrt{\\mu F}\\,\\omega^2A^2:\\ \\frac{\\mathrm{kg}}{\\mathrm s}\\cdot\\frac{1}{\\mathrm{s^2}}\\cdot\\mathrm{m^2} = \\mathrm W\\;\\checkmark"},
+            {label:"Chapter in one line", text:"Newton on a string segment ⇒ wave equation ⇒ every wave result.", kind:"key"}
+          ],
+          action(c){
+       dFlow(c, ['fixed phase: v = ω/k = λf','Newton on a segment: wave equation','v = √(F/μ)','P_av = ½√(μF)ω²A²','standing: 2A sin kx cos ωt','harmonics: f_n = nv/2L']);
      }
         },
       ]
@@ -1892,8 +2046,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -1985,7 +2140,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -1994,7 +2149,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -839,6 +840,32 @@
       return rings;
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -976,6 +1003,141 @@
        arrow(c, 10.0,1.8, 9.2,1.8, {color:GREEN, w:2, head:7});
        label(c, 6.6,-0.6, 'listener: samples faster', {fs:10, color:'#2E7D4F', italic:true});
        label(c, 2.2,-3.4, 'same relative speed, different physics — the medium keeps score', {fs:12, color:'#8A5A24', italic:true});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving the physics of sound",
+      problem:"Professor Ahsan derives the speed of sound v = √(B/ρ) from a piston pushing a fluid, the speed in an ideal gas √(γRT/M), the decibel scale, the resonances of open and closed pipes, beats from adding two tones, and the Doppler formula.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["v = √(B/ρ)","Gas speed","Decibels","Pipes","Beats","Doppler","Checks"],
+      steps:[
+        { map:0, title:"Speed of sound from a piston",
+          think:"A piston pushed at speed u for time t sets a column of fluid moving. Apply impulse = change in momentum.",
+          model:"Δp·A·t = ρ(vtA)u and Δp = B u/v ⇒ v = √(B/ρ).",
+          pose:"write", solo:true,
+          say:"Push a piston into a tube of fluid at a small steady speed u, starting at time zero. A compression front races ahead at the sound speed v. After time t, the fluid between the piston and the front, a length v t, is all moving at u; the fluid ahead has not yet heard. Impulse-momentum: the extra pressure delta p on area A for time t equals the momentum given to the moving fluid, its mass rho v t A times u. Now the compression: that column, originally length v t, has been squeezed by u t, a fractional volume change u over v. The bulk modulus B relates them: delta p equals B times u over v. Substitute into the momentum equation: B u over v equals rho v u. So v squared equals B over rho: stiffness over inertia, exactly as for a string.",
+          board:[
+            {label:"Impulse = momentum", tex:"\\Delta p\\,A\\,t = (\\rho\\,vtA)\\,u \\;\\Rightarrow\\; \\Delta p = \\rho v u"},
+            {label:"Bulk modulus", tex:"\\Delta p = B\\,\\frac{|\\Delta V|}{V} = B\\,\\frac{ut}{vt} = B\\frac uv"},
+            {tex:"v = \\sqrt{\\frac{B}{\\rho}}", kind:"key"}
+          ],
+          action(c){
+       dLine(c, [[0.2,1.4],[10.4,1.4]], {color:DIMC, w:2.5}); dLine(c, [[0.2,5.2],[10.4,5.2]], {color:DIMC, w:2.5});
+       dPoly(c, [[1.2,1.4],[1.6,1.4],[1.6,5.2],[1.2,5.2]], {fill:DIMC});
+       dPoly(c, [[1.6,1.4],[6.8,1.4],[6.8,5.2],[1.6,5.2]], {fill:'rgba(232,172,86,.3)'});
+       dashLine(c, 6.8,1.0, 6.8,5.6, {color:GOLD});
+       arrow(c, 0.0,3.3, 1.1,3.3, {color:RED, w:3, label:'u', fs:13, side:-1});
+       arrow(c, 6.9,3.3, 9.2,3.3, {color:GREEN, w:3, label:'v', fs:13});
+       label(c, 4.2,6.0, 'moving at u, compressed', {fs:12, color:GOLD, anchor:'middle'});
+       label(c, 8.6,6.0, 'still at rest', {fs:12, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:1, title:"Sound in an ideal gas",
+          think:"Sound compressions are too fast for heat to flow: adiabatic. What is B for pV^γ = const?",
+          model:"B = γp ⇒ v = √(γp/ρ) = √(γRT/M).",
+          pose:"write", solo:true,
+          say:"For a gas, what is the bulk modulus? Newton assumed the compressions were isothermal, which gives B equal to p, and predicted a speed about fifteen percent too low. Laplace realised that sound oscillates too fast for heat to flow between compressions and rarefactions: the process is adiabatic. Differentiate p V to the gamma equals constant: V to the gamma d p plus gamma p V to the gamma minus one d V equals zero, so d p equals minus gamma p d V over V, and B, minus V d p d V, equals gamma p. Then v equals the square root of gamma p over rho. With the ideal gas law, p over rho equals R T over M. So v equals the square root of gamma R T over M. For air at twenty degrees: three hundred and forty-three metres per second.",
+          board:[
+            {label:"Adiabatic", tex:"pV^{\\gamma} = \\text{const} \\Rightarrow dp = -\\gamma p\\frac{dV}{V} \\Rightarrow B = \\gamma p"},
+            {tex:"v = \\sqrt{\\frac{\\gamma p}{\\rho}} = \\sqrt{\\frac{\\gamma RT}{M}}", kind:"key"},
+            {label:"Air, 20 °C", text:"γ = 1.40, M = 0.029 kg/mol ⇒ v ≈ 343 m/s.", kind:"note"}
+          ],
+          action(c){
+       dAxes(c, 'T', 'v');
+       plotCurve(c, T => 1.9*Math.sqrt(T), 0, 10, {color:GOLD, w:3.5});
+       label(c, 6.2,3.6, 'v ∝ √T', {fs:14, color:GOLD});
+       label(c, 3.0,6.6, 'Newton (isothermal): 15% too low', {fs:11, color:DIMC, italic:true});
+     }
+        },
+        { map:2, title:"The decibel scale",
+          think:"Intensity spans a factor of 10¹² from threshold to pain. How does a log scale compress it?",
+          model:"β = 10 log₁₀(I/I₀); ×10 in I adds 10 dB.",
+          pose:"write", solo:true,
+          say:"Human hearing spans an enormous range: the loudest tolerable sound is about a trillion times more intense than the faintest audible one, I nought, ten to the minus twelve watts per square metre. Our perception of loudness is roughly logarithmic, so we define the sound intensity level beta as ten times the base-ten logarithm of I over I nought, in decibels. At threshold, beta is zero. Multiply the intensity by ten and the log grows by one, so beta grows by ten decibels. Double the intensity and beta grows by ten log two, about three decibels. For a point source, intensity falls as one over r squared, so doubling your distance lowers the level by about six decibels.",
+          board:[
+            {tex:"\\beta = (10\\ \\mathrm{dB})\\log_{10}\\frac{I}{I_0},\\qquad I_0 = 10^{-12}\\ \\mathrm{W/m^2}", kind:"key"},
+            {label:"Rules of thumb", text:"×10 in I: +10 dB.  ×2 in I: +3 dB.  ×2 in distance: −6 dB.", kind:"answer"},
+            {label:"Point source", tex:"I = \\frac{P}{4\\pi r^2}"}
+          ],
+          action(c){
+       dAxes(c, 'I/I₀ (log)', 'β');
+       plotCurve(c, x => 0.55*x, 0, 10, {color:GOLD, w:3.5});
+       [[0,'threshold'],[4,'whisper'],[7,'traffic'],[10,'pain']].forEach(([x,n]) => { circleAt(c, x, 0.55*x, 0.13, {fill:CHALKC}); label(c, x+0.2, 0.55*x+0.6, n, {fs:11, color:CHALKC}); });
+     }
+        },
+        { map:3, title:"Resonances of pipes",
+          think:"An open end is a pressure node (displacement antinode); a closed end is a displacement node. Fit the patterns.",
+          model:"Open–open: fₙ = nv/2L. Open–closed: fₙ = nv/4L, n odd.",
+          pose:"write", solo:true,
+          say:"Air in a pipe supports standing sound waves. At an open end the air is free to move and the pressure stays atmospheric: a displacement antinode. At a closed end the air cannot move: a displacement node. A pipe open at both ends has antinodes at both ends, which is the same counting problem as the string, with antinodes instead of nodes: L equals n lambda over two, so f n equals n v over two L, all harmonics. A pipe closed at one end needs a node at one end and an antinode at the other, so it holds a quarter wavelength, three quarters, five quarters, and so on: L equals n lambda over four with n odd. So f n equals n v over four L, odd harmonics only, and the fundamental is an octave below the open pipe of the same length. A clarinet's hollow, woody tone comes from its missing even harmonics.",
+          board:[
+            {label:"Open–open", tex:"L = n\\frac{\\lambda}{2} \\Rightarrow f_n = \\frac{nv}{2L},\\quad n = 1, 2, 3, \\dots", kind:"key"},
+            {label:"Open–closed", tex:"L = n\\frac{\\lambda}{4} \\Rightarrow f_n = \\frac{nv}{4L},\\quad n = 1, 3, 5, \\dots", kind:"key"},
+            {label:"Sound", text:"Closed pipes lack even harmonics: the clarinet's tone.", kind:"note"}
+          ],
+          action(c){
+       dLine(c, [[0.6,4.4],[9.4,4.4]], {color:DIMC, w:2.5}); dLine(c, [[0.6,6.4],[9.4,6.4]], {color:DIMC, w:2.5});
+       plotCurve(c, x => 5.4 + 0.8*Math.cos(Math.PI*(x-0.6)/8.8), 0.6, 9.4, {color:GOLD, w:2.5});
+       plotCurve(c, x => 5.4 - 0.8*Math.cos(Math.PI*(x-0.6)/8.8), 0.6, 9.4, {color:GOLD, w:2.5});
+       label(c, 5.0,7.2, 'open–open: λ/2 fits', {fs:12, color:CHALKC, anchor:'middle'});
+       dLine(c, [[0.6,0.6],[9.4,0.6]], {color:DIMC, w:2.5}); dLine(c, [[0.6,2.6],[9.4,2.6]], {color:DIMC, w:2.5}); dLine(c, [[9.4,0.6],[9.4,2.6]], {color:DIMC, w:5});
+       plotCurve(c, x => 1.6 + 0.8*Math.cos(Math.PI*(x-0.6)/17.6), 0.6, 9.4, {color:BLUE, w:2.5});
+       plotCurve(c, x => 1.6 - 0.8*Math.cos(Math.PI*(x-0.6)/17.6), 0.6, 9.4, {color:BLUE, w:2.5});
+       label(c, 5.0,3.4, 'open–closed: λ/4 fits', {fs:12, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:4, title:"Beats",
+          think:"Add cos 2πf₁t and cos 2πf₂t with f₁ ≈ f₂. Use the sum-to-product identity.",
+          model:"2cos(2π·Δf/2·t)cos(2π·f̄·t): loudness pulses at |f₁ − f₂|.",
+          pose:"write", solo:true,
+          say:"Sound two tuning forks of slightly different frequencies, f one and f two, together. At your ear the pressure waves add: A cos two pi f one t plus A cos two pi f two t. The sum-to-product identity gives two A cos of two pi times f one minus f two over two, times t, multiplied by cos of two pi times the average frequency, times t. You hear a tone at the average frequency, whose amplitude is slowly modulated by the first factor. The loudness depends on the square of the amplitude, which peaks twice per cycle of that slow cosine. So the loudness pulses at the beat frequency, the magnitude of f one minus f two. Musicians tune by adjusting until the beats slow down and vanish.",
+          board:[
+            {label:"Sum to product", tex:"\\cos a + \\cos b = 2\\cos\\frac{a - b}{2}\\cos\\frac{a + b}{2}"},
+            {tex:"y = \\left[2A\\cos\\left(2\\pi\\frac{f_1 - f_2}{2}t\\right)\\right]\\cos(2\\pi\\bar f t)", kind:"key"},
+            {label:"Beat frequency", tex:"f_{\\rm beat} = |f_1 - f_2|", kind:"answer"}
+          ],
+          action(c){
+       el('line',{x1:c.M.X(-0.5),y1:c.M.Y(3.3),x2:c.M.X(10.6),y2:c.M.Y(3.3),stroke:DIMC,'stroke-width':1.5},c.svg);
+       plotCurve(c, t => 3.3 + 2.6*Math.cos(0.33*t)*Math.cos(9*t), 0, 10, {color:GOLD, w:2, N:400});
+       plotCurve(c, t => 3.3 + 2.6*Math.abs(Math.cos(0.33*t)), 0, 10, {color:RED, w:2, dash:'5,4', N:100});
+       label(c, 8.6,6.6, 'envelope', {fs:12, color:RED});
+     }
+        },
+        { map:5, title:"The Doppler effect",
+          think:"A moving source squeezes its wavelength; a moving listener meets crests faster. Combine both.",
+          model:"f_L = f_S (v + v_L)/(v + v_S), positive from listener to source.",
+          pose:"write", solo:true,
+          say:"Take the direction from listener to source as positive. First, a moving source. In one period the source emits one crest and then moves v S, so crests ahead of it, toward the listener, are spaced by v minus v S over f S, and behind it, by v plus v S over f S. With our sign convention, a source moving away has positive v S, and the wavelength reaching the listener is v plus v S over f S. Second, a moving listener. Crests move past at speed v relative to the air; a listener moving toward the source at v L meets them at relative speed v plus v L. The frequency heard is that relative speed divided by the wavelength: f L equals f S times v plus v L, over v plus v S. Approaching raises the pitch; receding lowers it.",
+          board:[
+            {label:"Wavelength behind a receding source", tex:"\\lambda = \\frac{v + v_S}{f_S}"},
+            {label:"Listener meets crests at", tex:"v + v_L"},
+            {tex:"f_L = \\frac{v + v_L}{v + v_S}\\,f_S", kind:"key"},
+            {label:"Sign convention", text:"Positive direction: from listener toward source.", kind:"warn"}
+          ],
+          action(c){
+       [0.6,1.4,2.2,3.0].forEach((r,i) => circleAt(c, 5.2 - i*0.5, 3.3, r, {stroke:BLUE, w:2}));
+       circleAt(c, 5.2,3.3, 0.2, {fill:GOLD, stroke:GOLD});
+       arrow(c, 5.4,3.3, 6.8,3.3, {color:GREEN, w:3, label:'v_S', fs:12});
+       label(c, 9.0,5.2, 'crests bunched', {fs:12, color:CHALKC, anchor:'middle'});
+       label(c, 0.6,6.6, 'stretched', {fs:12, color:CHALKC});
+     }
+        },
+        { map:6, title:"Checks",
+          think:"Test Doppler with both at rest, and with the listener chasing sound at speed v.",
+          model:"v_L = v_S = 0 ⇒ f_L = f_S ✓; v_L = −v ⇒ f_L = 0 ✓.",
+          pose:"think", solo:true,
+          say:"Checks. With source and listener both at rest, the Doppler formula gives f L equals f S, as it must. If the listener runs away from the source at exactly the speed of sound, v L equals minus v, the numerator is zero: the listener keeps pace with a crest and hears nothing. If the source approaches at the speed of sound, v S equals minus v, the denominator vanishes and the crests pile into a shock wave, the sonic boom. Units of the square root of B over rho: pascals over kilograms per cubic metre is metres squared per second squared, so metres per second. And the open-closed pipe's fundamental is half the open pipe's, which you can hear by covering one end of a cardboard tube.",
+          board:[
+            {label:"At rest", tex:"v_L = v_S = 0 \\Rightarrow f_L = f_S\\;\\checkmark"},
+            {label:"Limits", text:"Listener fleeing at v: silence. Source at v: shock wave.", kind:"answer"},
+            {label:"Units", tex:"\\sqrt{\\frac{\\mathrm{Pa}}{\\mathrm{kg/m^3}}} = \\mathrm{m/s}\\;\\checkmark"}
+          ],
+          action(c){
+       dFlow(c, ['piston: v = √(B/ρ)','adiabatic gas: √(γRT/M)','β = 10 log(I/I₀)','pipes: nv/2L, odd nv/4L','beats: |f₁ − f₂|','Doppler: (v + v_L)/(v + v_S)']);
      }
         },
       ]
@@ -1942,8 +2104,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2035,7 +2198,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2044,7 +2207,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

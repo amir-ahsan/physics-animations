@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -828,6 +829,32 @@
        Each example: pathway chips + chapter steps.
        board lines: {label?, tex? | text?, kind?: key|answer|warn|note, move?}
        ============================================================ */
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -974,6 +1001,141 @@
            pw.push(M.X(8.6+(r2+0.12*Math.sin(i))*Math.cos(a))+','+M.Y(52+(r2*36)*Math.sin(a)*0.55));}
          el('polyline',{points:pw.join(' '),fill:'none',stroke:RED,'stroke-width':2},c.svg); }
        label(c, 7.8,4, 'radiation: T⁴', {fs:11, color:'#8A3324', italic:true});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving thermal expansion, calorimetry and heat flow",
+      problem:"Professor Ahsan derives volume expansion β = 3α, the thermal stress in a clamped rod, the final temperature of a mixture, the conduction law for a slab and for slabs in series, and Newton's law of cooling as an exponential.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["β = 3α","Thermal stress","Mixing","Conduction","Slabs in series","Cooling","Checks"],
+      steps:[
+        { map:0, title:"Volume expansion: β = 3α",
+          think:"Every side of a cube grows by the factor (1 + αΔT). What happens to the volume?",
+          model:"(1 + αΔT)³ ≈ 1 + 3αΔT ⇒ β = 3α.",
+          pose:"write", solo:true,
+          say:"Most solids expand when heated, and for small temperature changes the fractional change in length is proportional to the change in temperature: delta L over L equals alpha delta T. What about volume? Take a cube of side L. Every side grows to L times one plus alpha delta T, so the volume becomes L cubed times one plus alpha delta T, cubed. Expand the cube: one plus three alpha delta T, plus terms in alpha squared and alpha cubed. Since alpha delta T is typically a thousandth or less, its square is a millionth, negligible. So delta V over V equals three alpha delta T, and the volume coefficient beta is three alpha. The shape did not matter: any solid is made of tiny cubes.",
+          board:[
+            {label:"Linear", tex:"\\Delta L = \\alpha L_0\\,\\Delta T"},
+            {label:"Cube", tex:"V = L_0^3(1 + \\alpha\\Delta T)^3 = V_0\\left(1 + 3\\alpha\\Delta T + 3\\alpha^2\\Delta T^2 + \\dots\\right)"},
+            {tex:"\\Delta V \\approx 3\\alpha V_0\\,\\Delta T \\;\\Rightarrow\\; \\beta = 3\\alpha", kind:"key"}
+          ],
+          action(c){
+       dPoly(c, [[2.0,1.0],[5.6,1.0],[5.6,4.6],[2.0,4.6]], {fill:'rgba(127,184,232,.35)', stroke:BLUE});
+       dPoly(c, [[2.0,1.0],[6.4,1.0],[6.4,5.4],[2.0,5.4]], {stroke:RED, dash:'6,4', w:2.5});
+       label(c, 3.8,2.8, 'L₀', {fs:14, color:BLUE, anchor:'middle'});
+       label(c, 7.8,3.2, 'L₀(1 + αΔT)', {fs:13, color:RED, anchor:'middle'});
+       label(c, 4.2,6.6, 'every side grows: volume grows 3×', {fs:12, color:CHALKC, italic:true, anchor:'middle'});
+     }
+        },
+        { map:1, title:"Thermal stress in a clamped rod",
+          think:"Let the rod expand freely, then push it back to its original length. What stress does that take?",
+          model:"Strain αΔT ⇒ stress F/A = YαΔT.",
+          pose:"write", solo:true,
+          say:"Clamp a rod rigidly between two walls and heat it. It cannot expand, so the walls push on it. Find the force with a two-stage trick. First, imagine the rod free: it would grow by alpha L delta T. Second, imagine compressing it back to its original length. The strain needed is alpha delta T, and by Young's modulus the stress needed is Y times that strain. So the stress is Y alpha delta T, and the force is Y A alpha delta T. The length has cancelled: a short rod and a long one push equally hard. For steel, heating by forty degrees produces a stress near a hundred megapascals, which is why bridges and railways have expansion joints.",
+          board:[
+            {label:"Free growth, then push back", tex:"\\text{strain} = \\frac{\\Delta L}{L_0} = \\alpha\\Delta T"},
+            {tex:"\\frac FA = Y\\alpha\\,\\Delta T", kind:"key"},
+            {label:"Steel, ΔT = 40 K", text:"≈ (2 × 10¹¹)(1.2 × 10⁻⁵)(40) ≈ 100 MPa.", kind:"note"}
+          ],
+          action(c){
+       dLine(c, [[0.6,1.0],[0.6,5.6]], {color:DIMC, w:6}); dLine(c, [[9.4,1.0],[9.4,5.6]], {color:DIMC, w:6});
+       dPoly(c, [[0.8,2.8],[9.2,2.8],[9.2,3.8],[0.8,3.8]], {fill:'rgba(232,106,90,.45)', stroke:RED});
+       arrow(c, 9.2,3.3, 7.2,3.3, {color:GOLD, w:3, label:'F', fs:13});
+       arrow(c, 0.8,3.3, 2.8,3.3, {color:GOLD, w:3, label:'F', fs:13, side:-1});
+       label(c, 5.0,5.6, 'heated, but not allowed to grow', {fs:12, color:CHALKC, italic:true, anchor:'middle'});
+     }
+        },
+        { map:2, title:"Calorimetry: the final temperature of a mixture",
+          think:"In an insulated container, heat lost by the hot object equals heat gained by the cold one. Solve for T.",
+          model:"m₁c₁(T − T₁) + m₂c₂(T − T₂) = 0 ⇒ T = weighted average.",
+          pose:"write", solo:true,
+          say:"Drop a hot object, mass m one, specific heat c one, temperature T one, into a cold liquid, m two, c two, T two, inside an insulated container. Energy is conserved and no heat leaves, so the total heat flowing into everything is zero. Each substance absorbs Q equals m c times its temperature change, which is negative for the hot one. So m one c one, T minus T one, plus m two c two, T minus T two, equals zero. Solve for T: the sum of m c T over the sum of m c. The final temperature is a weighted average of the starting temperatures, weighted by the heat capacities m c. Water, with its large specific heat, dominates, which is why the sea keeps coastal climates mild.",
+          board:[
+            {label:"No heat escapes", tex:"\\sum Q = m_1c_1(T - T_1) + m_2c_2(T - T_2) = 0"},
+            {tex:"T = \\frac{m_1c_1T_1 + m_2c_2T_2}{m_1c_1 + m_2c_2}", kind:"key"},
+            {label:"Phase change", text:"Add ±mL for any mass that melts or boils.", kind:"warn"}
+          ],
+          action(c){
+       dPoly(c, [[1.0,0.6],[9.0,0.6],[9.0,5.6],[1.0,5.6]], {stroke:DIMC, w:3});
+       dPoly(c, [[1.2,0.8],[8.8,0.8],[8.8,4.2],[1.2,4.2]], {fill:'rgba(127,184,232,.3)'});
+       dPoly(c, [[4.0,1.6],[6.0,1.6],[6.0,3.4],[4.0,3.4]], {fill:'rgba(232,106,90,.7)', stroke:RED});
+       [[4.0,2.5,2.4,2.5],[6.0,2.5,7.6,2.5],[5.0,3.4,5.0,4.6]].forEach(([a,b,c2,d]) => arrow(c, a,b, c2,d, {color:GOLD, w:2.5}));
+       label(c, 5.0,6.4, 'hot block gives, water takes', {fs:12, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:3, title:"Conduction through a slab",
+          think:"In steady state, heat current H is the same through every layer. How does it depend on thickness and area?",
+          model:"H = kA(T_H − T_C)/L.",
+          pose:"write", solo:true,
+          say:"Heat flows by conduction from hot to cold through a slab of area A and thickness L. Experiment shows that the heat current, H, joules per second, is proportional to the area and to the temperature gradient: H equals minus k A d T d x, where k is the material's thermal conductivity. In a steady state, no heat accumulates anywhere, so H is the same at every depth. Then d T d x is constant: the temperature falls linearly through the slab. Integrating across the thickness gives H equals k A times T hot minus T cold, over L. Double the thickness and you halve the heat loss, which is the whole principle of insulation.",
+          board:[
+            {label:"Fourier's law", tex:"H = -kA\\frac{dT}{dx}"},
+            {label:"Steady state: H constant", tex:"\\frac{dT}{dx} = \\text{const} \\;\\Rightarrow\\; T(x) \\text{ linear}"},
+            {tex:"H = \\frac{kA\\,(T_H - T_C)}{L}", kind:"key"}
+          ],
+          action(c){
+       dAxes(c, 'x', 'T');
+       dPoly(c, [[2.0,0],[8.0,0],[8.0,6.8],[2.0,6.8]], {fill:'rgba(201,143,82,.2)', stroke:'#8a5a24'});
+       plotCurve(c, x => 6.0 - 0.7*(x-2), 2, 8, {color:RED, w:3.5});
+       label(c, 1.2,6.2, 'T_H', {fs:13, color:RED}); label(c, 8.4,1.8, 'T_C', {fs:13, color:BLUE});
+       arrow(c, 3.0,0.6, 7.0,0.6, {color:GOLD, w:3, label:'H', fs:13});
+       label(c, 5.0,-0.55, 'L', {fs:13, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:4, title:"Slabs in series: thermal resistances add",
+          think:"Two slabs in contact carry the same H. Add their temperature drops.",
+          model:"ΔT = H(R₁ + R₂), with R = L/(kA).",
+          pose:"write", solo:true,
+          say:"A wall has two layers, say brick and foam, with thicknesses L one and L two and conductivities k one and k two. In a steady state the same heat current H flows through both, since heat cannot pile up at the boundary. Each layer's temperature drop is H times L over k A. Add the drops: the total temperature difference equals H times, L one over k one A plus L two over k two A. Define the thermal resistance of each layer as R equals L over k A. Then delta T equals H times R one plus R two: thermal resistances in series simply add, exactly like electrical resistors carrying the same current. Builders call R per unit area the R-value. The weakest insulator rarely matters; the best one dominates.",
+          board:[
+            {label:"Same H, drops add", tex:"T_H - T_C = H\\frac{L_1}{k_1A} + H\\frac{L_2}{k_2A}"},
+            {tex:"H = \\frac{T_H - T_C}{R_1 + R_2},\\qquad R = \\frac{L}{kA}", kind:"key"},
+            {label:"Analogy", text:"H ↔ I, ΔT ↔ V, R_thermal ↔ R_electric.", kind:"note"}
+          ],
+          action(c){
+       dAxes(c, 'x', 'T');
+       dPoly(c, [[1.0,0],[5.0,0],[5.0,6.8],[1.0,6.8]], {fill:'rgba(232,106,90,.2)', stroke:RED});
+       dPoly(c, [[5.0,0],[7.0,0],[7.0,6.8],[5.0,6.8]], {fill:'rgba(232,172,86,.25)', stroke:GOLD});
+       plotCurve(c, x => 6.2 - 0.3*(x-1), 1, 5, {color:CHALKC, w:3});
+       plotCurve(c, x => 5.0 - 2.0*(x-5), 5, 7, {color:CHALKC, w:3});
+       label(c, 3.0,0.5, 'brick', {fs:12, color:RED, anchor:'middle'}); label(c, 6.0,0.5, 'foam', {fs:12, color:GOLD, anchor:'middle'});
+       label(c, 8.6,3.2, 'steep drop in the insulator', {fs:11, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:5, title:"Newton's law of cooling",
+          think:"A body loses heat at a rate proportional to (T − T_env). Write mc dT/dt and solve.",
+          model:"T − T_env = (T₀ − T_env) e^(−t/τ), τ = mc/(hA).",
+          pose:"write", solo:true,
+          say:"A cup of coffee cools by conduction and convection to the room. For modest temperature differences, the rate of heat loss is roughly proportional to the difference: H equals h A times T minus T environment. That heat comes out of the coffee's thermal energy, so m c d T d t equals minus h A times T minus T environment. Let theta be the temperature excess, T minus T environment. Then d theta d t equals minus theta over tau, with tau equal to m c over h A. Separate and integrate, exactly as for a discharging capacitor: theta equals theta nought e to the minus t over tau. The excess temperature decays exponentially. A big mug cools more slowly than a small one: m grows faster than the surface area A.",
+          board:[
+            {label:"Energy balance", tex:"mc\\frac{dT}{dt} = -hA\\,(T - T_{\\rm env})"},
+            {tex:"T - T_{\\rm env} = (T_0 - T_{\\rm env})\\,e^{-t/\\tau},\\qquad \\tau = \\frac{mc}{hA}", kind:"key"},
+            {label:"Same maths", text:"As a discharging RC circuit.", kind:"note"}
+          ],
+          action(c){
+       dAxes(c, 't', 'T');
+       dashLine(c, 0,1.4, 10,1.4, {});
+       label(c, 8.6,0.8, 'T_env', {fs:12, color:BLUE});
+       plotCurve(c, t => 1.4 + 5.0*Math.exp(-t/2.6), 0, 10, {color:RED, w:3.5});
+       label(c, 0.6,6.8, 'T₀', {fs:13, color:RED});
+     }
+        },
+        { map:6, title:"Checks",
+          think:"Check the mixing formula when one body has an enormous heat capacity.",
+          model:"m₂c₂ → ∞ ⇒ T → T₂: the ocean doesn't warm ✓.",
+          pose:"think", solo:true,
+          say:"Checks. In the mixing formula, let the second body be enormous, the ocean: m two c two dominates both numerator and denominator, and T becomes T two. A hot rock thrown into the sea does not warm it. With equal heat capacities, T is the simple average. Units of k A delta T over L: watts per metre kelvin, times square metres, times kelvin, over metres: watts. Good. The thermal stress formula has no length in it, and the cooling time scales as mass over area. And the expansion result beta equals three alpha needed only that alpha delta T is small, which holds for every solid below its melting point.",
+          board:[
+            {label:"Mixing limit", tex:"m_2c_2\\to\\infty:\\ T\\to T_2\\;\\checkmark"},
+            {label:"Units", tex:"\\left[\\frac{kA\\Delta T}{L}\\right] = \\frac{\\mathrm{W}}{\\mathrm{m\\,K}}\\cdot\\frac{\\mathrm{m^2\\,K}}{\\mathrm m} = \\mathrm W\\;\\checkmark"},
+            {label:"Chapter in one line", text:"Energy conservation + linear material laws ⇒ every result.", kind:"key"}
+          ],
+          action(c){
+       dFlow(c, ['(1 + αΔT)³ ⇒ β = 3α','clamped rod: F/A = YαΔT','mixing: weighted average','slab: H = kAΔT/L','series: R = L/kA add','cooling: e^(−t/τ)']);
      }
         },
       ]
@@ -1937,8 +2099,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2030,7 +2193,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2039,7 +2202,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

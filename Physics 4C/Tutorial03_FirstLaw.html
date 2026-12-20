@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -838,6 +839,32 @@
       return p;
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -970,6 +997,138 @@
        arrow(c, 4.75,200, 3.6,200, {color:GREEN, w:2, head:7});
        label(c, 3.55,250, 'W_net = area', {fs:10, color:'#2E7D4F', italic:true});
        label(c, 3.45,125, 'clockwise: an engine', {fs:10, color:'#2E7D4F', italic:true});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving the first law results for ideal gases",
+      problem:"Professor Ahsan derives the work done by a gas W = ∫p dV, the first law, the work in an isothermal process, the relation C_p − C_V = R from the first law, the adiabatic law pV^γ = constant, and the work done in an adiabatic process.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Work","First law","Isothermal","C_p − C_V","Adiabatic","Adiabatic work","Checks"],
+      steps:[
+        { map:0, title:"Work done by an expanding gas",
+          think:"A gas pushes a piston of area A a distance dx. What work does it do?",
+          model:"dW = pA dx = p dV ⇒ W = ∫p dV, the area under the pV curve.",
+          pose:"write", solo:true,
+          say:"A gas in a cylinder pushes on a piston of area A with force p A. If the piston moves out a small distance d x, the gas does work p A d x. But A d x is the change in volume, d V. So d W equals p d V, and over a whole process, W is the integral of p d V from the initial to the final volume: the area under the curve on a p V diagram. Two consequences follow immediately. Compression gives negative work by the gas. And the work depends on the path: going from the same initial state to the same final state along different curves encloses different areas. Work is not a property of a state; it is a property of a process.",
+          board:[
+            {label:"Piston", tex:"dW = F\\,dx = pA\\,dx = p\\,dV"},
+            {tex:"W = \\int_{V_1}^{V_2} p\\,dV = \\text{area under the } pV \\text{ curve}", kind:"key"},
+            {label:"Path dependent", text:"Different paths, different areas, different W.", kind:"warn"}
+          ],
+          action(c){
+       dAxes(c, 'V', 'p');
+       dShadeUnder(c, V => 12/(V+0.4), 1.5, 8.5, 'rgba(232,172,86,.28)');
+       plotCurve(c, V => 12/(V+0.4), 1.2, 9.5, {color:GOLD, w:3.5});
+       dLine(c, [[1.5,6.3],[8.5,6.3],[8.5,1.35]], {color:BLUE, w:2.5, dash:'6,4'});
+       label(c, 5.0,2.4, 'W = area', {fs:14, color:CHALKC, anchor:'middle'});
+       label(c, 7.6,6.8, 'another path: more work', {fs:11, color:BLUE, anchor:'middle'});
+     }
+        },
+        { map:1, title:"The first law of thermodynamics",
+          think:"Heat Q enters, the gas does work W. Where does the difference go?",
+          model:"ΔU = Q − W, and U depends only on the state.",
+          pose:"talk", solo:true,
+          say:"Energy conservation for a system that exchanges heat and work with its surroundings: the heat Q added, minus the work W done by the system, equals the change in its internal energy, U. Q and W both depend on the path, but experiments show their difference does not: delta U is the same for every path between two states. That makes U a state function, like height on a mountain, while Q and W are like the distance walked. For an ideal gas, the kinetic theory told us more: U is the total kinetic energy of the molecules, which depends only on the temperature. So for an ideal gas, delta U equals n C V delta T, for any process at all, not just constant-volume ones.",
+          board:[
+            {tex:"\\Delta U = Q - W", kind:"key"},
+            {label:"State function", text:"Q and W depend on the path; ΔU does not.", kind:"note"},
+            {label:"Ideal gas", tex:"U = U(T) \\;\\Rightarrow\\; \\Delta U = nC_V\\,\\Delta T\\ \\text{for any process}", kind:"answer"}
+          ],
+          action(c){
+       dPoly(c, [[3.0,1.4],[7.0,1.4],[7.0,5.4],[3.0,5.4]], {fill:'rgba(127,184,232,.25)', stroke:BLUE});
+       label(c, 5.0,3.3, 'ΔU', {fs:16, color:CHALKC, anchor:'middle'});
+       arrow(c, 0.4,3.4, 2.9,3.4, {color:RED, w:3.5, label:'Q in', fs:13});
+       arrow(c, 7.1,3.4, 9.8,3.4, {color:GREEN, w:3.5, label:'W out', fs:13});
+     }
+        },
+        { map:2, title:"Isothermal work",
+          think:"At constant T, p = nRT/V. Integrate from V₁ to V₂.",
+          model:"W = nRT ln(V₂/V₁), and Q = W since ΔU = 0.",
+          pose:"write", solo:true,
+          say:"An ideal gas expands slowly at constant temperature, in contact with a heat reservoir. The pressure follows the ideal gas law, p equals n R T over V, which on the p V diagram is a hyperbola, the isotherm. Integrate: W equals n R T times the integral of d V over V, from V one to V two, which is n R T times the natural log of V two over V one. Since T is constant, U does not change, so the first law gives Q equals W: all the heat absorbed comes straight out as work. Doubling the volume isothermally takes n R T ln two of work. Compress it back and you must remove the same amount of heat.",
+          board:[
+            {label:"Isotherm", tex:"p = \\frac{nRT}{V}"},
+            {tex:"W = \\int_{V_1}^{V_2}\\frac{nRT}{V}\\,dV = nRT\\ln\\frac{V_2}{V_1}", kind:"key"},
+            {label:"ΔU = 0", tex:"Q = W", kind:"answer"}
+          ],
+          action(c){
+       dAxes(c, 'V', 'p');
+       dShadeUnder(c, V => 10/V, 1.8, 7.0, 'rgba(142,210,155,.28)');
+       plotCurve(c, V => 10/V, 1.45, 10, {color:GREEN, w:3.5});
+       label(c, 4.0,4.4, 'pV = nRT', {fs:13, color:GREEN});
+       label(c, 4.4,0.6, 'W = nRT ln(V₂/V₁)', {fs:12, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:3, title:"Why C_p exceeds C_V by exactly R",
+          think:"Heat n moles by dT at constant pressure. Apply the first law with dU = nC_V dT and W = p dV = nR dT.",
+          model:"nC_p dT = nC_V dT + nR dT ⇒ C_p = C_V + R.",
+          pose:"write", solo:true,
+          say:"Heat n moles of ideal gas by d T at constant volume: no work is done, so the heat is n C V d T, by definition of C V. Now heat it by the same d T at constant pressure. The internal energy changes by the same n C V d T, because U depends only on T. But the gas also expands and does work p d V. From p V equals n R T at constant p, p d V equals n R d T. So the heat needed is n C V d T plus n R d T. That heat is n C p d T, by definition of C p. Cancel n d T: C p equals C V plus R. The extra R per mole is exactly the work of pushing back the surroundings. The kinetic theory predicted this too; now we see it as pure first law.",
+          board:[
+            {label:"Constant pressure", tex:"dQ = dU + p\\,dV = nC_V\\,dT + nR\\,dT"},
+            {tex:"C_p = C_V + R", kind:"key"},
+            {label:"Ratio", tex:"\\gamma \\equiv \\frac{C_p}{C_V} > 1"}
+          ],
+          action(c){
+       dAxes(c, 'V', 'p');
+       plotCurve(c, V => 9/V, 1.3, 10, {color:BLUE, w:2.5, dash:'5,4'});
+       plotCurve(c, V => 15/V, 2.1, 10, {color:RED, w:2.5, dash:'5,4'});
+       arrow(c, 3.0,3.0, 3.0,4.9, {color:GOLD, w:3, label:'const V', fs:12, side:-1});
+       arrow(c, 3.0,3.0, 5.0,3.0, {color:GREEN, w:3, label:'const p (+work)', fs:12});
+       label(c, 9.0,1.2, 'T', {fs:12, color:BLUE}); label(c, 9.0,2.0, 'T + dT', {fs:12, color:RED});
+     }
+        },
+        { map:4, title:"The adiabatic law pV^γ = constant",
+          think:"No heat: nC_V dT = −p dV. Use the differential of pV = nRT to eliminate dT.",
+          model:"dp/p + γ dV/V = 0 ⇒ pV^γ = constant.",
+          pose:"write", solo:true,
+          say:"In an adiabatic process no heat flows, so the first law gives n C V d T equals minus p d V. Differentiate the ideal gas law: p d V plus V d p equals n R d T. Use it to replace n d T: C V over R times, p d V plus V d p, equals minus p d V. Multiply through by R and gather terms: C V V d p plus, C V plus R, p d V equals zero. But C V plus R is C p. Divide by C V p V: d p over p plus gamma d V over V equals zero. Integrate: the natural log of p plus gamma times the natural log of V is constant, so p V to the gamma is constant. Adiabats are steeper than isotherms, because a compressed gas also heats up.",
+          board:[
+            {label:"No heat", tex:"nC_V\\,dT = -p\\,dV,\\qquad nR\\,dT = p\\,dV + V\\,dp"},
+            {label:"Eliminate dT", tex:"C_V V\\,dp + (C_V + R)\\,p\\,dV = 0 \\Rightarrow \\frac{dp}{p} + \\gamma\\frac{dV}{V} = 0"},
+            {tex:"pV^{\\gamma} = \\text{const},\\qquad TV^{\\gamma - 1} = \\text{const}", kind:"key"}
+          ],
+          action(c){
+       dAxes(c, 'V', 'p');
+       plotCurve(c, V => 10/V, 1.45, 10, {color:GREEN, w:2.5, dash:'6,4'});
+       plotCurve(c, V => 10*Math.pow(2.0,0.667)/Math.pow(V,1.667), 1.4, 10, {color:RED, w:3.5});
+       label(c, 7.4,1.9, 'isotherm', {fs:12, color:GREEN}); label(c, 3.4,1.0, 'adiabat (steeper)', {fs:12, color:RED});
+     }
+        },
+        { map:5, title:"Work in an adiabatic process",
+          think:"With Q = 0, W = −ΔU = nC_V(T₁ − T₂). Rewrite with pV = nRT.",
+          model:"W = (p₁V₁ − p₂V₂)/(γ − 1).",
+          pose:"write", solo:true,
+          say:"With no heat flow, the first law says the work done by the gas comes entirely from its internal energy: W equals minus delta U, which is n C V times T one minus T two. An expanding gas cools as it works, which is why air rushing out of a tyre valve feels cold. Rewrite using n R T equals p V: n T equals p V over R, so W equals C V over R times, p one V one minus p two V two. And C V over R is one over gamma minus one, since gamma minus one equals R over C V. So the adiabatic work is p one V one minus p two V two, over gamma minus one. The same answer comes from integrating p d V along p V to the gamma equals constant directly.",
+          board:[
+            {label:"Q = 0", tex:"W = -\\Delta U = nC_V(T_1 - T_2)"},
+            {label:"Use pV = nRT", tex:"W = \\frac{C_V}{R}\\left(p_1V_1 - p_2V_2\\right)"},
+            {tex:"W = \\frac{p_1V_1 - p_2V_2}{\\gamma - 1}", kind:"key"}
+          ],
+          action(c){
+       dAxes(c, 'V', 'p');
+       const f = V => 10*Math.pow(2.0,0.667)/Math.pow(V,1.667);
+       dShadeUnder(c, f, 2.0, 7.0, 'rgba(232,106,90,.28)');
+       plotCurve(c, f, 1.4, 10, {color:RED, w:3.5});
+       label(c, 4.4,0.6, 'W from U: the gas cools', {fs:12, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:6, title:"Checks",
+          think:"What happens to the adiabatic law if γ → 1? Check the adiabatic work in that limit.",
+          model:"γ → 1: pV = const, the isotherm ✓; W → nRT ln(V₂/V₁) ✓.",
+          pose:"think", solo:true,
+          say:"Checks. If gamma were one, the adiabat p V to the gamma would become p V equals constant, the isotherm. That makes sense: gamma close to one means an enormous heat capacity, so the gas barely changes temperature. The adiabatic work formula looks like zero over zero in that limit, but expanding carefully, it tends to n R T ln of V two over V one, the isothermal result. Units of n R T ln of a ratio: moles times joules per mole kelvin times kelvin: joules. And the first law's bookkeeping always closes: for a cycle, delta U is zero, so the net heat in equals the net work out, the area enclosed by the cycle. That is the starting point of the next tutorial.",
+          board:[
+            {label:"γ → 1", tex:"pV^{\\gamma}\\to pV = \\text{const}\\;\\checkmark"},
+            {label:"Units", tex:"[nRT] = \\mathrm{mol}\\cdot\\frac{\\mathrm J}{\\mathrm{mol\\,K}}\\cdot\\mathrm K = \\mathrm J\\;\\checkmark"},
+            {label:"For a cycle", tex:"\\Delta U = 0 \\Rightarrow Q_{\\rm net} = W_{\\rm net} = \\text{enclosed area}", kind:"answer"}
+          ],
+          action(c){
+       dFlow(c, ['W = ∫p dV','ΔU = Q − W','isothermal: nRT ln(V₂/V₁)','C_p = C_V + R','adiabatic: pV^γ = const','W_ad = (p₁V₁ − p₂V₂)/(γ − 1)']);
      }
         },
       ]
@@ -1924,8 +2083,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2017,7 +2177,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2026,7 +2186,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

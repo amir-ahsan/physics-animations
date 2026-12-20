@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -838,6 +839,32 @@
       return p;
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -971,6 +998,117 @@
        plotCurve(c, t=>[4.0+1.6*t, 6.6+0.75*Math.exp(-2.2*t)], 0, 1, {color:GOLD, w:2.4, dur:400, N:40});
        plotCurve(c, t=>[5.6+3.0*t, 6.6+0.16*Math.sin(2*Math.PI*4*t)], 0, 1, {color:GOLD, w:2.4, dur:500, N:80});
        textAt(c, 4.8,9.3, 'oscillates — decays — leaks through!', {fs:11, italic:true, anchor:'middle'});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving the Schrödinger equation and its solutions",
+      problem:"Professor Ahsan builds the time-independent Schrödinger equation from a de Broglie wave and energy conservation, interprets |ψ|² and normalisation, solves the infinite square well for its energies and wavefunctions, estimates the quantum harmonic oscillator's ground state from the uncertainty principle, and derives the exponential tunnelling probability through a barrier.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Schrödinger equation","Probability","Infinite well","Oscillator","Tunnelling","Checks"],
+      steps:[
+        { map:0, title:"Building the Schrödinger equation",
+          think:"A free particle's wave is ψ = A sin kx with p = ħk. What does d²ψ/dx² give? Now add potential energy.",
+          model:"−(ħ²/2m) ψ″ + Uψ = Eψ.",
+          pose:"write", solo:true,
+          say:"We want an equation for the matter wave psi. Start with a free particle of definite momentum: psi equals A sin k x, with p equals h-bar k. Differentiate twice: psi double prime equals minus k squared psi. Multiply by minus h-bar squared over two m: we get h-bar squared k squared over two m times psi, which is p squared over two m times psi, the kinetic energy times psi. So the operator minus h-bar squared over two m d squared by d x squared measures kinetic energy. Now conservation of energy, kinetic plus potential equals E, suggests: minus h-bar squared over two m psi double prime plus U of x psi equals E psi. That is the time-independent Schrödinger equation. It is not derived from deeper principles; it is a guess, made plausible this way, and confirmed by every experiment since.",
+          board:[
+            {label:"Free particle", tex:"\\psi = A\\sin kx \\Rightarrow -\\frac{\\hbar^2}{2m}\\psi'' = \\frac{(\\hbar k)^2}{2m}\\psi = K\\psi"},
+            {label:"Add potential energy", tex:"K + U = E"},
+            {tex:"-\\frac{\\hbar^2}{2m}\\frac{d^2\\psi}{dx^2} + U(x)\\psi = E\\psi", kind:"key"}
+          ],
+          action(c){
+       plotCurve(c, x => 3.4 + 1.6*Math.sin(2*Math.PI*x/3), 0, 10, {color:BLUE, w:3, N:300});
+       plotCurve(c, x => 3.4 - 1.6*0.5*Math.sin(2*Math.PI*x/3), 0, 10, {color:GOLD, w:2, dash:'5,4', N:300});
+       label(c, 9.0,6.0, 'ψ', {fs:14, color:BLUE}); label(c, 8.4,1.0, "ψ″ ∝ −ψ", {fs:13, color:GOLD});
+     }
+        },
+        { map:1, title:"What ψ means: probability",
+          think:"Born's rule: |ψ|² dx is the probability of finding the particle in dx. What must the total be?",
+          model:"∫|ψ|² dx = 1.",
+          pose:"talk", solo:true,
+          say:"What is psi? Max Born's answer: psi itself is not observable, but the square of its magnitude is a probability density. The probability of finding the particle between x and x plus d x is psi squared d x. Since the particle is certainly somewhere, the probabilities add to one: the integral of psi squared over all space equals one, the normalisation condition. This is what fixes the amplitude A in our solutions. It also tells us what makes an acceptable wavefunction: psi must be finite, single-valued and continuous, and its slope must be continuous wherever the potential is finite. These conditions, not any extra rule, are what make energies quantised.",
+          board:[
+            {label:"Born rule", tex:"P(x\\ \\text{to}\\ x+dx) = |\\psi(x)|^2\\,dx", kind:"key"},
+            {label:"Normalisation", tex:"\\int_{-\\infty}^{\\infty}|\\psi|^2\\,dx = 1", kind:"key"},
+            {label:"Good ψ", text:"Finite, single-valued, continuous; ψ′ continuous where U is finite.", kind:"note"}
+          ],
+          action(c){
+       dAxes(c, 'x', '|ψ|²');
+       const f = x => 5.6*Math.exp(-Math.pow((x-5)/1.6,2));
+       dShadeUnder(c, f, 4.0, 4.8, 'rgba(232,196,106,.5)');
+       plotCurve(c, f, 0, 10, {color:BLUE, w:3, N:200});
+       label(c, 3.0,6.2, 'area = probability', {fs:12, color:GOLD});
+     }
+        },
+        { map:2, title:"The particle in an infinite well",
+          think:"Inside a box of width L, U = 0, so ψ = A sin kx + B cos kx. ψ must vanish at both walls.",
+          model:"kL = nπ ⇒ Eₙ = n²h²/8mL², ψₙ = √(2/L) sin(nπx/L).",
+          pose:"write", solo:true,
+          say:"Trap a particle between impenetrable walls at x equals zero and x equals L. Outside, the potential is infinite and psi is zero. Inside, U is zero, so the Schrödinger equation reads psi double prime equals minus k squared psi, with k squared equals two m E over h-bar squared. The general solution is A sin k x plus B cos k x. Continuity at x equals zero requires psi zero, so B is zero. At x equals L, sin k L must vanish: k L equals n pi, with n a positive integer. Then the energy, h-bar squared k squared over two m, is n squared h squared over eight m L squared. Normalisation fixes A: the integral of A squared sin squared over the well is A squared L over two, so A equals the square root of two over L. Quantised energies come purely from fitting the wave between the walls.",
+          board:[
+            {label:"Inside", tex:"\\psi = A\\sin kx + B\\cos kx,\\quad k^2 = \\frac{2mE}{\\hbar^2}"},
+            {label:"Boundaries", tex:"\\psi(0) = 0 \\Rightarrow B = 0;\\quad \\psi(L) = 0 \\Rightarrow kL = n\\pi"},
+            {tex:"E_n = \\frac{n^2h^2}{8mL^2},\\qquad \\psi_n = \\sqrt{\\frac2L}\\sin\\frac{n\\pi x}{L}", kind:"key"}
+          ],
+          action(c){
+       dLine(c, [[1.0,0],[1.0,7.0]], {color:CHALKC, w:4}); dLine(c, [[9.0,0],[9.0,7.0]], {color:CHALKC, w:4});
+       [1,2,3].forEach(n => { const y0 = 0.6*n*n; dLine(c, [[1.0,y0],[9.0,y0]], {color:DIMC, w:1.2, dash:'4,4'});
+         plotCurve(c, x => y0 + 0.6*Math.sin(n*Math.PI*(x-1)/8), 1, 9, {color:[BLUE,GREEN,GOLD][n-1], w:2.8, N:200});
+         label(c, 9.4,y0, 'n='+n, {fs:12, color:[BLUE,GREEN,GOLD][n-1]}); });
+       label(c, 5.0,6.8, 'Eₙ ∝ n²', {fs:13, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:3, title:"The harmonic oscillator's zero-point energy",
+          think:"E = p²/2m + ½mω²x². With Δx·Δp ≈ ħ/2, find the Δx that minimises E.",
+          model:"E_min = ½ħω; levels Eₙ = (n + ½)ħω.",
+          pose:"write", solo:true,
+          say:"A mass on a spring has potential energy one half m omega squared x squared. Classically, its lowest energy is zero: at rest at the bottom. Quantum mechanics forbids that, because sitting still at a point would mean delta x and delta p both zero. Estimate the ground state: with spreads delta x and delta p, the average energy is about delta p squared over two m plus one half m omega squared delta x squared. The uncertainty principle at its minimum sets delta p equals h-bar over two delta x. Substitute and minimise with respect to delta x: the best delta x squared is h-bar over two m omega, and the energy comes out to one half h-bar omega. The exact solution of the Schrödinger equation confirms it, a Gaussian ground state, and gives the full ladder: E n equals n plus a half, h-bar omega, equally spaced.",
+          board:[
+            {label:"Energy with spreads", tex:"E \\approx \\frac{(\\Delta p)^2}{2m} + \\frac12 m\\omega^2(\\Delta x)^2,\\quad \\Delta p = \\frac{\\hbar}{2\\Delta x}"},
+            {label:"Minimise", tex:"(\\Delta x)^2 = \\frac{\\hbar}{2m\\omega} \\Rightarrow E_{\\min} = \\tfrac12\\hbar\\omega"},
+            {tex:"E_n = \\left(n + \\tfrac12\\right)\\hbar\\omega", kind:"key"}
+          ],
+          action(c){
+       plotCurve(c, x => 0.22*(x-5)*(x-5), 0.2, 9.8, {color:CHALKC, w:3, N:200});
+       [0,1,2,3].forEach(n => { const E = 0.7 + 1.4*n; const h = Math.sqrt(E/0.22); dLine(c, [[5-h,E],[5+h,E]], {color:GOLD, w:2}); label(c, 5+h+0.2,E-0.1, ['½ħω','3/2 ħω','5/2 ħω','7/2 ħω'][n], {fs:11, color:GOLD}); });
+       plotCurve(c, x => 0.7 + 0.9*Math.exp(-Math.pow((x-5)/0.9,2)), 2.5, 7.5, {color:BLUE, w:2.5, N:120});
+     }
+        },
+        { map:4, title:"Tunnelling through a barrier",
+          think:"Inside a barrier with U > E, the equation becomes ψ″ = κ²ψ. Which solution survives, and how much is left after width L?",
+          model:"ψ ∝ e^{−κx}, κ = √(2m(U − E))/ħ ⇒ T ≈ e^{−2κL}.",
+          pose:"write", solo:true,
+          say:"A particle with energy E meets a barrier of height U greater than E. Classically it bounces back. Inside the barrier, U minus E is positive, so the Schrödinger equation becomes psi double prime equals kappa squared psi, with kappa equal to the square root of two m times U minus E, over h-bar. The solutions are no longer oscillations but exponentials, e to the plus or minus kappa x. For a wide barrier, the growing one is negligible, so the wave decays as e to the minus kappa x. After a width L the amplitude has fallen by e to the minus kappa L, and the probability, its square, by e to the minus two kappa L. On the far side, psi oscillates again with a small amplitude: the particle has tunnelled. Because of the exponential, tunnelling is exquisitely sensitive to L, which is what makes the scanning tunnelling microscope work.",
+          board:[
+            {label:"Inside the barrier", tex:"\\psi'' = \\kappa^2\\psi,\\quad \\kappa = \\frac{\\sqrt{2m(U - E)}}{\\hbar}"},
+            {label:"Decaying solution", tex:"\\psi \\propto e^{-\\kappa x}"},
+            {tex:"T \\approx e^{-2\\kappa L}", kind:"key"}
+          ],
+          action(c){
+       dPoly(c, [[4.0,0],[6.0,0],[6.0,5.4],[4.0,5.4]], {fill:'rgba(232,120,104,.18)', stroke:RED});
+       label(c, 5.0,5.8, 'U > E', {fs:12, color:RED, anchor:'middle'});
+       plotCurve(c, x => 3.0 + 1.6*Math.sin(2*Math.PI*x/1.2), 0, 4.0, {color:BLUE, w:2.8, N:200});
+       plotCurve(c, x => 3.0 + 1.6*Math.sin(2*Math.PI*4.0/1.2 + 0)*0 + 1.6*0.87*Math.exp(-1.0*(x-4.0)), 4.0, 6.0, {color:BLUE, w:2.8, N:80});
+       plotCurve(c, x => 3.0 + 0.22*Math.sin(2*Math.PI*(x-6)/1.2 + 1.2), 6.0, 10, {color:BLUE, w:2.8, N:200});
+       arrow(c, 4.0,0.5, 6.0,0.5, {color:CHALKC, w:2, label:'L', fs:13, at:'mid', side:-1});
+     }
+        },
+        { map:5, title:"Checks",
+          think:"Check the well for large n and large L. Check tunnelling for a heavy particle.",
+          model:"Large L or m ⇒ spacing → 0 (classical) ✓; heavy ⇒ T → 0 ✓.",
+          pose:"think", solo:true,
+          say:"Checks. In the infinite well, the energies scale as one over m L squared: for a marble in a shoebox the levels are so close together they look continuous, the classical limit. For an electron in an atom-sized box they are electron-volts apart, matching atomic spectra in scale. The ground state energy is not zero, consistent with the uncertainty principle: confining a particle costs energy. At large n, the probability density has so many wiggles that it averages to uniform, just like a classical particle bouncing at constant speed. And the tunnelling exponent grows with the square root of mass, so heavy objects essentially never tunnel. Alpha decay, in the next lecture, is a beautiful counterexample on the nuclear scale.",
+          board:[
+            {label:"Classical limit", tex:"E_{n+1} - E_n \\propto \\frac{1}{mL^2} \\to 0"},
+            {label:"Zero-point", text:"E₁ > 0: confinement costs energy (uncertainty principle).", kind:"note"},
+            {label:"Heavy particles", tex:"\\kappa \\propto \\sqrt{m} \\Rightarrow T\\to 0", kind:"answer"}
+          ],
+          action(c){
+       dFlow(c, ['ψ = sin kx ⇒ kinetic operator','K + U = E ⇒ Schrödinger equation','Born: |ψ|² is probability','box: kL = nπ ⇒ Eₙ ∝ n²','oscillator: ½ħω, equally spaced','barrier: T ≈ e^(−2κL)']);
      }
         },
       ]
@@ -2011,8 +2149,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2104,7 +2243,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2113,7 +2252,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

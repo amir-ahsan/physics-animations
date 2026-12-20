@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -841,6 +842,32 @@
       arrow(c, 5.85,4.5, 8.3,4.5, {color:GREEN, w:4, label:labels.w, fs:12.5, at:'mid', side:1, loff:22});
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -976,6 +1003,143 @@
        label(c, 5.2,5.2, 'LUDWIG BOLTZMANN', {fs:6.8, color:'#7A5A28', anchor:'middle'});
        el('line',{x1:M.X(2.4),y1:M.Y(1.2),x2:M.X(8.0),y2:M.Y(1.2),stroke:'#8A7D60','stroke-width':4},c.svg);
        label(c, 1.2,0.3, 'entropy counts arrangements — the universe drifts toward the numerous', {fs:12, color:'#8A5A24', italic:true});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving the Carnot limit and entropy",
+      problem:"Professor Ahsan derives the efficiency of any heat engine, the Carnot efficiency 1 − T_C/T_H from the isotherms and adiabats of an ideal gas, the refrigerator's coefficient of performance, the definition of entropy from Q/T around a Carnot cycle, and the entropy change of an ideal gas, including free expansion.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Efficiency","Carnot cycle","Carnot e","Refrigerator","Entropy","Gas ΔS","Checks"],
+      steps:[
+        { map:0, title:"Efficiency of any heat engine",
+          think:"Over one cycle ΔU = 0. Write the first law for heat in, heat out and work.",
+          model:"W = Q_H − |Q_C| ⇒ e = 1 − |Q_C|/Q_H.",
+          pose:"write", solo:true,
+          say:"A heat engine takes heat Q H from a hot reservoir, converts some of it to work W, and dumps the rest, Q C, into a cold reservoir, returning to its starting state each cycle. Over a full cycle the internal energy returns to its starting value, so the first law says the net heat in equals the work out: W equals Q H minus the magnitude of Q C. The efficiency is what you get divided by what you pay for: W over Q H, which is one minus the magnitude of Q C over Q H. An efficiency of one would require Q C equal to zero, turning heat completely into work. The second law says that is impossible; our task now is to find how close one can get.",
+          board:[
+            {label:"One full cycle", tex:"\\Delta U = 0 \\Rightarrow W = Q_H - |Q_C|"},
+            {tex:"e = \\frac{W}{Q_H} = 1 - \\frac{|Q_C|}{Q_H}", kind:"key"},
+            {label:"Second law (Kelvin)", text:"No cycle can turn heat entirely into work: |Q_C| > 0.", kind:"warn"}
+          ],
+          action(c){
+       dPoly(c, [[2.0,5.6],[8.0,5.6],[8.0,7.0],[2.0,7.0]], {fill:'rgba(232,106,90,.4)', stroke:RED}); label(c, 5.0,6.1, 'hot reservoir T_H', {fs:12, color:CHALKC, anchor:'middle'});
+       dPoly(c, [[2.0,-0.4],[8.0,-0.4],[8.0,1.0],[2.0,1.0]], {fill:'rgba(127,184,232,.4)', stroke:BLUE}); label(c, 5.0,0.1, 'cold reservoir T_C', {fs:12, color:CHALKC, anchor:'middle'});
+       circleAt(c, 5.0,3.3, 1.0, {fill:'rgba(201,143,82,.5)', stroke:'#8a5a24'});
+       arrow(c, 5.0,5.5, 5.0,4.4, {color:RED, w:3.5, label:'Q_H', fs:13});
+       arrow(c, 5.0,2.2, 5.0,1.1, {color:BLUE, w:3, label:'|Q_C|', fs:13});
+       arrow(c, 6.1,3.3, 9.0,3.3, {color:GREEN, w:3.5, label:'W', fs:13});
+     }
+        },
+        { map:1, title:"The Carnot cycle's heats",
+          think:"Heat flows only on the two isotherms. Compute Q_H and Q_C with the isothermal formula.",
+          model:"Q_H = nRT_H ln(V_b/V_a), |Q_C| = nRT_C ln(V_c/V_d).",
+          pose:"write", solo:true,
+          say:"Carnot's engine is the most efficient possible between two temperatures, because every step is reversible. Its cycle has four steps on an ideal gas: an isothermal expansion at T H from a to b, an adiabatic expansion cooling it to T C, an isothermal compression at T C from c to d, and an adiabatic compression back to a. Heat flows only on the isotherms. On the hot one, the gas absorbs Q H equals n R T H ln of V b over V a, from last tutorial. On the cold one, it gives out the magnitude of Q C equals n R T C ln of V c over V d. Their ratio is T C over T H, times the ratio of the two logarithms. The adiabats will tell us those logarithms are equal.",
+          board:[
+            {label:"Hot isotherm a → b", tex:"Q_H = nRT_H\\ln\\frac{V_b}{V_a}"},
+            {label:"Cold isotherm c → d", tex:"|Q_C| = nRT_C\\ln\\frac{V_c}{V_d}"},
+            {tex:"\\frac{|Q_C|}{Q_H} = \\frac{T_C}{T_H}\\cdot\\frac{\\ln(V_c/V_d)}{\\ln(V_b/V_a)}", kind:"key"}
+          ],
+          action(c){
+       dAxes(c, 'V', 'p');
+       plotCurve(c, V => 14/V, 2.0, 4.0, {color:RED, w:3.5});
+       plotCurve(c, V => 3.5*Math.pow(4/V,5/3), 4.0, 6.83, {color:GOLD, w:3});
+       plotCurve(c, V => 9.8/V, 3.41, 6.83, {color:BLUE, w:3.5});
+       plotCurve(c, V => 7*Math.pow(2/V,5/3), 2.0, 3.41, {color:GOLD, w:3});
+       label(c, 1.7,7.3, 'a', {fs:13, color:RED}); label(c, 4.2,3.9, 'b', {fs:13, color:RED});
+       label(c, 7.1,1.5, 'c', {fs:13, color:BLUE}); label(c, 3.1,2.5, 'd', {fs:13, color:BLUE});
+       label(c, 3.6,5.0, 'T_H', {fs:12, color:RED}); label(c, 5.2,1.2, 'T_C', {fs:12, color:BLUE});
+       label(c, 8.4,3.0, 'gold: adiabats', {fs:11, color:GOLD, anchor:'middle'});
+     }
+        },
+        { map:2, title:"The Carnot efficiency",
+          think:"On each adiabat TV^(γ−1) is constant. What does that say about V_b/V_a versus V_c/V_d?",
+          model:"V_b/V_a = V_c/V_d ⇒ e_Carnot = 1 − T_C/T_H.",
+          pose:"write", solo:true,
+          say:"Apply the adiabatic relation, T V to the gamma minus one is constant, to the two adiabats. From b to c: T H V b to the gamma minus one equals T C V c to the gamma minus one. From d to a: T C V d to the gamma minus one equals T H V a to the gamma minus one. Divide the first by the second: V b over V a, to the gamma minus one, equals V c over V d, to the gamma minus one. So V b over V a equals V c over V d, and the two logarithms are equal. The heat ratio is simply T C over T H, and the efficiency is one minus T C over T H. With reservoirs at five hundred and three hundred kelvin, no engine of any design can exceed forty percent. Only a cold reservoir at absolute zero would allow perfect efficiency.",
+          board:[
+            {label:"Two adiabats", tex:"T_HV_b^{\\gamma-1} = T_CV_c^{\\gamma-1},\\qquad T_HV_a^{\\gamma-1} = T_CV_d^{\\gamma-1}"},
+            {label:"Divide", tex:"\\frac{V_b}{V_a} = \\frac{V_c}{V_d} \\;\\Rightarrow\\; \\frac{|Q_C|}{Q_H} = \\frac{T_C}{T_H}"},
+            {tex:"e_{\\rm Carnot} = 1 - \\frac{T_C}{T_H}", kind:"key"}
+          ],
+          action(c){
+       dAxes(c, 'T_C/T_H', 'e');
+       plotCurve(c, x => 6.6*(1 - x/10), 0, 10, {color:GOLD, w:3.5});
+       label(c, 5.6,4.8, 'e = 1 − T_C/T_H', {fs:13, color:GOLD});
+       dashLine(c, 6,0, 6,2.64, {}); label(c, 6,-0.55, '0.6', {fs:12, color:CHALKC, anchor:'middle'});
+       label(c, 7.0,2.9, '40%', {fs:12, color:CHALKC});
+     }
+        },
+        { map:3, title:"Refrigerators and heat pumps",
+          think:"Run the Carnot cycle backward. What is |Q_C|/W in terms of temperatures?",
+          model:"K_Carnot = T_C/(T_H − T_C).",
+          pose:"write", solo:true,
+          say:"Run any engine backward and it becomes a refrigerator: work W drives heat Q C out of the cold space and dumps Q H into the warm room. Its figure of merit, the coefficient of performance K, is what you want, Q C, divided by what you pay, W. Energy conservation gives W equals Q H minus Q C. For a reversible Carnot refrigerator the heats are still in the ratio of the temperatures, so K equals Q C over Q H minus Q C, which is T C over T H minus T C. A kitchen fridge with T C at two hundred seventy and T H at three hundred could, ideally, move nine joules of heat for every joule of work. The closer the temperatures, the easier the job; cooling toward absolute zero gets ever harder.",
+          board:[
+            {label:"Definition", tex:"K = \\frac{|Q_C|}{W} = \\frac{|Q_C|}{|Q_H| - |Q_C|}"},
+            {tex:"K_{\\rm Carnot} = \\frac{T_C}{T_H - T_C}", kind:"key"},
+            {label:"Kitchen fridge", text:"T_C = 270 K, T_H = 300 K ⇒ K ≤ 9.", kind:"note"}
+          ],
+          action(c){
+       dPoly(c, [[2.0,5.6],[8.0,5.6],[8.0,7.0],[2.0,7.0]], {fill:'rgba(232,106,90,.4)', stroke:RED}); label(c, 5.0,6.1, 'room T_H', {fs:12, color:CHALKC, anchor:'middle'});
+       dPoly(c, [[2.0,-0.4],[8.0,-0.4],[8.0,1.0],[2.0,1.0]], {fill:'rgba(127,184,232,.4)', stroke:BLUE}); label(c, 5.0,0.1, 'inside T_C', {fs:12, color:CHALKC, anchor:'middle'});
+       circleAt(c, 5.0,3.3, 1.0, {fill:'rgba(201,143,82,.5)', stroke:'#8a5a24'});
+       arrow(c, 5.0,1.1, 5.0,2.2, {color:BLUE, w:3, label:'|Q_C|', fs:13});
+       arrow(c, 5.0,4.4, 5.0,5.5, {color:RED, w:3.5, label:'|Q_H|', fs:13});
+       arrow(c, 9.0,3.3, 6.1,3.3, {color:GREEN, w:3.5, label:'W in', fs:13, side:-1});
+     }
+        },
+        { map:4, title:"Entropy from the Carnot cycle",
+          think:"In the Carnot cycle Q_H/T_H = |Q_C|/T_C. What does Σ Q/T around the cycle equal?",
+          model:"∮dQ_rev/T = 0 ⇒ S is a state function, dS = dQ_rev/T.",
+          pose:"write", solo:true,
+          say:"Look again at the Carnot result: the magnitude of Q C over Q H equals T C over T H. Rearrange: Q H over T H equals the magnitude of Q C over T C. Now count heat into the gas as positive: Q H over T H plus Q C over T C equals zero. The sum of Q over T around the reversible cycle vanishes. Any reversible cycle can be built from many thin Carnot cycles, whose inner steps cancel, so the integral of d Q reversible over T around any reversible cycle is zero. A quantity whose integral around every closed loop is zero is a state function, just like potential energy. Clausius named it entropy, S, with d S equals d Q reversible over T. For a real, irreversible process the total entropy of system plus surroundings always increases.",
+          board:[
+            {label:"Carnot", tex:"\\frac{Q_H}{T_H} + \\frac{Q_C}{T_C} = 0\\quad(Q_C < 0)"},
+            {label:"Any reversible cycle", tex:"\\oint\\frac{dQ_{\\rm rev}}{T} = 0"},
+            {tex:"dS = \\frac{dQ_{\\rm rev}}{T},\\qquad \\Delta S_{\\rm universe} \\ge 0", kind:"key"}
+          ],
+          action(c){
+       dAxes(c, 'V', 'p');
+       dPoly(c, [[2,6],[4,4],[7,1.6],[5,3.0]], {stroke:GOLD, w:3});
+       for(let i=0;i<4;i++){ const x0 = 2.6 + i*1.0; dLine(c, [[x0,6.2 - i*1.2],[x0+0.8,5.2 - i*1.2]], {color:DIMC, w:1.2, dash:'3,3'}); }
+       label(c, 6.6,5.8, 'many thin Carnot cycles', {fs:12, color:CHALKC, italic:true, anchor:'middle'});
+     }
+        },
+        { map:5, title:"Entropy change of an ideal gas, and free expansion",
+          think:"Find ΔS for an isothermal expansion. Then: a gas expands freely into a vacuum. Is ΔS the same?",
+          model:"ΔS = nR ln(V₂/V₁) for both, since S is a state function.",
+          pose:"write", solo:true,
+          say:"For an isothermal reversible expansion, T is constant, so delta S is Q over T, and Q equals n R T ln of V two over V one. So delta S equals n R ln of V two over V one: positive for an expansion. Now a puzzle. Let the same gas expand freely, by breaking a membrane into an evacuated chamber. No heat flows, no work is done, and the temperature of an ideal gas stays the same. Is delta S zero, since Q is zero? No. The formula needs a reversible path, and free expansion is violently irreversible. But S is a state function, so we may compute it along any reversible path between the same two states: the isothermal one. Delta S is n R ln of V two over V one, positive, with no compensating decrease anywhere. The universe's entropy has risen; the process can never reverse by itself.",
+          board:[
+            {label:"Reversible isothermal", tex:"\\Delta S = \\frac QT = nR\\ln\\frac{V_2}{V_1}", kind:"key"},
+            {label:"Free expansion: Q = 0, but…", text:"Use any reversible path between the same states.", kind:"warn"},
+            {label:"Result", tex:"\\Delta S_{\\rm free} = nR\\ln\\frac{V_2}{V_1} > 0\\ \\ (\\text{irreversible})", kind:"answer"}
+          ],
+          action(c){
+       dPoly(c, [[1.0,1.4],[5.0,1.4],[5.0,5.4],[1.0,5.4]], {fill:'rgba(127,184,232,.35)', stroke:BLUE});
+       dPoly(c, [[5.0,1.4],[9.0,1.4],[9.0,5.4],[5.0,5.4]], {stroke:DIMC});
+       dLine(c, [[5.0,1.4],[5.0,5.4]], {color:RED, w:3, dash:'4,4'});
+       label(c, 3.0,3.3, 'gas', {fs:14, color:CHALKC, anchor:'middle'}); label(c, 7.0,3.3, 'vacuum', {fs:14, color:DIMC, anchor:'middle'});
+       label(c, 5.0,6.4, 'break the membrane: S rises', {fs:12, color:GOLD, anchor:'middle'});
+     }
+        },
+        { map:6, title:"Checks",
+          think:"Check e_Carnot when T_C = T_H and when T_C → 0. Check the units of nR ln(V₂/V₁).",
+          model:"T_C = T_H ⇒ e = 0 ✓; T_C → 0 ⇒ e → 1 ✓; J/K ✓.",
+          pose:"think", solo:true,
+          say:"Checks. With both reservoirs at the same temperature, the Carnot efficiency is zero: no temperature difference, no engine. As T C approaches zero, the efficiency approaches one, but the third law says absolute zero cannot be reached, so neither can perfect efficiency. The refrigerator's K grows without bound as T C approaches T H: moving heat across no temperature difference is free. Units of entropy: n R ln of a ratio is moles times joules per mole kelvin: joules per kelvin, matching Q over T. And the Carnot efficiency, though derived using an ideal gas, applies to every reversible engine whatever its working substance; otherwise two reversible engines could be combined to violate the second law.",
+          board:[
+            {label:"Limits", tex:"T_C = T_H:\\ e = 0\\;\\checkmark\\qquad T_C\\to 0:\\ e\\to 1\\;\\checkmark"},
+            {label:"Units", tex:"[nR\\ln(V_2/V_1)] = \\mathrm{J/K} = \\left[\\frac QT\\right]\\;\\checkmark"},
+            {label:"Universal", text:"e_Carnot holds for every reversible engine, not just ideal gases.", kind:"key"}
+          ],
+          action(c){
+       dFlow(c, ['e = 1 − |Q_C|/Q_H','Carnot heats on isotherms','adiabats: V_b/V_a = V_c/V_d','e = 1 − T_C/T_H','∮dQ/T = 0 ⇒ entropy S','free expansion: ΔS = nR ln(V₂/V₁)']);
      }
         },
       ]
@@ -2006,8 +2170,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2099,7 +2264,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2108,7 +2273,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

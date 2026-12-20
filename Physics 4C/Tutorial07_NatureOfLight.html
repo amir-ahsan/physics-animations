@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -828,6 +829,32 @@
        Each example: pathway chips + chapter steps.
        board lines: {label?, tex? | text?, kind?: key|answer|warn|note, move?}
        ============================================================ */
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -967,6 +994,151 @@
        el('line',{x1:M.X(3.4),y1:M.Y(3.75),x2:M.X(3.4),y2:M.Y(2.65),stroke:'#1D4568','stroke-width':2.5},c.svg);
        label(c, 2.4,4.4, 'sunglasses: vertical axis', {fs:11.5, color:'#1D4568', italic:true});
        label(c, -1.4,-4.2, 'Malus’s law, executed on the glare at Brewster’s angle', {fs:12, color:'#8A5A24', italic:true});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving the laws of reflection, refraction and polarisation",
+      problem:"Professor Ahsan derives the law of reflection and Snell's law from Fermat's principle of least time, the critical angle for total internal reflection, the apparent depth of an object under water, Brewster's angle, and Malus's law.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Reflection","Snell","Critical angle","Apparent depth","Brewster","Malus","Checks"],
+      steps:[
+        { map:0, title:"Reflection from the principle of least time",
+          think:"Light goes from A to the mirror to B. Reflect B in the mirror. Which path is shortest?",
+          model:"The straight line A → B′ ⇒ θ_r = θ_i.",
+          pose:"talk", solo:true,
+          say:"Fermat's principle: light travels between two points along the path that takes the least time, or more precisely, a path whose time does not change to first order for small variations. In one medium, least time means shortest distance. Light goes from A, bounces off a flat mirror, and reaches B. Which bounce point is shortest? Reflect B in the mirror to its image B prime. Any path from the mirror to B has the same length as the corresponding path to B prime. So the shortest route is the straight line from A to B prime, crossing the mirror at one point. By the geometry of vertical angles at that crossing, the angle of incidence equals the angle of reflection. Heron of Alexandria knew this two thousand years ago.",
+          board:[
+            {label:"Fermat", text:"Light takes the path of stationary (least) time.", kind:"note"},
+            {label:"Mirror trick", text:"Path to B = path to its image B′. Shortest: a straight line to B′.", kind:"note"},
+            {tex:"\\theta_r = \\theta_i", kind:"key"}
+          ],
+          action(c){
+       dLine(c, [[0.2,3.0],[10.2,3.0]], {color:CHALKC, w:4});
+       circleAt(c, 1.6,6.2, 0.15, {fill:GOLD, stroke:GOLD}); label(c, 1.2,6.6, 'A', {fs:13, color:GOLD});
+       circleAt(c, 8.4,5.0, 0.15, {fill:GREEN, stroke:GREEN}); label(c, 8.8,5.4, 'B', {fs:13, color:GREEN});
+       circleAt(c, 8.4,1.0, 0.15, {fill:DIMC, stroke:DIMC}); label(c, 8.8,0.6, "B′", {fs:13, color:DIMC});
+       const xh = 1.6 + (8.4-1.6)*3.2/5.2;
+       dLine(c, [[1.6,6.2],[xh,3.0],[8.4,5.0]], {color:GOLD, w:3});
+       dLine(c, [[xh,3.0],[8.4,1.0]], {color:DIMC, w:2, dash:'5,4'});
+       dashLine(c, xh,3.0, xh,6.4, {});
+     }
+        },
+        { map:1, title:"Snell's law from least time",
+          think:"Speeds c/n₁ and c/n₂. Write the travel time as a function of the crossing point x, and set dt/dx = 0.",
+          model:"n₁ sin θ₁ = n₂ sin θ₂.",
+          pose:"write", solo:true,
+          say:"Now light crosses from a medium with index n one, where it travels at c over n one, to one with n two. Start at height a above the boundary, finish at depth b below, a horizontal distance d apart. If the light crosses the boundary at position x, the time is n one over c times the root of a squared plus x squared, plus n two over c times the root of b squared plus d minus x squared. Differentiate with respect to x and set the result to zero. The first term gives n one x over its hypotenuse, which is n one sin theta one. The second gives minus n two times d minus x over its hypotenuse, minus n two sin theta two. Setting the sum to zero: n one sin theta one equals n two sin theta two. Snell's law is the condition for the fastest route.",
+          board:[
+            {label:"Travel time", tex:"t(x) = \\frac{n_1}{c}\\sqrt{a^2 + x^2} + \\frac{n_2}{c}\\sqrt{b^2 + (d - x)^2}"},
+            {label:"Stationary", tex:"\\frac{dt}{dx} = \\frac{n_1}{c}\\frac{x}{\\sqrt{a^2 + x^2}} - \\frac{n_2}{c}\\frac{d - x}{\\sqrt{b^2 + (d - x)^2}} = 0"},
+            {tex:"n_1\\sin\\theta_1 = n_2\\sin\\theta_2", kind:"key"}
+          ],
+          action(c){
+       dPoly(c, [[-0.5,-0.6],[10.6,-0.6],[10.6,3.0],[-0.5,3.0]], {fill:'rgba(127,184,232,.25)'});
+       dLine(c, [[-0.5,3.0],[10.6,3.0]], {color:CHALKC, w:2});
+       dLine(c, [[1.0,6.8],[5.0,3.0],[7.0,-0.4]], {color:GOLD, w:3});
+       dashLine(c, 5.0,6.8, 5.0,-0.6, {});
+       arc(c, 5.0,3.0, 1.4, 90, 136.5, {color:'#888', label:'θ₁'});
+       arc(c, 5.0,3.0, 1.4, -90, -59.5, {color:'#888', label:'θ₂'});
+       label(c, 9.0,5.6, 'n₁ (fast)', {fs:13, color:CHALKC}); label(c, 9.0,1.2, 'n₂ (slow)', {fs:13, color:BLUE});
+     }
+        },
+        { map:2, title:"Total internal reflection",
+          think:"Going from glass into air, when does Snell's law ask for sin θ₂ > 1?",
+          model:"sin θ_c = n₂/n₁ (n₁ > n₂).",
+          pose:"write", solo:true,
+          say:"Now send light from a dense medium into a less dense one, n one greater than n two, like glass into air. Snell's law gives sin theta two equals n one over n two times sin theta one, which is larger than sin theta one: the ray bends away from the normal. As theta one increases, theta two reaches ninety degrees, the refracted ray grazing along the surface. That happens when sin theta one equals n two over n one: the critical angle. For any larger angle, Snell's law demands a sine greater than one, which no real angle has. There is no refracted ray; all the light is reflected. For glass of index one point five into air, the critical angle is forty-two degrees. Optical fibres trap light this way for thousands of kilometres.",
+          board:[
+            {label:"Refracted ray grazes", tex:"n_1\\sin\\theta_c = n_2\\sin 90^\\circ"},
+            {tex:"\\sin\\theta_c = \\frac{n_2}{n_1}\\quad(n_1 > n_2)", kind:"key"},
+            {label:"Glass to air", tex:"\\theta_c = \\sin^{-1}(1/1.5) \\approx 42^\\circ", kind:"answer"}
+          ],
+          action(c){
+       dPoly(c, [[-0.5,-0.6],[10.6,-0.6],[10.6,3.6],[-0.5,3.6]], {fill:'rgba(127,184,232,.25)'});
+       dLine(c, [[-0.5,3.6],[10.6,3.6]], {color:CHALKC, w:2});
+       dLine(c, [[2.6,0.0],[5.0,3.6],[9.8,3.6]], {color:GOLD, w:3});
+       dLine(c, [[0.4,0.6],[5.0,3.6]], {color:RED, w:2.5}); dLine(c, [[5.0,3.6],[9.6,0.6]], {color:RED, w:2.5});
+       dashLine(c, 5.0,-0.6, 5.0,6.8, {});
+       label(c, 8.4,4.2, 'grazing at θ_c', {fs:12, color:GOLD, anchor:'middle'});
+       label(c, 8.6,1.6, 'beyond θ_c: all reflected', {fs:11, color:RED, anchor:'middle'});
+     }
+        },
+        { map:3, title:"Apparent depth",
+          think:"Rays from a fish at depth d leave the water near the vertical. Use small-angle Snell's law to find where they seem to come from.",
+          model:"d′ = d·(n_air/n_water) ≈ 0.75d.",
+          pose:"write", solo:true,
+          say:"Why does a pool look shallower than it is? A fish sits at depth d. A ray leaves it at a small angle theta water, reaching the surface a horizontal distance x away, so tan theta water equals x over d. In air it bends away from the normal to theta air. Your eye traces it straight back, to an apparent depth d prime with tan theta air equals x over d prime. Divide: d prime over d equals tan theta water over tan theta air. Looking nearly straight down, the angles are small, so tangents equal sines, and by Snell's law the ratio of sines is n air over n water. So d prime equals d times one over one point three three: about three quarters of the true depth. That is why spear fishers aim low.",
+          board:[
+            {label:"Same x, two angles", tex:"x = d\\tan\\theta_w = d'\\tan\\theta_a"},
+            {label:"Small angles + Snell", tex:"\\frac{d'}{d} = \\frac{\\tan\\theta_w}{\\tan\\theta_a} \\approx \\frac{\\sin\\theta_w}{\\sin\\theta_a} = \\frac{n_a}{n_w}"},
+            {tex:"d' = \\frac{d}{n_w} \\approx 0.75\\,d", kind:"key"}
+          ],
+          action(c){
+       dPoly(c, [[-0.5,-0.6],[10.6,-0.6],[10.6,4.4],[-0.5,4.4]], {fill:'rgba(127,184,232,.25)'});
+       dLine(c, [[-0.5,4.4],[10.6,4.4]], {color:CHALKC, w:2});
+       circleAt(c, 3.0,0.4, 0.22, {fill:GOLD, stroke:GOLD}); label(c, 2.2,0.4, 'fish', {fs:12, color:GOLD});
+       circleAt(c, 3.0,2.25, 0.18, {stroke:GOLD, dash:'3,3'}); label(c, 1.7,2.4, 'image', {fs:12, color:DIMC});
+       dLine(c, [[3.0,0.4],[5.0,4.4],[7.6,7.2]], {color:GOLD, w:3});
+       dLine(c, [[5.0,4.4],[3.0,2.25]], {color:DIMC, w:2, dash:'5,4'});
+       label(c, 8.4,6.8, 'eye', {fs:12, color:CHALKC});
+     }
+        },
+        { map:4, title:"Brewster's angle",
+          think:"Reflected light vanishes for one polarisation when the reflected and refracted rays are perpendicular. Use Snell's law.",
+          model:"θ_p + θ₂ = 90° ⇒ tan θ_p = n₂/n₁.",
+          pose:"write", solo:true,
+          say:"Reflected light comes from electrons in the surface, set oscillating by the refracted wave. An oscillating charge does not radiate along its own direction of vibration. For light polarised in the plane of incidence, the electrons vibrate perpendicular to the refracted ray, within that plane. If the reflected ray happens to point along that vibration direction, it receives no light. That occurs when the reflected and refracted rays are at ninety degrees, so theta p plus theta two equals ninety. Then sin theta two equals cos theta p. Snell's law: n one sin theta p equals n two cos theta p. So tan theta p equals n two over n one. For glass, fifty-six degrees. Reflected glare at this angle is completely polarised, which is why polarising sunglasses kill it.",
+          board:[
+            {label:"Perpendicular rays", tex:"\\theta_p + \\theta_2 = 90^\\circ \\Rightarrow \\sin\\theta_2 = \\cos\\theta_p"},
+            {label:"Snell", tex:"n_1\\sin\\theta_p = n_2\\cos\\theta_p"},
+            {tex:"\\tan\\theta_p = \\frac{n_2}{n_1}", kind:"key"}
+          ],
+          action(c){
+       dPoly(c, [[-0.5,-0.6],[10.6,-0.6],[10.6,3.2],[-0.5,3.2]], {fill:'rgba(127,184,232,.25)'});
+       dLine(c, [[-0.5,3.2],[10.6,3.2]], {color:CHALKC, w:2});
+       dLine(c, [[1.4,6.8],[5.0,3.2]], {color:GOLD, w:3});
+       dLine(c, [[5.0,3.2],[8.6,6.8]], {color:GREEN, w:3});
+       dLine(c, [[5.0,3.2],[6.9,0.0]], {color:BLUE, w:3});
+       dashLine(c, 5.0,-0.6, 5.0,7.0, {});
+       label(c, 8.4,4.8, 'reflected: fully polarised', {fs:11, color:GREEN, anchor:'middle'});
+       label(c, 7.8,0.4, '90° between them', {fs:11, color:BLUE, anchor:'middle'});
+     }
+        },
+        { map:5, title:"Malus's law",
+          think:"Polarised light with amplitude E₀ meets a polariser at angle φ. Which component passes, and how does intensity depend on amplitude?",
+          model:"E = E₀ cos φ ⇒ I = I₀ cos²φ.",
+          pose:"write", solo:true,
+          say:"Linearly polarised light, with electric field amplitude E nought, hits an ideal polarising filter whose transmission axis is at angle phi to the field. The filter passes the component of E along its axis and absorbs the perpendicular component. The transmitted amplitude is E nought cos phi. Intensity is proportional to the square of the amplitude, as we derived for electromagnetic waves, so the transmitted intensity is I nought cos squared phi. At zero degrees everything passes; at ninety, nothing. Unpolarised light, a random mixture of all angles, emerges at half intensity, since the average of cos squared is one half. Insert a third filter at forty-five degrees between two crossed ones, and light gets through again: one quarter of one half, an eighth.",
+          board:[
+            {label:"Component along the axis", tex:"E = E_0\\cos\\phi"},
+            {tex:"I = I_0\\cos^2\\phi", kind:"key"},
+            {label:"Unpolarised", tex:"\\langle\\cos^2\\phi\\rangle = \\tfrac12 \\Rightarrow I = \\tfrac12 I_0", kind:"answer"}
+          ],
+          action(c){
+       arrow(c, 3.0,1.0, 3.0,5.8, {color:GOLD, w:3.5, label:'E₀', fs:14, side:-1});
+       dLine(c, [[3.0-2.4*Math.sin(0.6),3.4-2.4*Math.cos(0.6)],[3.0+2.4*Math.sin(0.6),3.4+2.4*Math.cos(0.6)]], {color:DIMC, w:2, dash:'6,4'});
+       arrow(c, 3.0,3.4, 3.0+2.4*Math.cos(0.6)*Math.sin(0.6),3.4+2.4*Math.cos(0.6)*Math.cos(0.6), {color:GREEN, w:3, label:'E₀cos φ', fs:12});
+       label(c, 5.0,6.8, 'transmission axis', {fs:12, color:DIMC});
+       plotCurve(c, x => 2.4*Math.pow(Math.cos((x-6.5)*Math.PI/7),2) + 0.6, 6.5, 10, {color:GOLD, w:3});
+       label(c, 8.2,3.6, 'I = I₀cos²φ', {fs:12, color:GOLD, anchor:'middle'});
+     }
+        },
+        { map:6, title:"Checks",
+          think:"Check Snell's law when n₁ = n₂, Brewster's angle when n₂ = n₁, and Malus at φ = 0.",
+          model:"No bending ✓; θ_p = 45° (no interface, no reflection) ✓; I = I₀ ✓.",
+          pose:"think", solo:true,
+          say:"Checks. If both media have the same index, Snell's law says theta two equals theta one: no bending, as there is no real interface. The critical angle formula needs n two less than n one; otherwise sin theta c would exceed one, so there is no total internal reflection going into a denser medium. Correct. The apparent depth formula gives the true depth when n water is one. Malus at zero degrees transmits everything, at ninety nothing. And Fermat's principle explains why Snell's law has the ratio of indices, which are ratios of speeds: light is like a lifeguard who runs faster on sand than she swims, choosing to cover more distance on sand to save time overall.",
+          board:[
+            {label:"Same medium", tex:"n_1 = n_2 \\Rightarrow \\theta_2 = \\theta_1\\;\\checkmark"},
+            {label:"Malus", tex:"\\phi = 0:\\ I = I_0;\\quad \\phi = 90^\\circ:\\ I = 0\\;\\checkmark"},
+            {label:"Chapter in one line", text:"Least time ⇒ reflection and Snell; Snell ⇒ θ_c, depth, Brewster.", kind:"key"}
+          ],
+          action(c){
+       dFlow(c, ['Fermat: least time','reflection: θ_r = θ_i','Snell: n₁ sin θ₁ = n₂ sin θ₂','critical angle: sin θ_c = n₂/n₁','Brewster: tan θ_p = n₂/n₁','Malus: I₀ cos²φ']);
      }
         },
       ]
@@ -1983,8 +2155,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2076,7 +2249,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2085,7 +2258,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -831,6 +832,32 @@
     /* ---- tutorial-specific helpers (ported) ---- */
     function gam(b){ return 1/Math.sqrt(1-b*b); }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -962,6 +989,137 @@
        arrow(c, x0,y0, x0+0.42,y0, {color:BLUE, w:2.5, label:'pc', fs:12});
        arrow(c, x0+0.42,y0, x0+0.42,y0+2.2, {color:GREEN, w:2.5, label:'mc²', fs:12});
        arrow(c, x0,y0, x0+0.42,y0+2.2, {color:RED, w:3, label:'E', fs:13, side:-1});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving special relativity from two postulates",
+      problem:"Starting only from the principle of relativity and the constancy of the speed of light, Professor Ahsan derives time dilation with a light clock, length contraction, the Lorentz transformation, relativistic velocity addition, relativistic momentum, and the energy relations E = γmc² and E² = (pc)² + (mc²)².",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Postulates","Time dilation","Length contraction","Lorentz","Velocity addition","Momentum & energy","Checks"],
+      steps:[
+        { map:0, title:"The two postulates",
+          think:"If every inertial observer measures light at the same speed c, what must give way?",
+          model:"Absolute time and absolute length must give way.",
+          pose:"talk", solo:true,
+          say:"Einstein built special relativity on two statements. First, the laws of physics are the same in every inertial frame: no experiment can tell you whether you are moving uniformly. Second, the speed of light in vacuum is the same, c, for every inertial observer, regardless of the motion of the source. Together they sound contradictory. If I chase a light beam at half of c, common sense says I should see it receding at half of c. The postulates say I measure c. Something in common sense must give: our assumption that time and distance are the same for everyone. Every formula in this lecture follows from these two statements and some geometry.",
+          board:[
+            {label:"1. Relativity", text:"Physics is the same in every inertial frame.", kind:"key"},
+            {label:"2. Light", text:"c is the same for all inertial observers.", kind:"key"},
+            {label:"Consequence", text:"Time intervals and lengths depend on the observer.", kind:"warn"}
+          ],
+          action(c){
+       boxAt(c, 1.0,1.0, 3.0,1.4, {fill:'rgba(127,184,232,.25)', stroke:BLUE});
+       arrow(c, 4.4,1.7, 6.0,1.7, {color:BLUE, w:3, label:'v', fs:13});
+       arrow(c, 1.0,4.6, 9.8,4.6, {color:GOLD, w:3.5, label:'c for everyone', fs:13, at:'mid'});
+       label(c, 2.5,0.4, 'moving observer', {fs:12, color:BLUE, anchor:'middle'});
+     }
+        },
+        { map:1, title:"Time dilation with a light clock",
+          think:"A light pulse bounces between mirrors a distance L apart. In the frame where the clock moves, the pulse goes diagonally. Use Pythagoras.",
+          model:"Δt = γΔt₀ with γ = 1/√(1 − v²/c²).",
+          pose:"write", solo:true,
+          say:"Build a clock from two mirrors a distance L apart, with a light pulse bouncing between them. In the clock's own rest frame, one tick, up and back, takes delta t nought equals two L over c. That is the proper time. Now watch the clock move past you at speed v. In your frame, during half a tick, the clock moves v delta t over two sideways, so the pulse travels a diagonal. By the second postulate it still moves at c. Pythagoras: c delta t over two, squared, equals L squared plus v delta t over two, squared. Solve for delta t: it equals two L over c, divided by the square root of one minus v squared over c squared. So delta t equals gamma delta t nought. Moving clocks run slow, by the Lorentz factor gamma.",
+          board:[
+            {label:"Rest frame", tex:"\\Delta t_0 = \\frac{2L}{c}"},
+            {label:"Lab frame, Pythagoras", tex:"\\left(\\frac{c\\Delta t}{2}\\right)^2 = L^2 + \\left(\\frac{v\\Delta t}{2}\\right)^2"},
+            {tex:"\\Delta t = \\frac{\\Delta t_0}{\\sqrt{1 - v^2/c^2}} = \\gamma\\,\\Delta t_0", kind:"key"}
+          ],
+          action(c){
+       [1.0,5.0,9.0].forEach(x => { dLine(c, [[x-0.6,6.0],[x+0.6,6.0]], {color:CHALKC, w:4}); dLine(c, [[x-0.6,1.0],[x+0.6,1.0]], {color:CHALKC, w:4}); });
+       dLine(c, [[1.0,1.0],[5.0,6.0],[9.0,1.0]], {color:GOLD, w:3});
+       dLine(c, [[5.0,1.0],[5.0,6.0]], {color:DIMC, w:1.6, dash:'5,4'});
+       label(c, 5.3,3.5, 'L', {fs:14, color:CHALKC});
+       label(c, 2.0,4.0, 'cΔt/2', {fs:13, color:GOLD});
+       arrow(c, 1.0,0.3, 5.0,0.3, {color:BLUE, w:2.2, label:'vΔt/2', fs:12, at:'mid', side:-1});
+     }
+        },
+        { map:2, title:"Length contraction",
+          think:"A muon or a ship crosses a distance. Both frames agree on the relative speed v. One measures proper time, the other proper length.",
+          model:"L = L₀/γ.",
+          pose:"write", solo:true,
+          say:"A spaceship flies between two stars that are at rest relative to each other, a distance L nought apart in their own frame: the proper length. Earth observers time the trip: delta t equals L nought over v. The traveller's clock is present at both events, departure and arrival, so it records the proper time, delta t nought, which is delta t over gamma. In the traveller's frame, the stars rush past at speed v, so the distance between them is v times delta t nought, which is v delta t over gamma, which is L nought over gamma. Lengths along the direction of motion are contracted by gamma. Lengths perpendicular to the motion are unchanged; otherwise two passing hoops would disagree about which slipped inside the other.",
+          board:[
+            {label:"Earth", tex:"\\Delta t = \\frac{L_0}{v}"},
+            {label:"Traveller: proper time", tex:"L = v\\,\\Delta t_0 = v\\,\\frac{\\Delta t}{\\gamma}"},
+            {tex:"L = \\frac{L_0}{\\gamma}", kind:"key"}
+          ],
+          action(c){
+       circleAt(c, 1.0,4.0, 0.35, {fill:GOLD}); circleAt(c, 9.0,4.0, 0.35, {fill:GOLD});
+       arrow(c, 1.0,5.2, 9.0,5.2, {color:CHALKC, w:2.2, label:'L₀ (rest frame of stars)', fs:12, at:'mid'});
+       arrow(c, 2.0,1.6, 6.0,1.6, {color:RED, w:2.2, label:'L₀/γ (traveller)', fs:12, at:'mid', side:-1});
+       boxAt(c, 1.0,2.6, 1.4,0.6, {fill:'rgba(127,184,232,.3)', stroke:BLUE});
+       arrow(c, 2.6,2.9, 3.8,2.9, {color:BLUE, w:2.5, label:'v', fs:12});
+     }
+        },
+        { map:3, title:"The Lorentz transformation",
+          think:"Look for a linear transformation x′ = γ(x − vt) that keeps a light pulse x = ct as x′ = ct′ in both frames.",
+          model:"x′ = γ(x − vt), t′ = γ(t − vx/c²).",
+          pose:"write", solo:true,
+          say:"Now relate coordinates of any event in two frames, the primed frame moving at v along x. The transformation must be linear, so that uniform motion stays uniform, and at low speeds it must reduce to Galileo's x prime equals x minus v t. Try x prime equals gamma times x minus v t, and by the first postulate, symmetrically, x equals gamma times x prime plus v t prime. Now use the second postulate: a pulse leaving the origin at t equals zero obeys x equals c t and x prime equals c t prime. Substitute both into the two equations and multiply them: c squared t t prime equals gamma squared t t prime times c squared minus v squared. So gamma squared equals one over one minus v squared over c squared: the same gamma. Solving the pair for t prime gives t prime equals gamma times t minus v x over c squared.",
+          board:[
+            {label:"Ansatz and its inverse", tex:"x' = \\gamma(x - vt),\\quad x = \\gamma(x' + vt')"},
+            {label:"Light pulse x = ct, x′ = ct′", tex:"c^2tt' = \\gamma^2 tt'(c^2 - v^2) \\Rightarrow \\gamma = \\frac{1}{\\sqrt{1 - v^2/c^2}}"},
+            {tex:"x' = \\gamma(x - vt),\\qquad t' = \\gamma\\left(t - \\frac{vx}{c^2}\\right)", kind:"key"}
+          ],
+          action(c){
+       dAxes(c, 'x', 'ct');
+       dLine(c, [[0,0],[6.8,6.8]], {color:GOLD, w:2.5, dash:'6,4'});
+       label(c, 6.2,6.9, 'light: x = ct', {fs:12, color:GOLD});
+       dLine(c, [[0,0],[3.2,7.0]], {color:BLUE, w:2.5}); label(c, 2.4,7.2, "ct′", {fs:13, color:BLUE});
+       dLine(c, [[0,0],[9.4,4.3]], {color:BLUE, w:2.5}); label(c, 9.6,4.6, "x′", {fs:13, color:BLUE});
+     }
+        },
+        { map:4, title:"Relativistic velocity addition",
+          think:"An object moves at u′ in the primed frame. Divide dx′ by dt′ using the Lorentz transformation.",
+          model:"u′ = (u − v)/(1 − uv/c²).",
+          pose:"write", solo:true,
+          say:"Galileo says velocities simply subtract: u prime equals u minus v. That cannot be right, because light would then have different speeds in different frames. Take small changes of the Lorentz transformation: d x prime equals gamma times d x minus v d t, and d t prime equals gamma times d t minus v d x over c squared. Divide them, and divide top and bottom by d t: u prime equals u minus v, over one minus u v over c squared. The gammas cancel. At low speeds, the denominator is nearly one: Galileo returns. And if u equals c, then u prime equals c minus v over one minus v over c, which is c. Light moves at c in every frame, exactly as the second postulate demands.",
+          board:[
+            {label:"Differentials", tex:"dx' = \\gamma(dx - v\\,dt),\\quad dt' = \\gamma\\left(dt - \\frac{v\\,dx}{c^2}\\right)"},
+            {tex:"u' = \\frac{u - v}{1 - uv/c^2}", kind:"key"},
+            {label:"u = c", tex:"u' = \\frac{c - v}{1 - v/c} = c\\;\\checkmark", kind:"answer"}
+          ],
+          action(c){
+       dAxes(c, 'v/c', "u′/c for u = 0.9c");
+       plotCurve(c, x => { const v = (x - 5)/5; return 3.4 + 3.2*((0.9 - v)/(1 - 0.9*v))/1.9; }, 0.2, 9.8, {color:GOLD, w:3, N:200});
+       plotCurve(c, x => { const v = (x - 5)/5; return 3.4 + 3.2*(0.9 - v)/1.9; }, 0.2, 9.8, {color:DIMC, w:2, dash:'5,4', N:50});
+       label(c, 7.6,1.4, 'Galileo', {fs:12, color:DIMC}); label(c, 2.2,6.4, 'Einstein', {fs:12, color:GOLD});
+     }
+        },
+        { map:5, title:"Momentum and energy",
+          think:"Momentum p = mv isn't conserved in all frames. Use proper time: p = m dx/dt₀ = γmv. Then build the work–energy theorem.",
+          model:"p = γmv; K = (γ − 1)mc²; E = γmc²; E² = (pc)² + (mc²)².",
+          pose:"write", solo:true,
+          say:"With time dilation, m v is not conserved in collisions viewed from every frame. The fix is to measure displacement per unit of the object's own proper time: p equals m d x over d t nought, which is gamma m v. Now find the kinetic energy by the work-energy theorem: K equals the integral of F d x, with F equals d p over d t. That is the integral of v d p. Doing the integral with p equals gamma m v gives K equals gamma minus one, times m c squared. Write it as gamma m c squared minus m c squared: the total energy E equals gamma m c squared, of which m c squared is rest energy. Finally, square: E squared minus p c squared equals gamma squared m squared c squared times c squared minus v squared, which is m c squared, squared. So E squared equals p c squared plus m c squared squared.",
+          board:[
+            {label:"Momentum", tex:"p = m\\frac{dx}{dt_0} = \\gamma m v"},
+            {label:"Work–energy", tex:"K = \\int v\\,dp = (\\gamma - 1)mc^2"},
+            {tex:"E = \\gamma mc^2,\\qquad E^2 = (pc)^2 + (mc^2)^2", kind:"key"}
+          ],
+          action(c){
+       dPoly(c, [[2.0,1.0],[8.0,1.0],[8.0,5.5]], {fill:'rgba(232,196,106,.12)', stroke:GOLD});
+       label(c, 5.0,0.4, 'mc²', {fs:14, color:BLUE, anchor:'middle'});
+       label(c, 8.5,3.2, 'pc', {fs:14, color:GREEN});
+       label(c, 4.2,4.0, 'E', {fs:15, color:GOLD});
+       label(c, 5.0,6.6, 'E² = (pc)² + (mc²)²', {fs:13, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:6, title:"Checks",
+          think:"Expand γ for small v. Check K → ½mv². What happens for a massless particle?",
+          model:"γ ≈ 1 + v²/2c² ⇒ K ≈ ½mv² ✓; m = 0 ⇒ E = pc ✓.",
+          pose:"think", solo:true,
+          say:"Checks. For v much less than c, gamma is approximately one plus v squared over two c squared, using the binomial expansion. Then K equals gamma minus one times m c squared, which is one half m v squared: Newton's kinetic energy returns. Gamma approaches one, so time dilation and length contraction vanish, and the Lorentz transformation becomes Galileo's. As v approaches c, gamma grows without bound, so it would take infinite energy to accelerate a massive object to light speed. For a massless particle, like a photon, the energy relation gives E equals p c. And the speed limit c appears as the speed of anything massless. Every result came from two postulates.",
+          board:[
+            {label:"Low speed", tex:"\\gamma \\approx 1 + \\frac{v^2}{2c^2} \\Rightarrow K \\approx \\tfrac12 mv^2\\;\\checkmark"},
+            {label:"Speed limit", tex:"v\\to c \\Rightarrow \\gamma\\to\\infty"},
+            {label:"Massless", tex:"m = 0 \\Rightarrow E = pc", kind:"answer"}
+          ],
+          action(c){
+       dFlow(c, ['postulates: relativity + constant c','light clock: Δt = γΔt₀','proper time ⇒ L = L₀/γ','Lorentz: x′ = γ(x − vt)','u′ = (u − v)/(1 − uv/c²)','p = γmv, E = γmc²']);
      }
         },
       ]
@@ -1961,8 +2119,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2054,7 +2213,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2063,7 +2222,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];

@@ -58,6 +58,7 @@
     .example-tabs button .diffdot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
     .diff-review .diffdot{background:#8e6bb5}.diff-basic .diffdot{background:#5f9e63}
     .diff-intermediate .diffdot{background:#c9922e}.diff-challenging .diffdot{background:#bf5540}
+    .diff-derivation .diffdot{background:#3f8fa8}
     .player-shell{
       overflow:hidden;
       border:1px solid rgba(47,39,26,.4);
@@ -834,6 +835,32 @@
       return 8.8 - 5.4*Math.exp(-A/18) - 0.0052*A + (A<5? (A>3.5? 1.0:0) : 0);
     }
 
+    /* ---- derivation-lecture helpers ---- */
+    const DW = {x0:-0.5,x1:10.6,y0:-0.6,y1:7.2};
+    function dAxes(c, xlab, ylab){ axes2D(c, DW, {xlab, ylab}); }
+    function dShadeUnder(c, f, x0, x1, color){
+      const {svg,M,instant} = c; const pts = [[x0,0]];
+      for(let i = 0; i <= 80; i++){ const x = x0 + (x1 - x0)*i/80; pts.push([x, f(x)]); }
+      pts.push([x1,0]);
+      const p = el('polygon',{points:pts.map(q => M.X(q[0])+','+M.Y(q[1])).join(' '), fill:color || 'rgba(232,172,86,.25)', stroke:'none'}, svg);
+      if(!instant){ p.setAttribute('opacity',0); tween(u => p.setAttribute('opacity',u), 700, false); }
+      return p;
+    }
+    function dPoly(c, pts, opt = {}){
+      return el('polygon',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:opt.fill || 'none',
+        stroke:opt.stroke || 'none','stroke-width':opt.w || 2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dLine(c, pts, opt = {}){
+      return el('polyline',{points:pts.map(q => c.M.X(q[0])+','+c.M.Y(q[1])).join(' '), fill:'none',
+        stroke:opt.color || DIMC,'stroke-width':opt.w || 2.2, ...(opt.dash ? {'stroke-dasharray':opt.dash} : {})}, c.svg);
+    }
+    function dFlow(c, items){
+      items.forEach((s,i) => {
+        const y = 6.9 - i*(6.6/Math.max(items.length,5));
+        label(c, 3.0, y, s, {fs:14, color:GOLD});
+        if(i < items.length - 1) arrow(c, 2.4, y - 0.3, 2.4, y - 6.6/Math.max(items.length,5) + 0.35, {color:GOLD, w:2, head:7});
+      });
+    }
     const EXAMPLES = [
 
     {
@@ -977,6 +1004,134 @@
        arrow(c, 219,8.2, 236,9.2, {color:BLUE, w:1.8, label:'n', fs:10.5});
        label(c, 150,1.75, 'fusion: D + T → ⁴He + n,', {fs:11.5, color:'#7A5A28', italic:true});
        label(c, 150,0.85, '17.6 MeV — the Sun’s ledger', {fs:11.5, color:'#7A5A28', italic:true});
+     }
+        },
+      ]
+    },
+    {
+      tab:"Derivations", diff:"Derivation", tag:"Derivation", badge:"Derivation lecture",
+      title:"Deriving the laws of nuclear physics",
+      problem:"Professor Ahsan derives the nuclear radius and density, the binding energy from the mass defect via E = mc², the energy released (Q value) in a decay, the exponential decay law from a constant decay probability, the half-life and mean life, and the logic of radiocarbon dating.",
+      goal:"Goal → every formula earned",
+      world:{"x0":-1,"x1":11,"y0":-1,"y1":7.6},
+      pathway:["Size & density","Binding energy","Q value","Decay law","Half-life","Dating","Checks"],
+      steps:[
+        { map:0, title:"Nuclear size and density",
+          think:"If nucleons pack like marbles, volume ∝ A. What does that make the radius and the density?",
+          model:"R = R₀A^{1/3}, R₀ ≈ 1.2 fm ⇒ ρ ≈ 2.3 × 10¹⁷ kg/m³, the same for all nuclei.",
+          pose:"write", solo:true,
+          say:"Scattering experiments, Rutherford's and later electron scattering, show that nuclei behave like tightly packed balls of nucleons, each occupying about the same volume. Then the nuclear volume is proportional to the mass number A, so the radius grows as the cube root: R equals R nought A to the one third, with R nought about one point two femtometres. The density is the mass, A times the nucleon mass, divided by four thirds pi R nought cubed A. A cancels! Every nucleus has the same density, about two times ten to the seventeen kilograms per cubic metre. A teaspoon of nuclear matter would weigh a billion tonnes; neutron stars are made of it.",
+          board:[
+            {label:"Packed nucleons", tex:"V \\propto A \\Rightarrow R = R_0A^{1/3},\\ R_0 \\approx 1.2\\ \\text{fm}", kind:"key"},
+            {label:"Density", tex:"\\rho = \\frac{Am_n}{\\tfrac43\\pi R_0^3A} \\approx 2.3\\times10^{17}\\ \\text{kg/m}^3"},
+            {label:"A cancels", text:"All nuclei have the same density.", kind:"note"}
+          ],
+          action(c){
+       const pts = [[0,0],[0.5,0.2],[-0.4,0.4],[0.2,-0.5],[-0.3,-0.3],[0.6,-0.3],[-0.6,0.05],[0.1,0.6]];
+       pts.forEach((p,i) => circleAt(c, 2.0+p[0]*1.0,3.4+p[1]*1.0, 0.33, {fill:i%2 ? BLUE : RED}));
+       pts.concat([[0.9,0.5],[-0.9,-0.6],[0.9,-0.8],[-0.8,0.8],[0.3,1.0],[-0.2,-1.0],[1.1,0.0],[-1.1,0.2]]).forEach((p,i) => circleAt(c, 7.0+p[0]*1.1,3.4+p[1]*1.1, 0.33, {fill:i%2 ? BLUE : RED}));
+       label(c, 2.0,1.4, 'A = 8', {fs:12, color:CHALKC, anchor:'middle'}); label(c, 7.0,1.0, 'A = 16: R × ∛2', {fs:12, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:1, title:"Binding energy from the mass defect",
+          think:"A nucleus weighs less than its separate protons and neutrons. Where did the mass go?",
+          model:"E_B = (Z m_H + N m_n − M_atom) c².",
+          pose:"write", solo:true,
+          say:"Weigh a helium-4 atom, and compare with two hydrogen atoms plus two neutrons. The helium is lighter by about point zero three atomic mass units. Relativity says energy and mass are equivalent: when the nucleons bound together, they released energy, and with it mass, delta m equals E over c squared. So the binding energy, the energy needed to pull the nucleus apart, is the mass defect times c squared. Using atomic masses, the electron masses cancel if we use hydrogen atoms for the protons. With one atomic mass unit times c squared equal to nine hundred thirty-one point five MeV, helium's binding energy is about twenty-eight MeV, seven per nucleon: millions of times a chemical bond. Plotting binding energy per nucleon against A gives a curve peaking near iron, with fusion paying on the left and fission on the right.",
+          board:[
+            {tex:"E_B = \\left(Zm_{\\rm H} + Nm_n - M_{\\rm atom}\\right)c^2", kind:"key"},
+            {label:"Conversion", tex:"1\\ \\text{u}\\cdot c^2 = 931.5\\ \\text{MeV}"},
+            {label:"Helium-4", tex:"\\Delta m \\approx 0.0304\\ \\text{u} \\Rightarrow E_B \\approx 28.3\\ \\text{MeV}", kind:"answer"}
+          ],
+          action(c){
+       dAxes(c, 'A', 'E_B/A');
+       plotCurve(c, x => { const A = 1 + x*24; return Math.max(0, 6.0*(1 - Math.exp(-A/9)) - 0.004*Math.max(0, A - 56)); }, 0.05, 9.8, {color:GOLD, w:3.5, N:200});
+       circleAt(c, (56-1)/24, 6.0*(1-Math.exp(-56/9)), 0.14, {fill:RED}); label(c, 2.3,6.7, 'iron peak', {fs:12, color:RED});
+       label(c, 0.9,3.0, 'fusion →', {fs:11, color:BLUE}); label(c, 7.0,4.4, '← fission', {fs:11, color:BLUE});
+     }
+        },
+        { map:2, title:"Energy released in a decay: the Q value",
+          think:"Energy conservation for parent → daughter + products, all at rest initially. Where does the mass difference go?",
+          model:"Q = (M_parent − ΣM_products)c²; decay possible only if Q > 0.",
+          pose:"write", solo:true,
+          say:"A nucleus at rest decays: parent goes to daughter plus, say, an alpha particle. Total relativistic energy is conserved. Initially it is all rest energy, M parent c squared. Afterwards it is the products' rest energies plus their kinetic energies. So the kinetic energy released, the Q value, is the mass lost times c squared: Q equals M parent minus the sum of product masses, times c squared. A decay can happen spontaneously only if Q is positive. Momentum conservation then decides how Q is shared: in alpha decay, the alpha and the daughter fly apart with equal and opposite momenta, so the light alpha takes most of the energy, a fraction M daughter over M daughter plus M alpha.",
+          board:[
+            {label:"Energy conservation", tex:"M_Pc^2 = \\sum M_ic^2 + \\sum K_i"},
+            {tex:"Q = \\left(M_P - \\sum M_i\\right)c^2,\\quad Q > 0", kind:"key"},
+            {label:"Alpha's share (equal momenta)", tex:"K_\\alpha = Q\\,\\frac{M_D}{M_D + M_\\alpha}"}
+          ],
+          action(c){
+       circleAt(c, 5.0,3.4, 0.9, {fill:'rgba(195,154,224,.4)', stroke:PURPLE}); label(c, 5.0,4.8, 'parent at rest', {fs:12, color:PURPLE, anchor:'middle'});
+       circleAt(c, 2.0,3.4, 0.8, {fill:'rgba(127,184,232,.35)', stroke:BLUE}); arrow(c, 1.2,3.4, 0.2,3.4, {color:BLUE, w:2.5, label:'slow', fs:11});
+       circleAt(c, 8.4,3.4, 0.3, {fill:RED}); arrow(c, 8.8,3.4, 10.4,3.4, {color:RED, w:3, label:'α fast', fs:11});
+       label(c, 5.0,1.6, 'equal and opposite momenta', {fs:12, color:CHALKC, anchor:'middle'});
+     }
+        },
+        { map:3, title:"The exponential decay law",
+          think:"Each nucleus has the same probability λ dt of decaying in time dt, independent of its age. What does N(t) do?",
+          model:"dN/dt = −λN ⇒ N = N₀e^{−λt}.",
+          pose:"write", solo:true,
+          say:"A radioactive nucleus has no memory: an old atom is no more likely to decay than a new one. So in a short time d t, each nucleus decays with probability lambda d t, where lambda is the decay constant. With N nuclei present, the expected number decaying is lambda N d t, so d N equals minus lambda N d t. Separate variables: d N over N equals minus lambda d t. Integrate from N nought at time zero: the natural log of N over N nought equals minus lambda t. So N equals N nought e to the minus lambda t. The activity, the number of decays per second, is R equals lambda N, which decays the same way. Activity is measured in becquerels, one decay per second.",
+          board:[
+            {label:"Constant probability", tex:"dN = -\\lambda N\\,dt"},
+            {label:"Separate and integrate", tex:"\\int_{N_0}^{N}\\frac{dN}{N} = -\\lambda\\int_0^t dt"},
+            {tex:"N = N_0e^{-\\lambda t},\\qquad R = \\lambda N = R_0e^{-\\lambda t}", kind:"key"}
+          ],
+          action(c){
+       dAxes(c, 't', 'N');
+       plotCurve(c, x => 6.0*Math.exp(-x*Math.LN2/2), 0, 9.8, {color:GOLD, w:3.5, N:200});
+       label(c, 4.0,4.8, 'N₀e^(−λt)', {fs:14, color:GOLD});
+     }
+        },
+        { map:4, title:"Half-life and mean life",
+          think:"Set N = N₀/2. Also find the average lifetime of a nucleus.",
+          model:"T½ = ln 2/λ ≈ 0.693/λ; τ = 1/λ.",
+          pose:"write", solo:true,
+          say:"The half-life is the time for half the nuclei to decay. Set N equals N nought over two: e to the minus lambda T half equals one half, so lambda T half equals the natural log of two, and T half equals point six nine three over lambda. After each further half-life, half of what remains goes: a quarter is left after two, an eighth after three, and so on. The mean life, the average time a nucleus survives, comes from weighting each lifetime t by the fraction decaying at that time, lambda e to the minus lambda t d t. The integral of t lambda e to the minus lambda t from zero to infinity is one over lambda. So tau equals one over lambda, and T half equals tau times ln two: the half-life is about seventy percent of the mean life.",
+          board:[
+            {label:"Half remains", tex:"e^{-\\lambda T_{1/2}} = \\tfrac12"},
+            {tex:"T_{1/2} = \\frac{\\ln 2}{\\lambda} \\approx \\frac{0.693}{\\lambda}", kind:"key"},
+            {label:"Mean life", tex:"\\tau = \\int_0^\\infty t\\,\\lambda e^{-\\lambda t}\\,dt = \\frac1\\lambda", kind:"key"}
+          ],
+          action(c){
+       dAxes(c, 't', 'N');
+       plotCurve(c, x => 6.0*Math.exp(-x*Math.LN2/2), 0, 9.8, {color:GOLD, w:3.5, N:200});
+       [1,2,3].forEach(k => { const x = 2*k, y = 6.0/Math.pow(2,k); dLine(c, [[x,0],[x,y],[0,y]], {color:DIMC, w:1.4, dash:'4,4'}); });
+       label(c, 2.0,-0.6, 'T½', {fs:12, color:CHALKC, anchor:'middle'}); label(c, 4.0,-0.6, '2T½', {fs:12, color:CHALKC, anchor:'middle'});
+       label(c, 2.4,3.4, 'N₀/2', {fs:12, color:CHALKC}); label(c, 4.4,1.8, 'N₀/4', {fs:12, color:CHALKC});
+     }
+        },
+        { map:5, title:"Radiocarbon dating",
+          think:"Living things keep a fixed ratio of carbon-14 to carbon-12. After death, the carbon-14 decays. Solve the decay law for t.",
+          model:"t = (1/λ) ln(R₀/R) = (T½/ln 2) ln(R₀/R).",
+          pose:"write", solo:true,
+          say:"Cosmic rays keep producing carbon-14 in the atmosphere, so living things, constantly exchanging carbon, hold a steady ratio of about one carbon-14 atom per trillion carbon-12. When an organism dies, the exchange stops, and its carbon-14 decays with a half-life of five thousand seven hundred thirty years. Measure the activity per gram of carbon now, R, and compare with the living value, R nought. Invert the decay law: R over R nought equals e to the minus lambda t, so t equals one over lambda times the natural log of R nought over R, which is T half over ln two times ln of R nought over R. A sample with a quarter of the living activity is two half-lives old, about eleven thousand five hundred years.",
+          board:[
+            {label:"Invert the decay law", tex:"\\frac{R}{R_0} = e^{-\\lambda t} \\Rightarrow t = \\frac{1}{\\lambda}\\ln\\frac{R_0}{R}"},
+            {tex:"t = \\frac{T_{1/2}}{\\ln 2}\\ln\\frac{R_0}{R}", kind:"key"},
+            {label:"R = R₀/4", tex:"t = 2T_{1/2} \\approx 11\\,500\\ \\text{yr}", kind:"answer"}
+          ],
+          action(c){
+       dAxes(c, 't', 'R/R₀');
+       plotCurve(c, x => 6.0*Math.exp(-x*Math.LN2/2.6), 0, 9.8, {color:GREEN, w:3.5, N:200});
+       const y = 6.0*0.25, x = 5.2;
+       dLine(c, [[0,y],[x,y],[x,0]], {color:RED, w:1.8, dash:'5,4'});
+       circleAt(c, x,y, 0.13, {fill:RED}); label(c, x+0.3,y+0.4, 'measured: R₀/4', {fs:12, color:RED});
+       label(c, x,-0.6, 't = 2T½', {fs:12, color:RED, anchor:'middle'});
+     }
+        },
+        { map:6, title:"Checks",
+          think:"Check the decay law at t = 0 and t = τ. Check binding energy units. When can carbon dating not be used?",
+          model:"N(0) = N₀ ✓; N(τ) = N₀/e ✓; MeV ≫ eV ✓; > ~10 half-lives ⇒ too little left.",
+          pose:"think", solo:true,
+          say:"Checks. At t equals zero, the decay law gives N nought. At one mean life, one over e, about thirty-seven percent, remains. Halving lambda doubles the half-life, sensible. Binding energies of MeV per nucleon, compared with electron-volts for chemistry, explain why nuclear fuel is a million times more energy dense. The Q value of a decay that is energetically forbidden comes out negative, so the nucleus is stable against it. And carbon dating fails beyond about ten half-lives, fifty thousand years or so, when less than a thousandth of the carbon-14 is left; for older rocks we use longer-lived isotopes like uranium-238, with a half-life of four and a half billion years. All of it from E equals m c squared and a constant probability of decay.",
+          board:[
+            {label:"Mean life", tex:"N(\\tau) = N_0e^{-1} \\approx 0.37N_0\\;\\checkmark"},
+            {label:"Scale", text:"MeV per nucleon vs eV per bond: about 10⁶ times.", kind:"note"},
+            {label:"Limit of C-14", text:"Beyond ~10 half-lives (~50 000 yr) too little remains: use U-238.", kind:"answer"}
+          ],
+          action(c){
+       dFlow(c, ['packed nucleons: R = R₀A^(1/3)','mass defect ⇒ E_B = Δm c²','energy conservation ⇒ Q value','constant probability ⇒ N₀e^(−λt)','T½ = ln2/λ, τ = 1/λ','invert ⇒ radiocarbon age']);
      }
         },
       ]
@@ -1938,8 +2093,9 @@ diff:"Challenging",
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'diff-' + ex.diff.toLowerCase();
-      b.innerHTML = `<span class="diffdot"></span>${ex.tab || ('Example ' + i + ' · ' + ex.diff)}`;
-      if(!ex.tab) b.innerHTML = `<span class="diffdot"></span>Example ${i} · ${ex.diff}`;
+      /* worked examples are numbered on their own, so review and derivation tabs don't shift them */
+      const exNum = EXAMPLES.slice(0, i + 1).filter(e => !e.tab).length;
+      b.innerHTML = ex.tab ? `<span class="diffdot"></span>${ex.tab}` : `<span class="diffdot"></span>Example ${exNum} · ${ex.diff}`;
       b.addEventListener('click', () => loadExample(i));
       refs.tabs.appendChild(b);
     });
@@ -2031,7 +2187,7 @@ diff:"Challenging",
         refs.reasoningMap.appendChild(d);
       });
       /* header strip */
-      refs.exampleTag.textContent = ex.tab ? 'Review' : 'Problem';
+      refs.exampleTag.textContent = ex.tag || (ex.tab ? 'Review' : 'Problem');
       refs.problemCopy.textContent = ex.problem;
       refs.goalChip.textContent = ex.goal;
       if(ex.sim){ refs.simChip.hidden = false; refs.simChip.href = ex.sim.url; refs.simChip.textContent = '🎛 ' + ex.sim.label + ' ▸'; }
@@ -2040,7 +2196,7 @@ diff:"Challenging",
       const words = ex.steps.reduce((a,s) => a + s.say.split(/\s+/).length, 0);
       const secs = Math.round(words/150*60 + ex.steps.length*1.4);
       const mm = Math.floor(secs/60), ss = String(secs % 60).padStart(2,'0');
-      refs.formatBadge.textContent = `${ex.tab ? 'Concept review' : 'Worked example'} · ${mm}:${ss}`;
+      refs.formatBadge.textContent = `${ex.badge || (ex.tab ? 'Concept review' : 'Worked example')} · ${mm}:${ss}`;
     }
 
     const poseClasses = ['pose-talk','pose-point','pose-write','pose-think','pose-excited'];
